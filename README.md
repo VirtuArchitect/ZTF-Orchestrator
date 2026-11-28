@@ -39,10 +39,24 @@ execution, verification and recovery guidance.
 [Release candidate v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1) |
 [Current source and appliance status](docs/current-status.md)
 
-[![ZTF-Orchestrator Overview in light mode showing deployment, configuration, recovery, and monitoring shortcuts with simulated cluster data](docs/assets/readme-hero/interactive-demo-overview-light.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
+[![ZTF-Orchestrator Overview: simulated controlled-UAT candidate screen, source 85bcac6, captured 28 November 2026](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-overview-20261128.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
 
-*Light-mode Overview captured from the interactive demo. All displayed records
-are simulated; screenshots and videos do not establish hardware validation.*
+*Captured 28 November 2026 from the isolated demo at source `85bcac6`.
+All displayed records are simulated; screenshots and videos do not establish
+hardware validation, completed UAT or production readiness.*
+
+[![Watch the current simulated controlled-UAT candidate walkthrough with Joanna narration](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna-poster.jpg)](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
+
+**[Watch the 95-second walkthrough](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)**
+— source `85bcac6`, captured 28 November 2026, with Joanna narration at its
+original 1.0× rate and burned-in English captions. Every screen is a
+**simulated controlled-UAT candidate screen**; no live infrastructure is connected
+or operated. **v1.8.4 remains the latest stable release.**
+
+[Captioned MP4](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna.mp4)
+| [Transcript](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna-transcript.txt)
+| [English VTT](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna.vtt)
+| [Capture and timing provenance](https://www.johngoulden.de/assets/ztf-media-provenance-85bcac6-20261128.json)
 
 ## Current Repository Status
 
@@ -52,10 +66,14 @@ Updated source builds support [bulk datacentre and cluster access](docs/scoped-o
 
 The console's Dark theme uses Windows-style neutral charcoal surfaces. Use the header Theme control to choose Dark, Light or System; your saved browser preference is retained. The existing light palette, blue/teal accents and workflow controls remain available. Earlier appliance bundles retain their original palette until updated.
 
-Reviewed **26 November 2026** against application source
-[`f9eee7e`](https://github.com/VirtuArchitect/ZTF-Orchestrator/commit/f9eee7e5b7c15610b4f463818bda364c907e4fd3).
+Reviewed **28 November 2026** against repository source
+[`85bcac6`](https://github.com/VirtuArchitect/ZTF-Orchestrator/commit/85bcac6459f88442e8e2493e349a167d50850ee4).
+The consolidated **v1.8.5-rc1-85bcac6** offline update and current website media
+use this exact source baseline; see the [update downloads below](#appliance-downloads).
 The verified **Build #72** QCOW2 profiles use factory image version
-`v1.8.5-rc1-f9eee7e5b7c1`; see [downloads and checksums](docs/appliance-build-72.md).
+`v1.8.5-rc1-f9eee7e5b7c1`, from source `f9eee7e`; see
+[downloads and checksums](docs/appliance-build-72.md). Their application and
+bootstrap code remains current; later changes refresh documentation and media.
 Source changes, container images, offline update ZIPs and QCOW2 appliances are
 separate deliverables. Check the exact package version and checksum with your
 release maintainer; older packages are immutable.
@@ -197,6 +215,28 @@ forensics and final workload acceptance remain separate responsibilities.
 [Part 15: start-to-finish recovery](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=15)
 
 ## Appliance Downloads
+
+### Current controlled-UAT offline update
+
+**v1.8.5-rc1-85bcac6**, built 28 November 2026 from source `85bcac6`:
+
+[Download update ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ztf-update-v1.8.5-rc1-85bcac6.zip)
+| [Matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ztf-update-v1.8.5-rc1-85bcac6.zip.sha256)
+| [Exact package verification and rollout notes](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/VERIFICATION-v1.8.5-rc1-85bcac6.md)
+
+Includes reusable Viewer/Operator permission profiles, bulk cluster assignments
+and appliance identity fixes. Existing Operators and Viewers receive no automatic
+cluster grants: retain administrator access and review **Administration > Access
+Control** before rollout. Existing approvals and recovery controls remain.
+
+This ZIP updates an existing compatible appliance; it is **not a QCOW2 disk**.
+Verify its matching checksum, complete backup pair and compatible rollback image.
+Import stages files; it does not install the host service or activate the update.
+Follow [guided installation and verification](docs/guided-appliance-updates.md).
+Older-image rollback also restores its older permissions model. Package checks
+do not establish live appliance activation or physical infrastructure UAT.
+
+### Full appliance images
 
 **Verified Build #72 (26 November 2026)**: [Standard](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15140012194) · [Airgap](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15139016921) · [Minimal](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15137946073).
 
@@ -364,6 +404,35 @@ English SRT/VTT captions and chapter files. Extract the ZIP, then open `index.ht
 The **27 November 2026** edition replaces Parts 05 and 18–21 with approved Joanna narration, light-mode visuals, English captions and aligned chapters. Other core videos retain their prior recordings. See [recording dates and current guidance](docs/video-current-guidance.md).
 
 See [video transcripts and captions](docs/user-guide-videos.md).
+
+<details>
+<summary>Current simulated controlled-UAT candidate screenshots (28 November 2026)</summary>
+
+Captured from the isolated repository demo at source `85bcac6`. The synthetic
+dataset retains its example dates and historical records. No live credentials
+or infrastructure are used; these screens do not establish completed UAT or
+production readiness. v1.8.4 remains stable.
+
+| Overview | Deployment prerequisites |
+|---|---|
+| ![Overview — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-overview-20261128.png) | ![Deployment prerequisites — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-deploy-20261128.png) |
+
+| YAML Studio | Cluster-organised pipelines |
+|---|---|
+| ![YAML Studio — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-yaml-studio-20261128.png) | ![Pipelines — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-pipelines-20261128.png) |
+
+| Scoped access and permission profiles | Recovery workspace |
+|---|---|
+| ![Access Control — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-access-control-20261128.png) | ![Recovery — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-recovery-20261128.png) |
+
+| Monitor and verify | Guided appliance updates |
+|---|---|
+| ![Monitor and verify — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-monitor-20261128.png) | ![Guided updates — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-appliance-updates-20261128.png) |
+
+[Website gallery and historical media](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
+| [Capture provenance](https://www.johngoulden.de/assets/ztf-media-provenance-85bcac6-20261128.json)
+
+</details>
 
 <details>
 <summary>Historical light-mode screenshot gallery (2 November 2026)</summary>
