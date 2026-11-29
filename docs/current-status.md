@@ -1,5 +1,35 @@
 # Current documentation and appliance build
 
+## Current controlled-UAT update and media — 28 November 2026
+
+The current consolidated offline update is **v1.8.5-rc1-85bcac6**, built from
+source `85bcac6459f88442e8e2493e349a167d50850ee4`.
+[Update ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ztf-update-v1.8.5-rc1-85bcac6.zip) ·
+[Matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ztf-update-v1.8.5-rc1-85bcac6.zip.sha256) ·
+[Exact package verification and rollout notes](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/VERIFICATION-v1.8.5-rc1-85bcac6.md).
+
+Includes scoped Operator/Viewer access, reusable permission profiles and bulk
+cluster assignment. Existing accounts receive no automatic cluster grants;
+retain administrator access and configure Access Control before operator rollout.
+Import stages files; it does not install the host service or activate the update.
+Verify the matching checksum, complete backup pair and compatible rollback image.
+Older-image rollback restores its older permission model.
+
+Build #72 QCOW2 images remain separate factory artifacts from source `f9eee7e`,
+image version `v1.8.5-rc1-f9eee7e5b7c1`. The update ZIP is not a QCOW2 disk.
+The 28 November screenshots and 95-second Joanna walkthrough use isolated,
+simulated controlled-UAT candidate screens from source `85bcac6`. Historical media
+retains its original dates and scope. Media, mocked tests and package checks do
+not establish live appliance activation, completed hardware UAT or production acceptance.
+
+**v1.8.4 remains latest stable; v1.8.5-rc1 and its source-specific builds remain
+controlled-UAT prereleases.** The [original 17 October candidate receipt](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/VALIDATION-v1.8.5-rc1.md)
+retains its open UAT, recovery and soak gates. Later operator-reported successes
+are separate evidence and do not close every version-specific acceptance gate.
+Native Foundation provider-adapter review remains distinct from governed classic
+Foundation VM deployment. ZTF 1.x remains the pipeline executor; Native pipeline
+opt-in, NKP and ZTF 2.x console setup/execution are retired.
+
 ## Build #72 operator update - 26 November 2026
 
 [Verified Standard, Airgap and Minimal downloads, checksums and first-boot instructions](appliance-build-72.md)

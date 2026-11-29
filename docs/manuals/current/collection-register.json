@@ -1,8 +1,8 @@
 {
-  "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-  "reviewed": "2026-11-27",
+  "applicationSource": "85bcac6459f88442e8e2493e349a167d50850ee4",
+  "reviewed": "2026-11-29",
   "currentDocuments": 319,
-  "historicalDocuments": 57,
+  "historicalDocuments": 58,
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
@@ -2940,12 +2940,12 @@
     },
     {
       "id": "current-status",
-      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-11-26.pdf",
-      "sha256": "c385d8e2c3ff02158acf974ced9421de9835e38669c871eb1c5590ddf724f8b7",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-11-29.pdf",
+      "sha256": "87aca8f930618e4566e53ebdfa92226159df79d419165dcdc0a0cc9a6fde924c",
       "inputSources": [
         {
           "path": "docs/current-status.md",
-          "sha256": "363d3b900804700fedeec55ef1467a06299e3e456da95d113ecd3a30b8db5bb9",
+          "sha256": "15fc2ea52eb59fecaf5021f4809896e8bf91dd2126556dfe7e14c507819db375",
           "normalization": "utf8-lf"
         },
         {
@@ -10135,6 +10135,23 @@
         {
           "path": "docs/video-current-guidance.md",
           "sha256": "1060cd68aa2c3ba7622478f8b1ce5dccdee03720fefd9203c4fdc784c83b749b",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "current-status-previous-2026-11-26",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-11-26.pdf",
+      "sha256": "c385d8e2c3ff02158acf974ced9421de9835e38669c871eb1c5590ddf724f8b7",
+      "inputSources": [
+        {
+          "path": "docs/current-status.md",
+          "sha256": "363d3b900804700fedeec55ef1467a06299e3e456da95d113ecd3a30b8db5bb9",
           "normalization": "utf8-lf"
         },
         {
