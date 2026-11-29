@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-27",
-  "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
+  "updated": "2026-11-29",
+  "applicationSource": "85bcac6459f88442e8e2493e349a167d50850ee4",
   "currentDocuments": 319,
-  "historicalDocuments": 57,
+  "historicalDocuments": 58,
   "documents": [
     {
       "id": "collection-overview",
@@ -242,7 +242,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-ahv-uplink-migration-2026-11-24.pdf",
       "pdf": "files/ZTF-Orchestrator-ahv-uplink-migration-2026-11-24.pdf",
-      "description": "Open Configure → AHV Uplink Migration as an administrator. The wizard changes physical uplink membership on one cluster of 3–16 identifiable AHV hosts. Workload subnet moves and CVM backplane segmentation have separate procedures.",
+      "description": "Open Configure \u2192 AHV Uplink Migration as an administrator. The wizard changes physical uplink membership on one cluster of 3\u201316 identifiable AHV hosts. Workload subnet moves and CVM backplane segmentation have separate procedures.",
       "edition": "Source snapshot 24 November 2026",
       "scope": "Reviewed against application source 8524107. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -288,7 +288,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-change-virtual-switch-mtu-2026-11-24.pdf",
       "pdf": "files/ZTF-Orchestrator-change-virtual-switch-mtu-2026-11-24.pdf",
-      "description": "Open Advanced Automation > Scripts > Change Virtual Switch MTU as an administrator. Use the standalone action after cluster registration and any planned uplink migration. It targets the default vs0 (br0) on a 3–16 host AHV cluste...",
+      "description": "Open Advanced Automation > Scripts > Change Virtual Switch MTU as an administrator. Use the standalone action after cluster registration and any planned uplink migration. It targets the default vs0 (br0) on a 3\u201316 host AHV cluste...",
       "edition": "Source snapshot 24 November 2026",
       "scope": "Reviewed against application source 8524107. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -323,7 +323,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-cluster-storage-standard-2026-11-21.pdf",
       "pdf": "files/ZTF-Orchestrator-cluster-storage-standard-2026-11-21.pdf",
-      "description": "An administrator workflow under Workflows 1.x → Configuration → Cluster Storage Standard. Run it separately after cluster deployment. It is not automatically inserted into deployment or recovery pipelines.",
+      "description": "An administrator workflow under Workflows 1.x \u2192 Configuration \u2192 Cluster Storage Standard. Run it separately after cluster deployment. It is not automatically inserted into deployment or recovery pipelines.",
       "edition": "Source snapshot 21 November 2026",
       "scope": "Reviewed against application source db16219. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -407,7 +407,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-create-virtual-switch-2026-11-24.pdf",
       "pdf": "files/ZTF-Orchestrator-create-virtual-switch-2026-11-24.pdf",
-      "description": "A separate administrator workflow under Configure → Create Virtual Switch, also linked from Scripts and Workflows. Route: /configure/create-virtual-switch (Scripts alias: /scripts/create-virtual-switch). Workflow ID: create-virtual-switc...",
+      "description": "A separate administrator workflow under Configure \u2192 Create Virtual Switch, also linked from Scripts and Workflows. Route: /configure/create-virtual-switch (Scripts alias: /scripts/create-virtual-switch). Workflow ID: create-virtual-switc...",
       "edition": "Source snapshot 24 November 2026",
       "scope": "Reviewed against application source 8524107. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -459,7 +459,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-dare-workflow-2026-11-21.pdf",
       "pdf": "files/ZTF-Orchestrator-dare-workflow-2026-11-21.pdf",
-      "description": "Open Configure → Enable Data-at-Rest Encryption (DARE) as an administrator. The wizard enables cluster-wide software encryption with Native KMS (Local). Software encryption cannot be disabled after enablement. Confirm licensing, release-...",
+      "description": "Open Configure \u2192 Enable Data-at-Rest Encryption (DARE) as an administrator. The wizard enables cluster-wide software encryption with Native KMS (Local). Software encryption cannot be disabled after enablement. Confirm licensing, release-...",
       "edition": "Source snapshot 21 November 2026",
       "scope": "Reviewed against application source db16219. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -1273,11 +1273,11 @@
       "id": "current-status",
       "title": "Current documentation and appliance build",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-11-26.pdf",
-      "pdf": "files/ZTF-Orchestrator-current-status-2026-11-26.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-11-29.pdf",
+      "pdf": "files/ZTF-Orchestrator-current-status-2026-11-29.pdf",
       "description": "Current documentation and appliance build. Refreshed 26 November 2026; match the per-document source and current Build 72 guidance to the installed appliance.",
-      "edition": "Source snapshot 26 November 2026",
-      "scope": "Reviewed against application source f9eee7e. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "edition": "Source snapshot 29 November 2026",
+      "scope": "Reviewed against application source 85bcac6. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
         "docs/current-status.md",
@@ -1285,14 +1285,14 @@
         "a3c9c79832efe4552cab5b208d5fbe49936dcbf8"
       ],
       "archived": false,
-      "pages": 6,
-      "bytes": 784379,
-      "sha256": "c385d8e2c3ff02158acf974ced9421de9835e38669c871eb1c5590ddf724f8b7",
+      "pages": 7,
+      "bytes": 831936,
+      "sha256": "87aca8f930618e4566e53ebdfa92226159df79d419165dcdc0a0cc9a6fde924c",
       "sourceDocument": "docs/current-status.md",
       "inputSources": [
         {
           "path": "docs/current-status.md",
-          "sha256": "363d3b900804700fedeec55ef1467a06299e3e456da95d113ecd3a30b8db5bb9",
+          "sha256": "15fc2ea52eb59fecaf5021f4809896e8bf91dd2126556dfe7e14c507819db375",
           "normalization": "utf8-lf"
         },
         {
@@ -1301,10 +1301,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
+      "applicationSource": "85bcac6459f88442e8e2493e349a167d50850ee4",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-11-26"
+      "reviewed": "2026-11-29"
     },
     {
       "id": "start-here",
@@ -14387,7 +14387,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Screenshots-Branded.pdf",
       "pdf": "files/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Screenshots-Branded.pdf",
       "description": "Find the matching console view in 117 labelled task-specific screenshots. Use alongside the full task procedures.",
-      "edition": "Branded edition · 21 November 2026",
+      "edition": "Branded edition \u00b7 21 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Captured 20 November 2026 against source 79c3ecc. Simulated initial and authoring states; no live infrastructure execution.",
       "tags": [
         "workflow",
@@ -14411,7 +14411,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Illustrated.pdf",
       "pdf": "files/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Illustrated.pdf",
       "description": "Preserved earlier edition before the original ZTF cover and document formatting were restored. Choose the branded edition for current presentation.",
-      "edition": "Previous edition · 20 November 2026",
+      "edition": "Previous edition \u00b7 20 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Historical presentation of the source-reviewed 79c3ecc guide content. Superseded by the branded edition; simulated screenshot boundaries still apply.",
       "tags": [
         "archive",
@@ -14434,7 +14434,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.pdf",
       "pdf": "files/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.pdf",
       "description": "Preserved earlier edition before the original ZTF cover and document formatting were restored. Choose the branded edition for current presentation.",
-      "edition": "Previous edition · 20 November 2026",
+      "edition": "Previous edition \u00b7 20 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Historical presentation of the source-reviewed 79c3ecc guide content. Superseded by the branded edition; simulated screenshot boundaries still apply.",
       "tags": [
         "archive",
@@ -14455,7 +14455,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Screenshots.pdf",
       "pdf": "files/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Screenshots.pdf",
       "description": "Preserved earlier edition before the original ZTF cover and document formatting were restored. Choose the branded edition for current presentation.",
-      "edition": "Previous edition · 20 November 2026",
+      "edition": "Previous edition \u00b7 20 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Historical presentation of the source-reviewed 79c3ecc guide content. Superseded by the branded edition; simulated screenshot boundaries still apply.",
       "tags": [
         "archive",
@@ -14478,7 +14478,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Illustrated-Branded.pdf",
       "pdf": "files/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Illustrated-Branded.pdf",
       "description": "133 task guides with prerequisites, inputs, numbered steps, verification and recovery. Includes 117 task-specific console screenshots.",
-      "edition": "Branded edition · 21 November 2026",
+      "edition": "Branded edition \u00b7 21 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Source reviewed 20 November 2026 at 79c3ecc; v1.8.5-rc1 prerelease. Screenshots are simulated. Includes separately identified retired reference notes.",
       "tags": [
         "workflow",
@@ -14505,7 +14505,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
       "pdf": "files/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
       "description": "The complete task-based collection in a compact text edition, with linked contents and operational checks.",
-      "edition": "Branded edition · 21 November 2026",
+      "edition": "Branded edition \u00b7 21 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Source reviewed 20 November 2026 at 79c3ecc. Same task coverage as the illustrated edition, without its screenshot collection.",
       "tags": [
         "workflow",
@@ -14528,7 +14528,7 @@
       "source": "docs/manuals/ZTF-Orchestrator-Disaster-Recovery-Setup-v1.8.5-rc1.pdf",
       "pdf": "files/ZTF-Orchestrator-Disaster-Recovery-Setup-v1.8.5-rc1.pdf",
       "description": "Link saved deployment and post-configuration automation to a recovery profile without deploying infrastructure.",
-      "edition": "Build-specific · 2 November 2026",
+      "edition": "Build-specific \u00b7 2 November 2026",
       "scope": "Earlier source edition; use the current source guides for later transport and console changes. Reviewed at a3c9c79 for v1.8.5-rc1-636f191. Earlier build reference: compare with the Administrator and User Guide for later console behaviour.",
       "tags": [
         "disaster",
@@ -15435,7 +15435,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-ahv-uplink-migration-2026-11-21.pdf",
       "pdf": "files/ZTF-Orchestrator-ahv-uplink-migration-2026-11-21.pdf",
-      "description": "Open Configure → AHV Uplink Migration as an administrator. The wizard changes physical uplink membership on one cluster of 3–16 healthy AHV hosts. Workload subnet moves and CVM backplane segmentation have separate procedures.",
+      "description": "Open Configure \u2192 AHV Uplink Migration as an administrator. The wizard changes physical uplink membership on one cluster of 3\u201316 healthy AHV hosts. Workload subnet moves and CVM backplane segmentation have separate procedures.",
       "edition": "Source snapshot 21 November 2026",
       "scope": "Earlier source edition. Reviewed against application source 590de8c. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -15600,7 +15600,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-ahv-uplink-migration-2026-11-22.pdf",
       "pdf": "files/ZTF-Orchestrator-ahv-uplink-migration-2026-11-22.pdf",
-      "description": "Open Configure → AHV Uplink Migration as an administrator. The wizard changes physical uplink membership on one cluster of 3–16 healthy AHV hosts. Workload subnet moves and CVM backplane segmentation have separate procedures.",
+      "description": "Open Configure \u2192 AHV Uplink Migration as an administrator. The wizard changes physical uplink membership on one cluster of 3\u201316 healthy AHV hosts. Workload subnet moves and CVM backplane segmentation have separate procedures.",
       "edition": "Source snapshot 22 November 2026",
       "scope": "Earlier source edition. Reviewed against application source 173e119. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -15645,7 +15645,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-change-virtual-switch-mtu-2026-11-21.pdf",
       "pdf": "files/ZTF-Orchestrator-change-virtual-switch-mtu-2026-11-21.pdf",
-      "description": "Open Advanced Automation > Scripts > Change Virtual Switch MTU as an administrator. Use the standalone action after cluster registration and any planned uplink migration. It targets the default vs0 (br0) on a healthy 3–16 host AHV cluste...",
+      "description": "Open Advanced Automation > Scripts > Change Virtual Switch MTU as an administrator. Use the standalone action after cluster registration and any planned uplink migration. It targets the default vs0 (br0) on a healthy 3\u201316 host AHV cluste...",
       "edition": "Source snapshot 21 November 2026",
       "scope": "Earlier source edition. Reviewed against application source db16219. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -15679,7 +15679,7 @@
       "category": "Cluster operations",
       "source": "docs/manuals/current/ZTF-Orchestrator-create-virtual-switch-2026-11-21.pdf",
       "pdf": "files/ZTF-Orchestrator-create-virtual-switch-2026-11-21.pdf",
-      "description": "A separate administrator workflow under Configure → Create Virtual Switch, also linked from Scripts and Workflows. Route: /configure/create-virtual-switch (Scripts alias: /scripts/create-virtual-switch). Workflow ID: create-virtual-switc...",
+      "description": "A separate administrator workflow under Configure \u2192 Create Virtual Switch, also linked from Scripts and Workflows. Route: /configure/create-virtual-switch (Scripts alias: /scripts/create-virtual-switch). Workflow ID: create-virtual-switc...",
       "edition": "Source snapshot 21 November 2026",
       "scope": "Earlier source edition. Reviewed against application source db16219. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
@@ -16873,6 +16873,42 @@
         "Installation and updates",
         "docs/video-current-guidance.md"
       ]
+    },
+    {
+      "id": "current-status-previous-2026-11-26",
+      "title": "Current documentation and appliance build",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-11-26.pdf",
+      "pdf": "files/ZTF-Orchestrator-current-status-2026-11-26.pdf",
+      "description": "Current documentation and appliance build. Refreshed 26 November 2026; match the per-document source and current Build 72 guidance to the installed appliance.",
+      "edition": "Source snapshot 26 November 2026",
+      "scope": "Earlier source edition. Reviewed against application source f9eee7e. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/current-status.md",
+        "f33c9ed",
+        "a3c9c79832efe4552cab5b208d5fbe49936dcbf8"
+      ],
+      "archived": true,
+      "pages": 6,
+      "bytes": 784379,
+      "sha256": "c385d8e2c3ff02158acf974ced9421de9835e38669c871eb1c5590ddf724f8b7",
+      "inputSources": [
+        {
+          "path": "docs/current-status.md",
+          "sha256": "363d3b900804700fedeec55ef1467a06299e3e456da95d113ecd3a30b8db5bb9",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-11-26"
     }
   ],
   "addressAnonymisation": {
