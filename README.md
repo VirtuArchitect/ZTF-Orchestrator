@@ -21,7 +21,9 @@ controls are retained.
 Operators report consistent successful cluster deployments with pipeline post-configuration and successful cluster recoveries using ZTF Orchestrator.
 
 These results reflect the configurations used in those deployments and recoveries,
-separately from the simulated demo and automated tests. Recovery covers cluster
+separately from the simulated demo and automated tests. Operator reports do not
+close every version-specific UAT, recovery or soak gate; consult the exact build
+receipt and [current source/package boundaries](docs/current-status.md). Recovery covers cluster
 infrastructure; workload restoration remains a separate backup-platform handoff.
 
 **[Try the Demo](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)** |
