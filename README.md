@@ -41,13 +41,17 @@ execution, verification and recovery guidance.
 [Release candidate v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1) |
 [Current source and appliance status](docs/current-status.md)
 
-[![ZTF-Orchestrator Overview: simulated controlled-UAT candidate screen, source 85bcac6, captured 28 November 2026](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-overview-20261128.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
+[![ZTF-Orchestrator console Overview in light mode with simulated data, captured 30 November 2026](docs/assets/console-captures/2026-11-30/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
 
-*Captured 28 November 2026 from the isolated demo at source `85bcac6`.
-All displayed records are simulated; screenshots and videos do not establish
-hardware validation, completed UAT or production readiness.*
+*Console captured 30 November 2026 at source `7b5d9df`, in light mode with
+simulated data. These captures use the normal console layout, without the public
+website navigation. They do not establish hardware validation, completed UAT or
+production readiness. [Capture details](docs/assets/console-captures/2026-11-30/README.md).*
 
-[![Watch the current simulated controlled-UAT candidate walkthrough with Joanna narration](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna-poster.jpg)](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
+[![Watch the simulated walkthrough with Joanna narration](docs/assets/console-captures/2026-11-30/overview.png)](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
+
+The linked video retains its original public-demo navigation; the thumbnail and
+current console gallery show the appliance console layout.
 
 **[Watch the 95-second walkthrough](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)**
 — source `85bcac6`, captured 28 November 2026, with Joanna narration at its
@@ -408,31 +412,34 @@ The **27 November 2026** edition replaces Parts 05 and 18–21 with approved Joa
 See [video transcripts and captions](docs/user-guide-videos.md).
 
 <details>
-<summary>Current simulated controlled-UAT candidate screenshots (28 November 2026)</summary>
+<summary>Current console screenshots with simulated data (30 November 2026)</summary>
 
-Captured from the isolated repository demo at source `85bcac6`. The synthetic
-dataset retains its example dates and historical records. No live credentials
-or infrastructure are used; these screens do not establish completed UAT or
-production readiness. v1.8.4 remains stable.
+Captured from the normal console frontend at source `7b5d9df` with synthetic
+responses from the repository documentation fixtures. The public website menu
+is absent; the actual console sidebar and page header are retained. The dataset
+and fixed browser clock retain the example date of 2 November 2026. No live
+credentials or infrastructure are used. These screenshots do not establish
+completed UAT or production readiness; v1.8.4 remains stable.
 
 | Overview | Deployment prerequisites |
 |---|---|
-| ![Overview — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-overview-20261128.png) | ![Deployment prerequisites — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-deploy-20261128.png) |
+| ![Overview — simulated console data](docs/assets/console-captures/2026-11-30/overview.png) | ![Deployment prerequisites — simulated console data](docs/assets/console-captures/2026-11-30/deploy.png) |
 
 | YAML Studio | Cluster-organised pipelines |
 |---|---|
-| ![YAML Studio — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-yaml-studio-20261128.png) | ![Pipelines — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-pipelines-20261128.png) |
+| ![YAML Studio — simulated console data](docs/assets/console-captures/2026-11-30/yaml-studio.png) | ![Pipelines — simulated console data](docs/assets/console-captures/2026-11-30/pipelines.png) |
 
 | Scoped access and permission profiles | Recovery workspace |
 |---|---|
-| ![Access Control — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-access-control-20261128.png) | ![Recovery — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-recovery-20261128.png) |
+| ![Access Control — simulated console data](docs/assets/console-captures/2026-11-30/access-control.png) | ![Recovery — simulated console data](docs/assets/console-captures/2026-11-30/recovery.png) |
 
 | Monitor and verify | Guided appliance updates |
 |---|---|
-| ![Monitor and verify — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-monitor-20261128.png) | ![Guided updates — simulated controlled-UAT candidate](https://www.johngoulden.de/assets/ztf-85bcac6-simulated-appliance-updates-20261128.png) |
+| ![Monitor and verify — simulated console data](docs/assets/console-captures/2026-11-30/monitor.png) | ![Guided updates — simulated console data](docs/assets/console-captures/2026-11-30/appliance-updates.png) |
 
-[Website gallery and historical media](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
-| [Capture provenance](https://www.johngoulden.de/assets/ztf-media-provenance-85bcac6-20261128.json)
+[Console capture details](docs/assets/console-captures/2026-11-30/README.md)
+| [Capture provenance](docs/assets/console-captures/2026-11-30/capture-provenance.json)
+| [Historical public-demo media](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
 
 </details>
 
@@ -442,7 +449,7 @@ production readiness. v1.8.4 remains stable.
 These captures predate the latest YAML Studio and console retirement changes.
 They retain their original provenance and illustrate historical navigation,
 including retired integrations. The main Overview image above is also a
-simulated demo capture, not live validation.
+simulated console capture, not live validation.
 
 | Dashboard | YAML Studio |
 |---|---|

@@ -1,0 +1,110 @@
+{
+  "captureDate": "2026-11-30",
+  "sourceCommit": "7b5d9dfeac9d99ce54df07abd76bdf689e6a88ec",
+  "frontend": "unmodified standard console frontend with demo mode disabled",
+  "browserClock": "2026-11-02T09:30:00Z fixed to match the documentation dataset",
+  "data": "synthetic responses from repository demo fixtures in a separate page",
+  "liveInfrastructureConnected": false,
+  "externalRequestsBlocked": true,
+  "imagesRetouched": false,
+  "captures": [
+    {
+      "name": "overview",
+      "route": "/overview",
+      "title": "Overview",
+      "file": "overview.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "deploy",
+      "route": "/start/deploy",
+      "title": "Deploy a Cluster",
+      "file": "deploy.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "yaml-studio",
+      "route": "/yaml-studio",
+      "title": "YAML Studio",
+      "file": "yaml-studio.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "pipelines",
+      "route": "/pipelines",
+      "title": "Pipelines",
+      "file": "pipelines.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "access-control",
+      "route": "/access-control",
+      "title": "Access Control",
+      "file": "access-control.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "recovery",
+      "route": "/recovery",
+      "title": "Disaster Recovery",
+      "file": "recovery.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "monitor",
+      "route": "/start/monitor",
+      "title": "Monitor & Verify",
+      "file": "monitor.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "appliance-updates",
+      "route": "/appliance",
+      "title": "Appliance Operations",
+      "file": "appliance-updates.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unhandledFixtureRequests": []
+}
