@@ -1,0 +1,51 @@
+{
+  "duration": 231.21104308390022,
+  "captionCues": 61,
+  "chapters": [
+    {
+      "title": "Calculate connectivity",
+      "start": 0
+    },
+    {
+      "title": "Choose services and versions",
+      "start": 32.988
+    },
+    {
+      "title": "Load a scoped site profile",
+      "start": 55.549
+    },
+    {
+      "title": "Enter separate interfaces",
+      "start": 75.088
+    },
+    {
+      "title": "Darksite and ZTF questions",
+      "start": 97.829
+    },
+    {
+      "title": "Confirm TCP and ICMP replies",
+      "start": 126.457
+    },
+    {
+      "title": "Review rules and gaps",
+      "start": 177.858
+    },
+    {
+      "title": "Export the connectivity evidence",
+      "start": 209.228
+    }
+  ],
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "speed": 1,
+  "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+  "sha256": "755de232cf7f36e1642e98c13def57d2efa9e58ee60857bfda768f06c0b7c0b0",
+  "bytes": 9160412,
+  "simulated": true,
+  "liveActionsExecuted": false,
+  "fullHumanListeningReview": "not_performed",
+  "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f"
+}

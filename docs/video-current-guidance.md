@@ -1,5 +1,19 @@
 # Video currency and current operating guidance
 
+## Connectivity supplement — 30 November 2026
+
+[Part 24](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
+adds the Connectivity Calculator at **Operations → Connectivity**, source
+`1c64fdd`. English Joanna narration and light-mode reserved-data visuals explain
+the Foundation Central/ZTF/PC/jump-server/Darksite example, saved profiles,
+guided inputs, reply-handling scope and matrix/source/gap exports. Follow the
+[current Connectivity guide](firewall-planner.md), including genuine vendor
+ambiguities and the unsupported automatic completion of stateless designs.
+
+Reply handling remains unknown in the recorded example. No live cluster or
+firewall test is claimed. This supplement does not replace the dated core ZIP or
+Part 23. Its own media verification records timing, decoding and review limits.
+
 Reviewed 27 November 2026 against application source `f9eee7e`. Parts **05 and
 18–21** now use the five approved replacement scripts, the same Joanna voice,
 light-mode illustrated controls and freshly aligned English captions/chapters.

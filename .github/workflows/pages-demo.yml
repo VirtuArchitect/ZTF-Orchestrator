@@ -68,6 +68,15 @@ jobs:
           cp "$source"/* "$output/"
           (cd "$output" && sha256sum -c SHA256SUMS)
 
+      - name: Add Connectivity walkthrough
+        run: |
+          source=docs/assets/connectivity-video
+          output=dist-demo/tutorials/connectivity
+          (cd "$source" && sha256sum -c SHA256SUMS)
+          mkdir -p "$output"
+          cp "$source"/*.mp4 "$source"/*.jpg "$source"/*.srt "$source"/*.vtt "$source"/*-transcript.txt "$source"/*-chapters.txt "$source"/SHA256SUMS "$output/"
+          (cd "$output" && sha256sum -c SHA256SUMS)
+
       - name: Record published source identity
         env:
           SOURCE_SHA: ${{ github.sha }}

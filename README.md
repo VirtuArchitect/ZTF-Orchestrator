@@ -390,6 +390,13 @@ See [SECURITY.md](SECURITY.md), the
 
 ## Demo and User Guide Videos
 
+[Part 24: Connectivity Calculator](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
+walks through Foundation Central + ZTF, Prism Central, Windows jump access and
+LCM Darksite with a saved site profile. English Joanna narration, light mode and
+simulated addresses show the guided questions, reply-handling confirmation and
+exports. See the [operator guide](docs/firewall-planner.md). This is a separate
+30 November supplement; existing core video editions remain available.
+
 Browse [video tutorials by task](https://www.johngoulden.de/ztf/tutorials.html)
 for the 23-part operator series, with direct player links, transcripts, captions
 and offline downloads.

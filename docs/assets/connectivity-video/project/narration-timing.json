@@ -1,0 +1,2653 @@
+{
+  "duration": 231.21104308390022,
+  "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+  "speed": 1,
+  "language": "en",
+  "words": [
+    {
+      "text": "You",
+      "start": 0.256,
+      "end": 0.4267
+    },
+    {
+      "text": "are",
+      "start": 0.469,
+      "end": 0.5547
+    },
+    {
+      "text": "deploying",
+      "start": 0.597,
+      "end": 1.024
+    },
+    {
+      "text": "a",
+      "start": 1.152,
+      "end": 1.1947
+    },
+    {
+      "text": "new",
+      "start": 1.237,
+      "end": 1.408
+    },
+    {
+      "text": "cluster.",
+      "start": 1.451,
+      "end": 2.091
+    },
+    {
+      "text": "Which",
+      "start": 2.517,
+      "end": 2.7307
+    },
+    {
+      "text": "firewall",
+      "start": 2.859,
+      "end": 3.3707
+    },
+    {
+      "text": "rules",
+      "start": 3.413,
+      "end": 3.6267
+    },
+    {
+      "text": "need",
+      "start": 3.797,
+      "end": 3.925
+    },
+    {
+      "text": "to",
+      "start": 3.968,
+      "end": 4.053
+    },
+    {
+      "text": "be",
+      "start": 4.096,
+      "end": 4.181
+    },
+    {
+      "text": "opened?",
+      "start": 4.224,
+      "end": 4.651
+    },
+    {
+      "text": "Open",
+      "start": 4.992,
+      "end": 5.1627
+    },
+    {
+      "text": "Operations,",
+      "start": 5.248,
+      "end": 5.909
+    },
+    {
+      "text": "then",
+      "start": 6.229,
+      "end": 6.357
+    },
+    {
+      "text": "Connectivity.",
+      "start": 6.485,
+      "end": 7.36
+    },
+    {
+      "text": "This",
+      "start": 7.723,
+      "end": 7.893
+    },
+    {
+      "text": "calculator",
+      "start": 7.979,
+      "end": 8.4907
+    },
+    {
+      "text": "turns",
+      "start": 8.619,
+      "end": 8.8747
+    },
+    {
+      "text": "your",
+      "start": 8.96,
+      "end": 9.045
+    },
+    {
+      "text": "deployment",
+      "start": 9.088,
+      "end": 9.557
+    },
+    {
+      "text": "choices",
+      "start": 9.6,
+      "end": 9.813
+    },
+    {
+      "text": "and",
+      "start": 10.112,
+      "end": 10.2827
+    },
+    {
+      "text": "addresses",
+      "start": 10.325,
+      "end": 10.7947
+    },
+    {
+      "text": "into",
+      "start": 10.965,
+      "end": 11.136
+    },
+    {
+      "text": "a",
+      "start": 11.264,
+      "end": 11.3067
+    },
+    {
+      "text": "connectivity",
+      "start": 11.349,
+      "end": 11.861
+    },
+    {
+      "text": "matrix.",
+      "start": 11.989,
+      "end": 12.69
+    },
+    {
+      "text": "Your",
+      "start": 13.007,
+      "end": 13.1775
+    },
+    {
+      "text": "organisation",
+      "start": 13.22,
+      "end": 13.6895
+    },
+    {
+      "text": "handles",
+      "start": 13.945,
+      "end": 14.2868
+    },
+    {
+      "text": "firewall",
+      "start": 14.415,
+      "end": 14.9268
+    },
+    {
+      "text": "requests",
+      "start": 15.012,
+      "end": 15.4815
+    },
+    {
+      "text": "and",
+      "start": 15.61,
+      "end": 15.6948
+    },
+    {
+      "text": "approvals",
+      "start": 15.78,
+      "end": 16.164
+    },
+    {
+      "text": "outside",
+      "start": 16.335,
+      "end": 16.548
+    },
+    {
+      "text": "the",
+      "start": 16.847,
+      "end": 16.9748
+    },
+    {
+      "text": "application.",
+      "start": 17.017,
+      "end": 17.643
+    },
+    {
+      "text": "We",
+      "start": 18.212,
+      "end": 18.468
+    },
+    {
+      "text": "will",
+      "start": 18.511,
+      "end": 18.596
+    },
+    {
+      "text": "use",
+      "start": 18.639,
+      "end": 18.852
+    },
+    {
+      "text": "a",
+      "start": 18.938,
+      "end": 18.98
+    },
+    {
+      "text": "simulated",
+      "start": 19.023,
+      "end": 19.492
+    },
+    {
+      "text": "example",
+      "start": 19.62,
+      "end": 19.9188
+    },
+    {
+      "text": "with",
+      "start": 20.132,
+      "end": 20.26
+    },
+    {
+      "text": "Foundation",
+      "start": 20.346,
+      "end": 20.6868
+    },
+    {
+      "text": "Central,",
+      "start": 20.9,
+      "end": 21.412
+    },
+    {
+      "text": "ZTF-Orchestrator,",
+      "start": 21.54,
+      "end": 22.884
+    },
+    {
+      "text": "Prism",
+      "start": 23.204,
+      "end": 23.5028
+    },
+    {
+      "text": "Central,",
+      "start": 23.546,
+      "end": 24.079
+    },
+    {
+      "text": "a",
+      "start": 24.228,
+      "end": 24.4415
+    },
+    {
+      "text": "Windows",
+      "start": 24.484,
+      "end": 24.8255
+    },
+    {
+      "text": "jump",
+      "start": 24.911,
+      "end": 25.081
+    },
+    {
+      "text": "server",
+      "start": 25.167,
+      "end": 25.508
+    },
+    {
+      "text": "and",
+      "start": 25.679,
+      "end": 25.892
+    },
+    {
+      "text": "an",
+      "start": 25.935,
+      "end": 25.977
+    },
+    {
+      "text": "LCM",
+      "start": 26.063,
+      "end": 26.5748
+    },
+    {
+      "text": "Darksite",
+      "start": 26.703,
+      "end": 27.1295
+    },
+    {
+      "text": "repository.",
+      "start": 27.215,
+      "end": 27.968
+    },
+    {
+      "text": "The",
+      "start": 28.252,
+      "end": 28.38
+    },
+    {
+      "text": "example",
+      "start": 28.423,
+      "end": 28.636
+    },
+    {
+      "text": "does",
+      "start": 28.807,
+      "end": 28.892
+    },
+    {
+      "text": "not",
+      "start": 28.935,
+      "end": 29.105
+    },
+    {
+      "text": "contact",
+      "start": 29.148,
+      "end": 29.361
+    },
+    {
+      "text": "a",
+      "start": 29.617,
+      "end": 29.66
+    },
+    {
+      "text": "cluster",
+      "start": 29.703,
+      "end": 29.873
+    },
+    {
+      "text": "or",
+      "start": 30.215,
+      "end": 30.385
+    },
+    {
+      "text": "prove",
+      "start": 30.428,
+      "end": 30.769
+    },
+    {
+      "text": "that",
+      "start": 30.855,
+      "end": 30.94
+    },
+    {
+      "text": "a",
+      "start": 30.983,
+      "end": 31.025
+    },
+    {
+      "text": "firewall",
+      "start": 31.068,
+      "end": 31.537
+    },
+    {
+      "text": "permits",
+      "start": 31.58,
+      "end": 31.836
+    },
+    {
+      "text": "the",
+      "start": 31.921,
+      "end": 32.0067
+    },
+    {
+      "text": "traffic.",
+      "start": 32.049,
+      "end": 32.59
+    },
+    {
+      "text": "Start",
+      "start": 32.988,
+      "end": 33.244
+    },
+    {
+      "text": "in",
+      "start": 33.329,
+      "end": 33.4147
+    },
+    {
+      "text": "Deployment",
+      "start": 33.457,
+      "end": 33.841
+    },
+    {
+      "text": "and",
+      "start": 33.969,
+      "end": 34.012
+    },
+    {
+      "text": "services.",
+      "start": 34.055,
+      "end": 34.737
+    },
+    {
+      "text": "Select",
+      "start": 35.164,
+      "end": 35.505
+    },
+    {
+      "text": "AHV",
+      "start": 35.591,
+      "end": 36.06
+    },
+    {
+      "text": "and",
+      "start": 36.273,
+      "end": 36.3587
+    },
+    {
+      "text": "enter",
+      "start": 36.401,
+      "end": 36.572
+    },
+    {
+      "text": "the",
+      "start": 36.657,
+      "end": 36.7427
+    },
+    {
+      "text": "actual",
+      "start": 36.785,
+      "end": 37.041
+    },
+    {
+      "text": "software",
+      "start": 37.255,
+      "end": 37.681
+    },
+    {
+      "text": "versions.",
+      "start": 37.681,
+      "end": 38.31
+    },
+    {
+      "text": "Choose",
+      "start": 38.598,
+      "end": 38.896
+    },
+    {
+      "text": "the",
+      "start": 38.939,
+      "end": 39.024
+    },
+    {
+      "text": "Foundation",
+      "start": 39.067,
+      "end": 39.408
+    },
+    {
+      "text": "Central",
+      "start": 39.622,
+      "end": 39.9629
+    },
+    {
+      "text": "method",
+      "start": 40.048,
+      "end": 40.176
+    },
+    {
+      "text": "that",
+      "start": 40.39,
+      "end": 40.4749
+    },
+    {
+      "text": "matches",
+      "start": 40.518,
+      "end": 40.8589
+    },
+    {
+      "text": "your",
+      "start": 40.902,
+      "end": 41.0296
+    },
+    {
+      "text": "deployment.",
+      "start": 41.072,
+      "end": 41.734
+    },
+    {
+      "text": "Enable",
+      "start": 41.968,
+      "end": 42.3949
+    },
+    {
+      "text": "Prism",
+      "start": 42.523,
+      "end": 42.864
+    },
+    {
+      "text": "Central",
+      "start": 42.907,
+      "end": 43.248
+    },
+    {
+      "text": "management,",
+      "start": 43.334,
+      "end": 43.91
+    },
+    {
+      "text": "ZTF-Orchestrator,",
+      "start": 44.102,
+      "end": 45.488
+    },
+    {
+      "text": "jump-server",
+      "start": 45.766,
+      "end": 46.32
+    },
+    {
+      "text": "access",
+      "start": 46.363,
+      "end": 46.5336
+    },
+    {
+      "text": "and",
+      "start": 47.003,
+      "end": 47.1736
+    },
+    {
+      "text": "Darksite",
+      "start": 47.216,
+      "end": 47.6429
+    },
+    {
+      "text": "updates.",
+      "start": 47.771,
+      "end": 48.454
+    },
+    {
+      "text": "These",
+      "start": 48.838,
+      "end": 49.008
+    },
+    {
+      "text": "choices",
+      "start": 49.094,
+      "end": 49.3069
+    },
+    {
+      "text": "determine",
+      "start": 49.52,
+      "end": 49.9896
+    },
+    {
+      "text": "which",
+      "start": 50.032,
+      "end": 50.2029
+    },
+    {
+      "text": "catalogue",
+      "start": 50.331,
+      "end": 50.7576
+    },
+    {
+      "text": "entries",
+      "start": 50.843,
+      "end": 51.1416
+    },
+    {
+      "text": "can",
+      "start": 51.227,
+      "end": 51.312
+    },
+    {
+      "text": "apply.",
+      "start": 51.398,
+      "end": 51.959
+    },
+    {
+      "text": "Do",
+      "start": 52.264,
+      "end": 52.3918
+    },
+    {
+      "text": "not",
+      "start": 52.434,
+      "end": 52.605
+    },
+    {
+      "text": "change",
+      "start": 52.691,
+      "end": 52.9038
+    },
+    {
+      "text": "a",
+      "start": 52.989,
+      "end": 53.0318
+    },
+    {
+      "text": "version",
+      "start": 53.075,
+      "end": 53.245
+    },
+    {
+      "text": "just",
+      "start": 53.459,
+      "end": 53.629
+    },
+    {
+      "text": "to",
+      "start": 53.757,
+      "end": 53.843
+    },
+    {
+      "text": "make",
+      "start": 53.885,
+      "end": 53.928
+    },
+    {
+      "text": "a",
+      "start": 54.013,
+      "end": 54.0558
+    },
+    {
+      "text": "warning",
+      "start": 54.099,
+      "end": 54.3118
+    },
+    {
+      "text": "disappear.",
+      "start": 54.44,
+      "end": 55.094
+    },
+    {
+      "text": "Load",
+      "start": 55.549,
+      "end": 55.7198
+    },
+    {
+      "text": "your",
+      "start": 55.763,
+      "end": 55.8905
+    },
+    {
+      "text": "company",
+      "start": 55.933,
+      "end": 56.189
+    },
+    {
+      "text": "or",
+      "start": 56.403,
+      "end": 56.4878
+    },
+    {
+      "text": "site",
+      "start": 56.531,
+      "end": 56.7438
+    },
+    {
+      "text": "network",
+      "start": 56.872,
+      "end": 57.17
+    },
+    {
+      "text": "profile",
+      "start": 57.213,
+      "end": 57.682
+    },
+    {
+      "text": "to",
+      "start": 57.725,
+      "end": 57.853
+    },
+    {
+      "text": "reuse",
+      "start": 57.896,
+      "end": 58.2798
+    },
+    {
+      "text": "shared",
+      "start": 58.365,
+      "end": 58.621
+    },
+    {
+      "text": "services.",
+      "start": 58.706,
+      "end": 59.368
+    },
+    {
+      "text": "Check",
+      "start": 59.73,
+      "end": 59.986
+    },
+    {
+      "text": "its",
+      "start": 60.029,
+      "end": 60.114
+    },
+    {
+      "text": "site,",
+      "start": 60.2,
+      "end": 60.605
+    },
+    {
+      "text": "scope",
+      "start": 60.797,
+      "end": 61.1385
+    },
+    {
+      "text": "and",
+      "start": 61.309,
+      "end": 61.3945
+    },
+    {
+      "text": "evidence",
+      "start": 61.437,
+      "end": 61.693
+    },
+    {
+      "text": "before",
+      "start": 61.949,
+      "end": 62.077
+    },
+    {
+      "text": "using",
+      "start": 62.248,
+      "end": 62.4185
+    },
+    {
+      "text": "it.",
+      "start": 62.589,
+      "end": 62.919
+    },
+    {
+      "text": "A",
+      "start": 63.163,
+      "end": 63.2909
+    },
+    {
+      "text": "profile",
+      "start": 63.334,
+      "end": 63.76
+    },
+    {
+      "text": "can",
+      "start": 63.846,
+      "end": 63.9735
+    },
+    {
+      "text": "provide",
+      "start": 64.016,
+      "end": 64.144
+    },
+    {
+      "text": "DNS,",
+      "start": 64.358,
+      "end": 65.061
+    },
+    {
+      "text": "time",
+      "start": 65.254,
+      "end": 65.5095
+    },
+    {
+      "text": "servers",
+      "start": 65.638,
+      "end": 66.064
+    },
+    {
+      "text": "and",
+      "start": 66.278,
+      "end": 66.4055
+    },
+    {
+      "text": "directory",
+      "start": 66.448,
+      "end": 66.832
+    },
+    {
+      "text": "settings.",
+      "start": 66.918,
+      "end": 67.579
+    },
+    {
+      "text": "It",
+      "start": 67.856,
+      "end": 67.984
+    },
+    {
+      "text": "does",
+      "start": 68.027,
+      "end": 68.112
+    },
+    {
+      "text": "not",
+      "start": 68.155,
+      "end": 68.368
+    },
+    {
+      "text": "replace",
+      "start": 68.411,
+      "end": 68.7095
+    },
+    {
+      "text": "the",
+      "start": 68.838,
+      "end": 68.9655
+    },
+    {
+      "text": "new",
+      "start": 69.008,
+      "end": 69.0935
+    },
+    {
+      "text": "cluster's",
+      "start": 69.136,
+      "end": 69.606
+    },
+    {
+      "text": "node",
+      "start": 69.648,
+      "end": 69.8189
+    },
+    {
+      "text": "inventory,",
+      "start": 69.904,
+      "end": 70.544
+    },
+    {
+      "text": "and",
+      "start": 70.715,
+      "end": 70.885
+    },
+    {
+      "text": "an",
+      "start": 70.928,
+      "end": 70.9709
+    },
+    {
+      "text": "old",
+      "start": 71.056,
+      "end": 71.269
+    },
+    {
+      "text": "firewall",
+      "start": 71.397,
+      "end": 71.8669
+    },
+    {
+      "text": "confirmation",
+      "start": 71.909,
+      "end": 72.421
+    },
+    {
+      "text": "may",
+      "start": 72.72,
+      "end": 72.8909
+    },
+    {
+      "text": "not",
+      "start": 72.933,
+      "end": 73.061
+    },
+    {
+      "text": "cover",
+      "start": 73.104,
+      "end": 73.317
+    },
+    {
+      "text": "a",
+      "start": 73.445,
+      "end": 73.488
+    },
+    {
+      "text": "new",
+      "start": 73.531,
+      "end": 73.701
+    },
+    {
+      "text": "network",
+      "start": 73.744,
+      "end": 74.085
+    },
+    {
+      "text": "path.",
+      "start": 74.171,
+      "end": 74.619
+    },
+    {
+      "text": "In",
+      "start": 75.088,
+      "end": 75.2156
+    },
+    {
+      "text": "Addresses,",
+      "start": 75.258,
+      "end": 75.877
+    },
+    {
+      "text": "enter",
+      "start": 76.069,
+      "end": 76.3676
+    },
+    {
+      "text": "each",
+      "start": 76.538,
+      "end": 76.794
+    },
+    {
+      "text": "host,",
+      "start": 76.922,
+      "end": 77.328
+    },
+    {
+      "text": "controller",
+      "start": 77.52,
+      "end": 78.0316
+    },
+    {
+      "text": "virtual",
+      "start": 78.202,
+      "end": 78.5436
+    },
+    {
+      "text": "machine",
+      "start": 78.629,
+      "end": 78.714
+    },
+    {
+      "text": "and",
+      "start": 79.056,
+      "end": 79.1836
+    },
+    {
+      "text": "hardware-management",
+      "start": 79.226,
+      "end": 80.0796
+    },
+    {
+      "text": "address",
+      "start": 80.165,
+      "end": 80.421
+    },
+    {
+      "text": "separately.",
+      "start": 80.549,
+      "end": 81.18
+    },
+    {
+      "text": "Add",
+      "start": 81.47,
+      "end": 81.726
+    },
+    {
+      "text": "the",
+      "start": 81.769,
+      "end": 81.8117
+    },
+    {
+      "text": "cluster",
+      "start": 81.854,
+      "end": 82.025
+    },
+    {
+      "text": "virtual",
+      "start": 82.238,
+      "end": 82.5797
+    },
+    {
+      "text": "addresses,",
+      "start": 82.665,
+      "end": 83.326
+    },
+    {
+      "text": "Prism",
+      "start": 83.561,
+      "end": 83.817
+    },
+    {
+      "text": "Central",
+      "start": 83.902,
+      "end": 84.2437
+    },
+    {
+      "text": "nodes",
+      "start": 84.329,
+      "end": 84.6277
+    },
+    {
+      "text": "and",
+      "start": 84.841,
+      "end": 84.926
+    },
+    {
+      "text": "backplane",
+      "start": 84.969,
+      "end": 85.3957
+    },
+    {
+      "text": "interfaces,",
+      "start": 85.481,
+      "end": 86.292
+    },
+    {
+      "text": "the",
+      "start": 86.548,
+      "end": 86.633
+    },
+    {
+      "text": "jump",
+      "start": 86.676,
+      "end": 86.846
+    },
+    {
+      "text": "server",
+      "start": 86.974,
+      "end": 87.358
+    },
+    {
+      "text": "and",
+      "start": 87.486,
+      "end": 87.572
+    },
+    {
+      "text": "the",
+      "start": 87.614,
+      "end": 87.6997
+    },
+    {
+      "text": "orchestrator's",
+      "start": 87.742,
+      "end": 88.3397
+    },
+    {
+      "text": "execution",
+      "start": 88.382,
+      "end": 88.766
+    },
+    {
+      "text": "address.",
+      "start": 88.98,
+      "end": 89.62
+    },
+    {
+      "text": "Use",
+      "start": 90.004,
+      "end": 90.217
+    },
+    {
+      "text": "the",
+      "start": 90.26,
+      "end": 90.345
+    },
+    {
+      "text": "network",
+      "start": 90.388,
+      "end": 90.686
+    },
+    {
+      "text": "zones",
+      "start": 90.772,
+      "end": 90.942
+    },
+    {
+      "text": "to",
+      "start": 91.113,
+      "end": 91.241
+    },
+    {
+      "text": "show",
+      "start": 91.284,
+      "end": 91.4117
+    },
+    {
+      "text": "where",
+      "start": 91.497,
+      "end": 91.625
+    },
+    {
+      "text": "each",
+      "start": 91.668,
+      "end": 91.838
+    },
+    {
+      "text": "endpoint",
+      "start": 91.966,
+      "end": 92.35
+    },
+    {
+      "text": "sits.",
+      "start": 92.478,
+      "end": 92.999
+    },
+    {
+      "text": "A",
+      "start": 93.349,
+      "end": 93.391
+    },
+    {
+      "text": "virtual",
+      "start": 93.434,
+      "end": 93.775
+    },
+    {
+      "text": "address",
+      "start": 93.903,
+      "end": 94.2447
+    },
+    {
+      "text": "is",
+      "start": 94.373,
+      "end": 94.458
+    },
+    {
+      "text": "not",
+      "start": 94.501,
+      "end": 94.714
+    },
+    {
+      "text": "automatically",
+      "start": 94.799,
+      "end": 95.311
+    },
+    {
+      "text": "the",
+      "start": 95.482,
+      "end": 95.567
+    },
+    {
+      "text": "interface",
+      "start": 95.61,
+      "end": 96.0367
+    },
+    {
+      "text": "that",
+      "start": 96.165,
+      "end": 96.25
+    },
+    {
+      "text": "starts",
+      "start": 96.293,
+      "end": 96.506
+    },
+    {
+      "text": "a",
+      "start": 96.591,
+      "end": 96.634
+    },
+    {
+      "text": "connection.",
+      "start": 96.677,
+      "end": 97.203
+    },
+    {
+      "text": "Configuration",
+      "start": 97.829,
+      "end": 98.298
+    },
+    {
+      "text": "questions",
+      "start": 98.511,
+      "end": 98.682
+    },
+    {
+      "text": "explain",
+      "start": 98.981,
+      "end": 99.2367
+    },
+    {
+      "text": "what",
+      "start": 99.493,
+      "end": 99.706
+    },
+    {
+      "text": "is",
+      "start": 99.749,
+      "end": 99.791
+    },
+    {
+      "text": "still",
+      "start": 99.877,
+      "end": 100.09
+    },
+    {
+      "text": "needed",
+      "start": 100.133,
+      "end": 100.346
+    },
+    {
+      "text": "in",
+      "start": 100.517,
+      "end": 100.6447
+    },
+    {
+      "text": "plain",
+      "start": 100.687,
+      "end": 100.9007
+    },
+    {
+      "text": "language.",
+      "start": 100.986,
+      "end": 101.572
+    },
+    {
+      "text": "For",
+      "start": 101.945,
+      "end": 102.073
+    },
+    {
+      "text": "Darksite,",
+      "start": 102.116,
+      "end": 102.841
+    },
+    {
+      "text": "supply",
+      "start": 103.055,
+      "end": 103.481
+    },
+    {
+      "text": "the",
+      "start": 103.524,
+      "end": 103.6519
+    },
+    {
+      "text": "LCM",
+      "start": 103.695,
+      "end": 104.1639
+    },
+    {
+      "text": "version,",
+      "start": 104.292,
+      "end": 104.697
+    },
+    {
+      "text": "repository",
+      "start": 104.932,
+      "end": 105.4866
+    },
+    {
+      "text": "URL,",
+      "start": 105.572,
+      "end": 106.212
+    },
+    {
+      "text": "any",
+      "start": 106.383,
+      "end": 106.6386
+    },
+    {
+      "text": "redirect",
+      "start": 106.767,
+      "end": 107.2359
+    },
+    {
+      "text": "and",
+      "start": 107.407,
+      "end": 107.4919
+    },
+    {
+      "text": "the",
+      "start": 107.535,
+      "end": 107.6199
+    },
+    {
+      "text": "exact",
+      "start": 107.663,
+      "end": 108.0039
+    },
+    {
+      "text": "CVM",
+      "start": 108.175,
+      "end": 108.6439
+    },
+    {
+      "text": "and",
+      "start": 108.772,
+      "end": 108.8146
+    },
+    {
+      "text": "Prism",
+      "start": 108.857,
+      "end": 109.1559
+    },
+    {
+      "text": "Central",
+      "start": 109.199,
+      "end": 109.5399
+    },
+    {
+      "text": "interfaces",
+      "start": 109.625,
+      "end": 110.1799
+    },
+    {
+      "text": "that",
+      "start": 110.308,
+      "end": 110.393
+    },
+    {
+      "text": "download",
+      "start": 110.436,
+      "end": 110.8199
+    },
+    {
+      "text": "updates.",
+      "start": 110.905,
+      "end": 111.609
+    },
+    {
+      "text": "The",
+      "start": 112.015,
+      "end": 112.057
+    },
+    {
+      "text": "configured",
+      "start": 112.1,
+      "end": 112.569
+    },
+    {
+      "text": "URLs",
+      "start": 112.612,
+      "end": 113.1666
+    },
+    {
+      "text": "determine",
+      "start": 113.209,
+      "end": 113.636
+    },
+    {
+      "text": "the",
+      "start": 113.679,
+      "end": 113.721
+    },
+    {
+      "text": "repository",
+      "start": 113.764,
+      "end": 114.233
+    },
+    {
+      "text": "ports.",
+      "start": 114.319,
+      "end": 114.927
+    },
+    {
+      "text": "For",
+      "start": 115.279,
+      "end": 115.4066
+    },
+    {
+      "text": "each",
+      "start": 115.449,
+      "end": 115.577
+    },
+    {
+      "text": "of",
+      "start": 115.705,
+      "end": 115.7479
+    },
+    {
+      "text": "the",
+      "start": 115.791,
+      "end": 115.8759
+    },
+    {
+      "text": "six",
+      "start": 115.919,
+      "end": 116.1319
+    },
+    {
+      "text": "ZTF",
+      "start": 116.303,
+      "end": 116.729
+    },
+    {
+      "text": "paths,",
+      "start": 116.857,
+      "end": 117.433
+    },
+    {
+      "text": "supply",
+      "start": 117.583,
+      "end": 117.9239
+    },
+    {
+      "text": "the",
+      "start": 118.009,
+      "end": 118.0946
+    },
+    {
+      "text": "real",
+      "start": 118.137,
+      "end": 118.265
+    },
+    {
+      "text": "caller,",
+      "start": 118.393,
+      "end": 118.884
+    },
+    {
+      "text": "destination,",
+      "start": 119.033,
+      "end": 119.759
+    },
+    {
+      "text": "port,",
+      "start": 120.015,
+      "end": 120.42
+    },
+    {
+      "text": "access",
+      "start": 120.612,
+      "end": 120.9106
+    },
+    {
+      "text": "phase",
+      "start": 121.209,
+      "end": 121.465
+    },
+    {
+      "text": "and",
+      "start": 121.679,
+      "end": 121.7639
+    },
+    {
+      "text": "configuration",
+      "start": 121.807,
+      "end": 122.361
+    },
+    {
+      "text": "reference.",
+      "start": 122.575,
+      "end": 123.087
+    },
+    {
+      "text": "Add",
+      "start": 123.3,
+      "end": 123.7266
+    },
+    {
+      "text": "any",
+      "start": 123.769,
+      "end": 123.9826
+    },
+    {
+      "text": "company",
+      "start": 124.111,
+      "end": 124.3239
+    },
+    {
+      "text": "requirements",
+      "start": 124.495,
+      "end": 125.0066
+    },
+    {
+      "text": "with",
+      "start": 125.092,
+      "end": 125.2199
+    },
+    {
+      "text": "their",
+      "start": 125.263,
+      "end": 125.3479
+    },
+    {
+      "text": "own",
+      "start": 125.433,
+      "end": 125.5186
+    },
+    {
+      "text": "evidence.",
+      "start": 125.604,
+      "end": 125.974
+    },
+    {
+      "text": "Now",
+      "start": 126.457,
+      "end": 126.7559
+    },
+    {
+      "text": "consider",
+      "start": 126.927,
+      "end": 127.1826
+    },
+    {
+      "text": "replies.",
+      "start": 127.311,
+      "end": 127.977
+    },
+    {
+      "text": "If",
+      "start": 128.302,
+      "end": 128.43
+    },
+    {
+      "text": "the",
+      "start": 128.516,
+      "end": 128.6009
+    },
+    {
+      "text": "firewall's",
+      "start": 128.644,
+      "end": 129.1556
+    },
+    {
+      "text": "behaviour",
+      "start": 129.198,
+      "end": 129.6249
+    },
+    {
+      "text": "has",
+      "start": 129.753,
+      "end": 129.838
+    },
+    {
+      "text": "not",
+      "start": 129.881,
+      "end": 130.1369
+    },
+    {
+      "text": "been",
+      "start": 130.18,
+      "end": 130.3076
+    },
+    {
+      "text": "confirmed,",
+      "start": 130.35,
+      "end": 131.182
+    },
+    {
+      "text": "keep",
+      "start": 131.417,
+      "end": 131.63
+    },
+    {
+      "text": "Not",
+      "start": 131.801,
+      "end": 131.9716
+    },
+    {
+      "text": "sure",
+      "start": 132.057,
+      "end": 132.27
+    },
+    {
+      "text": "yet.",
+      "start": 132.356,
+      "end": 132.825
+    },
+    {
+      "text": "Ask",
+      "start": 133.124,
+      "end": 133.3369
+    },
+    {
+      "text": "the",
+      "start": 133.422,
+      "end": 133.5076
+    },
+    {
+      "text": "firewall",
+      "start": 133.55,
+      "end": 133.9769
+    },
+    {
+      "text": "team",
+      "start": 134.02,
+      "end": 134.2756
+    },
+    {
+      "text": "to",
+      "start": 134.361,
+      "end": 134.4036
+    },
+    {
+      "text": "check",
+      "start": 134.446,
+      "end": 134.6596
+    },
+    {
+      "text": "every",
+      "start": 134.788,
+      "end": 135.0009
+    },
+    {
+      "text": "enforcement",
+      "start": 135.214,
+      "end": 135.726
+    },
+    {
+      "text": "point",
+      "start": 135.769,
+      "end": 135.982
+    },
+    {
+      "text": "on",
+      "start": 136.11,
+      "end": 136.1529
+    },
+    {
+      "text": "these",
+      "start": 136.196,
+      "end": 136.366
+    },
+    {
+      "text": "paths.",
+      "start": 136.452,
+      "end": 137.156
+    },
+    {
+      "text": "Does",
+      "start": 137.476,
+      "end": 137.604
+    },
+    {
+      "text": "it",
+      "start": 137.646,
+      "end": 137.6889
+    },
+    {
+      "text": "allow",
+      "start": 137.774,
+      "end": 137.9449
+    },
+    {
+      "text": "matching",
+      "start": 138.03,
+      "end": 138.3289
+    },
+    {
+      "text": "established",
+      "start": 138.5,
+      "end": 138.926
+    },
+    {
+      "text": "TCP",
+      "start": 139.097,
+      "end": 139.5236
+    },
+    {
+      "text": "replies",
+      "start": 139.566,
+      "end": 139.9076
+    },
+    {
+      "text": "back",
+      "start": 140.036,
+      "end": 140.206
+    },
+    {
+      "text": "to",
+      "start": 140.292,
+      "end": 140.334
+    },
+    {
+      "text": "the",
+      "start": 140.377,
+      "end": 140.462
+    },
+    {
+      "text": "original",
+      "start": 140.505,
+      "end": 140.6329
+    },
+    {
+      "text": "client",
+      "start": 140.846,
+      "end": 141.1449
+    },
+    {
+      "text": "port?",
+      "start": 141.23,
+      "end": 141.729
+    },
+    {
+      "text": "Does",
+      "start": 142.015,
+      "end": 142.143
+    },
+    {
+      "text": "it",
+      "start": 142.186,
+      "end": 142.228
+    },
+    {
+      "text": "track",
+      "start": 142.314,
+      "end": 142.5269
+    },
+    {
+      "text": "matching",
+      "start": 142.655,
+      "end": 142.9536
+    },
+    {
+      "text": "IPv4",
+      "start": 143.082,
+      "end": 144.1909
+    },
+    {
+      "text": "ping",
+      "start": 144.234,
+      "end": 144.404
+    },
+    {
+      "text": "replies?",
+      "start": 144.447,
+      "end": 145.108
+    },
+    {
+      "text": "Have",
+      "start": 145.471,
+      "end": 145.6416
+    },
+    {
+      "text": "routing,",
+      "start": 145.727,
+      "end": 146.41
+    },
+    {
+      "text": "network",
+      "start": 146.708,
+      "end": 147.092
+    },
+    {
+      "text": "address",
+      "start": 147.22,
+      "end": 147.476
+    },
+    {
+      "text": "translation",
+      "start": 147.519,
+      "end": 147.988
+    },
+    {
+      "text": "and",
+      "start": 148.287,
+      "end": 148.4149
+    },
+    {
+      "text": "high-availability",
+      "start": 148.458,
+      "end": 149.14
+    },
+    {
+      "text": "paths",
+      "start": 149.268,
+      "end": 149.5669
+    },
+    {
+      "text": "been",
+      "start": 149.652,
+      "end": 149.7376
+    },
+    {
+      "text": "covered?",
+      "start": 149.78,
+      "end": 150.13
+    },
+    {
+      "text": "Only",
+      "start": 150.488,
+      "end": 150.7008
+    },
+    {
+      "text": "select",
+      "start": 150.871,
+      "end": 151.127
+    },
+    {
+      "text": "Stateful",
+      "start": 151.298,
+      "end": 151.682
+    },
+    {
+      "text": "after",
+      "start": 151.725,
+      "end": 151.8528
+    },
+    {
+      "text": "that",
+      "start": 151.981,
+      "end": 152.1088
+    },
+    {
+      "text": "scope",
+      "start": 152.151,
+      "end": 152.3648
+    },
+    {
+      "text": "is",
+      "start": 152.45,
+      "end": 152.5355
+    },
+    {
+      "text": "confirmed,",
+      "start": 152.578,
+      "end": 153.261
+    },
+    {
+      "text": "and",
+      "start": 153.431,
+      "end": 153.602
+    },
+    {
+      "text": "record",
+      "start": 153.645,
+      "end": 153.7728
+    },
+    {
+      "text": "the",
+      "start": 153.986,
+      "end": 154.114
+    },
+    {
+      "text": "reviewer,",
+      "start": 154.157,
+      "end": 154.626
+    },
+    {
+      "text": "date,",
+      "start": 154.797,
+      "end": 155.181
+    },
+    {
+      "text": "devices,",
+      "start": 155.394,
+      "end": 155.97
+    },
+    {
+      "text": "policies",
+      "start": 156.248,
+      "end": 156.7168
+    },
+    {
+      "text": "and",
+      "start": 156.845,
+      "end": 156.93
+    },
+    {
+      "text": "evidence.",
+      "start": 156.973,
+      "end": 157.57
+    },
+    {
+      "text": "Live",
+      "start": 157.997,
+      "end": 158.21
+    },
+    {
+      "text": "tests",
+      "start": 158.338,
+      "end": 158.722
+    },
+    {
+      "text": "may",
+      "start": 158.85,
+      "end": 158.978
+    },
+    {
+      "text": "still",
+      "start": 159.021,
+      "end": 159.234
+    },
+    {
+      "text": "be",
+      "start": 159.32,
+      "end": 159.4048
+    },
+    {
+      "text": "pending:",
+      "start": 159.447,
+      "end": 159.895
+    },
+    {
+      "text": "say",
+      "start": 160.173,
+      "end": 160.3435
+    },
+    {
+      "text": "so.",
+      "start": 160.386,
+      "end": 160.873
+    },
+    {
+      "text": "For",
+      "start": 161.189,
+      "end": 161.359
+    },
+    {
+      "text": "administrator",
+      "start": 161.402,
+      "end": 161.871
+    },
+    {
+      "text": "diagnostics,",
+      "start": 161.957,
+      "end": 162.831
+    },
+    {
+      "text": "select",
+      "start": 163.066,
+      "end": 163.3647
+    },
+    {
+      "text": "IPv4",
+      "start": 163.535,
+      "end": 164.687
+    },
+    {
+      "text": "ping",
+      "start": 164.73,
+      "end": 164.986
+    },
+    {
+      "text": "only",
+      "start": 165.157,
+      "end": 165.37
+    },
+    {
+      "text": "when",
+      "start": 165.541,
+      "end": 165.6687
+    },
+    {
+      "text": "that",
+      "start": 165.711,
+      "end": 165.797
+    },
+    {
+      "text": "is",
+      "start": 165.839,
+      "end": 165.9247
+    },
+    {
+      "text": "the",
+      "start": 165.967,
+      "end": 166.0527
+    },
+    {
+      "text": "requirement.",
+      "start": 166.095,
+      "end": 166.863
+    },
+    {
+      "text": "The",
+      "start": 167.205,
+      "end": 167.247
+    },
+    {
+      "text": "calculator",
+      "start": 167.29,
+      "end": 167.7167
+    },
+    {
+      "text": "does",
+      "start": 167.845,
+      "end": 167.9727
+    },
+    {
+      "text": "not",
+      "start": 168.015,
+      "end": 168.271
+    },
+    {
+      "text": "need",
+      "start": 168.357,
+      "end": 168.527
+    },
+    {
+      "text": "permission",
+      "start": 168.57,
+      "end": 168.783
+    },
+    {
+      "text": "for",
+      "start": 169.039,
+      "end": 169.167
+    },
+    {
+      "text": "every",
+      "start": 169.21,
+      "end": 169.3807
+    },
+    {
+      "text": "ICMP",
+      "start": 169.551,
+      "end": 170.1487
+    },
+    {
+      "text": "type.",
+      "start": 170.234,
+      "end": 170.739
+    },
+    {
+      "text": "A",
+      "start": 171.031,
+      "end": 171.159
+    },
+    {
+      "text": "stateless",
+      "start": 171.202,
+      "end": 171.6286
+    },
+    {
+      "text": "or",
+      "start": 171.757,
+      "end": 171.8419
+    },
+    {
+      "text": "mixed",
+      "start": 171.885,
+      "end": 172.183
+    },
+    {
+      "text": "path",
+      "start": 172.269,
+      "end": 172.4819
+    },
+    {
+      "text": "needs",
+      "start": 172.738,
+      "end": 172.9086
+    },
+    {
+      "text": "a",
+      "start": 172.994,
+      "end": 173.0366
+    },
+    {
+      "text": "separate",
+      "start": 173.079,
+      "end": 173.463
+    },
+    {
+      "text": "return-traffic",
+      "start": 173.506,
+      "end": 174.1886
+    },
+    {
+      "text": "design;",
+      "start": 174.231,
+      "end": 174.765
+    },
+    {
+      "text": "broad",
+      "start": 175.127,
+      "end": 175.4259
+    },
+    {
+      "text": "client-port",
+      "start": 175.639,
+      "end": 176.279
+    },
+    {
+      "text": "ranges",
+      "start": 176.322,
+      "end": 176.663
+    },
+    {
+      "text": "are",
+      "start": 176.749,
+      "end": 176.8339
+    },
+    {
+      "text": "not",
+      "start": 176.877,
+      "end": 177.047
+    },
+    {
+      "text": "guessed.",
+      "start": 177.133,
+      "end": 177.573
+    },
+    {
+      "text": "Open",
+      "start": 177.858,
+      "end": 178.2846
+    },
+    {
+      "text": "Rules",
+      "start": 178.37,
+      "end": 178.6259
+    },
+    {
+      "text": "and",
+      "start": 178.797,
+      "end": 178.9246
+    },
+    {
+      "text": "gaps.",
+      "start": 178.967,
+      "end": 179.565
+    },
+    {
+      "text": "The",
+      "start": 179.949,
+      "end": 179.991
+    },
+    {
+      "text": "calculator",
+      "start": 180.034,
+      "end": 180.4606
+    },
+    {
+      "text": "evaluates",
+      "start": 180.631,
+      "end": 181.0579
+    },
+    {
+      "text": "every",
+      "start": 181.229,
+      "end": 181.4846
+    },
+    {
+      "text": "original",
+      "start": 181.698,
+      "end": 181.911
+    },
+    {
+      "text": "catalogue",
+      "start": 182.167,
+      "end": 182.5939
+    },
+    {
+      "text": "entry,",
+      "start": 182.722,
+      "end": 183.191
+    },
+    {
+      "text": "plus",
+      "start": 183.405,
+      "end": 183.6179
+    },
+    {
+      "text": "the",
+      "start": 183.703,
+      "end": 183.831
+    },
+    {
+      "text": "additional",
+      "start": 183.874,
+      "end": 184.0446
+    },
+    {
+      "text": "configured",
+      "start": 184.258,
+      "end": 184.727
+    },
+    {
+      "text": "requirements.",
+      "start": 184.77,
+      "end": 185.562
+    },
+    {
+      "text": "Included,",
+      "start": 185.886,
+      "end": 186.526
+    },
+    {
+      "text": "excluded",
+      "start": 186.654,
+      "end": 187.251
+    },
+    {
+      "text": "and",
+      "start": 187.422,
+      "end": 187.5069
+    },
+    {
+      "text": "unresolved",
+      "start": 187.549,
+      "end": 188.1895
+    },
+    {
+      "text": "entries",
+      "start": 188.275,
+      "end": 188.6589
+    },
+    {
+      "text": "remain",
+      "start": 188.829,
+      "end": 188.9149
+    },
+    {
+      "text": "traceable.",
+      "start": 189.128,
+      "end": 189.832
+    },
+    {
+      "text": "A",
+      "start": 190.152,
+      "end": 190.365
+    },
+    {
+      "text": "rule",
+      "start": 190.408,
+      "end": 190.5789
+    },
+    {
+      "text": "count",
+      "start": 190.664,
+      "end": 190.877
+    },
+    {
+      "text": "is",
+      "start": 191.048,
+      "end": 191.176
+    },
+    {
+      "text": "not",
+      "start": 191.219,
+      "end": 191.518
+    },
+    {
+      "text": "a",
+      "start": 191.645,
+      "end": 191.688
+    },
+    {
+      "text": "completeness",
+      "start": 191.731,
+      "end": 192.157
+    },
+    {
+      "text": "guarantee.",
+      "start": 192.243,
+      "end": 192.99
+    },
+    {
+      "text": "Missing",
+      "start": 193.267,
+      "end": 193.5229
+    },
+    {
+      "text": "addresses",
+      "start": 193.608,
+      "end": 193.992
+    },
+    {
+      "text": "are",
+      "start": 194.12,
+      "end": 194.2909
+    },
+    {
+      "text": "operator",
+      "start": 194.333,
+      "end": 194.6749
+    },
+    {
+      "text": "inputs;",
+      "start": 194.803,
+      "end": 195.315
+    },
+    {
+      "text": "a",
+      "start": 195.443,
+      "end": 195.8269
+    },
+    {
+      "text": "genuine",
+      "start": 195.869,
+      "end": 196.381
+    },
+    {
+      "text": "release-specific",
+      "start": 196.424,
+      "end": 197.064
+    },
+    {
+      "text": "documentation",
+      "start": 197.278,
+      "end": 197.7895
+    },
+    {
+      "text": "ambiguity",
+      "start": 198.003,
+      "end": 198.429
+    },
+    {
+      "text": "is",
+      "start": 198.643,
+      "end": 198.7709
+    },
+    {
+      "text": "shown",
+      "start": 198.814,
+      "end": 199.0269
+    },
+    {
+      "text": "separately.",
+      "start": 199.07,
+      "end": 199.781
+    },
+    {
+      "text": "For",
+      "start": 200.109,
+      "end": 200.28
+    },
+    {
+      "text": "the",
+      "start": 200.322,
+      "end": 200.365
+    },
+    {
+      "text": "documented",
+      "start": 200.408,
+      "end": 200.7917
+    },
+    {
+      "text": "modern",
+      "start": 200.962,
+      "end": 201.133
+    },
+    {
+      "text": "profile,",
+      "start": 201.304,
+      "end": 202.029
+    },
+    {
+      "text": "TCP",
+      "start": 202.242,
+      "end": 202.754
+    },
+    {
+      "text": "port",
+      "start": 202.797,
+      "end": 203.053
+    },
+    {
+      "text": "twenty-one-oh-six",
+      "start": 203.181,
+      "end": 203.949
+    },
+    {
+      "text": "retains",
+      "start": 204.162,
+      "end": 204.546
+    },
+    {
+      "text": "both",
+      "start": 204.674,
+      "end": 204.8877
+    },
+    {
+      "text": "initiating",
+      "start": 205.058,
+      "end": 205.3997
+    },
+    {
+      "text": "directions",
+      "start": 205.57,
+      "end": 205.826
+    },
+    {
+      "text": "between",
+      "start": 206.168,
+      "end": 206.2957
+    },
+    {
+      "text": "CVMs",
+      "start": 206.509,
+      "end": 207.234
+    },
+    {
+      "text": "and",
+      "start": 207.32,
+      "end": 207.4477
+    },
+    {
+      "text": "Prism",
+      "start": 207.49,
+      "end": 207.789
+    },
+    {
+      "text": "Central",
+      "start": 207.874,
+      "end": 208.173
+    },
+    {
+      "text": "nodes.",
+      "start": 208.258,
+      "end": 208.752
+    },
+    {
+      "text": "Export",
+      "start": 209.228,
+      "end": 209.6547
+    },
+    {
+      "text": "the",
+      "start": 209.697,
+      "end": 209.7827
+    },
+    {
+      "text": "matrix",
+      "start": 209.825,
+      "end": 210.209
+    },
+    {
+      "text": "CSV",
+      "start": 210.337,
+      "end": 210.8067
+    },
+    {
+      "text": "for",
+      "start": 210.892,
+      "end": 210.977
+    },
+    {
+      "text": "the",
+      "start": 211.02,
+      "end": 211.105
+    },
+    {
+      "text": "network",
+      "start": 211.148,
+      "end": 211.404
+    },
+    {
+      "text": "team,",
+      "start": 211.489,
+      "end": 211.852
+    },
+    {
+      "text": "full",
+      "start": 211.959,
+      "end": 212.385
+    },
+    {
+      "text": "source",
+      "start": 212.471,
+      "end": 212.7267
+    },
+    {
+      "text": "coverage",
+      "start": 212.812,
+      "end": 213.153
+    },
+    {
+      "text": "for",
+      "start": 213.239,
+      "end": 213.324
+    },
+    {
+      "text": "the",
+      "start": 213.367,
+      "end": 213.409
+    },
+    {
+      "text": "evidence,",
+      "start": 213.452,
+      "end": 213.857
+    },
+    {
+      "text": "and",
+      "start": 214.135,
+      "end": 214.3907
+    },
+    {
+      "text": "missing",
+      "start": 214.433,
+      "end": 214.561
+    },
+    {
+      "text": "details",
+      "start": 214.732,
+      "end": 214.9027
+    },
+    {
+      "text": "if",
+      "start": 215.287,
+      "end": 215.4147
+    },
+    {
+      "text": "anything",
+      "start": 215.457,
+      "end": 215.628
+    },
+    {
+      "text": "remains",
+      "start": 215.756,
+      "end": 216.012
+    },
+    {
+      "text": "unresolved.",
+      "start": 216.14,
+      "end": 216.951
+    },
+    {
+      "text": "Save",
+      "start": 217.249,
+      "end": 217.4627
+    },
+    {
+      "text": "the",
+      "start": 217.548,
+      "end": 217.5907
+    },
+    {
+      "text": "configuration",
+      "start": 217.633,
+      "end": 218.1027
+    },
+    {
+      "text": "to",
+      "start": 218.316,
+      "end": 218.401
+    },
+    {
+      "text": "continue",
+      "start": 218.444,
+      "end": 218.657
+    },
+    {
+      "text": "later.",
+      "start": 218.828,
+      "end": 219.329
+    },
+    {
+      "text": "These",
+      "start": 219.659,
+      "end": 219.829
+    },
+    {
+      "text": "files",
+      "start": 219.958,
+      "end": 220.1709
+    },
+    {
+      "text": "contain",
+      "start": 220.341,
+      "end": 220.512
+    },
+    {
+      "text": "network",
+      "start": 220.768,
+      "end": 221.152
+    },
+    {
+      "text": "inventory,",
+      "start": 221.238,
+      "end": 221.963
+    },
+    {
+      "text": "so",
+      "start": 222.219,
+      "end": 222.3469
+    },
+    {
+      "text": "store",
+      "start": 222.389,
+      "end": 222.645
+    },
+    {
+      "text": "them",
+      "start": 222.731,
+      "end": 222.816
+    },
+    {
+      "text": "in",
+      "start": 222.859,
+      "end": 222.901
+    },
+    {
+      "text": "your",
+      "start": 222.944,
+      "end": 223.0295
+    },
+    {
+      "text": "approved",
+      "start": 223.115,
+      "end": 223.3709
+    },
+    {
+      "text": "location.",
+      "start": 223.499,
+      "end": 224.16
+    },
+    {
+      "text": "A",
+      "start": 224.523,
+      "end": 224.6935
+    },
+    {
+      "text": "complete",
+      "start": 224.736,
+      "end": 224.821
+    },
+    {
+      "text": "calculation",
+      "start": 225.077,
+      "end": 225.589
+    },
+    {
+      "text": "still",
+      "start": 225.845,
+      "end": 226.144
+    },
+    {
+      "text": "needs",
+      "start": 226.23,
+      "end": 226.4
+    },
+    {
+      "text": "your",
+      "start": 226.486,
+      "end": 226.5709
+    },
+    {
+      "text": "organisation's",
+      "start": 226.613,
+      "end": 227.3389
+    },
+    {
+      "text": "firewall",
+      "start": 227.381,
+      "end": 227.8509
+    },
+    {
+      "text": "implementation",
+      "start": 227.893,
+      "end": 228.4909
+    },
+    {
+      "text": "and",
+      "start": 228.747,
+      "end": 228.96
+    },
+    {
+      "text": "connectivity",
+      "start": 229.003,
+      "end": 229.5149
+    },
+    {
+      "text": "testing",
+      "start": 229.643,
+      "end": 229.984
+    },
+    {
+      "text": "before",
+      "start": 230.112,
+      "end": 230.197
+    },
+    {
+      "text": "deployment.",
+      "start": 230.411,
+      "end": 231.211
+    }
+  ]
+}

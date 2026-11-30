@@ -6,3 +6,10 @@
 
 # Keep the published media checksum reference identical across checkouts.
 docs/assets/user-guide-videos/SHA256SUMS text eol=lf
+
+# Connectivity media checksums use LF text; retain exact quoted vendor CSV fields.
+docs/assets/connectivity-video/*.srt text eol=lf
+docs/assets/connectivity-video/*.vtt text eol=lf
+docs/assets/connectivity-video/*.txt text eol=lf
+docs/assets/connectivity-video/SHA256SUMS text eol=lf
+docs/assets/connectivity-video/project/*.csv -text -diff

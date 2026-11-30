@@ -1,6 +1,25 @@
 # Current documentation and appliance build
 
-## Current controlled-UAT update and media — 28 November 2026
+## Connectivity addition — 30 November 2026
+
+The Connectivity Calculator is published from application source `1c64fdd` in
+the separate prerelease
+[v1.8.5-rc1-1c64fdd](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1-1c64fdd).
+Use its [offline update ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1-1c64fdd/ztf-update-v1.8.5-rc1-1c64fdd.zip),
+[matching checksum](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1-1c64fdd/ztf-update-v1.8.5-rc1-1c64fdd.zip.sha256)
+and package-verification asset. The ZIP SHA-256 is
+`4d49d69290c8ff03e2ba535a3852a3f4cabd52f222f69fd30730d98f3dce37a3`.
+Package/importer validation and an isolated container smoke test do not establish
+installation on an existing appliance or live cluster/firewall validation.
+
+Administrators open **Operations → Connectivity**. The
+[current guide](firewall-planner.md) covers the full catalogue, site profiles,
+Foundation Central/ZTF, PC, Windows jump access, Darksite and evidence exports.
+The calculator has no request/approval stages and makes no infrastructure calls.
+Older packages and Build #72 disks below retain their stated source and scope;
+an update ZIP and a factory QCOW2 image are separate artifacts.
+
+## Earlier controlled-UAT update and media — 28 November 2026
 
 The current consolidated offline update is **v1.8.5-rc1-85bcac6**, built from
 source `85bcac6459f88442e8e2493e349a167d50850ee4`.

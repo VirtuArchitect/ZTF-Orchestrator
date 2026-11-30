@@ -23,8 +23,8 @@ def test_extended_deployment_walkthrough_is_separate_and_verified():
     verification = json.loads((folder / 'verification.json').read_text(encoding='utf-8'))
     page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
     extended, _ = json.JSONDecoder().raw_decode(page.split('const extendedVideos=', 1)[1])
-    assert len(extended) == 1
-    entry = extended[0]
+    assert [entry['part'] for entry in extended] == [23, 24]
+    entry = next(entry for entry in extended if entry['part'] == 23)
     assert entry['part'] == publication['part'] == 23
     assert publication['kind'] == 'documentation-media-supplement'
     assert publication['coreArchiveUnchanged'] and publication['coreArchiveParts'] == 23

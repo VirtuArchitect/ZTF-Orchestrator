@@ -1,0 +1,112 @@
+[
+  {
+    "file": "01-overview.png",
+    "start": 0,
+    "anchor": "You are deploying"
+  },
+  {
+    "file": "02-simulated.png",
+    "start": 18.212,
+    "anchor": "We will use a simulated"
+  },
+  {
+    "file": "03-versions.png",
+    "start": 32.988,
+    "anchor": "Start in Deployment"
+  },
+  {
+    "file": "04-services.png",
+    "start": 41.968,
+    "anchor": "Enable Prism Central"
+  },
+  {
+    "file": "05-profile.png",
+    "start": 55.549,
+    "anchor": "Load your company"
+  },
+  {
+    "file": "06-addresses.png",
+    "start": 75.088,
+    "anchor": "In Addresses"
+  },
+  {
+    "file": "07-inventory.png",
+    "start": 81.47,
+    "anchor": "Add the cluster virtual"
+  },
+  {
+    "file": "08-darksite.png",
+    "start": 97.829,
+    "anchor": "Configuration questions explain"
+  },
+  {
+    "file": "09-downloaders.png",
+    "start": 112.015,
+    "anchor": "The configured URLs"
+  },
+  {
+    "file": "10-questions.png",
+    "start": 115.279,
+    "anchor": "For each of the six ZTF"
+  },
+  {
+    "file": "11-ztf-path.png",
+    "start": 117.583,
+    "anchor": "supply the real caller"
+  },
+  {
+    "file": "12-reply.png",
+    "start": 126.457,
+    "anchor": "Now consider replies"
+  },
+  {
+    "file": "reply-exchange-0.png",
+    "start": 137.476,
+    "anchor": "Does it allow matching"
+  },
+  {
+    "file": "reply-exchange-1.png",
+    "start": 140.036,
+    "anchor": "back to the original client"
+  },
+  {
+    "file": "reply-exchange-2.png",
+    "start": 142.015,
+    "anchor": "Does it track matching"
+  },
+  {
+    "file": "12-reply.png",
+    "start": 145.471,
+    "anchor": "Have routing, network"
+  },
+  {
+    "file": "13-evidence.png",
+    "start": 150.488,
+    "anchor": "Only select Stateful"
+  },
+  {
+    "file": "14-ping.png",
+    "start": 161.189,
+    "anchor": "For administrator diagnostics"
+  },
+  {
+    "file": "15-rules.png",
+    "start": 177.858,
+    "anchor": "Open Rules and gaps"
+  },
+  {
+    "file": "16-2106.png",
+    "start": 200.109,
+    "anchor": "For the documented modern profile"
+  },
+  {
+    "file": "17-exports.png",
+    "start": 209.228,
+    "anchor": "Export the matrix CSV"
+  },
+  {
+    "file": "18-finish.png",
+    "start": 224.523,
+    "anchor": "A complete calculation still"
+  }
+]
