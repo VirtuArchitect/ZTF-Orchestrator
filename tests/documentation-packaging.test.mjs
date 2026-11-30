@@ -2,13 +2,25 @@ import { test } from 'node:test';
 import './documentation-addresses.test.cjs';
 import './public-site-navigation.test.mjs';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
+test('all Markdown guides have a documentation register disposition', () => {
+  const register = JSON.parse(readFileSync(new URL('../docs/manuals/current/collection-register.json', import.meta.url), 'utf8'));
+  const registered = new Set(register.inventory.map(item => item.path));
+  function visit(folder, prefix) {
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      const name = `${prefix}/${entry.name}`;
+      if (entry.isDirectory()) visit(new URL(`${entry.name}/`, folder), name);
+      else if (entry.name.endsWith('.md')) assert.ok(registered.has(name), `Missing documentation register entry: ${name}`);
+    }
+  }
+  visit(new URL('../docs/', import.meta.url), 'docs');
+});
 function fixture(t, transform = () => {}) {
   const root = mkdtempSync(resolve(tmpdir(), 'documentation-package-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

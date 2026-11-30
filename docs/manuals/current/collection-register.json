@@ -2332,6 +2332,12 @@
       "disposition": "published-web-reference",
       "reason": "Build 72 verification evidence with explicit disposable-guest and no-live-cluster boundaries; not a general operating procedure.",
       "documentId": null
+    },
+    {
+      "path": "docs/firewall-planner.md",
+      "disposition": "published-web-reference",
+      "reason": "Current source guidance for the Connectivity Calculator, catalogue scope, guided configuration, reply handling and evidence exports; separate from the frozen PDF editions.",
+      "documentId": null
     }
   ],
   "providedDocuments": [
