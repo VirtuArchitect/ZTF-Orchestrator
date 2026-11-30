@@ -1,0 +1,12 @@
+// Generic lessons distilled from private historical examples. No real network
+// inventory, contacts, approval records or organisational policy tables are kept.
+export const REQUEST_REVIEW_FINDINGS = [
+  { title: 'Foundation media direction', finding: 'The repair example replaces BMC-initiated TCP 443 with TCP 9440 for image downloads.', handling: 'Evaluate the selected Foundation mode and version. Appliance-to-BMC HTTPS is a separate connection, not a reverse copy of the download rule.' },
+  { title: 'Nodes and virtual IPs', finding: 'One example lists four CVM names with five destination addresses.', handling: 'Record the cluster VIP separately. Flag names/address lists that cannot be matched, rather than guessing the fifth endpoint.' },
+  { title: 'Deployment and operational access', finding: 'The historical Word request groups TCP 2100, 9300 and 9301 together.', handling: 'Use catalogue phases and version conditions to distinguish temporary PC deployment traffic from ongoing control-plane traffic.' },
+  { title: 'Service descriptions', finding: 'TCP/UDP 9440 is labelled as Prism SSH in the historical request.', handling: 'Keep the original source for evidence, but describe the actual verified service. Do not treat a service label as proof of the transport or port.' },
+  { title: 'Incomplete request rows', finding: 'Some example rows omit protocols, purposes, locations or segment types. ICMP rows do not identify types.', handling: 'Validate required fields, capture endpoint metadata and require an explicit reviewed ICMP type. Blank optional fields are not evidence that the firewall path is understood.' },
+  { title: 'Historical approval', finding: 'The Word request is dated 2022, despite being exported again in 2026.', handling: 'Review against current target versions. A past Completed or Approved label does not establish that the same rules apply to a new cluster.' },
+  { title: 'ADD and REMOVE actions', finding: 'The examples contain changes and removals as well as new access.', handling: 'Generate proposed ADD rows for a new request. Never infer removals or treat an old request as evidence of the currently implemented firewall policy.' },
+  { title: 'Template policy calculations', finding: 'The spreadsheet contains help and policy sheets, but its request sheet has no formulas to calculate the described status fields.', handling: 'Export the input columns only. Leave organisational policy decisions and approval fields to the current firewall process; do not reuse dated policy tables as authority.' },
+]

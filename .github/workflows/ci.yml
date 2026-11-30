@@ -71,6 +71,9 @@ jobs:
       - name: TypeScript check
         run: npx tsc --noEmit
 
+      - name: Verify connectivity catalogue and rule evaluation
+        run: node --test tests/firewall/*.test.cjs
+
       - name: Verify PDF documentation packaging
         run: |
           node --test tests/documentation-packaging.test.mjs

@@ -1,5 +1,13 @@
 # ZTF-Orchestrator · v1.8.5-rc1
 
+The administrator [Connectivity Calculator](docs/firewall-planner.md) calculates
+cluster deployment and operational firewall flows from all 1,484 catalogue entries.
+Select Foundation, ZTF-Orchestrator, Prism Central, jump-server and LCM Darksite
+requirements; supply actual endpoints and answer the guided questions. Export the
+matrix, full source coverage and remaining gaps. Request and approval processes
+remain external; unknown vendor or network facts remain visible.
+
+
 Browse the [PDF documentation library](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) to search the collection, preview guides and download individual PDFs.
 
 ![ZTF-Orchestrator banner with three teal-linked server clusters on a pale background](docs/assets/readme-hero/ztf-orchestrator-banner-light.webp)

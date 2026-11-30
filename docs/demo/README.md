@@ -86,3 +86,12 @@ commit-pinned historical documents; it does not connect to infrastructure.
 - [Prism Central Simulator](../prism-central-simulator.md)
 - [Sanitized UAT Evidence Record Pattern](../sanitized-uat-evidence-record.md)
 - [Validation Status](../validation-status.md)
+
+
+The [Connectivity Calculator](../firewall-planner.md) is an administrator source
+feature with complete catalogue accounting, guided deployment/network questions
+and matrix/source/gap exports. It has no request or approval steps and makes no
+cluster or firewall calls. Examples use reserved addresses and simulated references.
+Commit-stamped prerelease packages are separate from the frozen candidate image;
+source and browser checks do not certify appliance installation, vendor build
+compatibility or live firewall reachability.
