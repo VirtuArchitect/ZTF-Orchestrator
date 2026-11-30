@@ -121,6 +121,74 @@ Existing legacy request-format helpers remain compatibility code and are not the
 current operator workflow. No server API, database migration or permission grant
 is introduced; the existing administrator route boundary remains in force.
 
+## Operator walkthrough: Foundation Central and ZTF
+
+Use this sequence for a new cluster. **Load example** provides reserved addresses
+for practice; **Load company / site network profile** loads your approved shared
+network settings. Neither button confirms a real firewall path.
+
+| View | What the operator enters | Why it is needed |
+|---|---|---|
+| Deployment & services | AHV and exact AOS/PC/Foundation versions; Foundation Central method; Prism Central, ZTF, jump-server and LCM selections | Selects the product and release conditions that apply. |
+| Addresses | Separate host, CVM, BMC and VIP inventories; PC nodes/backplane; execution and web endpoints; jump server; services and zones | Gives each flow its actual callers and destinations. A VIP does not replace node interfaces. |
+| Configuration questions | Site-profile scope; DNS/NTP/directory choices; DHCP/relay and hardware topology; Darksite URLs/downloaders; six ZTF paths; company requirements | Resolves configuration facts that a port list cannot supply. |
+| Rules & gaps | Review the generated matrix, exclusions and outstanding inputs/vendor questions | Shows which permissions follow from the supplied configuration and what remains incomplete. |
+
+For practice, retain AOS 7.6 and PC 7.3 in the supplied simulated example. Enter
+the installed versions for a real deployment. The example includes these distinct
+address groups; all are reserved documentation addresses:
+
+| Component | Example addresses |
+|---|---|
+| CVMs / AHV hosts | 198.51.100.11–13 / 198.51.100.21–23 |
+| PE VIP / data-services address | 198.51.100.10 / 198.51.100.30 |
+| PC nodes / PC VIP | 192.0.2.21–23 / 192.0.2.20 |
+| BMCs | 203.0.113.31–33 |
+| ZTF execution / published UI | 192.0.2.50 / 192.0.2.51 |
+| Windows jump server / Darksite repository | 192.0.2.70 / 192.0.2.80 |
+
+The practice Darksite URL is `http://192.0.2.80/release`; verify any redirects and
+download interfaces in the question. For a real site, copy the actual URL and
+redirect configuration, including a non-default port if configured. Select the
+exact CVM/PC interfaces that fetch the repository; do not use a VIP by assumption.
+
+Answer each ZTF path separately. A configured integration does not establish that
+every available path is used:
+
+| Guided path | Supply when used |
+|---|---|
+| ZTF to Prism Element API | Execution caller, configured PE target and TCP port |
+| ZTF to Prism Central API | Execution caller, configured PC target and TCP port |
+| ZTF to Foundation API | Caller, target matching Foundation Central/VM/standalone FCA, and configured TCP port |
+| ZTF to CVM SSH | Exact CVM/bootstrap targets, SSH port and required access phase |
+| ZTF to BMC Redfish | Exact BMC targets and configured HTTPS port |
+| Jump server to ZTF web interface | Approved jump source and published UI listener/port |
+
+Each used path also requires a zone, access phase and configuration reference.
+Mark unused paths explicitly. Use the section tooltips to identify the correct
+system or interface; passwords and private keys are not required.
+
+Leave reply handling **Not sure yet** for this walkthrough until a real scoped
+confirmation exists. Download the checklist and give it to the firewall owner.
+Missing configuration is information your team supplies; unresolved release-specific
+vendor evidence is a different gap and must not be replaced by an invented answer.
+
+## What the network team receives
+
+Export the three CSVs together and retain the saved configuration internally:
+
+| File | What it tells the network team |
+|---|---|
+| Matrix CSV | Source/destination address sets and zones, protocol, ports or ICMP types, direction, access phase, source IDs, requirement/reply basis and completeness status |
+| Full source coverage | Every catalogue entry and supplementary requirement, its included/excluded/unresolved classification and reason, with original source fields |
+| Missing details | Unanswered configuration questions and remaining documentation gaps |
+
+A matrix exported while reply handling is unknown remains explicitly incomplete.
+After the firewall owner confirms the full scope, enter its actual evidence and
+re-export. A calculated complete matrix describes required permission; it does
+not prove implementation, rule ordering, routing or successful live traffic.
+The application does not submit anything to the network team or open a change.
+
 ## Example and verification limits
 
 **Load example** uses reserved documentation addresses, simulated configuration

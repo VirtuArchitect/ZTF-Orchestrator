@@ -1,5 +1,24 @@
 # ZTF-Orchestrator User Guide Videos
 
+## Connectivity: Part 24 — 30 November 2026
+
+[Watch Connectivity Calculator](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
+or follow the [written operator walkthrough](firewall-planner.md#operator-walkthrough-foundation-central-and-ztf).
+This new English Joanna supplement uses the light-mode calculator with reserved
+addresses: saved site profile, Foundation Central, ZTF, Prism Central, Windows
+jump access and LCM Darksite. It shows guided questions, scoped TCP/IPv4 ping
+reply confirmation, rules/gaps and matrix/source/missing-detail exports.
+
+The example leaves reply handling unconfirmed; it does not invent a network-team
+approval. Calculator/source evidence and simulated visuals do not establish live
+firewall connectivity. The application has no request/approval stages.
+
+[Part 24 MP4](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1-1c64fdd/ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30.mp4) ·
+[Captions, transcript, chapters and editable media project](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1-1c64fdd/ZTF-Orchestrator-Connectivity-Tutorial-Companions-2026-11-30.zip) ·
+[Checksums](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1-1c64fdd/Connectivity-Tutorial-SHA256SUMS-2026-11-30.txt).
+Part 24 is a separate supplement; the dated 23-part core archive and Part 23
+retain their recordings and downloads.
+
 ## Build #72 operator update - 26 November 2026
 
 [Verified Standard, Airgap and Minimal downloads, checksums and first-boot instructions](appliance-build-72.md)

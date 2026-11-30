@@ -130,12 +130,29 @@ and restore backups.
 
 ## Navigation Overview
 
+### Connectivity Calculator administration
+
+The existing administrator-only route **Operations → Connectivity**
+(`/firewall-planner`) calculates a cluster's required firewall permissions. It
+evaluates all 1,484 original catalogue entries and explicit supplementary/site
+requirements. It does not open firewall rules or introduce a request/approval
+process. [Operator walkthrough and evidence](firewall-planner.md) cover saved
+network profiles, Foundation Central/ZTF, PC, Windows jump access and LCM Darksite.
+
+Maintain shared profiles with a named owner, site/path scope and evidence. Review
+that scope for each cluster. Require actual endpoint inventory, configured ZTF
+listeners, Darksite URLs/download interfaces and firewall-owner reply-handling
+confirmation. Keep unconfirmed facts and genuine vendor ambiguities visible in
+**Rules & gaps**; a high rule count does not demonstrate completeness. Configurations
+and CSVs contain network inventory and belong in approved storage. No credentials
+or packet captures are needed. Existing access permissions are unchanged.
+
 The sidebar groups day-to-day work into operating areas.
 
 | Area | Screens | Admin purpose |
 |---|---|---|
 | Workspace | Start Here, Overview, Clusters | Choose a journey and inspect saved cluster profiles. |
-| Operations | Deploy, Configure, Disaster Recovery, Monitor & Verify | Follow the relevant deployment, post-configuration, rebuild or monitoring path. |
+| Operations | Deploy, Connectivity, Configure, Disaster Recovery, Monitor & Verify | Calculate connectivity or follow the relevant deployment, post-configuration, rebuild or monitoring path. |
 | Automation | Pipelines, Jobs / Queue, Approvals | Review approved sequences, running work and exact approvals. |
 | Advanced Automation | Workflows, Scripts, YAML Studio, Config Files, Executions, Schedules, Parallel Exec, Recovery Runs, Rehearsals, Drift Detection, Upgrade Advisor, NKP Validation Evidence (Preview) | Open specialist tools and retained records directly. |
 | Optional Integrations | NKP Framework, Workflows 2.x, Scripts 2.x, ZTF 2.x IaC (Preview) | Evaluate explicitly labelled integration paths within their implementation limits. |

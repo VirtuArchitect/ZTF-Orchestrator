@@ -9,8 +9,8 @@
       "sourceDocument": "docs/documentation-collection.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
     },
     {
       "id": "admin-guide",
@@ -19,8 +19,8 @@
       "sourceDocument": "docs/admin-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
     },
     {
       "id": "ahv-uplink-migration",
@@ -139,8 +139,8 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "85bcac6459f88442e8e2493e349a167d50850ee4",
-      "reviewed": "2026-11-29"
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
     },
     {
       "id": "dare-workflow",
@@ -436,7 +436,9 @@
       "category": "Getting started",
       "sourceDocument": "docs/start-here.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
     },
     {
       "id": "streamlined-console",
@@ -487,8 +489,8 @@
       "sourceDocument": "docs/user-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
     },
     {
       "id": "validation-status",
@@ -2707,8 +2709,18 @@
       "sourceDocument": "docs/video-current-guidance.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-27"
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
+    },
+    {
+      "id": "connectivity-calculator",
+      "title": "Connectivity Calculator",
+      "category": "Cluster operations",
+      "sourceDocument": "docs/firewall-planner.md",
+      "archived": false,
+      "kind": "guide",
+      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
+      "reviewed": "2026-11-30"
     }
   ]
 }

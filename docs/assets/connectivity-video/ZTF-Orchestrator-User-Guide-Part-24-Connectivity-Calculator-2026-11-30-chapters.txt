@@ -1,0 +1,8 @@
+00:00:00 Calculate connectivity
+00:00:32 Choose services and versions
+00:00:55 Load a scoped site profile
+00:01:15 Enter separate interfaces
+00:01:37 Darksite and ZTF questions
+00:02:06 Confirm TCP and ICMP replies
+00:02:57 Review rules and gaps
+00:03:29 Export the connectivity evidence

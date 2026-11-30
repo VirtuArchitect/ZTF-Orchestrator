@@ -35,6 +35,16 @@ release candidate or expand vendor support.
 
 ## Deploy a cluster
 
+Before deployment, administrators can open **Operations → Connectivity** to
+calculate the applicable firewall matrix. Use a saved site network profile,
+enter this cluster's inventory, choose the Foundation/ZTF/PC and LCM services,
+then answer the plain-language configuration questions. The
+[Foundation Central + ZTF walkthrough](firewall-planner.md#operator-walkthrough-foundation-central-and-ztf)
+includes Windows jump access, Darksite, reply-handling confirmation and exports.
+This calculator has no request or approval stages. Firewall implementation and
+testing follow your external process; the deployment workflow below retains its
+own execution controls.
+
 Choose the workflow that matches the deployment service available at the site:
 
 | Workflow | When to use it | Required deployment service |

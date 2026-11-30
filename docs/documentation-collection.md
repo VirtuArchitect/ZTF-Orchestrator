@@ -25,6 +25,12 @@ The collection preserves the ZTF cover and document format, source identifiers, 
 
 ## Reading and download choices
 
+The [Connectivity Calculator guide](firewall-planner.md) adds the 30 November
+2026 operator walkthrough for a saved site profile, Foundation Central, ZTF,
+Prism Central, a Windows jump server and LCM Darksite. It explains required inputs,
+genuine documentation gaps, TCP/IPv4 ping reply confirmation and matrix/source/gap
+exports. The new source guide and PDF are separate from frozen historical manuals.
+
 Browse the [documentation website](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) to search by title, task, topic or API name. Open a PDF in the embedded reader or use its Open PDF and Download PDF links. Use the PDF viewer's Find command for text inside the selected document. The separate [video tutorial collection](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/) remains available.
 
 ## Current source documents

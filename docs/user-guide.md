@@ -96,6 +96,25 @@ When collapsed, hover over an icon to see the menu label.
 
 ## Common Operating Flow
 
+### Calculate connectivity before deployment
+
+Administrators open **Operations → Connectivity**. Select the Foundation method,
+installed versions and services, load a scoped company/site network profile, then
+enter this cluster's separate host, CVM, BMC, VIP and PC interfaces. The four views
+guide service selection, addresses, configuration questions and **Rules & gaps**.
+The [Connectivity walkthrough](firewall-planner.md#operator-walkthrough-foundation-central-and-ztf)
+covers Foundation Central, ZTF, Prism Central, Windows jump access and LCM Darksite.
+
+Tooltips explain each section. Answer the six ZTF paths from actual workflow
+configuration and supply Darksite URLs, redirects and download interfaces. Keep
+reply handling unknown until the firewall owner confirms all enforcement points;
+the guide includes the exact TCP and IPv4 ping checklist. Export the matrix, full
+source coverage and missing details for your external firewall process. Save the
+configuration to continue later. Connectivity calculates requirements; it has no
+request, approval or implementation steps and makes no live infrastructure calls.
+
+### Execute governed infrastructure work
+
 Most production-style work follows this path:
 
 1. Configure runtime paths and connection defaults in Settings.

@@ -1,0 +1,307 @@
+[
+  {
+    "start": 0.256,
+    "end": 2.1710000000000003,
+    "text": "You are deploying a new cluster."
+  },
+  {
+    "start": 2.517,
+    "end": 4.731,
+    "text": "Which firewall rules need to be opened?"
+  },
+  {
+    "start": 4.992,
+    "end": 7.44,
+    "text": "Open Operations, then Connectivity."
+  },
+  {
+    "start": 7.723,
+    "end": 12.77,
+    "text": "This calculator turns your deployment choices and addresses into a connectivity matrix."
+  },
+  {
+    "start": 13.007,
+    "end": 17.723,
+    "text": "Your organisation handles firewall requests and approvals outside the application."
+  },
+  {
+    "start": 18.212,
+    "end": 22.964,
+    "text": "We will use a simulated example with Foundation Central, ZTF-Orchestrator,"
+  },
+  {
+    "start": 23.204,
+    "end": 28.048,
+    "text": "Prism Central, a Windows jump server and an LCM Darksite repository."
+  },
+  {
+    "start": 28.252,
+    "end": 32.67,
+    "text": "The example does not contact a cluster or prove that a firewall permits the traffic."
+  },
+  {
+    "start": 32.988,
+    "end": 34.817,
+    "text": "Start in Deployment and services."
+  },
+  {
+    "start": 35.164,
+    "end": 38.39,
+    "text": "Select AHV and enter the actual software versions."
+  },
+  {
+    "start": 38.598,
+    "end": 41.814,
+    "text": "Choose the Foundation Central method that matches your deployment."
+  },
+  {
+    "start": 41.968,
+    "end": 47.216,
+    "text": "Enable Prism Central management, ZTF-Orchestrator, jump-server access and"
+  },
+  {
+    "start": 47.216,
+    "end": 48.534,
+    "text": "Darksite updates."
+  },
+  {
+    "start": 48.838,
+    "end": 52.039,
+    "text": "These choices determine which catalogue entries can apply."
+  },
+  {
+    "start": 52.264,
+    "end": 55.174,
+    "text": "Do not change a version just to make a warning disappear."
+  },
+  {
+    "start": 55.549,
+    "end": 59.448,
+    "text": "Load your company or site network profile to reuse shared services."
+  },
+  {
+    "start": 59.73,
+    "end": 62.998999999999995,
+    "text": "Check its site, scope and evidence before using it."
+  },
+  {
+    "start": 63.163,
+    "end": 67.65899999999999,
+    "text": "A profile can provide DNS, time servers and directory settings."
+  },
+  {
+    "start": 67.856,
+    "end": 71.909,
+    "text": "It does not replace the new cluster's node inventory, and an old firewall"
+  },
+  {
+    "start": 71.909,
+    "end": 74.699,
+    "text": "confirmation may not cover a new network path."
+  },
+  {
+    "start": 75.088,
+    "end": 80.1596,
+    "text": "In Addresses, enter each host, controller virtual machine and hardware-management"
+  },
+  {
+    "start": 80.165,
+    "end": 81.26,
+    "text": "address separately."
+  },
+  {
+    "start": 81.47,
+    "end": 86.372,
+    "text": "Add the cluster virtual addresses, Prism Central nodes and backplane interfaces,"
+  },
+  {
+    "start": 86.548,
+    "end": 89.7,
+    "text": "the jump server and the orchestrator's execution address."
+  },
+  {
+    "start": 90.004,
+    "end": 93.079,
+    "text": "Use the network zones to show where each endpoint sits."
+  },
+  {
+    "start": 93.349,
+    "end": 97.283,
+    "text": "A virtual address is not automatically the interface that starts a connection."
+  },
+  {
+    "start": 97.829,
+    "end": 101.652,
+    "text": "Configuration questions explain what is still needed in plain language."
+  },
+  {
+    "start": 101.945,
+    "end": 107.663,
+    "text": "For Darksite, supply the LCM version, repository URL, any redirect and the"
+  },
+  {
+    "start": 107.663,
+    "end": 111.689,
+    "text": "exact CVM and Prism Central interfaces that download updates."
+  },
+  {
+    "start": 112.015,
+    "end": 115.007,
+    "text": "The configured URLs determine the repository ports."
+  },
+  {
+    "start": 115.279,
+    "end": 120.5,
+    "text": "For each of the six ZTF paths, supply the real caller, destination, port,"
+  },
+  {
+    "start": 120.612,
+    "end": 123.167,
+    "text": "access phase and configuration reference."
+  },
+  {
+    "start": 123.3,
+    "end": 126.054,
+    "text": "Add any company requirements with their own evidence."
+  },
+  {
+    "start": 126.457,
+    "end": 128.05700000000002,
+    "text": "Now consider replies."
+  },
+  {
+    "start": 128.302,
+    "end": 132.905,
+    "text": "If the firewall's behaviour has not been confirmed, keep Not sure yet."
+  },
+  {
+    "start": 133.124,
+    "end": 137.23600000000002,
+    "text": "Ask the firewall team to check every enforcement point on these paths."
+  },
+  {
+    "start": 137.476,
+    "end": 141.80900000000003,
+    "text": "Does it allow matching established TCP replies back to the original client port?"
+  },
+  {
+    "start": 142.015,
+    "end": 145.18800000000002,
+    "text": "Does it track matching IPv4 ping replies?"
+  },
+  {
+    "start": 145.471,
+    "end": 150.21,
+    "text": "Have routing, network address translation and high-availability paths been covered?"
+  },
+  {
+    "start": 150.488,
+    "end": 154.70600000000002,
+    "text": "Only select Stateful after that scope is confirmed, and record the reviewer,"
+  },
+  {
+    "start": 154.797,
+    "end": 157.65,
+    "text": "date, devices, policies and evidence."
+  },
+  {
+    "start": 157.997,
+    "end": 160.953,
+    "text": "Live tests may still be pending: say so."
+  },
+  {
+    "start": 161.189,
+    "end": 166.943,
+    "text": "For administrator diagnostics, select IPv4 ping only when that is the requirement."
+  },
+  {
+    "start": 167.205,
+    "end": 170.81900000000002,
+    "text": "The calculator does not need permission for every ICMP type."
+  },
+  {
+    "start": 171.031,
+    "end": 174.845,
+    "text": "A stateless or mixed path needs a separate return-traffic design;"
+  },
+  {
+    "start": 175.127,
+    "end": 177.65300000000002,
+    "text": "broad client-port ranges are not guessed."
+  },
+  {
+    "start": 177.858,
+    "end": 179.645,
+    "text": "Open Rules and gaps."
+  },
+  {
+    "start": 179.949,
+    "end": 184.12460000000002,
+    "text": "The calculator evaluates every original catalogue entry, plus the additional"
+  },
+  {
+    "start": 184.258,
+    "end": 185.64200000000002,
+    "text": "configured requirements."
+  },
+  {
+    "start": 185.886,
+    "end": 189.912,
+    "text": "Included, excluded and unresolved entries remain traceable."
+  },
+  {
+    "start": 190.152,
+    "end": 193.07000000000002,
+    "text": "A rule count is not a completeness guarantee."
+  },
+  {
+    "start": 193.267,
+    "end": 195.395,
+    "text": "Missing addresses are operator inputs;"
+  },
+  {
+    "start": 195.443,
+    "end": 199.86100000000002,
+    "text": "a genuine release-specific documentation ambiguity is shown separately."
+  },
+  {
+    "start": 200.109,
+    "end": 204.9677,
+    "text": "For the documented modern profile, TCP port twenty-one-oh-six retains both"
+  },
+  {
+    "start": 205.058,
+    "end": 208.83200000000002,
+    "text": "initiating directions between CVMs and Prism Central nodes."
+  },
+  {
+    "start": 209.228,
+    "end": 213.452,
+    "text": "Export the matrix CSV for the network team, full source coverage for the"
+  },
+  {
+    "start": 213.452,
+    "end": 217.031,
+    "text": "evidence, and missing details if anything remains unresolved."
+  },
+  {
+    "start": 217.249,
+    "end": 219.40900000000002,
+    "text": "Save the configuration to continue later."
+  },
+  {
+    "start": 219.659,
+    "end": 224.24,
+    "text": "These files contain network inventory, so store them in your approved location."
+  },
+  {
+    "start": 224.523,
+    "end": 228.57090000000002,
+    "text": "A complete calculation still needs your organisation's firewall implementation"
+  },
+  {
+    "start": 228.747,
+    "end": 231.21104308390022,
+    "text": "and connectivity testing before deployment."
+  }
+]

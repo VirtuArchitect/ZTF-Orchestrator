@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,40,&H00FFFFFF,&H00FFFFFF,&H003B2410,&H003B2410,0,0,0,0,100,100,0,0,3,2,0,2,120,120,34,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.26,0:00:02.17,Default,,0,0,0,,You are deploying a new cluster.
+Dialogue: 0,0:00:02.52,0:00:04.73,Default,,0,0,0,,Which firewall rules need to be opened?
+Dialogue: 0,0:00:04.99,0:00:07.44,Default,,0,0,0,,Open Operations, then Connectivity.
+Dialogue: 0,0:00:07.72,0:00:12.77,Default,,0,0,0,,This calculator turns your deployment choices and addresses into a connectivity matrix.
+Dialogue: 0,0:00:13.01,0:00:17.72,Default,,0,0,0,,Your organisation handles firewall requests and approvals outside the application.
+Dialogue: 0,0:00:18.21,0:00:22.96,Default,,0,0,0,,We will use a simulated example with Foundation Central, ZTF-Orchestrator,
+Dialogue: 0,0:00:23.20,0:00:28.05,Default,,0,0,0,,Prism Central, a Windows jump server and an LCM Darksite repository.
+Dialogue: 0,0:00:28.25,0:00:32.67,Default,,0,0,0,,The example does not contact a cluster or prove that a firewall permits the traffic.
+Dialogue: 0,0:00:32.99,0:00:34.82,Default,,0,0,0,,Start in Deployment and services.
+Dialogue: 0,0:00:35.16,0:00:38.39,Default,,0,0,0,,Select AHV and enter the actual software versions.
+Dialogue: 0,0:00:38.60,0:00:41.81,Default,,0,0,0,,Choose the Foundation Central method that matches your deployment.
+Dialogue: 0,0:00:41.97,0:00:47.22,Default,,0,0,0,,Enable Prism Central management, ZTF-Orchestrator, jump-server access and
+Dialogue: 0,0:00:47.22,0:00:48.53,Default,,0,0,0,,Darksite updates.
+Dialogue: 0,0:00:48.84,0:00:52.04,Default,,0,0,0,,These choices determine which catalogue entries can apply.
+Dialogue: 0,0:00:52.26,0:00:55.17,Default,,0,0,0,,Do not change a version just to make a warning disappear.
+Dialogue: 0,0:00:55.55,0:00:59.45,Default,,0,0,0,,Load your company or site network profile to reuse shared services.
+Dialogue: 0,0:00:59.73,0:01:03.00,Default,,0,0,0,,Check its site, scope and evidence before using it.
+Dialogue: 0,0:01:03.16,0:01:07.66,Default,,0,0,0,,A profile can provide DNS, time servers and directory settings.
+Dialogue: 0,0:01:07.86,0:01:11.91,Default,,0,0,0,,It does not replace the new cluster's node inventory, and an old firewall
+Dialogue: 0,0:01:11.91,0:01:14.70,Default,,0,0,0,,confirmation may not cover a new network path.
+Dialogue: 0,0:01:15.09,0:01:20.16,Default,,0,0,0,,In Addresses, enter each host, controller virtual machine and hardware-management
+Dialogue: 0,0:01:20.17,0:01:21.26,Default,,0,0,0,,address separately.
+Dialogue: 0,0:01:21.47,0:01:26.37,Default,,0,0,0,,Add the cluster virtual addresses, Prism Central nodes and backplane interfaces,
+Dialogue: 0,0:01:26.55,0:01:29.70,Default,,0,0,0,,the jump server and the orchestrator's execution address.
+Dialogue: 0,0:01:30.00,0:01:33.08,Default,,0,0,0,,Use the network zones to show where each endpoint sits.
+Dialogue: 0,0:01:33.35,0:01:37.28,Default,,0,0,0,,A virtual address is not automatically the interface that starts a connection.
+Dialogue: 0,0:01:37.83,0:01:41.65,Default,,0,0,0,,Configuration questions explain what is still needed in plain language.
+Dialogue: 0,0:01:41.94,0:01:47.66,Default,,0,0,0,,For Darksite, supply the LCM version, repository URL, any redirect and the
+Dialogue: 0,0:01:47.66,0:01:51.69,Default,,0,0,0,,exact CVM and Prism Central interfaces that download updates.
+Dialogue: 0,0:01:52.02,0:01:55.01,Default,,0,0,0,,The configured URLs determine the repository ports.
+Dialogue: 0,0:01:55.28,0:02:00.50,Default,,0,0,0,,For each of the six ZTF paths, supply the real caller, destination, port,
+Dialogue: 0,0:02:00.61,0:02:03.17,Default,,0,0,0,,access phase and configuration reference.
+Dialogue: 0,0:02:03.30,0:02:06.05,Default,,0,0,0,,Add any company requirements with their own evidence.
+Dialogue: 0,0:02:06.46,0:02:08.06,Default,,0,0,0,,Now consider replies.
+Dialogue: 0,0:02:08.30,0:02:12.91,Default,,0,0,0,,If the firewall's behaviour has not been confirmed, keep Not sure yet.
+Dialogue: 0,0:02:13.12,0:02:17.24,Default,,0,0,0,,Ask the firewall team to check every enforcement point on these paths.
+Dialogue: 0,0:02:17.48,0:02:21.81,Default,,0,0,0,,Does it allow matching established TCP replies back to the original client port?
+Dialogue: 0,0:02:22.01,0:02:25.19,Default,,0,0,0,,Does it track matching IPv4 ping replies?
+Dialogue: 0,0:02:25.47,0:02:30.21,Default,,0,0,0,,Have routing, network address translation and high-availability paths been covered?
+Dialogue: 0,0:02:30.49,0:02:34.71,Default,,0,0,0,,Only select Stateful after that scope is confirmed, and record the reviewer,
+Dialogue: 0,0:02:34.80,0:02:37.65,Default,,0,0,0,,date, devices, policies and evidence.
+Dialogue: 0,0:02:38.00,0:02:40.95,Default,,0,0,0,,Live tests may still be pending: say so.
+Dialogue: 0,0:02:41.19,0:02:46.94,Default,,0,0,0,,For administrator diagnostics, select IPv4 ping only when that is the requirement.
+Dialogue: 0,0:02:47.21,0:02:50.82,Default,,0,0,0,,The calculator does not need permission for every ICMP type.
+Dialogue: 0,0:02:51.03,0:02:54.84,Default,,0,0,0,,A stateless or mixed path needs a separate return-traffic design;
+Dialogue: 0,0:02:55.13,0:02:57.65,Default,,0,0,0,,broad client-port ranges are not guessed.
+Dialogue: 0,0:02:57.86,0:02:59.65,Default,,0,0,0,,Open Rules and gaps.
+Dialogue: 0,0:02:59.95,0:03:04.12,Default,,0,0,0,,The calculator evaluates every original catalogue entry, plus the additional
+Dialogue: 0,0:03:04.26,0:03:05.64,Default,,0,0,0,,configured requirements.
+Dialogue: 0,0:03:05.89,0:03:09.91,Default,,0,0,0,,Included, excluded and unresolved entries remain traceable.
+Dialogue: 0,0:03:10.15,0:03:13.07,Default,,0,0,0,,A rule count is not a completeness guarantee.
+Dialogue: 0,0:03:13.27,0:03:15.40,Default,,0,0,0,,Missing addresses are operator inputs;
+Dialogue: 0,0:03:15.44,0:03:19.86,Default,,0,0,0,,a genuine release-specific documentation ambiguity is shown separately.
+Dialogue: 0,0:03:20.11,0:03:24.97,Default,,0,0,0,,For the documented modern profile, TCP port twenty-one-oh-six retains both
+Dialogue: 0,0:03:25.06,0:03:28.83,Default,,0,0,0,,initiating directions between CVMs and Prism Central nodes.
+Dialogue: 0,0:03:29.23,0:03:33.45,Default,,0,0,0,,Export the matrix CSV for the network team, full source coverage for the
+Dialogue: 0,0:03:33.45,0:03:37.03,Default,,0,0,0,,evidence, and missing details if anything remains unresolved.
+Dialogue: 0,0:03:37.25,0:03:39.41,Default,,0,0,0,,Save the configuration to continue later.
+Dialogue: 0,0:03:39.66,0:03:44.24,Default,,0,0,0,,These files contain network inventory, so store them in your approved location.
+Dialogue: 0,0:03:44.52,0:03:48.57,Default,,0,0,0,,A complete calculation still needs your organisation's firewall implementation
+Dialogue: 0,0:03:48.75,0:03:51.21,Default,,0,0,0,,and connectivity testing before deployment.
