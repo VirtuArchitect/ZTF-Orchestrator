@@ -60,6 +60,12 @@
       "documentId": null
     },
     {
+      "path": "docs/assets/console-captures/2026-11-30/README.md",
+      "disposition": "asset-provenance",
+      "reason": "Image provenance is retained with its source assets and the source register; a duplicate PDF is not generated.",
+      "documentId": null
+    },
+    {
       "path": "docs/assets/disaster-recovery/README.md",
       "disposition": "asset-provenance",
       "reason": "Image provenance is retained with its source assets and the source register; a duplicate PDF is not generated.",
