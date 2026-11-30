@@ -1,4 +1,5 @@
 import type { PlanInput, PlanResult } from './engine'
+import { directionResolution, LCM_2106_VERIFICATION, lcm2106Profile } from './sourceClarifications'
 
 export const REPLY_HANDLING_RECORDS = ['csv-0035', 'csv-0038', 'csv-0054', 'csv-0055', 'csv-0399', 'csv-1275', 'csv-1285', 'csv-1294', 'csv-1295', 'csv-1296', 'csv-1299', 'csv-1321', 'csv-1329']
 export const REPLY_HANDLING_ENTRY = `Scope: <cluster, endpoint pairs, zones and every enforcement point>.
@@ -44,7 +45,8 @@ export function buildReplyHandlingNote(p: PlanInput, plan: PlanResult): string {
   const members = (roles: (keyof PlanInput['endpoints'])[]) => roles.map(role => `${role}: ${p.endpoints[role].addresses.trim() || '[not supplied]'} (zone: ${p.endpoints[role].zone || '[not supplied]'})`).join('; ')
   const paths = plan.assessments.filter(a => a.status !== 'excluded' && (REPLY_HANDLING_RECORDS.includes(a.record.id) || a.record.id.startsWith('ztf-'))).map(a => {
     const generated = a.rules.filter(r => ['TCP', 'ICMP'].includes(r.protocol))
-    const path = generated.length ? generated.map(r => `${r.sources.join(', ')} [${r.sourceZone}] -> ${r.destinations.join(', ')} [${r.destinationZone}], ${r.protocol} ${r.port}`).join('\n') : a.record.id.startsWith('ztf-') ? '[Configured ZTF path inputs are incomplete. Answer its caller/target/port questions; no default listener port is inferred by this checklist.]' : `${members(a.sourceRoles)} -> ${members(a.destinationRoles)}; ${a.record.service === 'ICMP' ? 'IPv4 ICMP Echo Request type 8/code 0, matching reply type 0/code 0 if this ping path is selected' : `${a.record.protocol} ${a.record.ports}`}`
+    let path = generated.length ? generated.map(r => `${r.sources.join(', ')} [${r.sourceZone}] -> ${r.destinations.join(', ')} [${r.destinationZone}], ${r.protocol} ${r.port}`).join('\n') : a.record.id.startsWith('ztf-') ? '[Configured ZTF path inputs are incomplete. Answer its caller/target/port questions; no default listener port is inferred by this checklist.]' : `${members(a.sourceRoles)} -> ${members(a.destinationRoles)}; ${a.record.service === 'ICMP' ? 'IPv4 ICMP Echo Request type 8/code 0, matching reply type 0/code 0 if this ping path is selected' : `${a.record.protocol} ${a.record.ports}`}`
+    if (!generated.length && LCM_2106_VERIFICATION.records.includes(a.record.id) && directionResolution(a.record) && lcm2106Profile(p.pcVersion, p.aosVersion) === 'modern') path += `\nSeparately documented reverse initiation: ${members(a.destinationRoles)} -> ${members(a.sourceRoles)}; TCP 2106 (KB 20680). Confirm reply tracking for BOTH initiating paths.`
     return `${a.record.id} [${a.status}; ${a.phase}]\n${path}`
   })
   return `FIREWALL TEAM - TCP AND IPv4 ICMP REPLY-HANDLING CONFIRMATION

@@ -7,6 +7,15 @@ const { lcmProblems } = require('../../src/firewall/lcm.ts')
 const sample = () => c.connectivityExample()
 const record = (plan, id) => plan.assessments.find(a => a.record.id === id)
 
+test('unconfirmed reply-handling checklist includes both documented TCP 2106 initiating paths',()=>{
+  const p=sample(),plan=c.calculateConnectivity(p)
+  const note=require('../../src/firewall/replyHandling.ts').buildReplyHandlingNote(p,plan)
+  assert.ok(note.includes('Separately documented reverse initiation: cvms:'))
+  assert.ok(note.includes('Confirm reply tracking for BOTH initiating paths.'))
+  p.pcVersion='2024.3'
+  assert.ok(!require('../../src/firewall/replyHandling.ts').buildReplyHandlingNote(p,c.calculateConnectivity(p)).includes('Separately documented reverse initiation:'))
+})
+
 test('PC semantic releases keep documented proxy listeners instead of treating 7.x as older than 2024.x',()=>{
   const p=sample();p.details.firewallReturnMode='stateful';p.details.firewallReturnEvidence='TEST scoped device policies and TCP/ICMP reply evidence; reviewer/date'
   for(const version of ['7.3','pc.7.5.0.1','7.6']){

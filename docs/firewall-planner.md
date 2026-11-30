@@ -100,7 +100,7 @@ firewall-team checklist from the same question.
 
 ## Saved profiles and exports
 
-**Load shared settings** applies a bounded network profile containing shared
+**Load company / site network profile** applies a bounded network profile containing shared
 service endpoints, directory mode, scope/reference and reply-handling facts.
 Check that its scope covers the current site and path. Profiles do not copy
 cluster node inventory or source decisions. Unknown facts remain unknown.
