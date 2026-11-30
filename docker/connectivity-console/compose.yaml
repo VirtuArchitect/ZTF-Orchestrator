@@ -1,0 +1,14 @@
+services:
+  connectivity-demo:
+    image: ztf-connectivity-console:catalogue-2106-20261130
+    build: .
+    container_name: ztf-connectivity-demo
+    ports:
+      - "127.0.0.1:15210:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    restart: unless-stopped

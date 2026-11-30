@@ -1,0 +1,456 @@
+{
+  "name": "EXAMPLE-FC-ZTF-CLUSTER-04",
+  "aosVersion": "7.6",
+  "ahvVersion": "11.0",
+  "pcVersion": "2024.3",
+  "foundationVersion": "1.11",
+  "foundation": "Foundation Central",
+  "hardware": "Dell",
+  "hypervisor": "AHV",
+  "internetMode": "airgap",
+  "externalZone": "",
+  "endpoints": {
+    "hosts": {
+      "addresses": "198.51.100.21\n198.51.100.22\n198.51.100.23",
+      "zone": "Site management",
+      "names": "hosts-1.example.invalid\nhosts-2.example.invalid\nhosts-3.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "Site management",
+      "nat": ""
+    },
+    "cvms": {
+      "addresses": "198.51.100.11\n198.51.100.12\n198.51.100.13",
+      "zone": "Site management",
+      "names": "cvms-1.example.invalid\ncvms-2.example.invalid\ncvms-3.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "Site management",
+      "nat": ""
+    },
+    "peVip": {
+      "addresses": "198.51.100.10",
+      "zone": "Site management",
+      "names": "peVip-1.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "Site management",
+      "nat": ""
+    },
+    "pcNodes": {
+      "addresses": "192.0.2.21\n192.0.2.22\n192.0.2.23",
+      "zone": "Central management",
+      "names": "pcNodes-1.example.invalid\npcNodes-2.example.invalid\npcNodes-3.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Central management",
+      "nat": ""
+    },
+    "pcVip": {
+      "addresses": "192.0.2.20",
+      "zone": "Central management",
+      "names": "pcVip-1.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Central management",
+      "nat": ""
+    },
+    "bmc": {
+      "addresses": "203.0.113.31\n203.0.113.32\n203.0.113.33",
+      "zone": "BMC management",
+      "names": "bmc-1.example.invalid\nbmc-2.example.invalid\nbmc-3.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "BMC management",
+      "nat": ""
+    },
+    "foundation": {
+      "addresses": "",
+      "zone": ""
+    },
+    "bootstrap": {
+      "addresses": "198.51.100.41\n198.51.100.42\n198.51.100.43",
+      "zone": "Site management",
+      "names": "bootstrap-1.example.invalid\nbootstrap-2.example.invalid\nbootstrap-3.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "Site management",
+      "nat": ""
+    },
+    "jump": {
+      "addresses": "192.0.2.70",
+      "zone": "Approved administration",
+      "names": "jump-1.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Approved administration",
+      "nat": ""
+    },
+    "ztf": {
+      "addresses": "192.0.2.50",
+      "zone": "Deployment services",
+      "names": "ztf-1.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Deployment services",
+      "nat": ""
+    },
+    "ztfUi": {
+      "addresses": "192.0.2.51",
+      "zone": "Deployment services",
+      "names": "ztfUi-1.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Deployment services",
+      "nat": ""
+    },
+    "dns": {
+      "addresses": "192.0.2.53\n192.0.2.54",
+      "zone": "Shared services",
+      "names": "dns-1.example.invalid\ndns-2.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Shared services",
+      "nat": ""
+    },
+    "ntp": {
+      "addresses": "192.0.2.123",
+      "zone": "Shared services",
+      "names": "ntp-1.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Shared services",
+      "nat": ""
+    },
+    "directory": {
+      "addresses": "192.0.2.60\n192.0.2.61",
+      "zone": "Identity",
+      "names": "directory-1.example.invalid\ndirectory-2.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Identity",
+      "nat": ""
+    },
+    "imageHost": {
+      "addresses": "192.0.2.40",
+      "zone": "Deployment services",
+      "names": "images.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Deployment services",
+      "nat": ""
+    },
+    "dhcp": {
+      "addresses": "192.0.2.67",
+      "zone": "Shared services",
+      "names": "dhcp-1.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "Shared services",
+      "nat": ""
+    },
+    "syslog": {
+      "addresses": "",
+      "zone": ""
+    },
+    "smtp": {
+      "addresses": "",
+      "zone": ""
+    },
+    "snmp": {
+      "addresses": "",
+      "zone": ""
+    },
+    "kms": {
+      "addresses": "",
+      "zone": ""
+    },
+    "hardwareProvider": {
+      "addresses": "",
+      "zone": ""
+    },
+    "fabric": {
+      "addresses": "",
+      "zone": ""
+    },
+    "vcenter": {
+      "addresses": "",
+      "zone": ""
+    },
+    "bgp": {
+      "addresses": "",
+      "zone": ""
+    },
+    "networkController": {
+      "addresses": "",
+      "zone": ""
+    },
+    "guests": {
+      "addresses": "",
+      "zone": ""
+    },
+    "dataServices": {
+      "addresses": "198.51.100.30",
+      "zone": "Site management",
+      "names": "dataServices-1.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "Site management",
+      "nat": ""
+    },
+    "hostBackplane": {
+      "addresses": "",
+      "zone": ""
+    },
+    "cvmBackplane": {
+      "addresses": "",
+      "zone": ""
+    },
+    "extra": {
+      "addresses": "",
+      "zone": ""
+    },
+    "smsp": {
+      "addresses": "",
+      "zone": ""
+    },
+    "cmsp": {
+      "addresses": "",
+      "zone": ""
+    },
+    "policyEngine": {
+      "addresses": "",
+      "zone": ""
+    },
+    "securityUpdates": {
+      "addresses": "",
+      "zone": ""
+    },
+    "dhcpRelay": {
+      "addresses": "198.51.100.1",
+      "zone": "Site management",
+      "names": "dhcpRelay-1.example.invalid",
+      "location": "EXAMPLE remote site",
+      "segment": "Site management",
+      "nat": ""
+    },
+    "pcBackplane": {
+      "addresses": "192.0.2.121\n192.0.2.122\n192.0.2.124",
+      "zone": "PC peer backplane",
+      "names": "pcBackplane-1.example.invalid\npcBackplane-2.example.invalid\npcBackplane-3.example.invalid",
+      "location": "EXAMPLE central site",
+      "segment": "PC peer backplane",
+      "nat": ""
+    },
+    "pcHardwareService": {
+      "addresses": "",
+      "zone": ""
+    }
+  },
+  "features": {
+    "ssh": "yes",
+    "diagnostics": "yes",
+    "sftp": "no",
+    "syslog": "no",
+    "smtp": "no",
+    "snmp": "no",
+    "kms": "no",
+    "flow": "no",
+    "ngt": "no",
+    "calm": "no",
+    "dr": "no",
+    "files": "no",
+    "lcm": "no",
+    "pulse": "no",
+    "remoteSupport": "no",
+    "logCollection": "no",
+    "troubleshooting": "no",
+    "console": "no",
+    "httpsBoot": "no",
+    "cisco": "no",
+    "pcDeployment": "no",
+    "cac": "no",
+    "ipfix": "no",
+    "powerMonitor": "no",
+    "licensing": "no",
+    "ztfApi": "yes",
+    "ztfFoundation": "yes",
+    "ztfSsh": "yes",
+    "ztfBmc": "yes",
+    "ztfUi": "yes"
+  },
+  "products": [],
+  "directoryPort": "636",
+  "smtpPort": "587",
+  "syslogPort": "6514",
+  "syslogProtocol": "TCP",
+  "bootstrapMode": "separate",
+  "segmented": false,
+  "clusterBmc": "local",
+  "clusterBmcReason": "SIMULATED hardware design: cluster-to-controller access uses a local hardware channel; no routed CVM-to-BMC UDP 623 requirement is assumed. ZTF Redfish is a separate selected network path.",
+  "clusterBmcClient": "cvms",
+  "clusterBmcPort": "",
+  "clusterBmcProtocol": "UDP",
+  "ztfUiPort": "443",
+  "networkNotes": "SIMULATED EXAMPLE ONLY. No real infrastructure or compatibility validation. Three nodes, separate bootstrap pool and a DHCP relay. Client-side DHCP filtering on VLAN120 / EXAMPLE-FW interface SITE-CLIENT. No NAT. All same-zone internal paths retained for host-ACL review. Existing firewall implementation is unknown.",
+  "owner": "EXAMPLE Platform Operations",
+  "expiry": "EXAMPLE: remove deployment access after cluster acceptance; maximum 7 days",
+  "customRules": [
+    {
+      "id": "site-pc-dns",
+      "name": "PC DNS",
+      "source": "pcNodes",
+      "destination": "dns",
+      "protocol": "TCP/UDP",
+      "ports": "53",
+      "phase": "Operation",
+      "purpose": "SIMULATED local configuration requirement: PC DNS. This fills a declared site dependency; it is not an additional Nutanix-verified source entry.",
+      "reference": "EXAMPLE network design and declared service configuration; not verified in a live environment."
+    },
+    {
+      "id": "site-pc-ntp",
+      "name": "PC time",
+      "source": "pcNodes",
+      "destination": "ntp",
+      "protocol": "UDP",
+      "ports": "123",
+      "phase": "Operation",
+      "purpose": "SIMULATED local configuration requirement: PC time. This fills a declared site dependency; it is not an additional Nutanix-verified source entry.",
+      "reference": "EXAMPLE network design and declared service configuration; not verified in a live environment."
+    },
+    {
+      "id": "site-pc-ldaps",
+      "name": "PC directory",
+      "source": "pcNodes",
+      "destination": "directory",
+      "protocol": "TCP",
+      "ports": "636",
+      "phase": "Operation",
+      "purpose": "SIMULATED local configuration requirement: PC directory. This fills a declared site dependency; it is not an additional Nutanix-verified source entry.",
+      "reference": "EXAMPLE network design and declared service configuration; not verified in a live environment."
+    },
+    {
+      "id": "site-ztf-dns",
+      "name": "ZTF execution OS DNS",
+      "source": "ztf",
+      "destination": "dns",
+      "protocol": "TCP/UDP",
+      "ports": "53",
+      "phase": "Operation",
+      "purpose": "SIMULATED local configuration requirement: ZTF execution OS DNS. This fills a declared site dependency; it is not an additional Nutanix-verified source entry.",
+      "reference": "EXAMPLE network design and declared service configuration; not verified in a live environment."
+    },
+    {
+      "id": "site-ztf-ntp",
+      "name": "ZTF execution OS time",
+      "source": "ztf",
+      "destination": "ntp",
+      "protocol": "UDP",
+      "ports": "123",
+      "phase": "Operation",
+      "purpose": "SIMULATED local configuration requirement: ZTF execution OS time. This fills a declared site dependency; it is not an additional Nutanix-verified source entry.",
+      "reference": "EXAMPLE network design and declared service configuration; not verified in a live environment."
+    }
+  ],
+  "guidedAnswers": {
+    "bgp": "no",
+    "smsp": "no",
+    "cmsp": "yes",
+    "policyEngine": "no",
+    "securityDownloads": "yes",
+    "cmspPath": "local",
+    "cmspEvidence": "SIMULATED design: PC microservices private network, with no routed firewall or microsegmentation enforcement for these listed internal paths.",
+    "updateMode": "offline",
+    "updatePort": "",
+    "updateEvidence": "SIMULATED air-gapped Security Dashboard updates through an approved offline process; no external download or proxy rule requested."
+  },
+  "details": {
+    "hardwareModel": "EXAMPLE Dell PowerEdge R750; not a verified Nutanix compatibility claim",
+    "bmcFirmware": "EXAMPLE iDRAC firmware placeholder \u2014 replace with installed build",
+    "compatibilityEvidence": "SIMULATED scenario AOS 7.6 / AHV 11.0 / PC 2024.3 / embedded FC 1.11. Compatibility has NOT been checked; actual deployment needs a supported-build matrix reference.",
+    "networkEvidence": "SIMULATED EXAMPLE ONLY. No real infrastructure or compatibility validation. Three nodes, separate bootstrap pool and a DHCP relay. Client-side DHCP filtering on VLAN120 / EXAMPLE-FW interface SITE-CLIENT. No NAT. All same-zone internal paths retained for host-ACL review. Existing firewall implementation is unknown.",
+    "sharedServicesEvidence": "SIMULATED declared configuration: AHV/CVM and PC use the entered DNS/NTP servers; PE and PC use LDAPS 636. Additional PC shared-service and ZTF OS dependencies are explicitly listed as local design requirements, not Nutanix-certified catalogue additions.",
+    "firewallReturnMode": "review",
+    "firewallReturnEvidence": "",
+    "adminDiagnostics": "ping",
+    "adminDiagnosticsEvidence": "SIMULATED operational requirement: IPv4 ping only. No other generic administrator diagnostic access is requested. This is not a claim that Nutanix mandates all ping traffic.",
+    "imageUrl": "http://images.example.invalid/aos.iso",
+    "imageRedirectUrl": "https://images.example.invalid/aos.iso",
+    "imageProtocol": "both",
+    "imageEvidence": "SIMULATED image host 192.0.2.40 serves HTTP 80 and redirects to HTTPS 443 on the same host; deployment nodes follow that redirect.",
+    "dhcpPath": "relay",
+    "dhcpEvidence": "SIMULATED DHCP server 192.0.2.67; relay 198.51.100.1; bootstrap pool 198.51.100.41-43. Client/relay segment is filtered; include direct lease renewals to the server.",
+    "dhcpClientFiltering": "yes",
+    "dhcpClientScope": "EXAMPLE VLAN120 / EXAMPLE-FW interface SITE-CLIENT; Site management zone only. Pre-address and broadcast rules must be enforced ONLY on this interface.",
+    "dhcpClients": "node",
+    "nodeUi": "yes",
+    "migrationSsh": "no",
+    "pcTimeSource": "external",
+    "pcTimeEvidence": "SIMULATED PC NTP server is 192.0.2.123, not the PE VIP. Explicit PC-to-NTP site requirement included.",
+    "clusterCreation2200": "yes",
+    "creationEvidence": "SIMULATED PC cluster-creation workflow targeting the bootstrap pool; remove deployment access after cluster acceptance. Check actual caller configuration and removal milestone before a real request.",
+    "hardwareService": "no",
+    "ztfVersion": "EXAMPLE v1.8.5-rc1 configuration; no installed-runtime check",
+    "ztfEvidence": "SIMULATED execution host 192.0.2.50 uses PE/PC/FC HTTPS APIs on 9440, deployment CVM SSH 22 and BMC Redfish 443. Published UI is 192.0.2.51:443 behind the example reverse proxy. No runtime connectivity or credential test has occurred."
+  },
+  "ztfPaths": {
+    "ztf-pe-api": {
+      "use": "yes",
+      "phase": "Operation",
+      "sourceRole": "ztf",
+      "destinationRole": "peVip",
+      "sources": "192.0.2.50",
+      "destinations": "198.51.100.10",
+      "port": "9440",
+      "evidence": "SIMULATED INPUT: ZTF to Prism Element API configured with the exact target addresses above at TCP 9440; no hostname redirect or NAT. This is an answered example configuration question, NOT evidence of a real installed listener or vendor requirement."
+    },
+    "ztf-pc-api": {
+      "use": "yes",
+      "phase": "Operation",
+      "sourceRole": "ztf",
+      "destinationRole": "pcVip",
+      "sources": "192.0.2.50",
+      "destinations": "192.0.2.20",
+      "port": "9440",
+      "evidence": "SIMULATED INPUT: ZTF to Prism Central API configured with the exact target addresses above at TCP 9440; no hostname redirect or NAT. This is an answered example configuration question, NOT evidence of a real installed listener or vendor requirement."
+    },
+    "ztf-foundation-api": {
+      "use": "yes",
+      "phase": "Deployment",
+      "sourceRole": "ztf",
+      "destinationRole": "pcVip",
+      "sources": "192.0.2.50",
+      "destinations": "192.0.2.20",
+      "port": "9440",
+      "evidence": "SIMULATED INPUT: ZTF to Foundation API configured with the exact target addresses above at TCP 9440; no hostname redirect or NAT. This is an answered example configuration question, NOT evidence of a real installed listener or vendor requirement."
+    },
+    "ztf-cvm-ssh": {
+      "use": "yes",
+      "phase": "Deployment",
+      "sourceRole": "ztf",
+      "destinationRole": "cvms",
+      "sources": "192.0.2.50",
+      "destinations": "198.51.100.11\n198.51.100.12\n198.51.100.13",
+      "port": "22",
+      "evidence": "SIMULATED INPUT: ZTF to CVM SSH configured with the exact target addresses above at TCP 22; no hostname redirect or NAT. This is an answered example configuration question, NOT evidence of a real installed listener or vendor requirement."
+    },
+    "ztf-bmc-redfish": {
+      "use": "yes",
+      "phase": "Deployment",
+      "sourceRole": "ztf",
+      "destinationRole": "bmc",
+      "sources": "192.0.2.50",
+      "destinations": "203.0.113.31\n203.0.113.32\n203.0.113.33",
+      "port": "443",
+      "evidence": "SIMULATED INPUT: ZTF to BMC Redfish configured with the exact target addresses above at TCP 443; no hostname redirect or NAT. This is an answered example configuration question, NOT evidence of a real installed listener or vendor requirement."
+    },
+    "ztf-ui": {
+      "use": "yes",
+      "phase": "Operation",
+      "sourceRole": "jump",
+      "destinationRole": "ztfUi",
+      "sources": "192.0.2.70",
+      "destinations": "192.0.2.51",
+      "port": "443",
+      "evidence": "SIMULATED INPUT: Jump server to ZTF web interface configured with the exact target addresses above at TCP 443; no hostname redirect or NAT. This is an answered example configuration question, NOT evidence of a real installed listener or vendor requirement."
+    }
+  },
+  "request": {
+    "service": "SIMULATED CLUSTER EXAMPLE \u2014 REPLY HANDLING NOT CONFIRMED \u2014 DO NOT IMPLEMENT",
+    "requester": "EXAMPLE Platform Team",
+    "email": "platform@example.invalid",
+    "phone": "",
+    "templateMetadata": true
+  },
+  "confirmations": {
+    "inventory": false,
+    "versions": false,
+    "topology": false,
+    "sourceReview": false,
+    "template": false
+  }
+}

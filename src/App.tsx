@@ -37,6 +37,8 @@ import YamlStudio         from './pages/YamlStudio'
 import Login             from './pages/Login'
 import Layout            from './components/Layout'
 import SessionActivity from './components/SessionActivity'
+import { lazy, Suspense } from 'react'
+const FirewallPlanner = lazy(() => import('./pages/ConnectivityPage'))
 
 type Role = 'admin' | 'operator' | 'viewer'
 
@@ -83,6 +85,7 @@ export default function App() {
     <BrowserRouter>
       <SessionActivity />
       <RoleBoundary><Routes>
+        <Route path="/firewall-planner" element={<RequireRole roles={['admin']}><Suspense fallback={<Layout title="Connectivity"><p>Loading source catalogue…</p></Layout>}><FirewallPlanner /></Suspense></RequireRole>} />
         <Route path="/operations" element={<RequireAuth><ScopedWorkspace /></RequireAuth>} />
         <Route path="/access-control" element={<RequireRole roles={['admin']}><AccessControl /></RequireRole>} />
         {/* Public */}

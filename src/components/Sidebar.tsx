@@ -30,6 +30,7 @@ const NAV_GROUPS: NavGroup[] = [
     { path: '/clusters', icon: Building2, label: 'Clusters', roles: ALL_ROLES },
   ] },
   { label: 'Operations', items: [
+    { path: '/firewall-planner', icon: ShieldCheck, label: 'Connectivity', roles: ADMINS },
     { path: '/start/deploy', icon: Download, label: 'Deploy', roles: ALL_ROLES },
     { path: '/start/configure', icon: Settings, label: 'Configure', roles: ALL_ROLES },
     { path: '/recovery', icon: RotateCcw, label: 'Disaster Recovery', roles: ALL_ROLES },
