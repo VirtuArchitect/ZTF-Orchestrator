@@ -55,4 +55,3 @@ for(const [name,url,title] of targets){
 await fs.writeFile(path.join(output,'capture-provenance.json'),JSON.stringify({captureDate:'2026-11-30',sourceCommit:'7b5d9dfeac9d99ce54df07abd76bdf689e6a88ec',frontend:'unmodified standard console frontend with demo mode disabled',browserClock:'2026-11-02T09:30:00Z fixed to match the documentation dataset',data:'synthetic responses from repository demo fixtures in a separate page',liveInfrastructureConnected:false,externalRequestsBlocked:true,imagesRetouched:false,captures,pageErrors:errors,unhandledFixtureRequests:[...new Set(fallback)]},null,2)+'\n');
 console.log(JSON.stringify({pageErrors:errors,unhandledFixtureRequests:[...new Set(fallback)]}));
 await browser.close();
-
