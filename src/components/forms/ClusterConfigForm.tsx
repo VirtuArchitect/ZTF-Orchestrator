@@ -70,6 +70,12 @@ export default function ClusterConfigForm({ onYamlChange, profile, importedConfi
   const removeItem = (i: number, key: string, j: number) => patch(i, { [key]: list(targets[i].settings[key]).filter((_, k) => j !== k) })
 
   return <div className="space-y-5">
+    <div className="form-section space-y-2">
+      <Toggle label="Check existing containers and subnets before creation" checked={topLevel.existing_entity_policy === 'verify-or-create'} onChange={enabled => setTopLevel(prev => {
+        const next = { ...prev }; if (enabled) next.existing_entity_policy = 'verify-or-create'; else delete next.existing_entity_policy; return next
+      })} />
+      <p className="text-xs text-gray-500">Opt-in checks require the updated ZTF 1.x runtime. Verified matches are skipped; differences and uncertain inventory stop creation. Other configuration and password stages retain their existing behaviour and approvals.</p>
+    </div>
     <div className="form-section"><p className="form-section-title">Initial Admin Password</p>
       <Field label="Existing PE Admin Password Override" type="password" value={topLevel.default_pe_password || ''} onChange={value => setTopLevel(prev => {
         const next = { ...prev }; if (value) next.default_pe_password = value; else delete next.default_pe_password; return next

@@ -1,5 +1,14 @@
 # ZTF-Orchestrator · v1.8.5-rc1
 
+Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
+VLAN subnet creation, plus PE containers. Enable the check in the script Config
+Wizard or Configure Cluster, then review and save the generated YAML. The
+`existing_entity_policy: verify-or-create` policy creates absent objects, skips
+only verified matches, and stops on conflicting, ambiguous or unreadable state.
+It never overwrites an object. Existing saved configurations remain unchanged;
+this does not make password changes or an entire workflow safe to rerun.
+See [scope, runtime requirements and readback limits](#existing-object-checks).
+
 The administrator [Connectivity Calculator](docs/firewall-planner.md) calculates
 cluster deployment and operational firewall flows from all 1,484 catalogue entries.
 Select Foundation, ZTF-Orchestrator, Prism Central, jump-server and LCM Darksite
@@ -536,3 +545,85 @@ recovery and administration procedures alongside matching tutorials.
 Developed and maintained by **ZTF-Orchestrator maintainers**.
 See [CHANGELOG.md](CHANGELOG.md) for version history and
 [release notes](release-notes-v1.8.5-rc1.txt) for the candidate's release record.
+
+## Existing-object checks
+
+Updated source adds an explicit saved-YAML policy for the pinned, patched ZTF
+1.x runtime. In Scripts, select only supported creation scripts and enable
+**Check existing objects before creation** in Config Wizard. Configure Cluster
+offers **Check existing containers and subnets before creation**. Review and save
+the resulting YAML before execution or pipeline handoff:
+
+```yaml
+existing_entity_policy: verify-or-create
+clusters:
+  pe.example.com:
+    pe_credential: pe_admin
+    containers:
+      - name: application-data
+        replication_factor: 2
+        compression_enabled: true
+```
+
+The first phase covers `CreateVmPe`, `CreateVmsPc`, `CreateSubnetPe`,
+`CreateSubnetsPc`, and `CreateContainerPe`. Configure Cluster applies the policy
+to its container/subnet scripts only. Other actions, including Calm blueprints,
+are not covered. No configuration is silently rewritten or enrolled.
+
+Before a supported creation script submits a mutation, it reads complete
+inventories for every requested target and rejects duplicate request names,
+ambiguous matches, conflicting VLAN ownership, unsupported properties and
+unverified cluster identities. Name matching is exact within the authoritative
+cluster and entity type. PC also resolves the target cluster to a unique UUID;
+it does not treat names as globally unique. A matching object must expose the
+requested managed properties with equal values before creation is skipped.
+The job reports `ALREADY_CONFIGURED`; new objects report
+`CREATED_AND_VERIFIED` after task handling and readable-property checks.
+
+Differences or unknown evidence stop the checked script before its creates.
+Missing/failed readback after submission stops downstream execution without
+resubmitting the mutation. Reconcile the target before another attempt. The
+policy never updates, deletes, replaces or automatically repairs an object.
+Earlier successful actions are retained; stopping a later script does not undo
+earlier pipeline stages. Existing approvals and confirmations still apply, and
+changing a saved intent requires its normal approval review.
+
+The checks deliberately cover readable properties, not all creation-time input:
+
+- PE VM sizing, description, platform/boot settings and explicit NIC intent can
+  be compared where reported. Existing VMs requesting boot-disk/image clone,
+  additional disk creation or guest customisation stop for reconciliation;
+  those creation-only inputs cannot prove an existing match in this phase.
+- PC VM checks include requested sizing/power/boot, image references and network
+  references where current status reports them. Missing image provenance or
+  other requested readback is a blocker. Guest customisation on an existing VM
+  is not accepted as a verified match.
+- VLAN subnet checks cover requested VLAN/IP/DHCP properties. Overlay/VPC intent
+  is not supported. An existing subnet with a virtual-switch name request stops
+  because this phase cannot independently verify that mapping.
+- Container checks compare explicitly requested supported properties. No disk
+  migration or container replacement is implied.
+- A newly created object retains the upstream task/creation checks plus
+  readable-property verification; creation-only fields are not claimed as
+  independently read back. A later rerun with those fields may require review.
+
+The application rejects this policy for unsupported actions or an unpatched
+runtime. Packaged Docker builds and supported installers install the runtime
+guard. Updating only frontend assets does not install it. For a manually managed
+runtime, use the normal source installer/runtime patch process before enabling
+the policy; do not remove checks to force execution.
+
+Checked creations share an appliance process lock, held through verification.
+Opted-in Configure Cluster runs its main configuration batch sequentially so
+its container and subnet checks do not overlap and a failed check stops later
+stages. Configurations without the policy keep their existing execution order.
+An overlapping checked run stops with a clear busy result. This is not a
+distributed lock: unchecked jobs, another appliance or external administrators
+can still race a lookup/create operation. Vendor APIs do not universally enforce
+unique names. Avoid concurrent writers and reconcile uncertain results.
+
+This option does **not** make a complete workflow or pipeline idempotent.
+Configure Cluster can still change passwords and other settings. Use reviewed,
+narrowly scoped steps for existing-cluster operations. Existing pipelines,
+approval records, completed work and the eligible step 08-only recovery retry
+are neither rewritten nor automatically executed.

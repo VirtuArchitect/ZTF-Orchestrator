@@ -278,3 +278,6 @@ approvals, credentials and recovery execution gates are unchanged. Recovery read
 polling now exposes stale state and backs off without retrying execution. No SQL
 migration or new runtime dependency is required. Published older ZIPs are not
 changed by this source addition. See docs/cluster-operations.md.
+
+EXISTING-OBJECT CHECKS (updated source, opt-in)
+The Config Wizard for PE/PC VM and VLAN subnet creation and PE containers, plus Configure Cluster, can save existing_entity_policy: verify-or-create. Complete cluster-scoped inventory, authoritative IDs and managed-property checks precede creation. Matching objects are skipped; differences, ambiguous names, incomplete inventory and unverifiable existing creation-only properties stop the checked action. New creations retain task execution and readable-property verification. No overwrite, delete/recreate or automatic mutation retry is introduced. Requires the updated patched ZTF 1.x runtime; unpatched or unsupported launches are rejected. Existing saved YAML, pipelines, approvals, completed recovery work and the step 08-only retry are retained. The option does not make other workflow steps idempotent. Local checked runs serialize; external/unchecked writers remain a concurrency limitation. No new runtime dependency or database migration.

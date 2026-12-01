@@ -4,6 +4,7 @@ const filled = (value: unknown) => typeof value === 'string' && Boolean(value.tr
 export function validateClusterConfig(value: unknown): string[] {
   if (!mapping(value) || !mapping(value.clusters) || !Object.keys(value.clusters).length) return ['Add at least one cluster keyed by Prism Element IP.']
   const errors: string[] = []
+  if ('existing_entity_policy' in value && value.existing_entity_policy !== 'verify-or-create') errors.push('Existing-object policy must be verify-or-create, or omitted to retain existing behavior.')
   const titleIntent = 'prism_login_title' in value || 'prism_login_title_verify_tls' in value || Object.values(value.clusters).some(c => mapping(c) && ('prism_login_title' in c || 'prism_login_title_verify_tls' in c))
   if ('prism_login_title' in value) errors.push('prism_login_title belongs inside each cluster entry.')
   if (value.default_pe_password !== undefined && typeof value.default_pe_password !== 'string') errors.push('Existing password override must be a string.')

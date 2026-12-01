@@ -350,6 +350,41 @@ def patch_pe_tls_policy() -> None:
     _runtime_path('pe_tls.py').write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
 
 
+def patch_existing_entity_checks() -> None:
+    source = Path(__file__).with_name('ztf_existing_entities.py')
+    _runtime_path('framework/helpers/existing_entities.py').write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
+    for relative, name, bases, mixin in (
+        ('pe/create/create_vm_pe.py', 'CreateVmPe', 'ClusterScript', 'CheckedPeVms'),
+        ('pe/create/create_pe_subnets.py', 'CreateSubnetPe', 'ClusterScript', 'CheckedPeSubnets'),
+        ('pe/create/create_container_pe.py', 'CreateContainerPe', 'VerifiedContainers, ClusterScript', 'CheckedContainers'),
+        ('pc/create/create_pc_vms.py', 'CreateVmsPc', 'PcScript', 'CheckedPcVms'),
+        ('pc/create/create_pc_subnets.py', 'CreateSubnetsPc', 'Script', 'CheckedPcSubnets'),
+    ):
+        path = _runtime_path('framework/scripts/python/' + relative)
+        text = path.read_text()
+        marker = f'from framework.helpers.existing_entities import {mixin}\n'
+        if marker in text:
+            continue
+        tree = ast.parse(text)
+        cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == name)
+        if ', '.join(ast.unparse(base) for base in cls.bases) != bases:
+            raise SystemExit(f'Unexpected existing-entity runtime base class in {path}')
+        lines = text.splitlines(keepends=True)
+        for node in cls.body:
+            if isinstance(node, ast.FunctionDef) and node.name in ('execute', 'verify'):
+                lines[node.lineno - 1] = lines[node.lineno - 1].replace(
+                    f'def {node.name}(', f'def _existing_entities_original_{node.name}(', 1)
+        patched = marker + ''.join(lines).replace(f'class {name}({bases}):', f'class {name}({mixin}, {bases}):', 1)
+        ast.parse(patched)
+        path.write_text(patched)
+    _replace_once(
+        _runtime_path('framework/scripts/python/pe/configure_cluster.py'),
+        'main_cluster_batch_scripts = BatchScript(parallel=True)',
+        'main_cluster_batch_scripts = BatchScript(parallel="existing_entity_policy" not in self.data)',
+        'checked cluster configuration sequencing',
+    )
+
+
 def main() -> None:
     patch_pe_tls_policy()
     patch_pc_entity_list()
@@ -364,6 +399,7 @@ def main() -> None:
     patch_pe_local_users()
     patch_pe_login_title()
     patch_pe_postconfig_verification()
+    patch_existing_entity_checks()
 
 
 if __name__ == "__main__":
