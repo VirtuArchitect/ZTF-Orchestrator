@@ -90,6 +90,9 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
   const [values, setValues] = useState<WizardValues>(() => schema ? defaultsFor(schema) : {})
   const [showGuidance, setShowGuidance] = useState(false)
   const [generationError, setGenerationError] = useState('')
+  const [checkExisting, setCheckExisting] = useState(false)
+  const canCheckExisting = scriptIds.length > 0 && scriptIds.every(id =>
+    ['CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe'].includes(id))
 
   useEffect(() => {
     if (!supportedScripts.length) {
@@ -206,7 +209,7 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
         <button
           onClick={() => {
             setGenerationError('')
-            try { onGenerate(schema.build(values)) }
+            try { onGenerate((canCheckExisting && checkExisting ? 'existing_entity_policy: verify-or-create\n' : '') + schema.build(values)) }
             catch { setGenerationError('Check field formatting before generating YAML.') }
           }}
           disabled={missingRequired.length > 0}
@@ -216,6 +219,10 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
           Generate YAML
         </button>
       </div>
+      {canCheckExisting && <div className="mt-3 text-xs text-gray-500">
+        <label className="flex items-center gap-2"><input type="checkbox" checked={checkExisting} onChange={event => setCheckExisting(event.target.checked)} />Check existing objects before creation</label>
+        <p className="mt-1">Requires the updated ZTF 1.x runtime. Skip only verified matches; stop on differences, ambiguous identity or unreadable properties. No overwrite. This check covers the selected creation scripts, not other workflow steps.</p>
+      </div>}
       {generationError && <p role="alert" className="mt-2 text-xs text-red-400">{generationError}</p>}
     </div>
   )

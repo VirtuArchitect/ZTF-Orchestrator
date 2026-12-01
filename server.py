@@ -6106,6 +6106,38 @@ def _normalize_ztf_config_content(workflow: str, config_content: str) -> tuple[s
         return config_content, False
     return yaml.safe_dump(normalized, sort_keys=False), True
 
+
+def _checked_ztf_main_arg(ztf_path: str | Path, config_path: str | Path | None, action: str = '') -> str:
+    """Never silently ignore a requested rerun check on an unpatched runtime."""
+    if config_path:
+        parsed = yaml.safe_load(Path(config_path).read_text(encoding='utf-8'))
+        if isinstance(parsed, dict) and 'existing_entity_policy' in parsed:
+            if parsed['existing_entity_policy'] != 'verify-or-create':
+                raise ValueError('Unsupported existing-entity policy; execution stopped')
+            supported = {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc',
+                         'CreateContainerPe', 'config-cluster'}
+            actions = action.split(',')
+            if not actions or any(item not in supported for item in actions):
+                raise ValueError('Existing-entity checks are not supported for this action')
+            helper = Path(ztf_path) / 'framework/helpers/existing_entities.py'
+            if not helper.is_file() or 'POLICY_VERSION = 1' not in helper.read_text(encoding='utf-8'):
+                raise ValueError('Existing-entity checks require the updated patched ZTF 1.x runtime')
+            for relative, mixin in (
+                ('pe/create/create_vm_pe.py', 'CheckedPeVms'),
+                ('pe/create/create_pe_subnets.py', 'CheckedPeSubnets'),
+                ('pe/create/create_container_pe.py', 'CheckedContainers'),
+                ('pc/create/create_pc_vms.py', 'CheckedPcVms'),
+                ('pc/create/create_pc_subnets.py', 'CheckedPcSubnets'),
+            ):
+                script_path = Path(ztf_path) / 'framework/scripts/python' / relative
+                if not script_path.is_file() or f'from framework.helpers.existing_entities import {mixin}' not in script_path.read_text(encoding='utf-8'):
+                    raise ValueError('Existing-entity checks require all supported runtime scripts to be patched')
+            if action == 'config-cluster':
+                workflow_path = Path(ztf_path) / 'framework/scripts/python/pe/configure_cluster.py'
+                if not workflow_path.is_file() or 'BatchScript(parallel="existing_entity_policy" not in self.data)' not in workflow_path.read_text(encoding='utf-8'):
+                    raise ValueError('Existing-entity checks require updated cluster configuration sequencing')
+    return _ztf_main_arg(ztf_path)
+
 ALLOWED_SETTINGS_KEYS = {
     'ztfPath', 'ztf1Enabled', 'ztf2Enabled', 'ztf2Path', 'ztf2Command',
     'ztf2ProjectDir', 'nkpPath', 'pythonPath', 'configDir', 'repoUrl',
@@ -6282,6 +6314,7 @@ def _init_engines():
             cmd += ['-f', tf_path]
 
         try:
+            cmd[1] = _checked_ztf_main_arg(ztf_path, tf_path, workflow or script or '')
             r = subprocess.run(
                 cmd, cwd=ztf_path, capture_output=True, text=True,
                 timeout=EXEC_TIMEOUT
@@ -35368,7 +35401,7 @@ class ExecutionJobManager:
                         return_code = -1
                         return
                     _secure_write(step_path, yaml.safe_dump(step.get('config') or {}, sort_keys=False))
-                    step_cmd = [python_path, _ztf_main_arg(ztf_path), '--script', script_id, '-f', str(step_path)]
+                    step_cmd = [python_path, _checked_ztf_main_arg(ztf_path, step_path, script_id), '--script', script_id, '-f', str(step_path)]
                     message = f'Post-foundation step {index}/{total_steps}: running {script_id} for {operation_id}'
                     stdout_lines.append(message)
                     self._emit(job_id, 'stdout', message)
@@ -35456,7 +35489,7 @@ class ExecutionJobManager:
                 _secure_write(path, effective_config_content)
                 cfg_path = str(path)
 
-            cmd_args = [python_path, _ztf_main_arg(ztf_path)]
+            cmd_args = [python_path, _checked_ztf_main_arg(ztf_path, cfg_path, workflow or script or '')]
             if workflow: cmd_args += ['--workflow', workflow]
             if script:   cmd_args += ['--script', script]
             if cfg_path: cmd_args += ['-f', cfg_path]
@@ -41925,7 +41958,8 @@ def run_pipeline(pipeline_id: str):
                         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', suffix='.yml', delete=False) as snapshot:
                             private_config = Path(snapshot.name)
                             snapshot.write(password_snapshot if password_snapshot is not None else pe_users_configs[config_file])
-                        cmd_args = [python_path, _ztf_main_arg(ztf_path), '--script' if is_script else '--workflow', workflow, '-f', str(private_config)]
+                        cmd_args = [python_path, _checked_ztf_main_arg(ztf_path, private_config, workflow), '--script' if is_script else '--workflow', workflow, '-f', str(private_config)]
+                    cmd_args[1] = _checked_ztf_main_arg(ztf_path, private_config or cfg_path, workflow)
                     initial_password_pipeline.attempted(password_context, step_idx)
                     proc = subprocess.Popen(
                         cmd_args, cwd=ztf_path,
@@ -43513,7 +43547,7 @@ def execute_workflow():
                 _secure_write(path, effective_config_content)
                 cfg_path = str(path)
 
-            cmd_args = [python_path, _ztf_main_arg(ztf_path)]
+            cmd_args = [python_path, _checked_ztf_main_arg(ztf_path, cfg_path, workflow or script or '')]
             if workflow: cmd_args += ['--workflow', workflow]
             if script:   cmd_args += ['--script',   script]
             if cfg_path: cmd_args += ['-f',          cfg_path]
