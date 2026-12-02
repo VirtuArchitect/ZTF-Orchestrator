@@ -1,5 +1,8 @@
 """Run from the patched pinned runtime with its Python. No live APIs are used."""
 from copy import deepcopy
+import json
+from pathlib import Path
+import sys
 from urllib.parse import urlparse, parse_qs
 from unittest.mock import patch
 
@@ -69,14 +72,25 @@ cases = [
     (CreateVmPe, 'vms', {'name': 'fixture-vm', 'memory_mb': 4096, 'num_vcpus': 2}),
     (CreateSubnetPe, 'networks', {'name': 'fixture-vlan', 'subnet_type': 'VLAN', 'vlan_id': 110}),
     (CreateContainerPe, 'containers', {'name': 'fixture-data', 'storage_pool_uuid': 'pool-1', 'replication_factor': 2}),
-    (create_pc_vms.CreateVmsPc, 'vms', {'name': 'fixture-vm', 'memory_mb': 4096, 'num_vcpus': 2}),
+    (create_pc_vms.CreateVmsPc, 'vms', {'name': 'fixture-vm', 'memory_mb': 4096, 'num_vcpus': 2, 'hardware_clock_timezone': 'UTC'}),
     (create_pc_subnets.CreateSubnetsPc, 'networks', {'name': 'fixture-vlan', 'vlan_id': 110}),
 ]
+if len(sys.argv) > 1:
+    wizard = json.loads(Path(sys.argv[1]).read_text())
+    assert wizard['existing_entity_policy'] == 'verify-or-create'
+    desired = next(iter(wizard['clusters'].values()))['vms'][0]
+    cases.append((create_pc_vms.CreateVmsPc, 'vms', desired))
 with patch('framework.scripts.python.pe.create.create_vm_pe.TaskMonitor', Monitor), \
      patch.object(create_pc_vms, 'VM', PcVm), patch.object(create_pc_vms, 'PcTaskMonitor', Monitor), \
      patch.object(create_pc_subnets, 'Network', PcNetwork), patch.object(create_pc_subnets, 'TaskMonitor', Monitor):
     for cls, key, desired in cases:
         session = Session()
+        if cls is create_pc_vms.CreateVmsPc:
+            def referenced(name, uuid):
+                return {'metadata': {'uuid': uuid}, 'status': {'name': name,
+                        'cluster_reference': {'uuid': 'cluster-1'}, 'resources': {}}}
+            session.rows['subnets'] = [referenced(desired['network'], 'net-1')] if desired.get('network') else []
+            session.rows['images'] = [referenced(name, 'image-' + str(i)) for i, name in enumerate(desired.get('image_list', []))]
         details = {'pe_session': session, 'v4_api_util': object(),
                    'cluster_info': {'uuid': 'cluster-1', 'name': 'fixture-cluster'}, key: [deepcopy(desired)]}
         data = {'existing_entity_policy': 'verify-or-create', 'pc_session': session,
@@ -87,6 +101,20 @@ with patch('framework.scripts.python.pe.create.create_vm_pe.TaskMonitor', Monito
             assert session.mutations == 1, (cls.__name__, session.mutations)
             state = result['clusters']['192.0.2.10']['Existing_entity_check'][desired['name']]
             assert state == ('CREATED_AND_VERIFIED' if i == 0 else 'ALREADY_CONFIGURED'), state
+        if cls is create_pc_vms.CreateVmsPc:
+            resources = session.rows['vms'][0]['status']['resources']
+            for observed in ('Europe/Berlin', None):
+                resources['hardware_clock_timezone'] = observed
+                if observed is None:
+                    del resources['hardware_clock_timezone']
+                try:
+                    cls(data, parallel=False).run()
+                except SystemExit as exc:
+                    assert exc.code == 1
+                else:
+                    raise AssertionError('Timezone mismatch or missing evidence was accepted')
+                assert session.mutations == 1
+            resources['hardware_clock_timezone'] = 'UTC'
         changed = deepcopy(desired)
         changed['memory_mb' if key == 'vms' else 'vlan_id' if key == 'networks' else 'replication_factor'] = 3
         details[key] = [changed]

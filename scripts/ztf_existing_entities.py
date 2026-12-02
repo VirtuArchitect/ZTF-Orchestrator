@@ -111,6 +111,10 @@ def _validate_request(items, allowed):
         name = name_of(item)
         if set(item) - allowed:
             fail('Unsupported requested property for existing-entity checks')
+        # The pinned PC payload builder uses UTC. Never silently accept a
+        # different timezone that it would ignore when creating a VM.
+        if 'hardware_clock_timezone' in item and item['hardware_clock_timezone'] != 'UTC':
+            fail('Checked PC VM creation supports hardware_clock_timezone: UTC only')
         for key in ('memory_mb', 'num_vcpus', 'num_vcpus_per_socket', 'num_cores_per_vcpu'):
             if key in item and (type(item[key]) is not int or item[key] <= 0):
                 fail('VM sizing must use positive integers')
@@ -129,7 +133,7 @@ VM_PE_FIELDS = {'name', 'description', 'memory_mb', 'num_vcpus', 'num_cores_per_
                 'vm_nics', 'boot_disk', 'vm_disks', 'guest_customization'}
 VM_PC_FIELDS = {'name', 'include_cdrom', 'num_vcpus', 'num_vcpus_per_socket', 'memory_mb',
                 'power_state', 'image_list', 'network', 'boot_type',
-                'hardware_virtualization_enabled', 'ip_endpoint_list', 'guest_customization'}
+                'hardware_virtualization_enabled', 'hardware_clock_timezone', 'ip_endpoint_list', 'guest_customization'}
 NETWORK_FIELDS = {'name', 'vlan_id', 'ip_config', 'virtual_switch', 'subnet_type', 'is_external', 'enable_nat'}
 
 
@@ -148,6 +152,7 @@ def expectations(session, kind, item, pc=False, fresh=False):
         if pc:
             for source, target in [('num_vcpus', 'num_sockets'), ('num_vcpus_per_socket', 'num_vcpus_per_socket'),
                                    ('memory_mb', 'memory_size_mib'), ('power_state', 'power_state'),
+                                   ('hardware_clock_timezone', 'hardware_clock_timezone'),
                                    ('hardware_virtualization_enabled', 'hardware_virtualization_enabled')]:
                 if source in item:
                     expected[target] = item[source]

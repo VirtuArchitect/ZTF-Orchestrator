@@ -89,6 +89,8 @@ def fixture(monkeypatch):
                         continue
                     if self.pc:
                         props = {'num_sockets': item.get('num_vcpus', 1), 'memory_size_mib': item.get('memory_mb', 1024)} if self.kind == 'vms' else {'vlan_id': item['vlan_id']}
+                        if 'hardware_clock_timezone' in item:
+                            props['hardware_clock_timezone'] = item['hardware_clock_timezone']
                         session.rows[self.kind].append(pc_row(item['name'], 'created-'+item['name'], **props))
                     else:
                         row = {**item, 'uuid': 'created-'+item['name']}
@@ -199,6 +201,35 @@ def test_no_policy_keeps_legacy_execution(fixture):
     script = fixture.classes['CheckedPeVms']([{'name': 'web'}]); script.data.pop('existing_entity_policy')
     script.run()
     assert len(fixture.creates) == 1 and fixture.session.calls == [] and script.results['legacy']
+
+
+def test_pc_wizard_utc_intent_creates_once_then_verifies_existing_vm(fixture):
+    desired = [{'name': 'web', 'memory_mb': 4096, 'hardware_clock_timezone': 'UTC'}]
+    cls = fixture.classes['CheckedPcVms']
+    for outcome in ('CREATED_AND_VERIFIED', 'ALREADY_CONFIGURED'):
+        script = cls(deepcopy(desired))
+        script.run()
+        assert script.results['clusters']['192.0.2.10']['Existing_entity_check']['web'] == outcome
+    assert len(fixture.creates) == 1
+
+
+@pytest.mark.parametrize('observed', ['Europe/Berlin', None, False])
+def test_pc_timezone_mismatch_or_missing_readback_stops_without_writes(fixture, observed):
+    row = pc_row(memory_size_mib=4096, hardware_clock_timezone=observed)
+    if observed is None:
+        del row['status']['resources']['hardware_clock_timezone']
+    fixture.session.rows['vms'] = [row]
+    with pytest.raises(SystemExit):
+        fixture.classes['CheckedPcVms']([{'name': 'web', 'hardware_clock_timezone': 'UTC'}]).run()
+    assert fixture.creates == []
+
+
+@pytest.mark.parametrize('value', ['Europe/Berlin', 'utc', '', None, False, [], {'secret': 'never-print-this-secret'}])
+def test_unsupported_pc_timezone_stops_before_creation(fixture, value, caplog):
+    with pytest.raises(SystemExit):
+        fixture.classes['CheckedPcVms']([{'name': 'web', 'hardware_clock_timezone': value}]).run()
+    assert fixture.creates == []
+    assert 'never-print-this-secret' not in caplog.text
 
 
 @pytest.mark.parametrize('desired', [[{'name': 'same'}, {'name': 'same'}], [{'name': 'web', 'typo': 1}], [{'name': 'web', 'memory_mb': True}], [{'name': 'web\nsecret'}]])

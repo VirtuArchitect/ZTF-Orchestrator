@@ -1,7 +1,22 @@
 import { expect, test } from '@playwright/test'
 import yaml from 'js-yaml'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { SCRIPTS } from '../../src/data'
 import { SCRIPT_CONFIG_SCHEMAS } from '../../src/scriptConfigSchemas'
+
+test('PC VM wizard retains UTC for checked runtime contract smoke', async ({}, testInfo) => {
+  const schema = SCRIPT_CONFIG_SCHEMAS.CreateVmsPc
+  const generated = yaml.load(schema.build({ ...schema.exampleValues,
+    pc_ip: '192.0.2.20', cluster_ip: '192.0.2.10', static_ips: '192.0.2.50',
+  })) as any
+  generated.existing_entity_policy = 'verify-or-create'
+  expect(generated.clusters['192.0.2.10'].vms[0].hardware_clock_timezone).toBe('UTC')
+  const output = testInfo.outputPath('pc-vm-wizard.json')
+  mkdirSync(dirname(output), { recursive: true })
+  writeFileSync(output, JSON.stringify(generated))
+  await testInfo.attach('pc-vm-wizard', { path: output, contentType: 'application/json' })
+})
 
 test('PE password wizard emits credential references and preserves an optional override', () => {
   const schema = SCRIPT_CONFIG_SCHEMAS.ChangeDefaultAdminPasswordPe

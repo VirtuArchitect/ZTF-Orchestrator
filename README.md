@@ -598,6 +598,10 @@ The checks deliberately cover readable properties, not all creation-time input:
   references where current status reports them. Missing image provenance or
   other requested readback is a blocker. Guest customisation on an existing VM
   is not accepted as a verified match.
+  Updated source accepts the wizard's explicit `hardware_clock_timezone: UTC`
+  and verifies it against current VM status. Missing or different timezone
+  readback stops the checked action. The pinned builder uses UTC; other requested
+  timezones are rejected before creation rather than silently ignored.
 - VLAN subnet checks cover requested VLAN/IP/DHCP properties. Overlay/VPC intent
   is not supported. An existing subnet with a virtual-switch name request stops
   because this phase cannot independently verify that mapping.
