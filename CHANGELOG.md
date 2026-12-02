@@ -47,6 +47,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Use the matching outline network icon for Connectivity in the console sidebar.
+
 - Accept and verify the PC VM wizard's explicit `hardware_clock_timezone: UTC` in existing-object checks. Reject unsupported timezone requests before creation and stop on missing or conflicting timezone readback. Add a generated-wizard-to-runtime smoke contract; preserve non-opt-in execution, approvals, pipelines and recovery progress. No new runtime dependency or migration.
 
 - Add a separate Create Virtual Switch action with PE-direct preflight, pinned CVM SSH, exact independent approval and per-host verification. Empty bridges can be handed to the existing uplink migration action; partial creations require a fresh reviewed plan. Live writes default off.

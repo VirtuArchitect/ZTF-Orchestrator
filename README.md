@@ -9,7 +9,8 @@ It never overwrites an object. Existing saved configurations remain unchanged;
 this does not make password changes or an entire workflow safe to rerun.
 See [scope, runtime requirements and readback limits](#existing-object-checks).
 
-The administrator [Connectivity Calculator](docs/firewall-planner.md) calculates
+The administrator [Connectivity Calculator](docs/firewall-planner.md), shown with
+a network icon in the console sidebar, calculates
 cluster deployment and operational firewall flows from all 1,484 catalogue entries.
 Select Foundation, ZTF-Orchestrator, Prism Central, jump-server and LCM Darksite
 requirements; supply actual endpoints and answer the guided questions. Export the

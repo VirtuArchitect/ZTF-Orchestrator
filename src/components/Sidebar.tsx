@@ -4,7 +4,7 @@ import type { ElementType } from 'react'
 import {
   LayoutDashboard, Download, Settings, Workflow, Terminal,
   History, FileCode, Wrench, ChevronRight, Users, GitBranch, ScrollText,
-  FileSearch, Clock, Layers, ShieldCheck, ListChecks, FileArchive, Archive, ShieldAlert, Wand2, Compass, RotateCcw, Building2
+  FileSearch, Clock, Layers, ShieldCheck, ListChecks, FileArchive, Archive, ShieldAlert, Wand2, Compass, RotateCcw, Building2, Network
 } from 'lucide-react'
 import { useStore } from '../store'
 import { httpFailure, pollReadOnly } from '../utils/readOnlyPolling'
@@ -30,7 +30,7 @@ const NAV_GROUPS: NavGroup[] = [
     { path: '/clusters', icon: Building2, label: 'Clusters', roles: ALL_ROLES },
   ] },
   { label: 'Operations', items: [
-    { path: '/firewall-planner', icon: ShieldCheck, label: 'Connectivity', roles: ADMINS },
+    { path: '/firewall-planner', icon: Network, label: 'Connectivity', roles: ADMINS },
     { path: '/start/deploy', icon: Download, label: 'Deploy', roles: ALL_ROLES },
     { path: '/start/configure', icon: Settings, label: 'Configure', roles: ALL_ROLES },
     { path: '/recovery', icon: RotateCcw, label: 'Disaster Recovery', roles: ALL_ROLES },
