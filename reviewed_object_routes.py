@@ -91,6 +91,7 @@ def register_routes(app, require_role, limiter, server):
     def capabilities():
         with ops.LOCK:
             response = jsonify({'coverage': ops.COVERAGE,
+                'creationReadbackLimits': ops.READBACK_LIMITS,
                 'approvalRequired': server._workflow_requires_approval(ops.WORKFLOW),
                 'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe'}),
                 'plans': records(server)[-50:]})
@@ -112,7 +113,7 @@ def register_routes(app, require_role, limiter, server):
                 if len(rows) >= 500:
                     raise ops.ReviewError('The reviewed-plan evidence limit was reached; archive evidence before creating more plans.')
                 if any(row['plan']['intent']['expected_pc_uuid'] == selected['expected_pc_uuid']
-                       and row['plan']['objectUuid'] == selected['vm_uuid']
+                       and row['plan']['objectUuid'] == ops.object_uuid(selected)
                        and row['state'] in {'queued', 'running', 'uncertain'} for row in rows):
                     raise ops.ReviewError('This VM has an active or uncertain reviewed update. Reconcile its recorded task first.')
                 plan = ops.build_plan(selected, ops.Client(selected, server._pe_login_title_resolver({})))
@@ -149,7 +150,7 @@ def register_routes(app, require_role, limiter, server):
                     raise ops.ReviewError('The target changed after review. Generate a new plan.')
                 if not row.get('approvalId'):
                     approval = server._approval_manager.create_request(ops.WORKFLOW, ops.FILENAME,
-                        ops.canonical(row['plan']), actor(), notes='PC VM description only. Review exact identity, before/after, ETag and per-run TLS policy.')
+                        ops.canonical(row['plan']), actor(), notes='Review the selected operation, exact identity, before/after, ETag and per-run TLS policy.')
                     row['approvalId'] = approval['id']
                     save(server, rows)
                 return jsonify({'id': row['approvalId']}), 201
@@ -174,8 +175,8 @@ def register_routes(app, require_role, limiter, server):
                     return jsonify({'id': row['jobId']}), 202
                 if row['state'] != 'review':
                     raise ops.ReviewError('This plan has been consumed. Reconcile before creating another.')
-                if data['confirmation'] != 'UPDATE DESCRIPTION ' + row['plan']['objectUuid']:
-                    raise ops.ReviewError('Type UPDATE DESCRIPTION followed by the exact VM UUID.')
+                if data['confirmation'] != ops.confirmation(row['plan']):
+                    raise ops.ReviewError('Type the exact operation confirmation shown in the reviewed plan.')
                 check(server, row, actor())
                 row['state'] = 'queued'
                 save(server, rows)  # Consume before submitting; failure cannot silently restore a reusable plan.
@@ -215,7 +216,9 @@ def register_routes(app, require_role, limiter, server):
                     return jsonify({'state': 'uncertain', 'message': 'Task is unfinished or unknown; no update was resubmitted.'})
                 current, _ = target.snapshot()
                 event(server, identity, 'reconciled', reconciledBy=actor(), taskState=state,
-                      requestedDescriptionMatches=current['description'] == row['plan']['after']['description'])
+                      requestedPropertiesMatch=ops.managed_properties(row['plan']['intent'], current)[0] == row['plan']['after'],
+                      **({'requestedDescriptionMatches': current.get('description') == row['plan']['after']['description']}
+                         if 'description' in row['plan']['after'] else {}))
                 _, row = find(server, identity)
                 return jsonify(row)
         except ops.ReviewError as error:
@@ -260,7 +263,7 @@ def run_job(server, manager, job_id, payload, actor):
             if outcome == 'ALREADY_CONFIGURED':
                 event(server, identity, 'verified', result=outcome)
             evidence = {'planId': identity, 'result': outcome, 'sourceJobId': plan['intent'].get('source_job_id', '')}
-            manager._emit(job_id, 'stdout', outcome + '; exact object identity and description verified')
+            manager._emit(job_id, 'stdout', outcome + '; exact object identity and requested properties verified')
             status = 'success'
         except Exception as error:
             message = str(error) if isinstance(error, ops.ReviewError) else 'Reviewed update could not be verified. Reconcile before retrying.'

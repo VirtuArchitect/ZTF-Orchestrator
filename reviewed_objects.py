@@ -1,6 +1,6 @@
 """Explicit, single-use reviewed updates. Legacy creation paths never call this module.
 
-Initial mutation adapter: PC v4.0 AHV VM description only, using If-Match.
+Conditional v4.0 adapters: VM description, cold resource increases, VLAN description.
 No delete, replacement, power operation, shell fallback or automatic PUT retry.
 """
 from copy import deepcopy
@@ -26,10 +26,19 @@ TTL = 900
 MAX_BYTES = 2 * 1024 * 1024
 FIELDS = {'pc_endpoint', 'pc_credential', 'expected_pc_uuid', 'cluster_uuid', 'vm_uuid',
           'expected_name', 'description', 'verify_tls', 'tls_bypass_reason', 'source_job_id'}
+SIZING = {'num_sockets': 'numSockets', 'num_cores_per_socket': 'numCoresPerSocket', 'memory_size_mib': 'memorySizeBytes'}
+READBACK_LIMITS = [
+    {'property': 'PC VM image provenance', 'handling': 'Verified skip only when every requested source image resolves uniquely and the current disk source references match. Missing provenance requires manual review; never detach or recreate disks.'},
+    {'property': 'Guest customization', 'handling': 'Creation-only. Existing objects require manual guest validation; never infer a match from a name or replay customization.'},
+    {'property': 'PE VM boot/additional disks', 'handling': 'Creation-only inputs are blocked on an existing VM. Reconcile disk identity, content and ownership manually; no replacement adapter.'},
+    {'property': 'Subnet virtual-switch mapping', 'handling': 'Existing creation intents with virtual_switch remain blocked until authoritative switch mapping is available. Do not remove the setting simply to force a skip.'},
+    {'property': 'PE containers and other entity types', 'handling': 'Existing supported container properties may be verified for creation skips. Conflicts require manual reconciliation; no implicit update, migration or replacement.'},
+]
 COVERAGE = [
-    {'entity': 'PC AHV VM', 'check': 'verify-or-create', 'update': 'description only; v4.0 and ETag required'},
+    {'entity': 'PC AHV VM', 'check': 'verify-or-create', 'update': 'description; powered-off ordinary VM CPU/memory increases; v4.0 and ETag required'},
     {'entity': 'PE VM', 'check': 'verify-or-create', 'update': 'unsupported; no validated conditional update adapter'},
-    {'entity': 'PE/PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'unsupported'},
+    {'entity': 'PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'description only; v4.0 and ETag required'},
+    {'entity': 'PE cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'manual; no conditional adapter'},
     {'entity': 'PE container', 'check': 'verify-or-create', 'update': 'unsupported'},
     {'entity': 'Other Workflow 1.x entities / Calm / overlay / VPC', 'check': 'unsupported', 'update': 'unsupported'},
 ]
@@ -52,23 +61,42 @@ def digest(value):
 
 
 def intent(value):
-    if not isinstance(value, dict) or set(value) - FIELDS or not FIELDS - {'verify_tls', 'tls_bypass_reason', 'source_job_id'} <= set(value):
-        raise ReviewError('Provide only the documented PC VM description fields and credential reference.')
+    if not isinstance(value, dict):
+        raise ReviewError('Provide a documented reviewed-update intent.')
+    operation = value.get('operation', 'pc-vm-description')
+    if operation not in {'pc-vm-description', 'pc-vm-sizing', 'pc-vlan-description'}:
+        raise ReviewError('This operation has no reviewed update adapter. Use the supported scope matrix.')
+    allowed = FIELDS | {'operation'}
+    required = FIELDS - {'verify_tls', 'tls_bypass_reason', 'source_job_id'}
+    if operation == 'pc-vm-sizing':
+        allowed = (allowed - {'description'}) | set(SIZING)
+        required = (required - {'description'}) | set(SIZING)
+    elif operation == 'pc-vlan-description':
+        allowed = (allowed - {'vm_uuid'}) | {'subnet_uuid'}
+        required = (required - {'vm_uuid'}) | {'subnet_uuid'}
+    if set(value) - allowed or not required <= set(value):
+        raise ReviewError('Provide only the documented fields for the selected operation and a saved credential reference.')
     result = deepcopy(value)
     try:
         result['pc_endpoint'] = identities.endpoint(value['pc_endpoint'])
-        for field in ('expected_pc_uuid', 'cluster_uuid', 'vm_uuid'):
+        for field in ('expected_pc_uuid', 'cluster_uuid', 'subnet_uuid' if operation == 'pc-vlan-description' else 'vm_uuid'):
             result[field] = identities.cluster_uuid(value[field])
     except ValueError:
         raise ReviewError('Provide a specific HTTPS PC endpoint and canonical non-nil UUIDs.') from None
     if not isinstance(value['pc_credential'], str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', value['pc_credential']):
         raise ReviewError('Select a saved credential reference, not a password.')
-    for field, maximum in [('expected_name', 256), ('description', 1024), ('tls_bypass_reason', 200)]:
+    for field, maximum in [('expected_name', 128 if operation == 'pc-vlan-description' else 256), ('description', 1000 if operation == 'pc-vlan-description' else 1024), ('tls_bypass_reason', 200)]:
         text = value.get(field, '')
         if not isinstance(text, str) or len(text) > maximum or any(ord(c) < 32 or ord(c) == 127 for c in text):
             raise ReviewError('Names, descriptions and TLS reasons must be bounded plain text.')
     if not value['expected_name'].strip():
-        raise ReviewError('Provide the expected VM name in addition to its UUID.')
+        raise ReviewError('Provide the expected object name in addition to its UUID.')
+    if operation == 'pc-vm-sizing':
+        for field, maximum in [('num_sockets', 64), ('num_cores_per_socket', 64), ('memory_size_mib', 4194304)]:
+            if type(value[field]) is not int or not 1 <= value[field] <= maximum:
+                raise ReviewError('CPU and memory values must be positive bounded integers.')
+        if value['num_sockets'] * value['num_cores_per_socket'] > 256 or value['memory_size_mib'] % 1024:
+            raise ReviewError('Use at most 256 vCPUs and whole GiB memory increments.')
     source = value.get('source_job_id', '')
     if not isinstance(source, str) or source and not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', source):
         raise ReviewError('The earlier job reference must be a bounded job identifier.')
@@ -83,6 +111,51 @@ def intent(value):
     if not result['verify_tls'] and not result['tls_bypass_reason']:
         raise ReviewError('A TLS exception requires a per-run reason without credentials.')
     return result
+
+
+def operation(value):
+    return value.get('operation', 'pc-vm-description')
+
+
+def object_uuid(value):
+    return value['subnet_uuid'] if operation(value) == 'pc-vlan-description' else value['vm_uuid']
+
+
+def confirmation(plan):
+    verb = {'pc-vm-description': 'UPDATE DESCRIPTION', 'pc-vm-sizing': 'INCREASE VM RESOURCES',
+            'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION'}[operation(plan['intent'])]
+    return verb + ' ' + plan['objectUuid']
+
+
+def desired(value):
+    if operation(value) == 'pc-vm-sizing':
+        return {target: value[source] * (1048576 if source == 'memory_size_mib' else 1)
+                for source, target in SIZING.items()}
+    return {'description': value['description']}
+
+
+def resource_path(value):
+    root = '/api/networking/v4.0/config/subnets/' if operation(value) == 'pc-vlan-description' else '/api/vmm/v4.0/ahv/config/vms/'
+    return root + object_uuid(value)
+
+
+def managed_properties(value, row):
+    requested = desired(value)
+    if any(field not in row or type(row[field]) is not type(wanted) for field, wanted in requested.items()):
+        raise ReviewError('Requested properties lack authoritative readable evidence.')
+    if operation(value) == 'pc-vm-sizing':
+        if (row.get('powerState') != 'OFF' or row.get('isAgentVm') is not False
+                or row.get('isCpuPassthroughEnabled') is not False
+                or row.get('isVcpuHardPinningEnabled') is not False
+                or row.get('numThreadsPerCore') != 1 or row.get('numNumaNodes') != 1
+                or type(row.get('numThreadsPerCore')) is not int or type(row.get('numNumaNodes')) is not int
+                or row.get('gpus') or row.get('vtpmConfig') or row.get('protectionType') != 'UNPROTECTED'
+                or row.get('isCrossClusterMigrationInProgress') is not False
+                or re.search(r'(^|[-_])(cvm|pcvm|prism)([-_]|$)', row.get('name', ''), re.I)):
+            raise ReviewError('Resource changes require a powered-off, unprotected ordinary VM with readable standard CPU topology and no agent, passthrough, pinning, GPU, vTPM or migration state. No power action is performed.')
+        if any(row[key] <= 0 or requested[key] < row[key] for key in requested):
+            raise ReviewError('Resource decreases are not supported. Review increases only.')
+    return {field: row[field] for field in requested}, requested
 
 
 class Client:
@@ -143,23 +216,30 @@ class Client:
                 or listing['metadata']['totalAvailableResults'] != 1
                 or rows[0].get('extId') != self.config['expected_pc_uuid']):
             raise ReviewError('PC identity is missing, ambiguous or different from the reviewed target.')
-        response, etag = self.request('GET', '/api/vmm/v4.0/ahv/config/vms/' + self.config['vm_uuid'])
+        response, etag = self.request('GET', resource_path(self.config))
         row = response['data']
-        if (not isinstance(row, dict) or row.get('extId') != self.config['vm_uuid']
+        subnet = operation(self.config) == 'pc-vlan-description'
+        if (not isinstance(row, dict) or row.get('extId') != object_uuid(self.config)
                 or row.get('name') != self.config['expected_name']
-                or row.get('cluster', {}).get('extId') != self.config['cluster_uuid']
-                or row.get('$objectType') != 'vmm.v4.ahv.config.Vm'
-                or not isinstance(row.get('description'), str) or len(row['description']) > 1024):
+                or (row.get('clusterReference') if subnet else row.get('cluster', {}).get('extId')) != self.config['cluster_uuid']
+                or row.get('$objectType') != ('networking.v4.config.Subnet' if subnet else 'vmm.v4.ahv.config.Vm')
+                or (operation(self.config) != 'pc-vm-sizing' and
+                    (not isinstance(row.get('description'), str) or len(row['description']) > (1000 if subnet else 1024)))):
             raise ReviewError('The exact VM identity, cluster scope or description could not be verified.')
+        if subnet and (row.get('subnetType') != 'VLAN' or row.get('vpcReference')
+                       or type(row.get('networkId')) is not int or not 0 <= row['networkId'] <= 4094):
+            raise ReviewError('Only a verified cluster-scoped VLAN subnet can use this adapter. Overlay and VPC updates require manual review.')
+        managed_properties(self.config, row)
         if (not isinstance(etag, str) or not 1 <= len(etag) <= 256
                 or any(ord(c) < 32 or ord(c) == 127 for c in etag)):
             raise ReviewError('A usable ETag is required; this target cannot perform reviewed updates.')
         return row, etag
 
     def update(self, row, etag, request_id):
-        body = deepcopy(row)  # Nutanix v4 update contract: GET entity, change only description, PUT with ETag.
-        body['description'] = self.config['description']
-        response, _ = self.request('PUT', '/api/vmm/v4.0/ahv/config/vms/' + self.config['vm_uuid'], body, etag, request_id)
+        managed_properties(self.config, row)
+        body = deepcopy(row)  # Retain unmanaged properties; never replace the object.
+        body.update(desired(self.config))
+        response, _ = self.request('PUT', resource_path(self.config), body, etag, request_id)
         task = response['data']
         if not isinstance(task, dict) or not str(task.get('$objectType', '')).endswith('.TaskReference'):
             raise ReviewError('The update response has no verifiable task. Reconcile before retrying.')
@@ -179,17 +259,25 @@ class Client:
 def build_plan(value, client):
     selected = intent(value)
     row, etag = client.snapshot()
-    before = row['description']
-    return {'version': 1, 'workflow': WORKFLOW, 'intent': selected, 'objectUuid': selected['vm_uuid'],
-            'etag': etag, 'snapshotSha256': digest(row), 'before': {'description': before},
-            'after': {'description': selected['description']},
-            'decision': 'ALREADY_CONFIGURED' if before == selected['description'] else 'UPDATE',
-            'impact': 'Description only. No rename, power, sizing, disk, NIC or storage changes.'}
+    before, after = managed_properties(selected, row)
+    impact = {'pc-vm-description': 'Description only. No rename, power, sizing, disk, NIC or storage changes.',
+              'pc-vm-sizing': 'Powered-off VM CPU/memory increases only. Capacity is validated by the target. No power, topology, disk, NIC or storage operation.',
+              'pc-vlan-description': 'VLAN subnet description only. No VLAN ID, IP, DHCP, routing or virtual-switch changes.'}[operation(selected)]
+    return {'version': 1 if operation(selected) == 'pc-vm-description' else 2,
+            'workflow': WORKFLOW, 'intent': selected, 'objectUuid': object_uuid(selected),
+            'etag': etag, 'snapshotSha256': digest(row), 'before': before, 'after': after,
+            'decision': 'ALREADY_CONFIGURED' if before == after else 'UPDATE', 'impact': impact}
 
 
 def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=time.sleep):
+    expected_version = 1 if operation(plan['intent']) == 'pc-vm-description' else 2
+    if plan.get('version') != expected_version:
+        raise ReviewError('Unsupported plan version. Generate a fresh plan for this operation.')
     authorize()
     row, etag = client.snapshot()
+    before, after = managed_properties(plan['intent'], row)
+    if before != plan['before'] or after != plan['after']:
+        raise ReviewError('The plan properties differ from the selected operation. Generate a new plan.')
     if etag != plan['etag'] or digest(row) != plan['snapshotSha256']:
         raise ReviewError('The target changed after review. Generate a new plan.')
     if plan['decision'] == 'ALREADY_CONFIGURED':
@@ -214,9 +302,10 @@ def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=ti
         if state == 'SUCCEEDED':
             current, _ = client.snapshot()
             # Every field explicitly mutated by this workflow must be read back.
-            if current['description'] != plan['after']['description']:
-                raise ReviewError('The task succeeded but requested description readback did not match.')
-            stable = lambda value: {key: item for key, item in value.items() if key not in {'description', 'updateTime', 'links'}}
+            observed, _ = managed_properties(plan['intent'], current)
+            if observed != plan['after']:
+                raise ReviewError('The task succeeded but requested property readback did not match.')
+            stable = lambda value: {key: item for key, item in value.items() if key not in set(plan['after']) | {'updateTime', 'links'}}
             if stable(current) != stable(row):
                 raise ReviewError('Non-description properties changed during execution. Reconcile before another attempt.')
             evidence('verified', result='UPDATED_AND_VERIFIED')

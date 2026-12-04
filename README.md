@@ -8,7 +8,7 @@ only verified matches, and stops on conflicting, ambiguous or unreadable state.
 It never overwrites an object. Existing saved configurations remain unchanged;
 this does not make password changes or an entire workflow safe to rerun.
 See [scope, runtime requirements and readback limits](#existing-object-checks).
-For a separately reviewed PC VM description correction, use the
+For separately reviewed PC VM descriptions, powered-off CPU/memory increases and PC VLAN-subnet descriptions, use the
 [Review Existing Objects workflow](#reviewed-existing-object-updates).
 
 The administrator [Connectivity Calculator](docs/firewall-planner.md), shown with
@@ -554,33 +554,36 @@ See [CHANGELOG.md](CHANGELOG.md) for version history and
 
 ## Reviewed existing-object updates
 
-See the [Review Existing Objects quick guide](docs/quick-guides/workflows/review-existing-objects.md) for the operator procedure and a light-mode simulated example.
+See the [Review Existing Objects quick guide](docs/quick-guides/workflows/review-existing-objects.md) for the original description-only procedure and a light-mode simulated example. Its dated PDF edition predates the expanded operations below.
 
 Administrators can open **Configure > Review Existing Objects** or the matching
 standalone workflow. Existing creation checks and saved pipelines are not changed.
-Preview is read-only. The first update adapter supports **PC AHV VM description
-only**, using the documented PC v4.0 VM API, an exact PC/cluster/VM UUID and expected
-VM name, complete current-object readback and an ETag. No cluster-wide health gate is
+Preview is read-only against the target and saves local review evidence. Supported
+operations are PC AHV VM descriptions, cold CPU/memory increases and cluster VLAN
+subnet descriptions. Each uses its documented v4.0 API, exact PC/cluster/object
+UUIDs and expected name, complete current-object readback and an ETag. No cluster-wide health gate is
 introduced. The PC must expose the required API and authoritative response fields;
 no fallback to an unchecked API is permitted. The adapter follows the
 [Nutanix v4 VM update and ETag flow](https://www.nutanix.dev/2025/11/25/updating-vms-with-the-nutanix-v4-apis-and-powershell/).
 
-1. Select the saved PC credential reference, exact identities and description.
+1. Select the update operation, saved PC credential reference, exact identities
+   and requested values. Review the operation-specific restrictions below.
 2. Preview the before/after plan; inspect its identity, ETag and 15-minute expiry.
 3. Where Settings > Governance requires approval for **Review Existing Objects**,
    request approval of this exact plan from another current administrator. Existing
    saved Governance selections are not automatically expanded. Newly generated
    defaults include this workflow. A plan reviewed with approval required retains
    that requirement even if policy is subsequently relaxed.
-4. Type `UPDATE DESCRIPTION <VM UUID>` and apply the single-use plan. Monitor the
+4. Type the operation-specific confirmation shown in the plan (for an original
+   description plan, `UPDATE DESCRIPTION <VM UUID>`) and apply once. Monitor the
    new job in Jobs / Queue. Download the intent or reviewed-plan evidence as needed.
 5. For an uncertain result, use read-only reconciliation of the recorded task.
    Failed/unknown responses never cause an automatic write retry or rollback.
    If a write response is lost before its task ID is recorded, the target remains
    blocked for manual investigation; readback alone cannot prove no task is pending.
 
-The mutation sends the fetched VM representation with **only description changed**,
-uses `If-Match` and a request UUID, monitors the exact task, verifies description,
+The mutation sends the fetched entity with **only the selected allowlisted fields changed**,
+uses `If-Match` and a request UUID, monitors the exact task, verifies requested values,
 and checks other returned properties have not changed apart from update-time/link
 metadata. HTTP 412 rejects a stale plan. Unexpected readback stays unresolved.
 TLS verification defaults on; an explicit per-run exception and reason are included
@@ -588,16 +591,57 @@ in the reviewed intent. Credentials are resolved at execution, never embedded in
 
 | Entity | Existing creation checks | Reviewed update |
 |---|---|---|
-| PC AHV VM | Supported managed-property matches | Description only; v4.0 + ETag required |
+| PC AHV VM | Supported managed-property matches | Description; powered-off ordinary VM CPU/memory increases; v4.0 + ETag required |
 | PE VM | Supported managed-property matches | Not supported |
-| PE/PC cluster VLAN subnet | Supported managed-property matches | Not supported |
+| PC cluster VLAN subnet | Supported managed-property matches | Description only; v4.0 + ETag required |
+| PE cluster VLAN subnet | Supported managed-property matches | Manual reconciliation |
 | PE container | Supported managed-property matches | Not supported |
 | Other creation actions, Calm, overlay/VPC | Not supported | Not supported |
 
 The workspace also lists actions outside the creation guard. Configure Cluster's
-existing guard covers its container/subnet scripts only. CPU/memory, power, disks,
+existing guard covers its container/subnet scripts only. Power operations, disks,
 NICs, VLAN reassignment, replacement, passwords and other properties are not enabled
 by this workflow. Broader coverage needs a separately validated adapter and tests.
+
+### Expanded reviewed operations (local source)
+
+Select **Update operation** before entering the exact target. All new operations use
+separate version-2 plans; existing version-1 description plans and their approval
+hashes remain valid without a migration. The same administrator-only workflow and
+current Governance policy apply. None of these operations is inserted into saved
+pipelines automatically.
+
+- **Powered-off PC AHV VM CPU / memory increase:** supply all three requested
+  values (sockets, cores per socket, memory MiB). Each must be at least its current
+  value; memory uses whole GiB increments. Limits are 64 sockets, 64 cores/socket,
+  256 total vCPUs and 4 TiB memory. These are input ceilings, not guarantees of host
+  capacity. The target validates capacity and rejects unsupported configurations.
+  The adapter requires an OFF, unprotected ordinary VM and explicit readable
+  evidence of standard topology (one thread/core, one NUMA node), no agent status,
+  passthrough, pinning, migration, GPU or vTPM. It never powers off a VM. Type
+  `INCREASE VM RESOURCES <VM UUID>` after reviewing all three values.
+- **PC cluster VLAN subnet description:** supply the subnet UUID and expected
+  name, exact PC and cluster identity, and description (maximum 1,000 characters).
+  The target must report a cluster-scoped VLAN subnet, without VPC attachment.
+  Type `UPDATE SUBNET DESCRIPTION <subnet UUID>`. VLAN ID, IP/DHCP, switch,
+  routing and attachments remain untouched.
+
+Both adapters fetch the exact object, require ETag/If-Match, change only the
+allowlisted fields, monitor one task and verify every requested value plus
+unmanaged-property stability. Unknown contracts, missing evidence, drift or task
+uncertainty stop execution; they do not enable fallback or write replay. These are
+fixture-tested adapters pending version-specific hardware UAT.
+
+The scope table and **Creation-only inputs and manual reconciliation** explain
+remaining phases: existing PC image provenance must resolve uniquely and match
+readable disk source references. Missing provenance, guest customization, PE disk
+creation and unverified switch mappings remain blocked for manual reconciliation.
+Never strip a managed setting simply to force a verified skip. New entity types,
+network addressing and container mutation require their own validated conditional
+adapter; this rollout does not claim that issue #131 is universally complete.
+
+Vendor contracts: [VM update](https://developers.nutanix.com/api/v1/sdk/namespaces/main/vmm/versions/v4.0/languages/python/ntnx_vmm_py_client.api.vm_api.html)
+and [subnet update](https://developers.nutanix.com/api/v1/sdk/namespaces/main/networking/versions/v4.0/languages/python/ntnx_networking_py_client.api.subnets_api.html).
 
 Plans, job bindings and append-only execution/reconciliation events use a separate
 `reviewed_object_updates.json` document through the existing file/PostgreSQL backend.

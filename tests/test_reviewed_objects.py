@@ -427,3 +427,144 @@ def test_worker_waits_for_durable_job_binding_during_queue_publication(api, monk
     finally:
         for worker in workers:
             worker.join(timeout=5)
+
+
+SIZING_INTENT = {key: value for key, value in INTENT.items() if key != 'description'} | {
+    'operation': 'pc-vm-sizing', 'num_sockets': 2, 'num_cores_per_socket': 2, 'memory_size_mib': 4096}
+COLD_ROW = ROW | {'powerState': 'OFF', 'numSockets': 1, 'numCoresPerSocket': 1,
+    'isAgentVm': False, 'isCpuPassthroughEnabled': False, 'isVcpuHardPinningEnabled': False,
+    'numThreadsPerCore': 1, 'numNumaNodes': 1, 'protectionType': 'UNPROTECTED',
+    'isCrossClusterMigrationInProgress': False}
+SUBNET_INTENT = {key: value for key, value in INTENT.items() if key != 'vm_uuid'} | {
+    'operation': 'pc-vlan-description', 'subnet_uuid': VM}
+SUBNET_ROW = {'extId': VM, 'name': INTENT['expected_name'], 'description': 'Original description',
+    '$objectType': 'networking.v4.config.Subnet', 'clusterReference': CLUSTER,
+    'subnetType': 'VLAN', 'networkId': 100, 'ipConfig': [], 'virtualSwitchReference': PC}
+
+
+class ExpandedTarget(Target):
+    def __init__(self, value, row):
+        super().__init__()
+        self.value, self.row = value, deepcopy(row)
+
+    def update(self, row, etag, request_id):
+        self.puts.append((deepcopy(row), etag, request_id))
+        if self.readback:
+            self.row.update(ops.desired(self.value))
+        self.etag = '\"2\"'
+        return 'task-1'
+
+
+@pytest.mark.parametrize('value,row,phrase,path', [
+    (SIZING_INTENT, COLD_ROW, 'INCREASE VM RESOURCES', '/api/vmm/v4.0/ahv/config/vms/'),
+    (SUBNET_INTENT, SUBNET_ROW, 'UPDATE SUBNET DESCRIPTION', '/api/networking/v4.0/config/subnets/')])
+def test_expanded_plan_execute_and_real_client_payload(monkeypatch, value, row, phrase, path):
+    target = ExpandedTarget(value, row)
+    plan = ops.build_plan(value, target)
+    assert plan['version'] == 2 and ops.confirmation(plan) == phrase + ' ' + VM
+    assert not target.puts
+    assert ops.execute(plan, target, lambda: None, lambda *a, **k: None) == 'UPDATED_AND_VERIFIED'
+    assert len(target.puts) == 1
+    client = ops.Client(value, lambda _: ('admin', 'fixture-secret'))
+    writes = []
+    def request(method, uri, body=None, etag=None, request_id=None):
+        if 'domain-managers' in uri:
+            return {'data': [{'extId': PC}], 'metadata': {'totalAvailableResults': 1}}, ''
+        if method == 'GET':
+            assert uri == path + VM
+            return {'data': row}, '\"1\"'
+        writes.append((uri, body, etag, request_id))
+        return {'data': {'extId': 'task-1', '$objectType': 'prism.v4.config.TaskReference'}}, ''
+    monkeypatch.setattr(client, 'request', request)
+    snapshot, etag = client.snapshot()
+    client.update(snapshot, etag, 'request-1')
+    assert writes == [(path + VM, row | ops.desired(value), '\"1\"', 'request-1')]
+    assert row == (COLD_ROW if value == SIZING_INTENT else SUBNET_ROW)
+
+
+@pytest.mark.parametrize('change', [
+    {'powerState': 'ON'}, {'isAgentVm': True}, {'isAgentVm': None}, {'numNumaNodes': 2},
+    {'isCpuPassthroughEnabled': True}, {'isVcpuHardPinningEnabled': True}, {'numThreadsPerCore': 2},
+    {'isCrossClusterMigrationInProgress': True}, {'protectionType': 'PD_PROTECTED'},
+    {'gpus': [{}]}, {'vtpmConfig': {'isVtpmEnabled': True}}, {'name': 'NTNX-example-CVM'},
+    {'memorySizeBytes': 8589934592}])
+def test_unsafe_resource_updates_fail_without_submission(change):
+    target = ExpandedTarget(SIZING_INTENT, COLD_ROW | change)
+    with pytest.raises(ops.ReviewError): ops.build_plan(SIZING_INTENT, target)
+    assert not target.puts
+
+
+@pytest.mark.parametrize('change', [{'num_sockets': True}, {'num_sockets': 0},
+    {'num_sockets': 65}, {'num_cores_per_socket': 64, 'num_sockets': 64},
+    {'memory_size_mib': 1025}, {'memory_size_mib': 4195328}, {'description': 'unexpected'},
+    {'operation': 'delete-vm'}])
+def test_sizing_input_bounds_and_allowlist(change):
+    with pytest.raises(ops.ReviewError): ops.intent(SIZING_INTENT | change)
+
+
+@pytest.mark.parametrize('change', [{'subnetType': 'OVERLAY'}, {'clusterReference': PC},
+    {'vpcReference': PC}, {'networkId': '100'}, {'networkId': 4095}, {'description': None}])
+def test_subnet_requires_exact_readable_vlan_scope(monkeypatch, change):
+    client = ops.Client(SUBNET_INTENT, lambda _: ('admin', 'fixture-secret'))
+    monkeypatch.setattr(client, 'request', lambda method, uri: (
+        ({'data': [{'extId': PC}], 'metadata': {'totalAvailableResults': 1}}, '') if 'domain-managers' in uri
+        else ({'data': SUBNET_ROW | change}, '\"1\"')))
+    with pytest.raises(ops.ReviewError): client.snapshot()
+
+
+def test_power_state_change_after_plan_blocks_resource_write():
+    target = ExpandedTarget(SIZING_INTENT, COLD_ROW)
+    plan = ops.build_plan(SIZING_INTENT, target)
+    target.row['powerState'] = 'ON'
+    with pytest.raises(ops.ReviewError):
+        ops.execute(plan, target, lambda: None, lambda *a, **k: None)
+    assert not target.puts
+
+
+@pytest.mark.parametrize('value,row', [(SIZING_INTENT, COLD_ROW), (SUBNET_INTENT, SUBNET_ROW)])
+def test_expanded_api_confirmation_job_binding_and_preservation(api, monkeypatch, value, row):
+    target = ExpandedTarget(value, row)
+    monkeypatch.setattr(ops, 'Client', lambda *a: target)
+    monkeypatch.setattr(api.server, '_workflow_requires_approval', lambda _: False)
+    originals = {'pipelines.json': [{'id': 'keep', 'steps': ['completed']}],
+                 'recovery_runs.json': [{'completed': ['01', '07'], 'retry': '08'}],
+                 'approvals.json': [{'id': 'old', 'status': 'approved'}]}
+    for name, data in originals.items(): api.server._storage.write_json(api.server.CONFIG_DIR / name, data)
+    response = api.client.post('/api/reviewed-objects/plan', json={'intent': value}, headers=api.headers)
+    assert response.status_code == 201, response.json
+    selected = response.json
+    assert apply(api, selected).status_code == 409  # Old description confirmation cannot broaden scope.
+    response = api.client.post('/api/reviewed-objects/apply', json={'planId': selected['id'],
+        'confirmation': ops.confirmation(selected['plan'])}, headers=api.headers)
+    assert response.status_code == 202
+    assert len(api.submitted) == 1 and not target.puts
+    for name, data in originals.items(): assert api.server._storage.read_json(api.server.CONFIG_DIR / name, None) == data
+
+
+@pytest.mark.parametrize('value,row', [(SIZING_INTENT, COLD_ROW), (SUBNET_INTENT, SUBNET_ROW)])
+def test_expanded_operations_require_independent_exact_approval(api, monkeypatch, value, row):
+    monkeypatch.setattr(ops, 'Client', lambda *a: ExpandedTarget(value, row))
+    result = api.client.post('/api/reviewed-objects/plan', json={'intent': value}, headers=api.headers)
+    selected = result.json
+    body = {'planId': selected['id'], 'confirmation': ops.confirmation(selected['plan'])}
+    assert api.client.post('/api/reviewed-objects/apply', json=body, headers=api.headers).status_code == 409
+    response = api.client.post('/api/reviewed-objects/approval', json={'planId': selected['id']}, headers=api.headers)
+    assert response.status_code == 201
+    aid = response.json['id']
+    create_account_session(api.server, 'second-admin', 'admin')
+    api.server._approval_manager.decide(aid, 'approved', 'second-admin')
+    with ops.LOCK:
+        rows, saved = routes.find(api.server, selected['id'])
+        saved['plan']['after'][next(iter(saved['plan']['after']))] = 'tampered'
+        routes.save(api.server, rows)
+    assert api.client.post('/api/reviewed-objects/apply', json=body, headers=api.headers).status_code == 409
+    assert not api.submitted
+
+
+def test_unknown_plan_version_never_submits():
+    target = ExpandedTarget(SIZING_INTENT, COLD_ROW)
+    plan = ops.build_plan(SIZING_INTENT, target)
+    plan['version'] = 999
+    with pytest.raises(ops.ReviewError, match='version'):
+        ops.execute(plan, target, lambda: None, lambda *a, **k: None)
+    assert not target.puts

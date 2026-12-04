@@ -30,7 +30,7 @@ class Target:
     def update(self, row, etag, request_id):
         assert etag == '"1"' and request_id
         self.puts += 1
-        self.row['description'] = selected['description']
+        self.row.update(ops.desired(selected))
         return 'fixture-task'
 
     def task(self, identity):
@@ -44,6 +44,7 @@ server._save_users([{'id': 'fixture-account', 'username': 'fixture-admin', 'role
 headers = {'Authorization': 'Bearer ' + server._create_session('fixture-admin', 'admin')}
 server._require_engines()
 server._workflow_requires_approval = lambda _: False
+server.limiter.enabled = False  # Fixture repetition only; deployed rate limits remain unchanged.
 originals = {'pipelines.json': [{'id': 'preserve-pipeline', 'steps': [{'workflow': 'config-cluster'}]}],
              'approvals.json': [{'id': 'preserve-approval', 'status': 'approved'}],
              'recovery_runs.json': [{'id': 'preserve-recovery', 'completed': ['01', '07'], 'retry': '08'}]}
@@ -75,10 +76,46 @@ try:
             assert server._storage.read_json(server.CONFIG_DIR / name) == value, name
         assert client.get('/configure/existing-objects').status_code == 200
         assert any('Review Existing Objects' in path.read_text() for path in Path('/app/dist/assets').glob('*.js'))
-        print(json.dumps({'job': 'success', 'previewWrites': 0, 'targetUpdates': 1,
+        expanded = []
+        for operation in ['pc-vm-sizing', 'pc-vlan-description']:
+            selected['operation'] = operation
+            target.puts = 0
+            if operation == 'pc-vm-sizing':
+                selected.pop('description', None)
+                selected.update(num_sockets=2, num_cores_per_socket=2, memory_size_mib=4096)
+                target.row = {'extId': VM, 'name': 'example-vm', 'powerState': 'OFF',
+                    'numSockets': 1, 'numCoresPerSocket': 1, 'memorySizeBytes': 2147483648,
+                    'numThreadsPerCore': 1, 'numNumaNodes': 1, 'isAgentVm': False,
+                    'isCpuPassthroughEnabled': False, 'isVcpuHardPinningEnabled': False,
+                    'protectionType': 'UNPROTECTED', 'isCrossClusterMigrationInProgress': False}
+            else:
+                for key in ['num_sockets', 'num_cores_per_socket', 'memory_size_mib', 'vm_uuid']:
+                    selected.pop(key, None)
+                selected.update(subnet_uuid=VM, description='Reviewed subnet description')
+                target.row = {'extId': VM, 'name': 'example-vm', 'description': 'Original subnet description'}
+            response = client.post('/api/reviewed-objects/plan', json={'intent': selected}, headers=headers)
+            assert response.status_code == 201, response.json
+            plan = response.json
+            assert not target.puts
+            body = {'planId': plan['id'], 'confirmation': ops.confirmation(plan['plan'])}
+            response = client.post('/api/reviewed-objects/apply', json=body, headers=headers)
+            assert response.status_code == 202, response.json
+            identity = response.json['id']
+            for _ in range(100):
+                job = server._job_manager.get_job(identity)
+                if job['status'] in server._job_manager.TERMINAL: break
+                time.sleep(0.1)
+            assert job['status'] == 'success', job
+            assert target.puts == 1 and routes.find(server, plan['id'])[1]['state'] == 'verified'
+            assert client.post('/api/reviewed-objects/apply', json=body, headers=headers).json['id'] == identity
+            assert target.puts == 1
+            for name, value in originals.items():
+                assert server._storage.read_json(server.CONFIG_DIR / name) == value, name
+            expanded.append(operation)
+        print(json.dumps({'expandedOperations': expanded, 'job': 'success', 'previewWrites': 0, 'targetUpdates': 1,
                           'duplicateSubmission': 'original job returned', 'recordedResult': 'verified',
                           'preserved': list(originals), 'unauthenticatedRead': 401,
-                          'servedFrontend': 'passed', 'network': 'none', 'testMode': 'disposable source overlay'}))
+                          'servedFrontend': 'passed', 'network': 'none', 'testMode': 'disposable image, fixture targets'}))
 finally:
     server._job_manager.stop()
     server._recovery_service.shutdown()
