@@ -6,7 +6,7 @@ Easy-to-follow task guides using the ZTF documentation structure and the maintai
 
 Coverage: **31 current workflows, 79 scripts and 9 dedicated operations**, plus **16 retired reference entries**. The [coverage manifest](coverage.json) records every ID. Repository development, test and packaging helpers are outside this operator catalogue.
 
-The Review Existing Objects source addendum below was reviewed on 04 December 2026; it is not included in the preserved November PDF/Word editions. Download the [November PDF collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/?doc=current-workflow-script-collection), or use the [documentation collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) for individual task PDFs, manuals and references. The links below open their maintained Markdown sources.
+The Review Existing Objects source addendum below was reviewed on 04 December 2026; it is not included in the preserved November PDF/Word editions. Download the [current PDF collection with the December addendum](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/?doc=current-workflow-script-collection), or use the [documentation collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) for individual task PDFs, manuals and references. The links below open their maintained Markdown sources.
 
 The original [PDF](../manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.pdf) and [editable Word](../manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.docx) are preserved historical editions reviewed against source `79c3ecc`. They do not include later transport changes or Create Virtual Switch.
 

@@ -2721,6 +2721,16 @@
       "kind": "guide",
       "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
       "reviewed": "2026-11-30"
+    },
+    {
+      "id": "quick-guides-workflows-review-existing-objects",
+      "title": "Review Existing Objects Quick Guide",
+      "category": "Workflow quick guides",
+      "sourceDocument": "docs/quick-guides/workflows/review-existing-objects.md",
+      "archived": false,
+      "kind": "task",
+      "applicationSource": "faad835191a3ef1123097bd23d02be7c2db00287",
+      "reviewed": "2026-12-04"
     }
   ]
 }
