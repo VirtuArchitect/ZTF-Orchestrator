@@ -4,9 +4,9 @@ Easy-to-follow task guides using the ZTF documentation structure and the maintai
 
 **Start with [Using the quick guides](using-the-guides.md)** for credentials, approvals, Dry Run limits, job monitoring and safe recovery.
 
-Coverage: **30 current workflows, 79 scripts and 9 dedicated operations**, plus **16 retired reference entries**. The [coverage manifest](coverage.json) records every ID. Repository development, test and packaging helpers are outside this operator catalogue.
+Coverage: **31 current workflows, 79 scripts and 9 dedicated operations**, plus **16 retired reference entries**. The [coverage manifest](coverage.json) records every ID. Repository development, test and packaging helpers are outside this operator catalogue.
 
-Download the [complete current PDF collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/?doc=current-workflow-script-collection), or use the [documentation collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) for individual task PDFs, manuals and references. The links below open their maintained Markdown sources.
+The Review Existing Objects source addendum below was reviewed on 04 December 2026; it is not included in the preserved November PDF/Word editions. Download the [November PDF collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/?doc=current-workflow-script-collection), or use the [documentation collection](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) for individual task PDFs, manuals and references. The links below open their maintained Markdown sources.
 
 The original [PDF](../manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.pdf) and [editable Word](../manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.docx) are preserved historical editions reviewed against source `79c3ecc`. They do not include later transport changes or Create Virtual Switch.
 
@@ -26,6 +26,7 @@ v1.8.5-rc1 remains prerelease; compare the installed build and exact package wit
 
 ## Current workflows
 
+- [Review Existing Objects](workflows/review-existing-objects.md) : `review-existing-objects` (04 December source addendum)
 - [Initial Host & CVM Password Setup](workflows/initial-host-cvm-password-setup.md) : `initial-host-cvm-password-setup`
 - [Cluster Storage Standard](workflows/cluster-storage-standard.md) : `cluster-storage-standard`
 - [Unregister PE from PC](workflows/unregister-pe-from-pc.md) : `unregister-pe-from-pc`

@@ -1689,6 +1689,20 @@
       "anonymised": "2026-11-22",
       "originalSha256": "3cc7db6f08378725a2ab63773f7e7a6d50131f0a88a0d5efb2a0a3c5799fa63c",
       "sourceCommit": "48eb875931ebfc73abe3c564e9996c0c030a179e"
+    },
+    {
+      "kind": "workflows",
+      "id": "review-existing-objects",
+      "title": "Review Existing Objects",
+      "route": "/configure/existing-objects",
+      "state": "Simulated preview; no real backend",
+      "file": "../2026-12-04/workflows-review-existing-objects.png",
+      "sha256": "5b1267c1cdede37203f2781b44943378ee7deae5546db0cc178bb9125c93c6c1",
+      "width": 1440,
+      "height": 1100,
+      "simulated": true,
+      "sourceCommit": "2b92faa263399f65f0b2fdabb05635417e677033",
+      "capturedDate": "2026-12-04"
     }
   ],
   "anonymised": "2026-11-22",
