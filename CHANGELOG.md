@@ -47,6 +47,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Remove the public website header from the simulated console demo, retaining the console sidebar and simulation banner.
+
 - Use the matching outline network icon for Connectivity in the console sidebar.
 
 - Accept and verify the PC VM wizard's explicit `hardware_clock_timezone: UTC` in existing-object checks. Reject unsupported timezone requests before creation and stop on missing or conflicting timezone readback. Add a generated-wizard-to-runtime smoke contract; preserve non-opt-in execution, approvals, pipelines and recovery progress. No new runtime dependency or migration.

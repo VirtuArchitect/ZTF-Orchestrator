@@ -1,3 +1,6 @@
+DEMO CONSOLE NAVIGATION (updated source builds)
+Remove the documentation/website header from the simulated console demo, preserving its sidebar, Network icon and simulation banner. Public website pages retain their navigation. No runtime dependency, permission or data migration changes.
+
 CONNECTIVITY NAVIGATION ICON (updated source builds)
 Use the existing outline Network icon for Connectivity in the console sidebar, retaining shared icon sizing, theme colours and navigation behavior. No dependency or permission changes.
 

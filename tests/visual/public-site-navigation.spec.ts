@@ -5,13 +5,7 @@ for (const width of [390, 1669]) {
     await page.setViewportSize({ width, height: 1000 })
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
-    for (const path of ['', 'documentation/', 'tutorials/', 'releases/', 'demo/', 'demo/workflows']) {
-      if (path === 'demo/workflows') {
-        await page.route('**/ZTF-Orchestrator/demo/workflows', async route => {
-          const response = await page.request.get('demo/')
-          await route.fulfill({ response })
-        })
-      }
+    for (const path of ['', 'documentation/', 'tutorials/', 'releases/']) {
       await page.goto(path || './')
       const header = page.locator('[data-public-navigation]')
       await expect(header).toBeVisible()
@@ -34,5 +28,34 @@ for (const width of [390, 1669]) {
     expect(errors).toEqual([])
     await page.goto('./')
     await page.screenshot({ path: `test-results/public-navigation-${width}.png`, fullPage: false })
+  })
+}
+
+for (const width of [390, 1669]) {
+  test(`demo uses console navigation without website header at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 })
+    const errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.route('**/ZTF-Orchestrator/demo/workflows', async route => {
+      const response = await page.request.get('demo/')
+      await route.fulfill({ response })
+    })
+    for (const path of ['demo/', 'demo/workflows']) {
+      await page.goto(path)
+      await expect(page.locator('.demo-banner')).toContainText('simulated data only')
+      await expect(page.locator('[data-public-navigation]')).toHaveCount(0)
+      await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0)
+      if (width < 768) await page.getByRole('button', { name: 'Toggle navigation', exact: true }).click()
+      const connectivity = page.locator('aside a[href$="/firewall-planner"]')
+      await expect(connectivity).toBeVisible()
+      await expect(connectivity.locator('svg.lucide-network')).toBeVisible()
+      await expect(page.locator('aside a[href$="/approvals"]')).toBeVisible()
+      await connectivity.click()
+      await expect(page.getByRole('heading', { name: 'Connectivity', exact: true })).toBeVisible()
+      await expect(page.locator('[data-public-navigation]')).toHaveCount(0)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    }
+    expect(errors).toEqual([])
+    await page.screenshot({ path: `test-results/demo-console-navigation-${width}.png`, fullPage: false })
   })
 }
