@@ -47,6 +47,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Add read-only reviewed-object plans and a separate, single-use PC v4.0 VM description update workflow with ETag protection, configured Governance approvals, typed confirmation, task/readback verification and reconciliation evidence. Preserve legacy creation policies, pipelines, approvals and completed recovery work; explicitly list unsupported coverage. No new runtime dependency or database migration.
+
 - Remove the public website header from the simulated console demo, retaining the console sidebar and simulation banner.
 
 - Use the matching outline network icon for Connectivity in the console sidebar.

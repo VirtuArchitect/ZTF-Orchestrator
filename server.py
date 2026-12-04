@@ -41,6 +41,8 @@ import initial_password_routes
 import initial_password_pipeline
 import appliance_updates as guided_updates
 import pc_unregistration as unregistration
+import reviewed_objects
+import reviewed_object_routes
 import ahv_uplink_migration as uplink_migration
 import pe_direct
 import yaml_studio_routes as studio_routes
@@ -3154,6 +3156,7 @@ ALLOWED_WORKFLOWS = {
 } | POST_FOUNDATION_WORKFLOWS
 
 DEFAULT_APPROVAL_REQUIRED_WORKFLOWS = {
+    reviewed_objects.WORKFLOW,
     initial_passwords.WORKFLOW,
     storage_standard.WORKFLOW,
     unregistration.WORKFLOW,
@@ -3168,6 +3171,8 @@ DEFAULT_APPROVAL_REQUIRED_WORKFLOWS = {
 
 
 def _is_allowed_approval_workflow(workflow: str) -> bool:
+    if workflow == reviewed_objects.WORKFLOW:
+        return True
     if workflow in ALLOWED_WORKFLOWS:
         return True
     if workflow.startswith('nkp:'):
@@ -3330,7 +3335,7 @@ def _approval_required_workflows(settings: dict | None = None) -> set[str]:
     configured = (settings or get_settings()).get('approvalRequiredWorkflows', None)
     if configured is None or not isinstance(configured, list):
         return set(DEFAULT_APPROVAL_REQUIRED_WORKFLOWS)
-    return {str(item).strip() for item in configured if str(item).strip() in ALLOWED_WORKFLOWS}
+    return {str(item).strip() for item in configured if str(item).strip() in ALLOWED_WORKFLOWS | {reviewed_objects.WORKFLOW}}
 
 
 def _workflow_requires_approval(workflow: str | None, settings: dict | None = None) -> bool:
@@ -35184,6 +35189,9 @@ class ExecutionJobManager:
         self._complete(job_id, status, code)
 
     def _run_job(self, job_id: str, payload: dict, user: str) -> None:
+        if payload.get('workflow') == reviewed_objects.WORKFLOW:
+            reviewed_object_routes.run_job(sys.modules[__name__], self, job_id, payload, user)
+            return
         if payload.get('workflow') == post_sequence.NCC:
             self._run_post_deployment_ncc(job_id, payload, user)
             return
@@ -45253,7 +45261,7 @@ def approve_request(aid):
         return jsonify({'error': 'not found'}), 404
     if approval.get('status') == 'pending' and (
         approval.get('requestedBy') == current_user
-        or (approval.get('workflow') in {initial_passwords.WORKFLOW, uplink_migration.WORKFLOW, switch_create.WORKFLOW, switch_mtu.WORKFLOW, dare.WORKFLOW} | post_deployment.WORKFLOWS
+        or (approval.get('workflow') in {reviewed_objects.WORKFLOW, initial_passwords.WORKFLOW, uplink_migration.WORKFLOW, switch_create.WORKFLOW, switch_mtu.WORKFLOW, dare.WORKFLOW} | post_deployment.WORKFLOWS
             and str(approval.get('requestedBy') or '').casefold() == current_user.casefold())
     ):
         return jsonify({'error': 'Self-approval is not allowed'}), 403
@@ -45433,6 +45441,7 @@ _operations_service = OperationsService({
 register_operations_routes(app, _operations_service, require_role, limiter)
 
 studio_routes.register_routes(app, require_role, sys.modules[__name__])
+reviewed_object_routes.register_routes(app, require_role, limiter, sys.modules[__name__])
 
 import scoped_access
 _access_service = scoped_access.register(sys.modules[__name__])

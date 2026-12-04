@@ -8,6 +8,8 @@ only verified matches, and stops on conflicting, ambiguous or unreadable state.
 It never overwrites an object. Existing saved configurations remain unchanged;
 this does not make password changes or an entire workflow safe to rerun.
 See [scope, runtime requirements and readback limits](#existing-object-checks).
+For a separately reviewed PC VM description correction, use the
+[Review Existing Objects workflow](#reviewed-existing-object-updates).
 
 The administrator [Connectivity Calculator](docs/firewall-planner.md), shown with
 a network icon in the console sidebar, calculates
@@ -549,6 +551,68 @@ recovery and administration procedures alongside matching tutorials.
 Developed and maintained by **ZTF-Orchestrator maintainers**.
 See [CHANGELOG.md](CHANGELOG.md) for version history and
 [release notes](release-notes-v1.8.5-rc1.txt) for the candidate's release record.
+
+## Reviewed existing-object updates
+
+Administrators can open **Configure > Review Existing Objects** or the matching
+standalone workflow. Existing creation checks and saved pipelines are not changed.
+Preview is read-only. The first update adapter supports **PC AHV VM description
+only**, using the documented PC v4.0 VM API, an exact PC/cluster/VM UUID and expected
+VM name, complete current-object readback and an ETag. No cluster-wide health gate is
+introduced. The PC must expose the required API and authoritative response fields;
+no fallback to an unchecked API is permitted. The adapter follows the
+[Nutanix v4 VM update and ETag flow](https://www.nutanix.dev/2025/11/25/updating-vms-with-the-nutanix-v4-apis-and-powershell/).
+
+1. Select the saved PC credential reference, exact identities and description.
+2. Preview the before/after plan; inspect its identity, ETag and 15-minute expiry.
+3. Where Settings > Governance requires approval for **Review Existing Objects**,
+   request approval of this exact plan from another current administrator. Existing
+   saved Governance selections are not automatically expanded. Newly generated
+   defaults include this workflow. A plan reviewed with approval required retains
+   that requirement even if policy is subsequently relaxed.
+4. Type `UPDATE DESCRIPTION <VM UUID>` and apply the single-use plan. Monitor the
+   new job in Jobs / Queue. Download the intent or reviewed-plan evidence as needed.
+5. For an uncertain result, use read-only reconciliation of the recorded task.
+   Failed/unknown responses never cause an automatic write retry or rollback.
+   If a write response is lost before its task ID is recorded, the target remains
+   blocked for manual investigation; readback alone cannot prove no task is pending.
+
+The mutation sends the fetched VM representation with **only description changed**,
+uses `If-Match` and a request UUID, monitors the exact task, verifies description,
+and checks other returned properties have not changed apart from update-time/link
+metadata. HTTP 412 rejects a stale plan. Unexpected readback stays unresolved.
+TLS verification defaults on; an explicit per-run exception and reason are included
+in the reviewed intent. Credentials are resolved at execution, never embedded in plans.
+
+| Entity | Existing creation checks | Reviewed update |
+|---|---|---|
+| PC AHV VM | Supported managed-property matches | Description only; v4.0 + ETag required |
+| PE VM | Supported managed-property matches | Not supported |
+| PE/PC cluster VLAN subnet | Supported managed-property matches | Not supported |
+| PE container | Supported managed-property matches | Not supported |
+| Other creation actions, Calm, overlay/VPC | Not supported | Not supported |
+
+The workspace also lists actions outside the creation guard. Configure Cluster's
+existing guard covers its container/subnet scripts only. CPU/memory, power, disks,
+NICs, VLAN reassignment, replacement, passwords and other properties are not enabled
+by this workflow. Broader coverage needs a separately validated adapter and tests.
+
+Plans, job bindings and append-only execution/reconciliation events use a separate
+`reviewed_object_updates.json` document through the existing file/PostgreSQL backend.
+No database migration or existing business-record rewrite is required. Old approvals
+cannot authorize a new plan. Pending plans expire; consumed plans cannot execute again,
+including after restart. Completed steps/history and the eligible step 08-only recovery
+retry remain unchanged. A correction is a new standalone job, not a pipeline rewind. An optional earlier-job
+reference links its evidence to an existing terminal job without restarting it or
+reusing its approval.
+Single-process appliance locking is retained; external edits are protected by the target
+ETag. All administrators may reconcile an orphaned recorded task without changing its
+original requester, approval or completed job history. Evidence is capped at 500 plans;
+archive through a reviewed administrative procedure rather than silently deleting it.
+
+This scope is implemented and fixture-tested; production PC/AOS interoperability and
+hardware/lab acceptance are separate. It does not claim unrestricted overwrite support
+or whole-pipeline idempotency, and does not by itself complete every entity in issue #131.
 
 ## Existing-object checks
 

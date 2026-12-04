@@ -648,6 +648,19 @@ async function demoResponse(request: Request) {
     }
     return json(demoCredentialOrganization)
   }
+  if (path === '/api/reviewed-objects') return json({ approvalRequired: false, plans: [], unsupportedCreationActions: ['Other actions are unsupported'], coverage: [
+    { entity: 'PC AHV VM', check: 'verify-or-create', update: 'description only; v4.0 + ETag required' },
+    { entity: 'Other entities/properties', check: 'See installed scope matrix', update: 'unsupported' },
+  ] })
+  if (path === '/api/reviewed-objects/plan') {
+    const input = await requestJson(request)
+    const intent = input.intent || {}
+    return json({ id: 'simulated-plan', actor: 'demo-admin', state: 'simulated', expiresAt: Date.now() / 1000 + 900, approvalId: '', jobId: null,
+      plan: { objectUuid: intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
+        intent, before: { description: 'Simulated original description' }, after: { description: intent.description || '' },
+        impact: 'Simulated illustration only. No target read, approval or execution is performed in the public demo.' } }, { status: 201 })
+  }
+  if (path.startsWith('/api/reviewed-objects/')) return json({ error: 'The public demo never approves, applies or reconciles real updates. Use the installed console.' }, { status: 403 })
   if (path === '/api/ahv-uplink-migration/credentials') {
     const global = fromYaml(configs['global.yml']) as { vaults?: { local?: { credentials?: Record<string, { username?: unknown }> } } }
     return json({ check: 'declaration_only', simulated: true,

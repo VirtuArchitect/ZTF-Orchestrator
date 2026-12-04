@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test'
+
+test.skip(!process.env.ZTF_VISUAL_DEMO, 'Run against the isolated demo build with ZTF_VISUAL_DEMO=true.')
+
+test('public demo previews are labelled simulated and never approve or apply updates', async ({ page }) => {
+  const errors: string[] = []
+  const apiRequests: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('request', request => { if (new URL(request.url()).pathname.includes('/api/')) apiRequests.push(request.url()) })
+  await page.goto('./')
+  await page.getByRole('link', { name: 'Configure an Existing Cluster', exact: false }).click()
+  await page.getByRole('link', { name: 'Review Existing Objects', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Review Existing Objects', exact: true })).toBeVisible()
+  await page.getByLabel('PC HTTPS endpoint').fill('https://pc.example.com:9440')
+  await page.getByLabel('PC credential reference').selectOption({ index: 1 })
+  await page.getByLabel('Expected PC UUID').fill('00000000-0000-4000-8000-000000000001')
+  await page.getByLabel('Cluster UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000002')
+  await page.getByLabel('VM UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000003')
+  await page.getByLabel('Expected VM name').fill('example-vm')
+  await page.getByLabel('Requested description').fill('Demo description')
+  await page.getByRole('button', { name: 'Preview changes (read-only)' }).click()
+  await expect(page.getByText('SIMULATED_PREVIEW', { exact: true })).toBeVisible()
+  await expect(page.getByText('Simulated illustration only.', { exact: false })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Apply reviewed description' })).toBeDisabled()
+  const statuses = await page.evaluate(async () => {
+    const result = []
+    for (const action of ['approval', 'apply', 'reconcile']) {
+      const response = await fetch('/api/reviewed-objects/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      result.push(response.status)
+    }
+    return result
+  })
+  expect(statuses).toEqual([403, 403, 403])
+  expect(apiRequests).toEqual([])
+  expect(errors).toEqual([])
+})

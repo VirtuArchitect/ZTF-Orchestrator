@@ -1,3 +1,4 @@
+import { Link } from '../router'
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, ClipboardList, FileCode, Wand2 } from 'lucide-react'
 import clsx from 'clsx'
@@ -221,7 +222,7 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
       </div>
       {canCheckExisting && <div className="mt-3 text-xs text-gray-500">
         <label className="flex items-center gap-2"><input type="checkbox" checked={checkExisting} onChange={event => setCheckExisting(event.target.checked)} />Check existing objects before creation</label>
-        <p className="mt-1">Requires the updated ZTF 1.x runtime. Skip only verified matches; stop on differences, ambiguous identity or unreadable properties. No overwrite. This check covers the selected creation scripts, not other workflow steps.</p>
+        <p className="mt-1">Requires the updated ZTF 1.x runtime. Skip only verified matches; stop on differences, ambiguous identity or unreadable properties. No overwrite. This check covers the selected creation scripts, not other workflow steps.</p><Link className="text-accent text-sm" to="/configure/existing-objects">Review differences and supported updates separately</Link>
       </div>}
       {generationError && <p role="alert" className="mt-2 text-xs text-red-400">{generationError}</p>}
     </div>

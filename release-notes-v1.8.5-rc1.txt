@@ -1,3 +1,6 @@
+REVIEWED EXISTING-OBJECT UPDATES (updated source builds)
+Add an administrator standalone plan/review/update workflow for PC v4.0 AHV VM descriptions only, protected by ETag and single-use job binding. Follow existing Governance selection, retain the exact plan approval requirement, confirm explicitly, verify task/readback and reconcile uncertain submissions without automatic retries. Add a scoped per-run TLS exception. New evidence is additive; existing YAML, creation checks, pipelines, approvals and completed recovery/step 08-only retry are unchanged. Other entity/property updates remain unsupported pending adapter validation. No runtime dependency or database migration; fixture validation is not live PC/AOS acceptance.
+
 DEMO CONSOLE NAVIGATION (updated source builds)
 Remove the documentation/website header from the simulated console demo, preserving its sidebar, Network icon and simulation banner. Public website pages retain their navigation. No runtime dependency, permission or data migration changes.
 

@@ -1,0 +1,84 @@
+"""Disposable Docker source-overlay smoke. No network or production data mounts."""
+import contextlib
+from copy import deepcopy
+import io
+import json
+import logging
+from pathlib import Path
+import time
+
+logging.disable(logging.CRITICAL)
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    import server
+import reviewed_objects as ops
+import reviewed_object_routes as routes
+
+PC, CLUSTER, VM = [f'00000000-0000-4000-8000-{i:012d}' for i in (1, 2, 3)]
+selected = {'pc_endpoint': 'https://pc.example.com:9440', 'pc_credential': 'fixture_ref',
+            'expected_pc_uuid': PC, 'cluster_uuid': CLUSTER, 'vm_uuid': VM,
+            'expected_name': 'example-vm', 'description': 'Reviewed description'}
+
+
+class Target:
+    puts = 0
+    row = {'extId': VM, 'name': 'example-vm', 'description': 'Original description',
+           'cluster': {'extId': CLUSTER}, '$objectType': 'vmm.v4.ahv.config.Vm', 'memorySizeBytes': 2147483648}
+
+    def snapshot(self):
+        return deepcopy(self.row), '"2"' if self.puts else '"1"'
+
+    def update(self, row, etag, request_id):
+        assert etag == '"1"' and request_id
+        self.puts += 1
+        self.row['description'] = selected['description']
+        return 'fixture-task'
+
+    def task(self, identity):
+        assert identity == 'fixture-task'
+        return 'SUCCEEDED'
+
+
+target = Target()
+ops.Client = lambda *a: target
+server._save_users([{'id': 'fixture-account', 'username': 'fixture-admin', 'role': 'admin', 'password_hash': 'not-used'}])
+headers = {'Authorization': 'Bearer ' + server._create_session('fixture-admin', 'admin')}
+server._require_engines()
+server._workflow_requires_approval = lambda _: False
+originals = {'pipelines.json': [{'id': 'preserve-pipeline', 'steps': [{'workflow': 'config-cluster'}]}],
+             'approvals.json': [{'id': 'preserve-approval', 'status': 'approved'}],
+             'recovery_runs.json': [{'id': 'preserve-recovery', 'completed': ['01', '07'], 'retry': '08'}]}
+for name, value in originals.items():
+    server._storage.write_json(server.CONFIG_DIR / name, value)
+
+try:
+    with server.app.test_client() as client:
+        assert client.get('/api/reviewed-objects').status_code == 401
+        response = client.post('/api/reviewed-objects/plan', json={'intent': selected}, headers=headers)
+        assert response.status_code == 201, response.json
+        plan = response.json
+        assert target.puts == 0
+        body = {'planId': plan['id'], 'confirmation': 'UPDATE DESCRIPTION ' + VM}
+        response = client.post('/api/reviewed-objects/apply', json=body, headers=headers)
+        assert response.status_code == 202, response.json
+        job_id = response.json['id']
+        for _ in range(100):
+            job = server._job_manager.get_job(job_id)
+            if job['status'] in server._job_manager.TERMINAL:
+                break
+            time.sleep(0.1)
+        assert job['status'] == 'success', job
+        assert target.puts == 1
+        assert routes.find(server, plan['id'])[1]['state'] == 'verified'
+        assert client.post('/api/reviewed-objects/apply', json=body, headers=headers).json['id'] == job_id
+        assert target.puts == 1
+        for name, value in originals.items():
+            assert server._storage.read_json(server.CONFIG_DIR / name) == value, name
+        assert client.get('/configure/existing-objects').status_code == 200
+        assert any('Review Existing Objects' in path.read_text() for path in Path('/app/dist/assets').glob('*.js'))
+        print(json.dumps({'job': 'success', 'previewWrites': 0, 'targetUpdates': 1,
+                          'duplicateSubmission': 'original job returned', 'recordedResult': 'verified',
+                          'preserved': list(originals), 'unauthenticatedRead': 401,
+                          'servedFrontend': 'passed', 'network': 'none', 'testMode': 'disposable source overlay'}))
+finally:
+    server._job_manager.stop()
+    server._recovery_service.shutdown()
