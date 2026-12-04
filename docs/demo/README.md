@@ -1,5 +1,9 @@
 # ZTF-Orchestrator Demo And Simulator
 
+The simulated console uses the application sidebar without the public website navigation bar.
+Its simulated-data banner remains visible; public landing and documentation pages retain
+their website navigation.
+
 Current release marker: `v1.8.5-rc1` (prerelease); `v1.8.4` remains Latest stable.
 
 The public demo and current screenshot galleries were reviewed on **2 November 2026**,

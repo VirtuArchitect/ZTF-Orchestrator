@@ -18,6 +18,9 @@ matrix, full source coverage and remaining gaps. Request and approval processes
 remain external; unknown vendor or network facts remain visible.
 
 
+The interactive demo uses the console navigation and retains its simulated-data banner;
+website navigation stays on the public landing and documentation pages.
+
 Browse the [PDF documentation library](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) to search the collection, preview guides and download individual PDFs.
 
 ![ZTF-Orchestrator banner with three teal-linked server clusters on a pale background](docs/assets/readme-hero/ztf-orchestrator-banner-light.webp)
