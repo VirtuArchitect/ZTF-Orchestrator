@@ -2344,6 +2344,12 @@
       "disposition": "published-web-reference",
       "reason": "Approved English Part 24 narration and visual plan; technical guidance is in the Connectivity Calculator guide.",
       "documentId": null
+    },
+    {
+      "path": "docs/quick-guides/workflows/review-existing-objects.md",
+      "disposition": "published-web-reference",
+      "reason": "December source addendum with a dated simulated console example; preserved November Word/PDF editions are unchanged.",
+      "documentId": null
     }
   ],
   "providedDocuments": [
