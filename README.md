@@ -1,4 +1,4 @@
-# ZTF-Orchestrator Â· v1.8.5-rc1
+# ZTF-Orchestrator · v1.8.5-rc1
 
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, plus PE containers. Enable the check in the script Config
@@ -39,7 +39,7 @@ with a clear next action, readable pipeline steps, recorded failure stages and a
 exportable handover summary. Existing approval, health and step 08-only retry
 controls are retained.
 
-**Operational experience â€” operator-reported, 22 November 2026:**
+**Operational experience — operator-reported, 22 November 2026:**
 
 Operators report consistent successful cluster deployments with pipeline post-configuration and successful cluster recoveries using ZTF Orchestrator.
 
@@ -77,8 +77,8 @@ The linked video retains its original public-demo navigation; the thumbnail and
 current console gallery show the appliance console layout.
 
 **[Watch the 95-second walkthrough](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)**
-â€” source `85bcac6`, captured 28 November 2026, with Joanna narration at its
-original 1.0Ã— rate and burned-in English captions. Every screen is a
+— source `85bcac6`, captured 28 November 2026, with Joanna narration at its
+original 1.0× rate and burned-in English captions. Every screen is a
 **simulated controlled-UAT candidate screen**; no live infrastructure is connected
 or operated. **v1.8.4 remains the latest stable release.**
 
@@ -267,7 +267,7 @@ do not establish live appliance activation or physical infrastructure UAT.
 
 ### Full appliance images
 
-**Verified Build #72 (26 November 2026)**: [Standard](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15140012194) Â· [Airgap](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15139016921) Â· [Minimal](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15137946073).
+**Verified Build #72 (26 November 2026)**: [Standard](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15140012194) · [Airgap](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15139016921) · [Minimal](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/45857730316/artifacts/15137946073).
 
 All three use source `f9eee7e` and passed checksum, disposable-guest first-boot
 and approval/confirmation checks. Fresh appliances enable governed Foundation VM
@@ -437,7 +437,7 @@ and chapter timing.
 | [SHA-256 checksum](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-User-Guide-Videos-Revised-2026-11-27-r2.zip.sha256). Includes the offline player, transcripts,
 English SRT/VTT captions and chapter files. Extract the ZIP, then open `index.html`.
 
-The **27 November 2026** edition replaces Parts 05 and 18â€“21 with approved Joanna narration, light-mode visuals, English captions and aligned chapters. Other core videos retain their prior recordings. See [recording dates and current guidance](docs/video-current-guidance.md).
+The **27 November 2026** edition replaces Parts 05 and 18–21 with approved Joanna narration, light-mode visuals, English captions and aligned chapters. Other core videos retain their prior recordings. See [recording dates and current guidance](docs/video-current-guidance.md).
 
 See [video transcripts and captions](docs/user-guide-videos.md).
 
@@ -453,19 +453,19 @@ completed UAT or production readiness; v1.8.4 remains stable.
 
 | Overview | Deployment prerequisites |
 |---|---|
-| ![Overview â€” simulated console data](docs/assets/console-captures/2026-11-30/overview.png) | ![Deployment prerequisites â€” simulated console data](docs/assets/console-captures/2026-11-30/deploy.png) |
+| ![Overview — simulated console data](docs/assets/console-captures/2026-11-30/overview.png) | ![Deployment prerequisites — simulated console data](docs/assets/console-captures/2026-11-30/deploy.png) |
 
 | YAML Studio | Cluster-organised pipelines |
 |---|---|
-| ![YAML Studio â€” simulated console data](docs/assets/console-captures/2026-11-30/yaml-studio.png) | ![Pipelines â€” simulated console data](docs/assets/console-captures/2026-11-30/pipelines.png) |
+| ![YAML Studio — simulated console data](docs/assets/console-captures/2026-11-30/yaml-studio.png) | ![Pipelines — simulated console data](docs/assets/console-captures/2026-11-30/pipelines.png) |
 
 | Scoped access and permission profiles | Recovery workspace |
 |---|---|
-| ![Access Control â€” simulated console data](docs/assets/console-captures/2026-11-30/access-control.png) | ![Recovery â€” simulated console data](docs/assets/console-captures/2026-11-30/recovery.png) |
+| ![Access Control — simulated console data](docs/assets/console-captures/2026-11-30/access-control.png) | ![Recovery — simulated console data](docs/assets/console-captures/2026-11-30/recovery.png) |
 
 | Monitor and verify | Guided appliance updates |
 |---|---|
-| ![Monitor and verify â€” simulated console data](docs/assets/console-captures/2026-11-30/monitor.png) | ![Guided updates â€” simulated console data](docs/assets/console-captures/2026-11-30/appliance-updates.png) |
+| ![Monitor and verify — simulated console data](docs/assets/console-captures/2026-11-30/monitor.png) | ![Guided updates — simulated console data](docs/assets/console-captures/2026-11-30/appliance-updates.png) |
 
 [Console capture details](docs/assets/console-captures/2026-11-30/README.md)
 | [Capture provenance](docs/assets/console-captures/2026-11-30/capture-provenance.json)
@@ -534,7 +534,7 @@ recovery and administration procedures alongside matching tutorials.
 | [Current source and package status](docs/current-status.md) | Release channels, exact build identity and historical package boundaries |
 | [Installation](docs/installation-guide.md) | Docker, appliance, manual and offline procedures |
 | [AHV Quick Guide (PDF)](docs/manuals/ZTF-Orchestrator-AHV-Appliance-Deployment-Quick-Guide.pdf) | Static IP before SSH, key provisioning, sudo and web admin access |
-| Earlier combined Administrator and User Guide: [PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-rc1-2026-11-22.pdf) Â· [Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-rc1-2026-11-22.docx) | 19 November 2026 edition, retained with its original source provenance; use the documentation collection for the current manuals and task PDFs |
+| Earlier combined Administrator and User Guide: [PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-rc1-2026-11-22.pdf) · [Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-rc1-2026-11-22.docx) | 19 November 2026 edition, retained with its original source provenance; use the documentation collection for the current manuals and task PDFs |
 | [Administrator guide](docs/admin-guide.md) | Console configuration and operation |
 | [User guide](docs/user-guide.md) | Workflows, scripts, pipelines and saved configuration |
 | [Infrastructure recovery](docs/infrastructure-recovery.md) | Rebuild preparation and acceptance boundaries |
