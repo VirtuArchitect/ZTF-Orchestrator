@@ -5,12 +5,12 @@ import { apiFetch } from '../utils/api'
 import { useStore } from '../store'
 import { toYaml } from '../utils/yaml'
 
-type Intent = { pc_endpoint: string; pc_credential: string; expected_pc_uuid: string; cluster_uuid: string;
+type Intent = { operation?: 'pc-vm-description' | 'pc-vm-sizing' | 'pc-vlan-description'; subnet_uuid?: string; num_sockets?: number; num_cores_per_socket?: number; memory_size_mib?: number; pc_endpoint: string; pc_credential: string; expected_pc_uuid: string; cluster_uuid: string;
   source_job_id: string; vm_uuid: string; expected_name: string; description: string; verify_tls: boolean; tls_bypass_reason: string }
 type Plan = { actor: string; id: string; state: string; expiresAt: number; approvalId: string; jobId: string | null;
   plan: { objectUuid: string; decision: string; impact: string; etag: string; approvalRequired: boolean;
-    before: { description: string }; after: { description: string }; intent: Intent } }
-type Catalogue = { unsupportedCreationActions: string[]; approvalRequired: boolean; coverage: Array<{ entity: string; check: string; update: string }>; plans: Plan[] }
+    before: Record<string, string | number>; after: Record<string, string | number>; intent: Intent } }
+type Catalogue = { creationReadbackLimits?: Array<{ property: string; handling: string }>; unsupportedCreationActions: string[]; approvalRequired: boolean; coverage: Array<{ entity: string; check: string; update: string }>; plans: Plan[] }
 const empty: Intent = { source_job_id: '', pc_endpoint: '', pc_credential: '', expected_pc_uuid: '', cluster_uuid: '', vm_uuid: '',
   expected_name: '', description: '', verify_tls: true, tls_bypass_reason: '' }
 
@@ -55,33 +55,47 @@ export default function ReviewedObjects() {
   }
   const usable = plan?.actor === username && plan?.state === 'review' && plan.expiresAt * 1000 > Date.now()
   const approvalRequired = Boolean(plan?.plan.approvalRequired || catalogue?.approvalRequired)
-  const exact = plan ? `UPDATE DESCRIPTION ${plan.plan.objectUuid}` : ''
+  const selectedOperation = intent.operation || 'pc-vm-description'
+  const subnet = selectedOperation === 'pc-vlan-description'
+  const sizing = selectedOperation === 'pc-vm-sizing'
+  const exact = plan ? `${({ 'pc-vm-description': 'UPDATE DESCRIPTION', 'pc-vm-sizing': 'INCREASE VM RESOURCES', 'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION' })[plan.plan.intent.operation || 'pc-vm-description']} ${plan.plan.objectUuid}` : ''
+  const selectedIntent = () => {
+    const value = { ...intent }
+    if (!subnet) delete value.subnet_uuid
+    else delete (value as Partial<Intent>).vm_uuid
+    if (!sizing) { delete value.num_sockets; delete value.num_cores_per_socket; delete value.memory_size_mib }
+    else delete (value as Partial<Intent>).description
+    return value
+  }
   return <Layout title="Review Existing Objects" subtitle="Preview differences and apply a separately reviewed, limited update">
     <div className="max-w-6xl space-y-5">
-      <p className="card">Existing creation checks and saved pipelines are unchanged. This standalone workflow updates only a PC AHV VM description through v4.0 with ETag protection. It never replaces an object or replays completed pipeline steps.</p>
+      <p className="card">Existing creation checks and saved pipelines are unchanged. Choose a separately reviewed PC VM description, powered-off VM resource increase or cluster VLAN subnet description update through v4.0 with ETag protection. It never replaces an object or replays completed pipeline steps.</p>
       {message && <p className="card text-amber-500" role="status">{message}</p>}
       <section className="card space-y-4">
-        <h2 className="section-title">1. Select the exact object and requested description</h2>
-        <p className="text-sm text-gray-400">Use the PC and cluster UUIDs plus the VM UUID and expected name. A name alone never selects a target. <Link className="text-accent" to="/global-config">Manage credential references</Link></p>
+        <h2 className="section-title">1. Select the exact object and requested changes</h2>
+        <p className="text-sm text-gray-400">Use the PC and cluster UUIDs plus the object UUID and expected name. A name alone never selects a target. <Link className="text-accent" to="/global-config">Manage credential references</Link></p>
+        <label className="block">Update operation<select aria-label="Update operation" className="input mt-1" value={selectedOperation} onChange={e => { setIntent({ ...empty, operation: e.target.value as Intent['operation'], num_sockets: 1, num_cores_per_socket: 1, memory_size_mib: 4096 }); setPlan(null); setConfirmation(''); setMessage('') }}><option value="pc-vm-description">PC AHV VM description</option><option value="pc-vm-sizing">Powered-off PC AHV VM CPU / memory increase</option><option value="pc-vlan-description">PC cluster VLAN subnet description</option></select></label>
+        {sizing && <p className="text-amber-500">Ordinary powered-off VMs only. Increases only, standard CPU topology, no agent VM, protection, passthrough, pinning, GPU, vTPM or migration. The workflow never powers off a VM. Review capacity before applying.</p>}
         <div className="grid md:grid-cols-2 gap-4">
           <label>PC HTTPS endpoint<input className="input mt-1" value={intent.pc_endpoint} placeholder="https://pc.example.com:9440" onChange={e => edit('pc_endpoint', e.target.value)} /></label>
           <label>PC credential reference<select className="input mt-1" value={intent.pc_credential} onChange={e => edit('pc_credential', e.target.value)}><option value="">Select a saved reference</option>{references.map(row => <option key={row.reference} value={row.reference}>{row.reference} — {row.username || 'username not declared'}</option>)}</select></label>
-          {([['expected_pc_uuid', 'Expected PC UUID'], ['cluster_uuid', 'Cluster UUID'], ['vm_uuid', 'VM UUID'], ['expected_name', 'Expected VM name']] as const).map(([key, label]) => <label key={key}>{label}<input className="input mt-1" value={intent[key]} onChange={e => edit(key, e.target.value)} /></label>)}
+          {([['expected_pc_uuid', 'Expected PC UUID'], ['cluster_uuid', 'Cluster UUID'], [subnet ? 'subnet_uuid' : 'vm_uuid', subnet ? 'Subnet UUID' : 'VM UUID'], ['expected_name', subnet ? 'Expected subnet name' : 'Expected VM name']] as const).map(([key, label]) => <label key={key}>{label}<input className="input mt-1" value={intent[key] ?? ''} onChange={e => edit(key, e.target.value)} /></label>)}
         </div>
         <label className="block">Earlier job ID (optional reference)<input className="input mt-1" value={intent.source_job_id} onChange={e => edit('source_job_id', e.target.value)} /><span className="text-sm text-gray-400">Links this correction to a terminal job without restarting it, reusing its approval or changing its completed work.</span></label>
-        <label className="block">Requested description<input className="input mt-1" value={intent.description} maxLength={1024} onChange={e => edit('description', e.target.value)} /></label>
+        {!sizing && <label className="block">Requested description<input className="input mt-1" value={intent.description} maxLength={subnet ? 1000 : 1024} onChange={e => edit('description', e.target.value)} /></label>}
+        {sizing && <div className="grid md:grid-cols-3 gap-4">{([['num_sockets', 'CPU sockets'], ['num_cores_per_socket', 'Cores per socket'], ['memory_size_mib', 'Memory (MiB, whole GiB)']] as const).map(([key, label]) => <label key={key}>{label}<input className="input mt-1" type="number" min={1} value={intent[key] ?? ''} onChange={e => edit(key, Number(e.target.value))} /></label>)}</div>}
         <label className="flex gap-2"><input type="checkbox" checked={intent.verify_tls} onChange={e => edit('verify_tls', e.target.checked)} />Verify PC TLS certificate</label>
         {!intent.verify_tls && <div className="space-y-2"><p className="text-amber-500">HTTPS remains encrypted, but server certificate identity is not verified. The exception and reason are included in this exact plan.</p><label>Per-run TLS exception reason<input className="input mt-1" value={intent.tls_bypass_reason} maxLength={200} onChange={e => edit('tls_bypass_reason', e.target.value)} /></label></div>}
         <div className="flex gap-3"><button className="btn-primary" disabled={busy} onClick={() => void act(async () => {
           setPlan(null); setConfirmation('')
-          const result = await request<Plan>('/api/reviewed-objects/plan', { intent }); setPlan(result); await refresh()
-        })}>Preview changes (read-only)</button><button className="btn-secondary" onClick={() => exportYaml(intent, 'reviewed-object-intent.yml')}>Download intent YAML</button></div>
+          const result = await request<Plan>('/api/reviewed-objects/plan', { intent: selectedIntent() }); setPlan(result); await refresh()
+        })}>Preview changes (read-only)</button><button className="btn-secondary" onClick={() => exportYaml(selectedIntent(), 'reviewed-object-intent.yml')}>Download intent YAML</button></div>
       </section>
       {plan && <section className="card space-y-4">
         <h2 className="section-title">2. Review exact differences</h2>
         <p>{plan.plan.impact}</p><p>Decision: <strong>{plan.plan.decision}</strong> · Plan state: {plan.state} · Expires: {new Date(plan.expiresAt * 1000).toLocaleString()}</p>
-        <table className="w-full text-left"><thead><tr><th>Property</th><th>Current</th><th>Requested</th></tr></thead><tbody><tr><td>Description</td><td className="break-all">{plan.plan.before.description || '(empty)'}</td><td className="break-all">{plan.plan.after.description || '(empty)'}</td></tr></tbody></table>
-        <p className="text-sm break-all">VM: {plan.plan.objectUuid} · ETag: {plan.plan.etag}</p>
+        <table className="w-full text-left"><thead><tr><th>Property</th><th>Current</th><th>Requested</th></tr></thead><tbody>{Object.entries(plan.plan.after).map(([key, value]) => <tr key={key}><td>{key}</td><td className="break-all">{String(plan.plan.before[key]) || '(empty)'}</td><td className="break-all">{String(value) || '(empty)'}</td></tr>)}</tbody></table>
+        <p className="text-sm break-all">Object: {plan.plan.objectUuid} · ETag: {plan.plan.etag}</p>
         <button className="btn-secondary" onClick={() => exportYaml(plan, 'reviewed-object-plan-evidence.yml')}>Download reviewed plan evidence</button>
         <h2 className="section-title">3. Approve where required, confirm and execute</h2>
         <p>{approvalRequired ? 'Governance requires a different administrator to approve this exact plan.' : 'Governance does not require approval for this workflow. Exact confirmation and single-use execution still apply.'}</p>
@@ -92,14 +106,14 @@ export default function ReviewedObjects() {
         <label className="block">Type <code>{exact}</code><input className="input mt-1" value={confirmation} onChange={e => setConfirmation(e.target.value)} /></label>
         <button className="btn-primary" disabled={busy || !usable || confirmation !== exact || (approvalRequired && !plan.approvalId)} onClick={() => void act(async () => {
           const result = await request<{ id: string }>('/api/reviewed-objects/apply', { planId: plan.id, confirmation }); setMessage(`Submitted job ${result.id}. Monitor Jobs / Queue; do not repeat an uncertain update.`); await refresh()
-        })}>Apply reviewed description</button>
+        })}>{plan.plan.intent.operation === 'pc-vm-sizing' ? 'Apply reviewed resource increase' : plan.plan.intent.operation === 'pc-vlan-description' ? 'Apply reviewed subnet description' : 'Apply reviewed description'}</button>
         {plan.jobId && <p>Job: {plan.jobId} · <Link className="text-accent" to="/jobs">Open Jobs / Queue</Link></p>}
       </section>}
       <section className="card space-y-3"><h2 className="section-title">Recorded plans and reconciliation</h2>
         <button className="btn-secondary" disabled={busy} onClick={() => void act(refresh)}>Refresh plans and status</button>
         {catalogue?.plans.slice().reverse().map(row => <div key={row.id} className="border-t border-border pt-3 flex flex-wrap gap-3"><span className="break-all">{row.plan.intent.expected_name} · {row.actor} · {row.state} · {row.jobId ? `Job ${row.jobId}` : 'Not submitted'}</span><button className="btn-secondary" onClick={() => { setIntent({ ...empty, ...row.plan.intent }); setPlan(row); setConfirmation('') }}>View plan</button>{['queued', 'running', 'uncertain'].includes(row.state) && <button className="btn-secondary" disabled={busy} onClick={() => void act(async () => { const result = await request<{ state: string; message?: string }>('/api/reviewed-objects/reconcile', { planId: row.id }); await refresh(); setMessage(result.message || `Reconciliation recorded: ${result.state}. No update was resubmitted.`) })}>Reconcile task (read-only)</button>}</div>)}
       </section>
-      <section className="card space-y-3"><h2 className="section-title">Current supported scope</h2><table className="w-full text-left"><thead><tr><th>Entity</th><th>Creation checks</th><th>Reviewed updates</th></tr></thead><tbody>{catalogue?.coverage.map(row => <tr key={row.entity}><td>{row.entity}</td><td>{row.check}</td><td>{row.update}</td></tr>)}</tbody></table><p className="text-sm text-gray-400">Other properties remain blocked. An uncertain result requires reconciliation; no automatic retry, rollback or destructive replacement is performed.</p><details><summary>Actions outside existing-object creation checks</summary><p className="text-sm break-words mt-2">{catalogue?.unsupportedCreationActions.join(', ')}</p></details></section>
+      <section className="card space-y-3"><h2 className="section-title">Current supported scope</h2><table className="w-full text-left"><thead><tr><th>Entity</th><th>Creation checks</th><th>Reviewed updates</th></tr></thead><tbody>{catalogue?.coverage.map(row => <tr key={row.entity}><td>{row.entity}</td><td>{row.check}</td><td>{row.update}</td></tr>)}</tbody></table><p className="text-sm text-gray-400">Other properties remain blocked. An uncertain result requires reconciliation; no automatic retry, rollback or destructive replacement is performed.</p><details><summary>Creation-only inputs and manual reconciliation</summary>{catalogue?.creationReadbackLimits?.map(row => <p className="text-sm mt-2" key={row.property}><strong>{row.property}:</strong> {row.handling}</p>)}</details><details><summary>Actions outside existing-object creation checks</summary><p className="text-sm break-words mt-2">{catalogue?.unsupportedCreationActions.join(', ')}</p></details></section>
     </div>
   </Layout>
 }

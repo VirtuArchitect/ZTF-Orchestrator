@@ -19,14 +19,14 @@ async function seed(page: Page, required: boolean) {
       const intent = route.request().postDataJSON().intent
       plan = { actor: 'example-admin', id: 'plan-1', state: 'review', expiresAt: Date.now() / 1000 + 900, approvalId: '', jobId: null,
         plan: { objectUuid: vm, etag: '"1"', decision: 'UPDATE', impact: 'Description only.', approvalRequired: required,
-          intent, before: { description: 'Original description' }, after: { description: intent.description } } }
+          intent, before: intent.operation === 'pc-vm-sizing' ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : { description: 'Original description' }, after: intent.operation === 'pc-vm-sizing' ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: intent.memory_size_mib * 1048576 } : { description: intent.description } } }
       return route.fulfill({ json: plan, status: 201 })
     }
     if (path === '/api/reviewed-objects/approval') { calls.push('approval'); plan.approvalId = 'approval-1'; return route.fulfill({ json: { id: 'approval-1' }, status: 201 }) }
     if (path === '/api/reviewed-objects/apply') {
       calls.push('apply')
       if (required && !approved) return route.fulfill({ status: 409, json: { error: 'A current approval for this exact plan is required by Governance.' } })
-      expect(route.request().postDataJSON()).toEqual({ planId: 'plan-1', confirmation: `UPDATE DESCRIPTION ${vm}` })
+      expect(route.request().postDataJSON()).toEqual({ planId: 'plan-1', confirmation: `${plan.plan.intent.operation === 'pc-vm-sizing' ? 'INCREASE VM RESOURCES' : plan.plan.intent.operation === 'pc-vlan-description' ? 'UPDATE SUBNET DESCRIPTION' : 'UPDATE DESCRIPTION'} ${vm}` })
       plan.jobId = 'job-1'; plan.state = 'queued'
       return route.fulfill({ status: 202, json: { id: 'job-1' } })
     }
@@ -84,3 +84,42 @@ test('changing intent invalidates the displayed plan and records a per-run TLS e
   await page.getByLabel('Requested description').fill('Different intent')
   await expect(page.getByRole('button', { name: 'Apply reviewed description' })).toHaveCount(0)
 })
+
+
+for (const operation of ['pc-vm-sizing', 'pc-vlan-description']) {
+  test(`operation selector, exact scope and confirmation: ${operation}`, async ({ page }) => {
+    const fixture = await seed(page, false)
+    await page.goto('/configure/existing-objects')
+    await page.getByLabel('Update operation', { exact: true }).selectOption(operation)
+    await page.getByLabel('PC HTTPS endpoint').fill('https://pc.example.com:9440')
+    await page.getByLabel('PC credential reference').selectOption('pc_admin_ref')
+    await page.getByLabel('Expected PC UUID').fill('00000000-0000-4000-8000-000000000001')
+    await page.getByLabel('Cluster UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000002')
+    const sizing = operation === 'pc-vm-sizing'
+    await page.getByLabel(sizing ? 'VM UUID' : 'Subnet UUID', { exact: true }).fill(vm)
+    await page.getByLabel(sizing ? 'Expected VM name' : 'Expected subnet name').fill('example-object')
+    if (sizing) {
+      await expect(page.getByLabel('Requested description')).toHaveCount(0)
+      await page.getByLabel('CPU sockets', { exact: true }).fill('2')
+      await page.getByLabel('Cores per socket', { exact: true }).fill('2')
+      await page.getByLabel('Memory (MiB, whole GiB)', { exact: true }).fill('4096')
+    } else await page.getByLabel('Requested description').fill('Reviewed subnet')
+    const body = page.waitForRequest(r => new URL(r.url()).pathname === '/api/reviewed-objects/plan')
+    await page.getByRole('button', { name: 'Preview changes (read-only)' }).click()
+    const intent = (await body).postDataJSON().intent
+    expect(intent.operation).toBe(operation)
+    expect(Object.hasOwn(intent, sizing ? 'subnet_uuid' : 'vm_uuid')).toBe(false)
+    expect(Object.hasOwn(intent, sizing ? 'description' : 'num_sockets')).toBe(false)
+    if (sizing) await expect(page.getByRole('cell', { name: '4294967296', exact: true })).toBeVisible()
+    const exact = `${sizing ? 'INCREASE VM RESOURCES' : 'UPDATE SUBNET DESCRIPTION'} ${vm}`
+    const apply = page.getByRole('button', { name: sizing ? 'Apply reviewed resource increase' : 'Apply reviewed subnet description', exact: true })
+    await expect(apply).toBeDisabled()
+    await page.getByLabel(`Type ${exact}`, { exact: true }).fill(exact)
+    await apply.click()
+    await expect(page.getByRole('status')).toContainText('Submitted job job-1')
+    expect(fixture.calls).toEqual(['preview', 'apply'])
+    await page.getByLabel('Update operation', { exact: true }).selectOption('pc-vm-description')
+    await expect(page.getByRole('heading', { name: '2. Review exact differences' })).toHaveCount(0)
+    await expect(page.getByLabel('PC HTTPS endpoint')).toBeEmpty()
+  })
+}

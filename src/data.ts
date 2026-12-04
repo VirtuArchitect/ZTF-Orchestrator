@@ -3,7 +3,7 @@ import type { WorkflowDef, ScriptDef, Ztf2ScriptDef } from './types'
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: 'review-existing-objects', name: 'Review Existing Objects', category: 'Configuration', icon: 'ListChecks',
-    configFile: 'reviewed-object-plan.yml', description: 'Preview exact object differences and separately update a PC VM description',
+    configFile: 'reviewed-object-plan.yml', description: 'Preview exact differences and separately review PC VM descriptions, cold resource increases and VLAN descriptions',
     details: 'Administrator-only, single-use reviewed PC v4.0 description update with ETag protection and Governance approvals where configured. Standalone only; existing pipelines and creation policies are unchanged.',
   },
   {

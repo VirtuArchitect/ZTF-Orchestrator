@@ -146,7 +146,9 @@ def expectations(session, kind, item, pc=False, fresh=False):
     if kind in ('networks', 'subnets'):
         opaque = {'virtual_switch'}
     if not fresh and opaque.intersection(item):
-        fail('Requested creation-only properties cannot be verified on an existing object')
+        fail('Requested creation-only properties cannot be verified on an existing object: '
+             + ', '.join(sorted(opaque.intersection(item)))
+             + '. Reconcile manually; do not remove intent to force a skip or replay creation.')
     expected = {}
     if kind == 'vms':
         if pc:
