@@ -651,13 +651,14 @@ async function demoResponse(request: Request) {
   if (path === '/api/reviewed-objects') return json({ approvalRequired: false, plans: [], unsupportedCreationActions: ['Other actions are unsupported'], coverage: [
     { entity: 'PC AHV VM', check: 'verify-or-create', update: 'description; powered-off CPU/memory increases; v4.0 + ETag required' },
     { entity: 'PC cluster VLAN subnet', check: 'verify-or-create', update: 'description only; v4.0 + ETag required' },
+    { entity: 'PC user category', check: 'unsupported; legacy creation unchanged', update: 'description only; PC-wide acknowledgement, v4.0 + ETag required' },
     { entity: 'Other entities/properties', check: 'See installed scope matrix', update: 'unsupported' },
   ] })
   if (path === '/api/reviewed-objects/plan') {
     const input = await requestJson(request)
     const intent = input.intent || {}
     return json({ id: 'simulated-plan', actor: 'demo-admin', state: 'simulated', expiresAt: Date.now() / 1000 + 900, approvalId: '', jobId: null,
-      plan: { objectUuid: intent.subnet_uuid || intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
+      plan: { objectUuid: intent.category_uuid || intent.subnet_uuid || intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
         intent, before: intent.operation === 'pc-vm-sizing' ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : { description: 'Simulated original description' }, after: intent.operation === 'pc-vm-sizing' ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: Number(intent.memory_size_mib) * 1048576 } : { description: intent.description || '' },
         impact: 'Simulated illustration only. No target read, approval or execution is performed in the public demo.' } }, { status: 201 })
   }

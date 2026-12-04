@@ -8,7 +8,7 @@ only verified matches, and stops on conflicting, ambiguous or unreadable state.
 It never overwrites an object. Existing saved configurations remain unchanged;
 this does not make password changes or an entire workflow safe to rerun.
 See [scope, runtime requirements and readback limits](#existing-object-checks).
-For separately reviewed PC VM descriptions, powered-off CPU/memory increases and PC VLAN-subnet descriptions, use the
+For separately reviewed PC VM descriptions, powered-off CPU/memory increases, PC VLAN-subnet descriptions and PC-wide user-category descriptions, use the
 [Review Existing Objects workflow](#reviewed-existing-object-updates).
 
 The administrator [Connectivity Calculator](docs/firewall-planner.md), shown with
@@ -577,13 +577,14 @@ no fallback to an unchecked API is permitted. The adapter follows the
 4. Type the operation-specific confirmation shown in the plan (for an original
    description plan, `UPDATE DESCRIPTION <VM UUID>`) and apply once. Monitor the
    new job in Jobs / Queue. Download the intent or reviewed-plan evidence as needed.
-5. For an uncertain result, use read-only reconciliation of the recorded task.
+5. For an uncertain result, use read-only reconciliation of recorded completion evidence.
    Failed/unknown responses never cause an automatic write retry or rollback.
    If a write response is lost before its task ID is recorded, the target remains
    blocked for manual investigation; readback alone cannot prove no task is pending.
 
 The mutation sends the fetched entity with **only the selected allowlisted fields changed**,
-uses `If-Match` and a request UUID, monitors the exact task, verifies requested values,
+uses `If-Match` and a request UUID, verifies completion (task-based for VMs/subnets,
+synchronous acknowledgement for categories), verifies requested values,
 and checks other returned properties have not changed apart from update-time/link
 metadata. HTTP 412 rejects a stale plan. Unexpected readback stays unresolved.
 TLS verification defaults on; an explicit per-run exception and reason are included
@@ -596,6 +597,7 @@ in the reviewed intent. Credentials are resolved at execution, never embedded in
 | PC cluster VLAN subnet | Supported managed-property matches | Description only; v4.0 + ETag required |
 | PE cluster VLAN subnet | Supported managed-property matches | Manual reconciliation |
 | PE container | Supported managed-property matches | Not supported |
+| PC user category | Legacy creation unchanged; no generic creation guard | Description only; PC-wide acknowledgement, v4.0 + ETag required |
 | Other creation actions, Calm, overlay/VPC | Not supported | Not supported |
 
 The workspace also lists actions outside the creation guard. Configure Cluster's
@@ -642,6 +644,38 @@ adapter; this rollout does not claim that issue #131 is universally complete.
 
 Vendor contracts: [VM update](https://developers.nutanix.com/api/v1/sdk/namespaces/main/vmm/versions/v4.0/languages/python/ntnx_vmm_py_client.api.vm_api.html)
 and [subnet update](https://developers.nutanix.com/api/v1/sdk/namespaces/main/networking/versions/v4.0/languages/python/ntnx_networking_py_client.api.subnets_api.html).
+
+### PC-wide user-category description review (controlled-UAT source)
+
+The next adapter adds **PC-wide user-category description** in Review Existing
+Objects. Categories belong to the selected PC across clusters. Supply the exact PC
+UUID, category UUID, current key/value, saved PC credential and requested description,
+and explicitly acknowledge the PC-wide scope. Cluster UUID and VM/subnet fields are
+not accepted for this operation. Only USER categories with readable canonical owner
+UUIDs and ETags are supported; SYSTEM, INTERNAL and unknown types stay blocked.
+
+The category plan uses version 3 and a protected-property digest. Existing version-1
+VM-description and version-2 VM-resource/VLAN-description plans retain their original
+bytes and approval hashes. Governance and independent exact-plan approvals where
+configured remain unchanged. Type `UPDATE PC CATEGORY DESCRIPTION <category UUID>`
+after reviewing the exact scope. This operation never enters a saved pipeline or
+rewinds completed work.
+
+Only description changes. The conditional PUT preserves the fetched key, value,
+type and owner and excludes association fields. The v4.0 synchronous contract must
+return HTTP 200 with a verified informational AppMessage, followed by exact-identity,
+description and protected-property readback. This is separate from task-based VM
+and subnet updates. Unknown, asynchronous or lost acknowledgements remain consumed
+and require manual investigation. No task is invented and no PUT is replayed.
+If a successful synchronous acknowledgement was durably recorded but readback failed,
+an administrator may reconcile read-only after the original job finishes; protected
+property drift blocks reconciliation. Readback alone never clears a lost acknowledgement.
+
+Category creation guards, key/value changes, ownership transfer, association changes,
+delete/replacement and Nutanix Central asynchronous category operations remain
+unsupported. API-contract fixtures are not version-specific PC hardware UAT.
+See the [category update contract](https://developers.nutanix.com/api/v1/sdk/namespaces/main/prism/versions/v4.0/languages/python/ntnx_prism_py_client.api.categories_api.html)
+and [ETag example](https://developers.nutanix.com/api/v1/sdk/namespaces/main/prism/versions/v4.0/languages/python/example.html).
 
 Plans, job bindings and append-only execution/reconciliation events use a separate
 `reviewed_object_updates.json` document through the existing file/PostgreSQL backend.

@@ -115,7 +115,7 @@ def register_routes(app, require_role, limiter, server):
                 if any(row['plan']['intent']['expected_pc_uuid'] == selected['expected_pc_uuid']
                        and row['plan']['objectUuid'] == ops.object_uuid(selected)
                        and row['state'] in {'queued', 'running', 'uncertain'} for row in rows):
-                    raise ops.ReviewError('This VM has an active or uncertain reviewed update. Reconcile its recorded task first.')
+                    raise ops.ReviewError('This object has an active or uncertain reviewed update. Reconcile its recorded evidence first.')
                 plan = ops.build_plan(selected, ops.Client(selected, server._pe_login_title_resolver({})))
                 plan['approvalRequired'] = server._workflow_requires_approval(ops.WORKFLOW)
                 identity = str(uuid.uuid4())
@@ -207,6 +207,16 @@ def register_routes(app, require_role, limiter, server):
                     if any(job.get('status') not in server._job_manager.TERMINAL for job in jobs):
                         return jsonify({'state': row['state'], 'message': 'The admitted job is still active; no update was resubmitted.'})
                     event(server, identity, 'reconciled', reconciledBy=actor(), result='NO_RECORDED_TARGET_SUBMISSION')
+                    return jsonify(find(server, identity)[1])
+                if (row['state'] == 'uncertain' and ops.operation(row['plan']['intent']) == ops.CATEGORY
+                        and row.get('responseVerified') is True):
+                    job = server._job_manager.get_job(row.get('jobId', ''), include_logs=False)
+                    if not job or job.get('status') not in server._job_manager.TERMINAL:
+                        raise ops.ReviewError('Wait for the original job to finish before reconciling its acknowledged update.')
+                    current, _ = client(server, row['plan']).snapshot()
+                    ops.verify_readback(row['plan'], None, current)
+                    event(server, identity, 'reconciled', reconciledBy=actor(),
+                          result='SYNCHRONOUS_READBACK_VERIFIED', requestedPropertiesMatch=True)
                     return jsonify(find(server, identity)[1])
                 if row['state'] != 'uncertain' or not row.get('taskId'):
                     raise ops.ReviewError('No monitorable uncertain task is recorded. Inspect target activity manually; no replay is permitted.')

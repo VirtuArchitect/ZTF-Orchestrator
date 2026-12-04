@@ -31,7 +31,7 @@ class Target:
         assert etag == '"1"' and request_id
         self.puts += 1
         self.row.update(ops.desired(selected))
-        return 'fixture-task'
+        return None if ops.operation(selected) == ops.CATEGORY else 'fixture-task'
 
     def task(self, identity):
         assert identity == 'fixture-task'
@@ -77,7 +77,7 @@ try:
         assert client.get('/configure/existing-objects').status_code == 200
         assert any('Review Existing Objects' in path.read_text() for path in Path('/app/dist/assets').glob('*.js'))
         expanded = []
-        for operation in ['pc-vm-sizing', 'pc-vlan-description']:
+        for operation in ['pc-vm-sizing', 'pc-vlan-description', ops.CATEGORY]:
             selected['operation'] = operation
             target.puts = 0
             if operation == 'pc-vm-sizing':
@@ -88,11 +88,18 @@ try:
                     'numThreadsPerCore': 1, 'numNumaNodes': 1, 'isAgentVm': False,
                     'isCpuPassthroughEnabled': False, 'isVcpuHardPinningEnabled': False,
                     'protectionType': 'UNPROTECTED', 'isCrossClusterMigrationInProgress': False}
-            else:
+            elif operation == 'pc-vlan-description':
                 for key in ['num_sockets', 'num_cores_per_socket', 'memory_size_mib', 'vm_uuid']:
                     selected.pop(key, None)
                 selected.update(subnet_uuid=VM, description='Reviewed subnet description')
                 target.row = {'extId': VM, 'name': 'example-vm', 'description': 'Original subnet description'}
+            else:
+                for key in ['vm_uuid','subnet_uuid','cluster_uuid','expected_name']:
+                    selected.pop(key,None)
+                selected.update(category_uuid=VM,expected_key='Environment',expected_value='Production',
+                    acknowledge_pc_wide=True,description='Reviewed category description')
+                target.row={'$objectType':'prism.v4.config.Category','extId':VM,'key':'Environment',
+                    'value':'Production','type':'USER','ownerUuid':PC,'description':'Original category description'}
             response = client.post('/api/reviewed-objects/plan', json={'intent': selected}, headers=headers)
             assert response.status_code == 201, response.json
             plan = response.json
