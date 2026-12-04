@@ -27,6 +27,7 @@ MAX_BYTES = 2 * 1024 * 1024
 FIELDS = {'pc_endpoint', 'pc_credential', 'expected_pc_uuid', 'cluster_uuid', 'vm_uuid',
           'expected_name', 'description', 'verify_tls', 'tls_bypass_reason', 'source_job_id'}
 SIZING = {'num_sockets': 'numSockets', 'num_cores_per_socket': 'numCoresPerSocket', 'memory_size_mib': 'memorySizeBytes'}
+CATEGORY = 'pc-category-description'
 READBACK_LIMITS = [
     {'property': 'PC VM image provenance', 'handling': 'Verified skip only when every requested source image resolves uniquely and the current disk source references match. Missing provenance requires manual review; never detach or recreate disks.'},
     {'property': 'Guest customization', 'handling': 'Creation-only. Existing objects require manual guest validation; never infer a match from a name or replay customization.'},
@@ -40,6 +41,7 @@ COVERAGE = [
     {'entity': 'PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'description only; v4.0 and ETag required'},
     {'entity': 'PE cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'manual; no conditional adapter'},
     {'entity': 'PE container', 'check': 'verify-or-create', 'update': 'unsupported'},
+    {'entity': 'PC user category', 'check': 'unsupported; legacy creation unchanged', 'update': 'description only; PC-wide acknowledgement, v4.0 and ETag required'},
     {'entity': 'Other Workflow 1.x entities / Calm / overlay / VPC', 'check': 'unsupported', 'update': 'unsupported'},
 ]
 
@@ -64,7 +66,7 @@ def intent(value):
     if not isinstance(value, dict):
         raise ReviewError('Provide a documented reviewed-update intent.')
     operation = value.get('operation', 'pc-vm-description')
-    if operation not in {'pc-vm-description', 'pc-vm-sizing', 'pc-vlan-description'}:
+    if not isinstance(operation, str) or operation not in {'pc-vm-description', 'pc-vm-sizing', 'pc-vlan-description', CATEGORY}:
         raise ReviewError('This operation has no reviewed update adapter. Use the supported scope matrix.')
     allowed = FIELDS | {'operation'}
     required = FIELDS - {'verify_tls', 'tls_bypass_reason', 'source_job_id'}
@@ -74,12 +76,18 @@ def intent(value):
     elif operation == 'pc-vlan-description':
         allowed = (allowed - {'vm_uuid'}) | {'subnet_uuid'}
         required = (required - {'vm_uuid'}) | {'subnet_uuid'}
+    elif operation == CATEGORY:
+        fields = {'category_uuid', 'expected_key', 'expected_value', 'acknowledge_pc_wide'}
+        allowed = (allowed - {'vm_uuid', 'cluster_uuid', 'expected_name'}) | fields
+        required = (required - {'vm_uuid', 'cluster_uuid', 'expected_name'}) | fields
     if set(value) - allowed or not required <= set(value):
         raise ReviewError('Provide only the documented fields for the selected operation and a saved credential reference.')
     result = deepcopy(value)
     try:
         result['pc_endpoint'] = identities.endpoint(value['pc_endpoint'])
-        for field in ('expected_pc_uuid', 'cluster_uuid', 'subnet_uuid' if operation == 'pc-vlan-description' else 'vm_uuid'):
+        fields = ('expected_pc_uuid', 'category_uuid') if operation == CATEGORY else (
+            'expected_pc_uuid', 'cluster_uuid', 'subnet_uuid' if operation == 'pc-vlan-description' else 'vm_uuid')
+        for field in fields:
             result[field] = identities.cluster_uuid(value[field])
     except ValueError:
         raise ReviewError('Provide a specific HTTPS PC endpoint and canonical non-nil UUIDs.') from None
@@ -89,7 +97,15 @@ def intent(value):
         text = value.get(field, '')
         if not isinstance(text, str) or len(text) > maximum or any(ord(c) < 32 or ord(c) == 127 for c in text):
             raise ReviewError('Names, descriptions and TLS reasons must be bounded plain text.')
-    if not value['expected_name'].strip():
+    if operation == CATEGORY:
+        if value['acknowledge_pc_wide'] is not True:
+            raise ReviewError('Acknowledge that this category description is PC-wide, not cluster-scoped.')
+        for field in ('expected_key', 'expected_value'):
+            text = value[field]
+            if (not isinstance(text, str) or not text.strip() or len(text) > 64
+                    or text.startswith('$') or '/' in text or any(ord(c) < 32 or ord(c) == 127 for c in text)):
+                raise ReviewError('Provide the exact category key and value as bounded plain text, without a leading dollar sign or slash.')
+    elif not value['expected_name'].strip():
         raise ReviewError('Provide the expected object name in addition to its UUID.')
     if operation == 'pc-vm-sizing':
         for field, maximum in [('num_sockets', 64), ('num_cores_per_socket', 64), ('memory_size_mib', 4194304)]:
@@ -118,12 +134,14 @@ def operation(value):
 
 
 def object_uuid(value):
+    if operation(value) == CATEGORY:
+        return value['category_uuid']
     return value['subnet_uuid'] if operation(value) == 'pc-vlan-description' else value['vm_uuid']
 
 
 def confirmation(plan):
     verb = {'pc-vm-description': 'UPDATE DESCRIPTION', 'pc-vm-sizing': 'INCREASE VM RESOURCES',
-            'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION'}[operation(plan['intent'])]
+            'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION', CATEGORY: 'UPDATE PC CATEGORY DESCRIPTION'}[operation(plan['intent'])]
     return verb + ' ' + plan['objectUuid']
 
 
@@ -135,13 +153,26 @@ def desired(value):
 
 
 def resource_path(value):
+    if operation(value) == CATEGORY:
+        return '/api/prism/v4.0/config/categories/' + object_uuid(value)
     root = '/api/networking/v4.0/config/subnets/' if operation(value) == 'pc-vlan-description' else '/api/vmm/v4.0/ahv/config/vms/'
     return root + object_uuid(value)
 
 
 def managed_properties(value, row):
     requested = desired(value)
-    if any(field not in row or type(row[field]) is not type(wanted) for field, wanted in requested.items()):
+    if operation(value) == CATEGORY:
+        if (row.get('extId') != value['category_uuid'] or row.get('$objectType') != 'prism.v4.config.Category'
+                or row.get('key') != value['expected_key'] or row.get('value') != value['expected_value']
+                or row.get('type') != 'USER' or 'description' not in row
+                or row['description'] is not None and (not isinstance(row['description'], str) or len(row['description']) > 1024)):
+            raise ReviewError('The exact user-category identity, key/value or description could not be verified. System and internal categories are unsupported.')
+        try:
+            if identities.cluster_uuid(row.get('ownerUuid')) != row.get('ownerUuid'):
+                raise ValueError()
+        except (ValueError, TypeError):
+            raise ReviewError('A readable, canonical category owner UUID is required; ownership changes are unsupported.') from None
+    elif any(field not in row or type(row[field]) is not type(wanted) for field, wanted in requested.items()):
         raise ReviewError('Requested properties lack authoritative readable evidence.')
     if operation(value) == 'pc-vm-sizing':
         if (row.get('powerState') != 'OFF' or row.get('isAgentVm') is not False
@@ -156,6 +187,25 @@ def managed_properties(value, row):
         if any(row[key] <= 0 or requested[key] < row[key] for key in requested):
             raise ReviewError('Resource decreases are not supported. Review increases only.')
     return {field: row[field] for field in requested}, requested
+
+
+def plan_version(value):
+    return 3 if operation(value) == CATEGORY else 1 if operation(value) == 'pc-vm-description' else 2
+
+
+def stable_properties(row, fields):
+    return {key: value for key, value in row.items() if key not in set(fields) | {'updateTime', 'links'}}
+
+
+def verify_readback(plan, before, current):
+    observed, _ = managed_properties(plan['intent'], current)
+    if observed != plan['after']:
+        raise ReviewError('The update completed but requested property readback did not match.')
+    if operation(plan['intent']) == CATEGORY:
+        if digest(stable_properties(current, plan['after'])) != plan.get('protectedSha256'):
+            raise ReviewError('Protected category properties changed. Reconcile manually before another attempt.')
+    elif stable_properties(current, plan['after']) != stable_properties(before, plan['after']):
+        raise ReviewError('Non-description properties changed during execution. Reconcile before another attempt.')
 
 
 class Client:
@@ -181,7 +231,7 @@ class Client:
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(),
                                                  urllib.request.HTTPSHandler(context=context))
 
-    def request(self, method, path, body=None, etag=None, request_id=None):
+    def request(self, method, path, body=None, etag=None, request_id=None, expected_status=None):
         headers = {'Authorization': self.authorization, 'Accept': 'application/json', 'Content-Type': 'application/json'}
         if method == 'PUT':
             if not etag or not request_id:
@@ -191,6 +241,8 @@ class Client:
                                      data=canonical(body).encode() if body is not None else None)
         try:
             with self.opener.open(req, timeout=30) as response:
+                if expected_status is not None and response.status != expected_status:
+                    raise ReviewError('The target returned an unsupported update contract. Reconcile manually; no replay is permitted.')
                 raw = response.read(MAX_BYTES + 1)
                 if len(raw) > MAX_BYTES:
                     raise ValueError()
@@ -219,7 +271,10 @@ class Client:
         response, etag = self.request('GET', resource_path(self.config))
         row = response['data']
         subnet = operation(self.config) == 'pc-vlan-description'
-        if (not isinstance(row, dict) or row.get('extId') != object_uuid(self.config)
+        category = operation(self.config) == CATEGORY
+        if not isinstance(row, dict):
+            raise ReviewError('The object response is unreadable.')
+        if not category and (row.get('extId') != object_uuid(self.config)
                 or row.get('name') != self.config['expected_name']
                 or (row.get('clusterReference') if subnet else row.get('cluster', {}).get('extId')) != self.config['cluster_uuid']
                 or row.get('$objectType') != ('networking.v4.config.Subnet' if subnet else 'vmm.v4.ahv.config.Vm')
@@ -237,6 +292,17 @@ class Client:
 
     def update(self, row, etag, request_id):
         managed_properties(self.config, row)
+        if operation(self.config) == CATEGORY:
+            # Category v4.0 updates are synchronous. Never send associations or accept an async fallback.
+            body = {key: row[key] for key in ('extId', 'key', 'value', 'type', 'ownerUuid')}
+            body['description'] = self.config['description']
+            response, _ = self.request('PUT', resource_path(self.config), body, etag, request_id, expected_status=200)
+            message = response['data']
+            if (not isinstance(message, dict) or message.get('$objectType') != 'prism.v4.error.AppMessage'
+                    or message.get('severity') != 'INFO' or not isinstance(message.get('code'), str)
+                    or not 1 <= len(message['code']) <= 256):
+                raise ReviewError('Category acknowledgement could not be verified. Reconcile manually; no replay is permitted.')
+            return None
         body = deepcopy(row)  # Retain unmanaged properties; never replace the object.
         body.update(desired(self.config))
         response, _ = self.request('PUT', resource_path(self.config), body, etag, request_id)
@@ -262,15 +328,19 @@ def build_plan(value, client):
     before, after = managed_properties(selected, row)
     impact = {'pc-vm-description': 'Description only. No rename, power, sizing, disk, NIC or storage changes.',
               'pc-vm-sizing': 'Powered-off VM CPU/memory increases only. Capacity is validated by the target. No power, topology, disk, NIC or storage operation.',
-              'pc-vlan-description': 'VLAN subnet description only. No VLAN ID, IP, DHCP, routing or virtual-switch changes.'}[operation(selected)]
-    return {'version': 1 if operation(selected) == 'pc-vm-description' else 2,
+              'pc-vlan-description': 'VLAN subnet description only. No VLAN ID, IP, DHCP, routing or virtual-switch changes.',
+              CATEGORY: 'PC-wide user-category description only. Key, value, owner and entity/policy associations are not modified. Synchronous v4.0 acknowledgement and readback required.'}[operation(selected)]
+    plan = {'version': plan_version(selected),
             'workflow': WORKFLOW, 'intent': selected, 'objectUuid': object_uuid(selected),
             'etag': etag, 'snapshotSha256': digest(row), 'before': before, 'after': after,
             'decision': 'ALREADY_CONFIGURED' if before == after else 'UPDATE', 'impact': impact}
+    if operation(selected) == CATEGORY:
+        plan['protectedSha256'] = digest(stable_properties(row, after))
+    return plan
 
 
 def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=time.sleep):
-    expected_version = 1 if operation(plan['intent']) == 'pc-vm-description' else 2
+    expected_version = plan_version(plan['intent'])
     if plan.get('version') != expected_version:
         raise ReviewError('Unsupported plan version. Generate a fresh plan for this operation.')
     authorize()
@@ -278,6 +348,8 @@ def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=ti
     before, after = managed_properties(plan['intent'], row)
     if before != plan['before'] or after != plan['after']:
         raise ReviewError('The plan properties differ from the selected operation. Generate a new plan.')
+    if operation(plan['intent']) == CATEGORY and digest(stable_properties(row, after)) != plan.get('protectedSha256'):
+        raise ReviewError('The protected category snapshot differs from the plan. Generate a new plan.')
     if etag != plan['etag'] or digest(row) != plan['snapshotSha256']:
         raise ReviewError('The target changed after review. Generate a new plan.')
     if plan['decision'] == 'ALREADY_CONFIGURED':
@@ -293,6 +365,17 @@ def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=ti
     except PreconditionError:
         evidence('rejected', result='STALE_ETAG_REJECTED')
         raise
+    if operation(plan['intent']) == CATEGORY:
+        if task_id is not None:
+            raise ReviewError('Unsupported category completion contract. Manual reconciliation is required.')
+        evidence('uncertain', responseVerified=True)
+        authorize()
+        if cancelled():
+            raise ReviewError('Readback stopped after submission. Reconcile the acknowledged update; do not repeat it.')
+        current, _ = client.snapshot()
+        verify_readback(plan, row, current)
+        evidence('verified', result='UPDATED_AND_VERIFIED')
+        return 'UPDATED_AND_VERIFIED'
     evidence('uncertain', taskId=task_id)
     for _ in range(60):
         authorize()
@@ -302,12 +385,7 @@ def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=ti
         if state == 'SUCCEEDED':
             current, _ = client.snapshot()
             # Every field explicitly mutated by this workflow must be read back.
-            observed, _ = managed_properties(plan['intent'], current)
-            if observed != plan['after']:
-                raise ReviewError('The task succeeded but requested property readback did not match.')
-            stable = lambda value: {key: item for key, item in value.items() if key not in set(plan['after']) | {'updateTime', 'links'}}
-            if stable(current) != stable(row):
-                raise ReviewError('Non-description properties changed during execution. Reconcile before another attempt.')
+            verify_readback(plan, row, current)
             evidence('verified', result='UPDATED_AND_VERIFIED')
             return 'UPDATED_AND_VERIFIED'
         if state in {'FAILED', 'CANCELED', 'CANCELLED'}:

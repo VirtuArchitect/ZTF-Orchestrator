@@ -19,14 +19,14 @@ async function seed(page: Page, required: boolean) {
       const intent = route.request().postDataJSON().intent
       plan = { actor: 'example-admin', id: 'plan-1', state: 'review', expiresAt: Date.now() / 1000 + 900, approvalId: '', jobId: null,
         plan: { objectUuid: vm, etag: '"1"', decision: 'UPDATE', impact: 'Description only.', approvalRequired: required,
-          intent, before: intent.operation === 'pc-vm-sizing' ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : { description: 'Original description' }, after: intent.operation === 'pc-vm-sizing' ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: intent.memory_size_mib * 1048576 } : { description: intent.description } } }
+          intent, before: intent.operation === 'pc-category-description' ? { description: null } : intent.operation === 'pc-vm-sizing' ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : { description: 'Original description' }, after: intent.operation === 'pc-vm-sizing' ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: intent.memory_size_mib * 1048576 } : { description: intent.description } } }
       return route.fulfill({ json: plan, status: 201 })
     }
     if (path === '/api/reviewed-objects/approval') { calls.push('approval'); plan.approvalId = 'approval-1'; return route.fulfill({ json: { id: 'approval-1' }, status: 201 }) }
     if (path === '/api/reviewed-objects/apply') {
       calls.push('apply')
       if (required && !approved) return route.fulfill({ status: 409, json: { error: 'A current approval for this exact plan is required by Governance.' } })
-      expect(route.request().postDataJSON()).toEqual({ planId: 'plan-1', confirmation: `${plan.plan.intent.operation === 'pc-vm-sizing' ? 'INCREASE VM RESOURCES' : plan.plan.intent.operation === 'pc-vlan-description' ? 'UPDATE SUBNET DESCRIPTION' : 'UPDATE DESCRIPTION'} ${vm}` })
+      expect(route.request().postDataJSON()).toEqual({ planId: 'plan-1', confirmation: `${plan.plan.intent.operation === 'pc-category-description' ? 'UPDATE PC CATEGORY DESCRIPTION' : plan.plan.intent.operation === 'pc-vm-sizing' ? 'INCREASE VM RESOURCES' : plan.plan.intent.operation === 'pc-vlan-description' ? 'UPDATE SUBNET DESCRIPTION' : 'UPDATE DESCRIPTION'} ${vm}` })
       plan.jobId = 'job-1'; plan.state = 'queued'
       return route.fulfill({ status: 202, json: { id: 'job-1' } })
     }
@@ -121,5 +121,46 @@ for (const operation of ['pc-vm-sizing', 'pc-vlan-description']) {
     await page.getByLabel('Update operation', { exact: true }).selectOption('pc-vm-description')
     await expect(page.getByRole('heading', { name: '2. Review exact differences' })).toHaveCount(0)
     await expect(page.getByLabel('PC HTTPS endpoint')).toBeEmpty()
+  })
+}
+
+
+for (const required of [true,false]) {
+  test(`PC-wide category metadata scope and governance=${required}`, async ({page}) => {
+    const fixture=await seed(page,required)
+    await page.goto('/configure/existing-objects')
+    await page.getByLabel('Update operation',{exact:true}).selectOption('pc-category-description')
+    await expect(page.getByLabel('Cluster UUID',{exact:true})).toHaveCount(0)
+    await expect(page.getByLabel('VM UUID',{exact:true})).toHaveCount(0)
+    await expect(page.getByLabel('Expected VM name')).toHaveCount(0)
+    const ack=page.getByLabel('I understand this category description is PC-wide',{exact:true})
+    await expect(ack).not.toBeChecked()
+    await page.getByLabel('PC HTTPS endpoint').fill('https://pc.example.com:9440')
+    await page.getByLabel('PC credential reference').selectOption('pc_admin_ref')
+    await page.getByLabel('Expected PC UUID').fill('00000000-0000-4000-8000-000000000001')
+    await page.getByLabel('Category UUID',{exact:true}).fill(vm)
+    await page.getByLabel('Expected category key',{exact:true}).fill('Environment')
+    await page.getByLabel('Expected category value',{exact:true}).fill('Production')
+    await page.getByLabel('Requested description').fill('Reviewed category description')
+    await ack.check()
+    const posted=page.waitForRequest(r=>new URL(r.url()).pathname==='/api/reviewed-objects/plan')
+    await page.getByRole('button',{name:'Preview changes (read-only)',exact:true}).click()
+    const intent=(await posted).postDataJSON().intent
+    expect(intent.operation).toBe('pc-category-description')
+    expect(intent.acknowledge_pc_wide).toBe(true)
+    for (const key of ['cluster_uuid','vm_uuid','subnet_uuid','num_sockets','expected_name']) expect(Object.hasOwn(intent,key)).toBe(false)
+    await expect(page.getByRole('cell',{name:'(not set)',exact:true})).toBeVisible()
+    await expect(page.getByText('Environment:Production',{exact:true})).toBeVisible()
+    const apply=page.getByRole('button',{name:'Apply reviewed category description',exact:true})
+    await expect(apply).toBeDisabled()
+    if(required){
+      await page.getByRole('button',{name:'Request exact-plan approval'}).click()
+      fixture.approve()
+    }
+    await page.getByLabel(`Type UPDATE PC CATEGORY DESCRIPTION ${vm}`,{exact:true}).fill(`UPDATE PC CATEGORY DESCRIPTION ${vm}`)
+    await apply.click()
+    await expect(page.getByRole('status')).toContainText('Submitted job job-1')
+    expect(fixture.calls).toEqual(required?['preview','approval','apply']:['preview','apply'])
+    await expect(apply).toBeDisabled()
   })
 }
