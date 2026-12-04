@@ -1,5 +1,6 @@
 """Keep the operator guide index complete as the UI catalogue changes."""
 import json
+from datetime import date
 import hashlib
 import re
 import struct
@@ -97,8 +98,15 @@ def test_screenshots_match_all_current_guides():
         assert digest == shot['sha256']
         hashes.add(digest)
         text = (GUIDES / expected[key]['path']).read_text(encoding='utf-8')
-        assert shot['file'] in text and 'not evidence of a successful run' in text
-        assert f"captured 21 November 2026 from application source `{capture['sourceCommit'][:7]}`" in text
+        images = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text)
+        guide_dir = (GUIDES / expected[key]['path']).parent
+        assert any((guide_dir / unquote(target)).resolve() == (assets / shot['file']).resolve() for target in images)
+        assert 'not evidence of a successful run' in text
+        # Addenda retain their own capture provenance without redating old images.
+        source = shot.get('sourceCommit', capture['sourceCommit'])
+        captured = date.fromisoformat(shot.get('capturedDate', capture['date']))
+        assert re.fullmatch(r'[a-f0-9]{40}', source)
+        assert f"captured {captured.strftime('%d %B %Y')} from application source `{source[:7]}`" in text
 
 
 def test_previous_illustrated_word_preserves_original_screenshots():

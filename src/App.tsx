@@ -1,4 +1,5 @@
 import AccessControl from './pages/AccessControl'
+import ReviewedObjects from './pages/ReviewedObjects'
 import ScopedWorkspace from './pages/ScopedWorkspace'
 import DareWizard from './pages/DareWizard'
 import PostDeployment from './pages/PostDeployment'
@@ -86,6 +87,8 @@ export default function App() {
       <SessionActivity />
       <RoleBoundary><Routes>
         <Route path="/firewall-planner" element={<RequireRole roles={['admin']}><Suspense fallback={<Layout title="Connectivity"><p>Loading source catalogue…</p></Layout>}><FirewallPlanner /></Suspense></RequireRole>} />
+        <Route path="/workflows/review-existing-objects" element={<RequireRole roles={['admin']}><ReviewedObjects /></RequireRole>} />
+        <Route path="/configure/existing-objects" element={<RequireRole roles={['admin']}><ReviewedObjects /></RequireRole>} />
         <Route path="/operations" element={<RequireAuth><ScopedWorkspace /></RequireAuth>} />
         <Route path="/access-control" element={<RequireRole roles={['admin']}><AccessControl /></RequireRole>} />
         {/* Public */}

@@ -2,6 +2,11 @@ import type { WorkflowDef, ScriptDef, Ztf2ScriptDef } from './types'
 
 export const WORKFLOWS: WorkflowDef[] = [
   {
+    id: 'review-existing-objects', name: 'Review Existing Objects', category: 'Configuration', icon: 'ListChecks',
+    configFile: 'reviewed-object-plan.yml', description: 'Preview exact object differences and separately update a PC VM description',
+    details: 'Administrator-only, single-use reviewed PC v4.0 description update with ETag protection and Governance approvals where configured. Standalone only; existing pipelines and creation policies are unchanged.',
+  },
+  {
     id: 'initial-host-cvm-password-setup', name: 'Initial Host & CVM Password Setup',
     category: 'Configuration', icon: 'KeyRound', configFile: 'initial-host-cvm-password-setup.yml',
     description: 'Prepare initial AHV account and cluster CVM password setup using credential references',

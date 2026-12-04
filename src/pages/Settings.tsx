@@ -17,6 +17,7 @@ import clsx from 'clsx'
 
 const ENVIRONMENTS: ConnectionProfile['environment'][] = ['lab', 'preprod', 'production', 'customer', 'other']
 const DEFAULT_APPROVAL_REQUIRED_WORKFLOWS = [
+  'review-existing-objects',
   'cluster-create',
   'cluster-create-standalone-fca',
   'cluster-create-foundation-vm',

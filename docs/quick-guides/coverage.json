@@ -3,12 +3,19 @@
   "sourceCommit": "db162199f8b89a2f1a82b21581a28a7bc204ef59",
   "scope": "Console workflow/script catalogue plus nine dedicated operator flows; repository engineering helpers are outside scope.",
   "counts": {
-    "currentWorkflows": 30,
+    "currentWorkflows": 31,
     "scripts": 79,
     "dedicatedOperations": 9,
     "retiredReferences": 16
   },
   "guides": [
+    {
+      "kind": "workflows",
+      "id": "review-existing-objects",
+      "title": "Review Existing Objects",
+      "path": "workflows/review-existing-objects.md",
+      "status": "Current source addendum; PC VM description only"
+    },
     {
       "kind": "workflows",
       "id": "initial-host-cvm-password-setup",
@@ -950,5 +957,12 @@
   ],
   "screenshotDirectory": "docs/assets/quick-guides/2026-11-21",
   "applicationSource": "48eb875931ebfc73abe3c564e9996c0c030a179e",
-  "screenshotSourceCommit": "48eb875931ebfc73abe3c564e9996c0c030a179e"
+  "screenshotSourceCommit": "48eb875931ebfc73abe3c564e9996c0c030a179e",
+  "addenda": [
+    {
+      "reviewed": "2026-12-04",
+      "id": "review-existing-objects",
+      "sourceCommit": "2b92faa263399f65f0b2fdabb05635417e677033"
+    }
+  ]
 }
