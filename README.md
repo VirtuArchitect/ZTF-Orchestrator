@@ -583,8 +583,9 @@ no fallback to an unchecked API is permitted. The adapter follows the
    If a write response is lost before its task ID is recorded, the target remains
    blocked for manual investigation; readback alone cannot prove no task is pending.
 
-The mutation sends the fetched entity with **only the selected allowlisted fields changed**,
-uses `If-Match` and a request UUID, verifies completion (task-based for VMs/subnets,
+VM/subnet updates send the fetched entity with **only the selected allowlisted fields changed**;
+category and image adapters use their documented bounded metadata bodies. Each update
+uses `If-Match` and a request UUID, verifies completion (task-based for VMs/subnets/images,
 synchronous acknowledgement for categories), verifies requested values,
 and checks other returned properties have not changed apart from update-time/link
 metadata. HTTP 412 rejects a stale plan. Unexpected readback stays unresolved.
@@ -599,6 +600,7 @@ in the reviewed intent. Credentials are resolved at execution, never embedded in
 | PE cluster VLAN subnet | Supported managed-property matches | Manual reconciliation |
 | PE container | Supported managed-property matches | Not supported |
 | PC user category | Opt-in exact PC-wide USER key/value checks; v4.0 required | Description only; PC-wide acknowledgement, v4.0 + ETag required |
+| PC disk / ISO image | Not supported; upload guard remains separate | Description only; PC-wide acknowledgement, checksum, v4.0 + ETag required |
 | Other creation actions, Calm, overlay/VPC | Not supported | Not supported |
 
 The workspace also lists actions outside the creation guard. Configure Cluster's
@@ -694,6 +696,32 @@ archive through a reviewed administrative procedure rather than silently deletin
 This scope is implemented and fixture-tested; production PC/AOS interoperability and
 hardware/lab acceptance are separate. It does not claim unrestricted overwrite support
 or whole-pipeline idempotency, and does not by itself complete every entity in issue #131.
+
+### PC-wide image description review (controlled-UAT source)
+
+Review Existing Objects also offers **PC-wide image description**. Supply the exact
+PC and image UUIDs, expected image name, saved PC credential and requested description
+(up to 1,000 characters), and acknowledge the PC-wide scope. Only existing DISK_IMAGE
+and ISO_IMAGE records with readable checksum, positive size, owner, category/location
+UUID lists and ETag are accepted. Missing evidence blocks the operation.
+
+New version-4 plans retain a digest of protected properties, including image source,
+without exporting source URLs or credentials. Existing version-1/2/3 plans and approval
+bytes are unchanged. Apply requires `UPDATE PC IMAGE DESCRIPTION <image UUID>` and
+any exact-plan approval required by Governance. The conditional v4.0 PUT sends only
+existing name/type/categories and the requested description; import source, file data,
+owner and placement inputs are never sent. A verified task and protected-property
+readback are required. Timestamp/link metadata may change; content/checksum, source,
+owner, categories and locations must remain unchanged. Recorded-task reconciliation
+is read-only and requires the original job to be terminal. Lost acknowledgement,
+failed tasks and protected-property drift never authorize an automatic replay.
+
+No duplicate-image upload guard, rename, reimport, replacement, content/ownership,
+category or placement update is added. Pipelines, approvals and completed recovery
+work are preserved, including the eligible step 08-only retry. This is fixture-tested
+source, pending version-specific PC hardware UAT; it does not close issue #131.
+Vendor contracts: [image update](https://developers.nutanix.com/api/v1/sdk/namespaces/main/vmm/versions/v4.0/languages/python/ntnx_vmm_py_client.api.images_api.html)
+and [image fields](https://developers.nutanix.com/api/v1/sdk/namespaces/main/vmm/versions/v4.0/languages/python/ntnx_vmm_py_client.models.vmm.v4.content.Image.html).
 
 ## Existing-object checks
 

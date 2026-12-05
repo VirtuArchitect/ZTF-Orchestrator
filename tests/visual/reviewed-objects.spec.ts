@@ -26,7 +26,7 @@ async function seed(page: Page, required: boolean) {
     if (path === '/api/reviewed-objects/apply') {
       calls.push('apply')
       if (required && !approved) return route.fulfill({ status: 409, json: { error: 'A current approval for this exact plan is required by Governance.' } })
-      expect(route.request().postDataJSON()).toEqual({ planId: 'plan-1', confirmation: `${plan.plan.intent.operation === 'pc-category-description' ? 'UPDATE PC CATEGORY DESCRIPTION' : plan.plan.intent.operation === 'pc-vm-sizing' ? 'INCREASE VM RESOURCES' : plan.plan.intent.operation === 'pc-vlan-description' ? 'UPDATE SUBNET DESCRIPTION' : 'UPDATE DESCRIPTION'} ${vm}` })
+      expect(route.request().postDataJSON()).toEqual({ planId: 'plan-1', confirmation: `${plan.plan.intent.operation === 'pc-image-description' ? 'UPDATE PC IMAGE DESCRIPTION' : plan.plan.intent.operation === 'pc-category-description' ? 'UPDATE PC CATEGORY DESCRIPTION' : plan.plan.intent.operation === 'pc-vm-sizing' ? 'INCREASE VM RESOURCES' : plan.plan.intent.operation === 'pc-vlan-description' ? 'UPDATE SUBNET DESCRIPTION' : 'UPDATE DESCRIPTION'} ${vm}` })
       plan.jobId = 'job-1'; plan.state = 'queued'
       return route.fulfill({ status: 202, json: { id: 'job-1' } })
     }
@@ -162,5 +162,43 @@ for (const required of [true,false]) {
     await expect(page.getByRole('status')).toContainText('Submitted job job-1')
     expect(fixture.calls).toEqual(required?['preview','approval','apply']:['preview','apply'])
     await expect(apply).toBeDisabled()
+  })
+}
+
+for (const required of [true, false]) {
+  test(`PC-wide image description exact scope and governance=${required}`, async ({page}) => {
+    const fixture = await seed(page, required)
+    await page.goto('/configure/existing-objects')
+    await page.getByLabel('Update operation', {exact:true}).selectOption('pc-image-description')
+    for (const label of ['Cluster UUID', 'VM UUID', 'Category UUID']) await expect(page.getByLabel(label,{exact:true})).toHaveCount(0)
+    const ack=page.getByLabel('I understand this image description is PC-wide',{exact:true})
+    await expect(ack).not.toBeChecked()
+    await expect(page.getByLabel('Verify PC TLS certificate')).toBeChecked()
+    await page.getByLabel('PC HTTPS endpoint').fill('https://pc.example.com:9440')
+    await page.getByLabel('PC credential reference').selectOption('pc_admin_ref')
+    await page.getByLabel('Expected PC UUID').fill('00000000-0000-4000-8000-000000000001')
+    await page.getByLabel('Image UUID',{exact:true}).fill(vm)
+    await page.getByLabel('Expected image name').fill('example-image')
+    await page.getByLabel('Requested description').fill('Reviewed image description')
+    await ack.check()
+    const posted=page.waitForRequest(r=>new URL(r.url()).pathname==='/api/reviewed-objects/plan')
+    await page.getByRole('button',{name:'Preview changes (read-only)',exact:true}).click()
+    const intent=(await posted).postDataJSON().intent
+    expect(intent.operation).toBe('pc-image-description')
+    expect(intent.acknowledge_pc_wide).toBe(true)
+    for(const key of ['cluster_uuid','vm_uuid','subnet_uuid','category_uuid','expected_key','num_sockets']) expect(Object.hasOwn(intent,key)).toBe(false)
+    const apply=page.getByRole('button',{name:'Apply reviewed image description',exact:true})
+    await expect(apply).toBeDisabled()
+    if(required){ await page.getByRole('button',{name:'Request exact-plan approval'}).click();fixture.approve() }
+    await page.getByLabel(`Type UPDATE PC IMAGE DESCRIPTION ${vm}`,{exact:true}).fill(`UPDATE PC IMAGE DESCRIPTION ${vm}`)
+    await apply.click()
+    await expect(page.getByRole('status')).toContainText('Submitted job job-1')
+    await expect(apply).toBeDisabled()
+    expect(fixture.calls).toEqual(required?['preview','approval','apply']:['preview','apply'])
+    await page.getByLabel('Requested description').fill('Changed intent')
+    await expect(apply).toHaveCount(0)
+    await page.getByLabel('Update operation',{exact:true}).selectOption('pc-vm-description')
+    await expect(page.getByLabel('Image UUID',{exact:true})).toHaveCount(0)
+    await expect(page.getByLabel('Cluster UUID',{exact:true})).toBeVisible()
   })
 }

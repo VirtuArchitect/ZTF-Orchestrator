@@ -31,6 +31,13 @@ test('public demo previews are labelled simulated and never approve or apply upd
     return result
   })
   expect(statuses).toEqual([403, 403, 403])
+  await page.getByLabel('Update operation', { exact: true }).selectOption('pc-image-description')
+  await expect(page.getByLabel('Cluster UUID', { exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('Image UUID', { exact: true })).toBeVisible()
+  await expect(page.getByRole('cell', { name: 'PC disk / ISO image', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Preview changes (read-only)' }).click()
+  await expect(page.getByText('SIMULATED_PREVIEW', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Apply reviewed image description', exact: true })).toBeDisabled()
   expect(apiRequests).toEqual([])
   expect(errors).toEqual([])
 })
