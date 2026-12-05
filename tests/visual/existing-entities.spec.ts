@@ -44,3 +44,35 @@ test('Configure Cluster retains imported policy and leaves other intent unchange
   const { existing_entity_policy, ...legacy } = input
   expect(load(await page.evaluate(() => (window as any).exportedConfig))).toEqual(legacy)
 })
+
+test('PC category guard requires exact scope and preserves legacy YAML when disabled', async ({ page }) => {
+  await seed(page)
+  await page.goto('/scripts')
+  await page.getByText('Create Category (PC)', { exact: true }).click()
+  await page.getByRole('button', { name: 'Load Example', exact: true }).click()
+  const generate = page.getByRole('button', { name: 'Generate YAML', exact: true })
+  const config = page.getByPlaceholder(/Shared config passed/)
+  await generate.click()
+  const legacy = load(await config.inputValue()) as any
+  expect(legacy).not.toHaveProperty('existing_entity_policy')
+  const check = page.getByLabel('Check existing objects before creation', { exact: true })
+  await check.check()
+  await expect(page.getByLabel('I understand checked category creation is PC-wide')).not.toBeChecked()
+  await expect(page.getByLabel('Verify PC TLS certificate for category checks')).toBeChecked()
+  await generate.click()
+  await expect(page.getByRole('alert')).toContainText('exact PC UUID')
+  expect(load(await config.inputValue())).toEqual(legacy)
+  await page.getByLabel('Expected PC UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000001')
+  await page.getByLabel('I understand checked category creation is PC-wide').check()
+  await page.getByLabel('Verify PC TLS certificate for category checks').uncheck()
+  await generate.click()
+  await expect(page.getByRole('alert')).toContainText('TLS exception reason')
+  await page.getByLabel('Per-run category TLS exception reason').fill('Initial deployment fixture test')
+  await generate.click()
+  expect(load(await config.inputValue())).toEqual({ ...legacy, existing_entity_policy: 'verify-or-create',
+    expected_pc_uuid: '00000000-0000-4000-8000-000000000001', acknowledge_pc_wide: true,
+    verify_tls: false, tls_bypass_reason: 'Initial deployment fixture test' })
+  await check.uncheck()
+  await generate.click()
+  expect(load(await config.inputValue())).toEqual(legacy)
+})

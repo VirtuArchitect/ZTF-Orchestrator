@@ -6120,13 +6120,22 @@ def _checked_ztf_main_arg(ztf_path: str | Path, config_path: str | Path | None, 
             if parsed['existing_entity_policy'] != 'verify-or-create':
                 raise ValueError('Unsupported existing-entity policy; execution stopped')
             supported = {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc',
-                         'CreateContainerPe', 'config-cluster'}
+                         'CreateContainerPe', 'CreateCategoryPc', 'config-cluster'}
             actions = action.split(',')
             if not actions or any(item not in supported for item in actions):
                 raise ValueError('Existing-entity checks are not supported for this action')
             helper = Path(ztf_path) / 'framework/helpers/existing_entities.py'
             if not helper.is_file() or 'POLICY_VERSION = 1' not in helper.read_text(encoding='utf-8'):
                 raise ValueError('Existing-entity checks require the updated patched ZTF 1.x runtime')
+            if 'CreateCategoryPc' in actions:
+                from scripts.ztf_pc_category_guard import category_intent
+                category_intent(parsed)
+                category_helper = Path(ztf_path) / 'framework/helpers/pc_category_guard.py'
+                category_script = Path(ztf_path) / 'framework/scripts/python/pc/create/create_pc_categories.py'
+                if (not category_helper.is_file() or 'CATEGORY_POLICY_VERSION = 1' not in category_helper.read_text(encoding='utf-8')
+                        or not category_script.is_file()
+                        or 'from framework.helpers.pc_category_guard import CheckedPcCategories' not in category_script.read_text(encoding='utf-8')):
+                    raise ValueError('Checked category creation requires the updated PC category runtime guard')
             for relative, mixin in (
                 ('pe/create/create_vm_pe.py', 'CheckedPeVms'),
                 ('pe/create/create_pe_subnets.py', 'CheckedPeSubnets'),

@@ -117,6 +117,7 @@ COPY pe_tls.py /tmp/pe_tls.py
 COPY scripts/ztf_create_local_users_pe.py /tmp/ztf_create_local_users_pe.py
 COPY scripts/ztf_pe_postconfig.py /tmp/ztf_pe_postconfig.py
 COPY scripts/ztf_existing_entities.py /tmp/ztf_existing_entities.py
+COPY scripts/ztf_pc_category_guard.py /tmp/ztf_pc_category_guard.py
 
 RUN python /tmp/prepare_ztf_requirements.py
 

@@ -93,7 +93,7 @@ def register_routes(app, require_role, limiter, server):
             response = jsonify({'coverage': ops.COVERAGE,
                 'creationReadbackLimits': ops.READBACK_LIMITS,
                 'approvalRequired': server._workflow_requires_approval(ops.WORKFLOW),
-                'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe'}),
+                'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc'}),
                 'plans': records(server)[-50:]})
         response.headers['Cache-Control'] = 'no-store'
         return response
