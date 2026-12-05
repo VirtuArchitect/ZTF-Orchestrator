@@ -1,16 +1,16 @@
 # Review Existing Objects Quick Guide
 
-Guide ID: `QG-W-review-existing-objects`. Reviewed: 05 December 2026. Image-description addendum follows the current controlled-UAT source.
+Guide ID: `QG-W-review-existing-objects`. Reviewed: 04 December 2026. Application source: `2b92faa`.
 
-Status: Current source addendum. PC v4.0 VM descriptions, eligible powered-off VM resource increases, VLAN subnet descriptions and PC-wide USER-category/image descriptions. This is separate from the preserved November Word/PDF collection.
+Status: Current source addendum. PC v4.0 AHV VM description updates only. This is separate from the preserved November Word/PDF collection.
 
 ## Purpose
 
-Review exact differences and apply a separately confirmed supported PC metadata correction or eligible powered-off VM resource increase. Existing creation checks, YAML, pipelines, approvals and completed recovery work remain unchanged. This workflow does not rewind a pipeline or broaden the eligible step 08-only recovery retry.
+Review exact differences on an existing PC AHV VM and apply a separately confirmed description correction. Existing creation checks, YAML, pipelines, approvals and completed recovery work remain unchanged. This workflow does not rewind a pipeline or broaden the eligible step 08-only recovery retry.
 
 ## Prerequisites
 
-Use an Orchestrator administrator and a saved PC credential with permissions for the selected operation. Confirm your PC supports its v4.0 API and returns an ETag. Real PC/AOS interoperability and lab acceptance remain separate from fixture tests. Read [Using the quick guides](../using-the-guides.md) before execution.
+Use an Orchestrator administrator and a saved PC credential with the required VM permissions. Confirm your PC supports the v4.0 AHV VM API and returns an ETag. Real PC/AOS interoperability and lab acceptance remain separate from fixture tests. Read [Using the quick guides](../using-the-guides.md) before execution.
 
 ## Required inputs
 
@@ -19,15 +19,15 @@ Provide the HTTPS PC endpoint, saved credential reference, exact PC UUID, cluste
 ## Procedure
 
 1. Open Configure > Review Existing Objects, or the matching Workflows entry.
-2. Select the update operation and saved credential reference, then supply its exact target identities and requested values. No password is entered into the plan.
+2. Select the saved credential reference and supply exact target identities and requested description. No password is entered into the plan.
 3. Choose Preview changes (read-only). Review the before/after description, scope, decision, ETag and expiry. The preview reads the target and saves local review evidence; it does not modify the VM.
 4. If Settings > Governance requires approval, request approval for this exact plan from a different current administrator. Existing approvals cannot authorize a different plan.
-5. Type the displayed operation-specific confirmation and exact object UUID. Apply once and monitor Jobs / Queue. A lost acknowledgement must be resolved using the recorded plan/job, not a second update.
+5. Type UPDATE DESCRIPTION followed by the exact VM UUID. Apply once and monitor Jobs / Queue. A lost acknowledgement must be resolved using the recorded plan/job, not a second update.
 6. Verify task success and the description readback. Download the reviewed evidence if required by your operating procedure.
 
 ## Validation and expected result
 
-A matching description returns ALREADY_CONFIGURED without a write. A successful correction returns UPDATED_AND_VERIFIED after task/readback checks. Only the operations in the current support matrix are enabled; destructive replacement is unsupported. The public demo is simulated and cannot approve or apply changes.
+A matching description returns ALREADY_CONFIGURED without a write. A successful correction returns UPDATED_AND_VERIFIED after task/readback checks. Other VM properties, entity types and destructive replacement are unsupported. The public demo is simulated and cannot approve or apply changes.
 
 ## Failure and recovery
 
@@ -43,16 +43,3 @@ Retain exact target UUIDs, reviewed before/after values, ETag, plan/job/approval
 
 - [Supported scope and safeguards](../../../README.md#reviewed-existing-object-updates)
 - [Quick guide index](../README.md)
-
-## PC-wide image description
-
-Select **PC-wide image description**. Enter the exact PC UUID, image UUID and expected
-image name, then acknowledge the PC-wide scope. Use a saved PC credential and keep
-TLS verification enabled, or record the normal per-run exception. Preview and review
-the description change; obtain an exact-plan approval when Governance requires it.
-Type `UPDATE PC IMAGE DESCRIPTION <image UUID>` and apply once. Verify the task and
-readback. Readable disk/ISO type, checksum, positive size, owner, categories, locations
-and ETag are required. Content, source, owner, category and location drift blocks
-verification. The adapter does not upload, import, replace or rename an image and
-is not an image-creation duplicate guard. Existing completed work is never replayed.
-Version-specific hardware acceptance remains separate from fixture tests.

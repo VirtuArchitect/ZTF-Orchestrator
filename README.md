@@ -699,6 +699,8 @@ or whole-pipeline idempotency, and does not by itself complete every entity in i
 
 ### PC-wide image description review (controlled-UAT source)
 
+Follow the [PC-wide image description quick guide](docs/quick-guides/workflows/pc-image-description.md). The existing dated Word/PDF collection is retained unchanged.
+
 Review Existing Objects also offers **PC-wide image description**. Supply the exact
 PC and image UUIDs, expected image name, saved PC credential and requested description
 (up to 1,000 characters), and acknowledge the PC-wide scope. Only existing DISK_IMAGE
