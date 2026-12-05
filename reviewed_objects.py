@@ -41,7 +41,7 @@ COVERAGE = [
     {'entity': 'PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'description only; v4.0 and ETag required'},
     {'entity': 'PE cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'manual; no conditional adapter'},
     {'entity': 'PE container', 'check': 'verify-or-create', 'update': 'unsupported'},
-    {'entity': 'PC user category', 'check': 'unsupported; legacy creation unchanged', 'update': 'description only; PC-wide acknowledgement, v4.0 and ETag required'},
+    {'entity': 'PC user category', 'check': 'verify-or-create; exact PC-wide USER key/value pairs; v4.0 required', 'update': 'description only; PC-wide acknowledgement, v4.0 and ETag required'},
     {'entity': 'Other Workflow 1.x entities / Calm / overlay / VPC', 'check': 'unsupported', 'update': 'unsupported'},
 ]
 

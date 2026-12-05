@@ -651,7 +651,7 @@ async function demoResponse(request: Request) {
   if (path === '/api/reviewed-objects') return json({ approvalRequired: false, plans: [], unsupportedCreationActions: ['Other actions are unsupported'], coverage: [
     { entity: 'PC AHV VM', check: 'verify-or-create', update: 'description; powered-off CPU/memory increases; v4.0 + ETag required' },
     { entity: 'PC cluster VLAN subnet', check: 'verify-or-create', update: 'description only; v4.0 + ETag required' },
-    { entity: 'PC user category', check: 'unsupported; legacy creation unchanged', update: 'description only; PC-wide acknowledgement, v4.0 + ETag required' },
+    { entity: 'PC user category', check: 'verify-or-create; exact PC-wide USER key/value pairs; v4.0 required', update: 'description only; PC-wide acknowledgement, v4.0 + ETag required' },
     { entity: 'Other entities/properties', check: 'See installed scope matrix', update: 'unsupported' },
   ] })
   if (path === '/api/reviewed-objects/plan') {

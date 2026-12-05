@@ -1,7 +1,8 @@
 # ZTF-Orchestrator · v1.8.5-rc1
 
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
-VLAN subnet creation, plus PE containers. Enable the check in the script Config
+VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
+Enable the check in the script Config
 Wizard or Configure Cluster, then review and save the generated YAML. The
 `existing_entity_policy: verify-or-create` policy creates absent objects, skips
 only verified matches, and stops on conflicting, ambiguous or unreadable state.
@@ -597,7 +598,7 @@ in the reviewed intent. Credentials are resolved at execution, never embedded in
 | PC cluster VLAN subnet | Supported managed-property matches | Description only; v4.0 + ETag required |
 | PE cluster VLAN subnet | Supported managed-property matches | Manual reconciliation |
 | PE container | Supported managed-property matches | Not supported |
-| PC user category | Legacy creation unchanged; no generic creation guard | Description only; PC-wide acknowledgement, v4.0 + ETag required |
+| PC user category | Opt-in exact PC-wide USER key/value checks; v4.0 required | Description only; PC-wide acknowledgement, v4.0 + ETag required |
 | Other creation actions, Calm, overlay/VPC | Not supported | Not supported |
 
 The workspace also lists actions outside the creation guard. Configure Cluster's
@@ -671,7 +672,7 @@ If a successful synchronous acknowledgement was durably recorded but readback fa
 an administrator may reconcile read-only after the original job finishes; protected
 property drift blocks reconciliation. Readback alone never clears a lost acknowledgement.
 
-Category creation guards, key/value changes, ownership transfer, association changes,
+Category key/value changes, ownership transfer, association changes,
 delete/replacement and Nutanix Central asynchronous category operations remain
 unsupported. API-contract fixtures are not version-specific PC hardware UAT.
 See the [category update contract](https://developers.nutanix.com/api/v1/sdk/namespaces/main/prism/versions/v4.0/languages/python/ntnx_prism_py_client.api.categories_api.html)
@@ -713,8 +714,9 @@ clusters:
         compression_enabled: true
 ```
 
-The first phase covers `CreateVmPe`, `CreateVmsPc`, `CreateSubnetPe`,
-`CreateSubnetsPc`, and `CreateContainerPe`. Configure Cluster applies the policy
+Cluster-scoped checks cover `CreateVmPe`, `CreateVmsPc`, `CreateSubnetPe`,
+`CreateSubnetsPc`, and `CreateContainerPe`. PC-wide `CreateCategoryPc` checks are
+covered separately below. Configure Cluster applies the policy
 to its container/subnet scripts only. Other actions, including Calm blueprints,
 are not covered. No configuration is silently rewritten or enrolled.
 
@@ -779,3 +781,13 @@ Configure Cluster can still change passwords and other settings. Use reviewed,
 narrowly scoped steps for existing-cluster operations. Existing pipelines,
 approval records, completed work and the eligible step 08-only recovery retry
 are neither rewritten nor automatically executed.
+
+### Checked PC category creation (controlled-UAT source)
+
+In Scripts 1.x, select **Create Category (PC)** and enable **Check existing objects before creation**. This option is off by default. Supply the exact expected PC UUID and acknowledge the PC-wide scope. The generated YAML includes `existing_entity_policy: verify-or-create`, `expected_pc_uuid`, `acknowledge_pc_wide: true`, and explicit TLS verification. A per-run TLS exception requires a reason and remains part of normal configuration/approval review.
+
+The runtime reads every v4.0 category page with an authoritative stable total and rejects repeated identities or key/value pairs. Requested USER pairs with matching managed properties are skipped. Only missing pairs are created with one synchronous POST each, then exact identity/owner/property readback. A requested description conflict, system/internal key, unknown contract, changed inventory, HTTP error or lost acknowledgement stops the run without write replay. Description correction remains a separate reviewed update; owner and association changes are never submitted. A partial failure retains earlier completed work and requires manual reconciliation.
+
+The creation lock serializes opted-in operations on this appliance. The PC category API's unique key/value creation contract protects against external duplicate-creation races; this is not a distributed lock. An unexpected concurrent pair or creation rejection stops the operation. Only PC v4.0 is supported; v3 key PUT, batch, Nutanix Central asynchronous operations, destructive replacement and automatic repair are excluded. Existing YAML without the policy retains legacy behavior. No existing pipeline, approval or recovery record is rewritten, and no workflow/pipeline is automatically rerun. Version-specific hardware UAT remains separate from fixture tests.
+
+Vendor contract: [PC category API v4.0](https://developers.nutanix.com/api/v1/sdk/namespaces/main/prism/versions/v4.0/languages/python/ntnx_prism_py_client.api.categories_api.html).
