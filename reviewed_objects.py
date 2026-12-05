@@ -28,6 +28,7 @@ FIELDS = {'pc_endpoint', 'pc_credential', 'expected_pc_uuid', 'cluster_uuid', 'v
           'expected_name', 'description', 'verify_tls', 'tls_bypass_reason', 'source_job_id'}
 SIZING = {'num_sockets': 'numSockets', 'num_cores_per_socket': 'numCoresPerSocket', 'memory_size_mib': 'memorySizeBytes'}
 CATEGORY = 'pc-category-description'
+IMAGE = 'pc-image-description'
 READBACK_LIMITS = [
     {'property': 'PC VM image provenance', 'handling': 'Verified skip only when every requested source image resolves uniquely and the current disk source references match. Missing provenance requires manual review; never detach or recreate disks.'},
     {'property': 'Guest customization', 'handling': 'Creation-only. Existing objects require manual guest validation; never infer a match from a name or replay customization.'},
@@ -42,6 +43,7 @@ COVERAGE = [
     {'entity': 'PE cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'manual; no conditional adapter'},
     {'entity': 'PE container', 'check': 'verify-or-create', 'update': 'unsupported'},
     {'entity': 'PC user category', 'check': 'verify-or-create; exact PC-wide USER key/value pairs; v4.0 required', 'update': 'description only; PC-wide acknowledgement, v4.0 and ETag required'},
+    {'entity': 'PC disk / ISO image', 'check': 'unsupported; upload guard not implemented', 'update': 'description only; PC-wide acknowledgement, v4.0, checksum and ETag required'},
     {'entity': 'Other Workflow 1.x entities / Calm / overlay / VPC', 'check': 'unsupported', 'update': 'unsupported'},
 ]
 
@@ -66,7 +68,7 @@ def intent(value):
     if not isinstance(value, dict):
         raise ReviewError('Provide a documented reviewed-update intent.')
     operation = value.get('operation', 'pc-vm-description')
-    if not isinstance(operation, str) or operation not in {'pc-vm-description', 'pc-vm-sizing', 'pc-vlan-description', CATEGORY}:
+    if not isinstance(operation, str) or operation not in {'pc-vm-description', 'pc-vm-sizing', 'pc-vlan-description', CATEGORY, IMAGE}:
         raise ReviewError('This operation has no reviewed update adapter. Use the supported scope matrix.')
     allowed = FIELDS | {'operation'}
     required = FIELDS - {'verify_tls', 'tls_bypass_reason', 'source_job_id'}
@@ -80,12 +82,15 @@ def intent(value):
         fields = {'category_uuid', 'expected_key', 'expected_value', 'acknowledge_pc_wide'}
         allowed = (allowed - {'vm_uuid', 'cluster_uuid', 'expected_name'}) | fields
         required = (required - {'vm_uuid', 'cluster_uuid', 'expected_name'}) | fields
+    elif operation == IMAGE:
+        allowed = (allowed - {'vm_uuid', 'cluster_uuid'}) | {'image_uuid', 'acknowledge_pc_wide'}
+        required = (required - {'vm_uuid', 'cluster_uuid'}) | {'image_uuid', 'acknowledge_pc_wide'}
     if set(value) - allowed or not required <= set(value):
         raise ReviewError('Provide only the documented fields for the selected operation and a saved credential reference.')
     result = deepcopy(value)
     try:
         result['pc_endpoint'] = identities.endpoint(value['pc_endpoint'])
-        fields = ('expected_pc_uuid', 'category_uuid') if operation == CATEGORY else (
+        fields = ('expected_pc_uuid', 'image_uuid') if operation == IMAGE else ('expected_pc_uuid', 'category_uuid') if operation == CATEGORY else (
             'expected_pc_uuid', 'cluster_uuid', 'subnet_uuid' if operation == 'pc-vlan-description' else 'vm_uuid')
         for field in fields:
             result[field] = identities.cluster_uuid(value[field])
@@ -93,7 +98,7 @@ def intent(value):
         raise ReviewError('Provide a specific HTTPS PC endpoint and canonical non-nil UUIDs.') from None
     if not isinstance(value['pc_credential'], str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', value['pc_credential']):
         raise ReviewError('Select a saved credential reference, not a password.')
-    for field, maximum in [('expected_name', 128 if operation == 'pc-vlan-description' else 256), ('description', 1000 if operation == 'pc-vlan-description' else 1024), ('tls_bypass_reason', 200)]:
+    for field, maximum in [('expected_name', 128 if operation == 'pc-vlan-description' else 256), ('description', 1000 if operation in {'pc-vlan-description', IMAGE} else 1024), ('tls_bypass_reason', 200)]:
         text = value.get(field, '')
         if not isinstance(text, str) or len(text) > maximum or any(ord(c) < 32 or ord(c) == 127 for c in text):
             raise ReviewError('Names, descriptions and TLS reasons must be bounded plain text.')
@@ -107,6 +112,8 @@ def intent(value):
                 raise ReviewError('Provide the exact category key and value as bounded plain text, without a leading dollar sign or slash.')
     elif not value['expected_name'].strip():
         raise ReviewError('Provide the expected object name in addition to its UUID.')
+    if operation == IMAGE and value['acknowledge_pc_wide'] is not True:
+        raise ReviewError('Acknowledge that this image description is PC-wide, not cluster-scoped.')
     if operation == 'pc-vm-sizing':
         for field, maximum in [('num_sockets', 64), ('num_cores_per_socket', 64), ('memory_size_mib', 4194304)]:
             if type(value[field]) is not int or not 1 <= value[field] <= maximum:
@@ -134,6 +141,8 @@ def operation(value):
 
 
 def object_uuid(value):
+    if operation(value) == IMAGE:
+        return value['image_uuid']
     if operation(value) == CATEGORY:
         return value['category_uuid']
     return value['subnet_uuid'] if operation(value) == 'pc-vlan-description' else value['vm_uuid']
@@ -141,7 +150,7 @@ def object_uuid(value):
 
 def confirmation(plan):
     verb = {'pc-vm-description': 'UPDATE DESCRIPTION', 'pc-vm-sizing': 'INCREASE VM RESOURCES',
-            'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION', CATEGORY: 'UPDATE PC CATEGORY DESCRIPTION'}[operation(plan['intent'])]
+            'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION', CATEGORY: 'UPDATE PC CATEGORY DESCRIPTION', IMAGE: 'UPDATE PC IMAGE DESCRIPTION'}[operation(plan['intent'])]
     return verb + ' ' + plan['objectUuid']
 
 
@@ -153,6 +162,8 @@ def desired(value):
 
 
 def resource_path(value):
+    if operation(value) == IMAGE:
+        return '/api/vmm/v4.0/content/images/' + object_uuid(value)
     if operation(value) == CATEGORY:
         return '/api/prism/v4.0/config/categories/' + object_uuid(value)
     root = '/api/networking/v4.0/config/subnets/' if operation(value) == 'pc-vlan-description' else '/api/vmm/v4.0/ahv/config/vms/'
@@ -161,6 +172,31 @@ def resource_path(value):
 
 def managed_properties(value, row):
     requested = desired(value)
+    if operation(value) == IMAGE:
+        checksum = row.get('checksum')
+        if (row.get('extId') != value['image_uuid'] or row.get('name') != value['expected_name']
+                or row.get('$objectType') != 'vmm.v4.content.Image'
+                or row.get('type') not in {'DISK_IMAGE', 'ISO_IMAGE'}
+                or type(row.get('sizeBytes')) is not int or row['sizeBytes'] <= 0
+                or 'description' not in row or row['description'] is not None and (
+                    not isinstance(row['description'], str) or len(row['description']) > 1000)
+                or not isinstance(checksum, dict)
+                or (checksum.get('$objectType'), len(checksum.get('hexDigest', '')) if isinstance(checksum.get('hexDigest'), str) else 0)
+                    not in {('vmm.v4.content.ImageSha256Checksum', 64), ('vmm.v4.content.ImageSha1Checksum', 40)}
+                or not re.fullmatch(r'[a-fA-F0-9]+', checksum.get('hexDigest', ''))):
+            raise ReviewError('The exact disk/ISO image identity, description, size or checksum is unreadable or unsupported.')
+        try:
+            if identities.cluster_uuid(row.get('ownerExtId')) != row.get('ownerExtId'):
+                raise ValueError()
+            for field in ('categoryExtIds', 'clusterLocationExtIds'):
+                ids = row.get(field)
+                if not isinstance(ids, list) or len(ids) != len(set(ids)):
+                    raise ValueError()
+                for identity in ids:
+                    if identities.cluster_uuid(identity) != identity:
+                        raise ValueError()
+        except (ValueError, TypeError):
+            raise ReviewError('Readable image ownership, category and location UUIDs are required.') from None
     if operation(value) == CATEGORY:
         if (row.get('extId') != value['category_uuid'] or row.get('$objectType') != 'prism.v4.config.Category'
                 or row.get('key') != value['expected_key'] or row.get('value') != value['expected_value']
@@ -172,7 +208,7 @@ def managed_properties(value, row):
                 raise ValueError()
         except (ValueError, TypeError):
             raise ReviewError('A readable, canonical category owner UUID is required; ownership changes are unsupported.') from None
-    elif any(field not in row or type(row[field]) is not type(wanted) for field, wanted in requested.items()):
+    elif operation(value) != IMAGE and any(field not in row or type(row[field]) is not type(wanted) for field, wanted in requested.items()):
         raise ReviewError('Requested properties lack authoritative readable evidence.')
     if operation(value) == 'pc-vm-sizing':
         if (row.get('powerState') != 'OFF' or row.get('isAgentVm') is not False
@@ -190,7 +226,12 @@ def managed_properties(value, row):
 
 
 def plan_version(value):
-    return 3 if operation(value) == CATEGORY else 1 if operation(value) == 'pc-vm-description' else 2
+    return 4 if operation(value) == IMAGE else 3 if operation(value) == CATEGORY else 1 if operation(value) == 'pc-vm-description' else 2
+
+
+def image_protected(row):
+    # Never persist source URLs/credentials; compare their digest with all other fetched properties.
+    return {key: value for key, value in row.items() if key not in {'description', 'lastUpdateTime', 'links'}}
 
 
 def stable_properties(row, fields):
@@ -201,7 +242,10 @@ def verify_readback(plan, before, current):
     observed, _ = managed_properties(plan['intent'], current)
     if observed != plan['after']:
         raise ReviewError('The update completed but requested property readback did not match.')
-    if operation(plan['intent']) == CATEGORY:
+    if operation(plan['intent']) == IMAGE:
+        if digest(image_protected(current)) != plan.get('protectedSha256'):
+            raise ReviewError('Protected image properties changed. Reconcile manually before another attempt.')
+    elif operation(plan['intent']) == CATEGORY:
         if digest(stable_properties(current, plan['after'])) != plan.get('protectedSha256'):
             raise ReviewError('Protected category properties changed. Reconcile manually before another attempt.')
     elif stable_properties(current, plan['after']) != stable_properties(before, plan['after']):
@@ -274,7 +318,7 @@ class Client:
         category = operation(self.config) == CATEGORY
         if not isinstance(row, dict):
             raise ReviewError('The object response is unreadable.')
-        if not category and (row.get('extId') != object_uuid(self.config)
+        if operation(self.config) != IMAGE and not category and (row.get('extId') != object_uuid(self.config)
                 or row.get('name') != self.config['expected_name']
                 or (row.get('clusterReference') if subnet else row.get('cluster', {}).get('extId')) != self.config['cluster_uuid']
                 or row.get('$objectType') != ('networking.v4.config.Subnet' if subnet else 'vmm.v4.ahv.config.Vm')
@@ -304,9 +348,17 @@ class Client:
                 raise ReviewError('Category acknowledgement could not be verified. Reconcile manually; no replay is permitted.')
             return None
         body = deepcopy(row)  # Retain unmanaged properties; never replace the object.
+        if operation(self.config) == IMAGE:
+            # Source is an import input, not metadata: never replay URLs, VM disks or credentials.
+            body = {key: deepcopy(row[key]) for key in ('name', 'type', 'categoryExtIds')}
         body.update(desired(self.config))
-        response, _ = self.request('PUT', resource_path(self.config), body, etag, request_id)
+        if operation(self.config) == IMAGE:
+            response, _ = self.request('PUT', resource_path(self.config), body, etag, request_id, expected_status=202)
+        else:
+            response, _ = self.request('PUT', resource_path(self.config), body, etag, request_id)
         task = response['data']
+        if operation(self.config) == IMAGE and (not isinstance(task, dict) or task.get('$objectType') != 'prism.v4.config.TaskReference'):
+            raise ReviewError('The image update response has no authoritative task. No replay is permitted.')
         if not isinstance(task, dict) or not str(task.get('$objectType', '')).endswith('.TaskReference'):
             raise ReviewError('The update response has no verifiable task. Reconcile before retrying.')
         task_id = task.get('extId')
@@ -329,6 +381,7 @@ def build_plan(value, client):
     impact = {'pc-vm-description': 'Description only. No rename, power, sizing, disk, NIC or storage changes.',
               'pc-vm-sizing': 'Powered-off VM CPU/memory increases only. Capacity is validated by the target. No power, topology, disk, NIC or storage operation.',
               'pc-vlan-description': 'VLAN subnet description only. No VLAN ID, IP, DHCP, routing or virtual-switch changes.',
+              IMAGE: 'PC-wide image description only. No import, file upload, rename, owner, category, placement or content change. Conditional v4.0 task and protected-property readback required.',
               CATEGORY: 'PC-wide user-category description only. Key, value, owner and entity/policy associations are not modified. Synchronous v4.0 acknowledgement and readback required.'}[operation(selected)]
     plan = {'version': plan_version(selected),
             'workflow': WORKFLOW, 'intent': selected, 'objectUuid': object_uuid(selected),
@@ -336,6 +389,8 @@ def build_plan(value, client):
             'decision': 'ALREADY_CONFIGURED' if before == after else 'UPDATE', 'impact': impact}
     if operation(selected) == CATEGORY:
         plan['protectedSha256'] = digest(stable_properties(row, after))
+    if operation(selected) == IMAGE:
+        plan['protectedSha256'] = digest(image_protected(row))
     return plan
 
 
@@ -348,6 +403,8 @@ def execute(plan, client, authorize, evidence, cancelled=lambda: False, sleep=ti
     before, after = managed_properties(plan['intent'], row)
     if before != plan['before'] or after != plan['after']:
         raise ReviewError('The plan properties differ from the selected operation. Generate a new plan.')
+    if operation(plan['intent']) == IMAGE and digest(image_protected(row)) != plan.get('protectedSha256'):
+        raise ReviewError('The protected image snapshot differs from the plan. Generate a new plan.')
     if operation(plan['intent']) == CATEGORY and digest(stable_properties(row, after)) != plan.get('protectedSha256'):
         raise ReviewError('The protected category snapshot differs from the plan. Generate a new plan.')
     if etag != plan['etag'] or digest(row) != plan['snapshotSha256']:

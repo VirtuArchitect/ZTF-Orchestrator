@@ -224,6 +224,17 @@ def register_routes(app, require_role, limiter, server):
                 state = target.task(row['taskId'])
                 if state not in {'SUCCEEDED', 'FAILED', 'CANCELED', 'CANCELLED'}:
                     return jsonify({'state': 'uncertain', 'message': 'Task is unfinished or unknown; no update was resubmitted.'})
+                if ops.operation(row['plan']['intent']) == ops.IMAGE:
+                    job = server._job_manager.get_job(row.get('jobId', ''), include_logs=False)
+                    if not job or job.get('status') not in server._job_manager.TERMINAL:
+                        raise ops.ReviewError('Wait for the original job to finish before reconciling its image update.')
+                    if state != 'SUCCEEDED':
+                        raise ops.ReviewError('The image task did not succeed. Inspect target activity manually; no replay is permitted.')
+                    current, _ = target.snapshot()
+                    ops.verify_readback(row['plan'], None, current)
+                    event(server, identity, 'reconciled', reconciledBy=actor(), taskState=state,
+                          requestedPropertiesMatch=True, protectedPropertiesMatch=True)
+                    return jsonify(find(server, identity)[1])
                 current, _ = target.snapshot()
                 event(server, identity, 'reconciled', reconciledBy=actor(), taskState=state,
                       requestedPropertiesMatch=ops.managed_properties(row['plan']['intent'], current)[0] == row['plan']['after'],

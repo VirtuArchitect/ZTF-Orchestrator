@@ -77,7 +77,7 @@ try:
         assert client.get('/configure/existing-objects').status_code == 200
         assert any('Review Existing Objects' in path.read_text() for path in Path('/app/dist/assets').glob('*.js'))
         expanded = []
-        for operation in ['pc-vm-sizing', 'pc-vlan-description', ops.CATEGORY]:
+        for operation in ['pc-vm-sizing', 'pc-vlan-description', ops.CATEGORY, ops.IMAGE]:
             selected['operation'] = operation
             target.puts = 0
             if operation == 'pc-vm-sizing':
@@ -93,13 +93,21 @@ try:
                     selected.pop(key, None)
                 selected.update(subnet_uuid=VM, description='Reviewed subnet description')
                 target.row = {'extId': VM, 'name': 'example-vm', 'description': 'Original subnet description'}
-            else:
+            elif operation == ops.CATEGORY:
                 for key in ['vm_uuid','subnet_uuid','cluster_uuid','expected_name']:
                     selected.pop(key,None)
                 selected.update(category_uuid=VM,expected_key='Environment',expected_value='Production',
                     acknowledge_pc_wide=True,description='Reviewed category description')
                 target.row={'$objectType':'prism.v4.config.Category','extId':VM,'key':'Environment',
                     'value':'Production','type':'USER','ownerUuid':PC,'description':'Original category description'}
+            else:
+                for key in ['category_uuid','expected_key','expected_value']:
+                    selected.pop(key,None)
+                selected.update(image_uuid=VM,expected_name='example-image',description='Reviewed image description')
+                target.row={'$objectType':'vmm.v4.content.Image','extId':VM,'name':'example-image',
+                    'type':'DISK_IMAGE','ownerExtId':PC,'description':'Original image description',
+                    'sizeBytes':4096,'checksum':{'$objectType':'vmm.v4.content.ImageSha256Checksum','hexDigest':'a'*64},
+                    'categoryExtIds':[],'clusterLocationExtIds':[CLUSTER]}
             response = client.post('/api/reviewed-objects/plan', json={'intent': selected}, headers=headers)
             assert response.status_code == 201, response.json
             plan = response.json

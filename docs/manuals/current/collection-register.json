@@ -2350,6 +2350,18 @@
       "disposition": "published-current",
       "reason": "Available as a dated standard-format task PDF and in the December collection addendum; original November files retained.",
       "documentId": "quick-guides-workflows-review-existing-objects"
+    },
+    {
+      "path": "docs/security/pc-image-description-review.md",
+      "disposition": "maintainer-reference",
+      "reason": "Source security review for the PC image description adapter; hardware acceptance remains separate.",
+      "documentId": null
+    },
+    {
+      "path": "docs/quick-guides/workflows/pc-image-description.md",
+      "disposition": "source-addendum",
+      "reason": "Current controlled-UAT image-description procedure; existing dated PDF/source pair retained unchanged.",
+      "documentId": null
     }
   ],
   "providedDocuments": [
