@@ -1,5 +1,7 @@
 REVIEWED EXISTING-OBJECT UPDATES (updated source builds)
 
+- Clarify the administrator introduction with the operational select, preview, approve where required, apply and verify sequence. This wording change preserves existing pipelines, approval rules, completed recovery work and the step 08-only retry.
+
 - Add a separately reviewed PC-wide disk/ISO image description adapter with exact identity, explicit scope acknowledgement, checksum/ETag evidence, version-4 plans, conditional task verification and protected-property readback. Import sources are never replayed or exported. Existing plan/approval bytes, pipelines and recovery progress remain unchanged; hardware UAT remains separate.
 - Add a separately reviewed PC-wide USER-category description adapter with exact PC/category UUID and key/value, explicit scope acknowledgement, ETag protection, unchanged ownership/associations, synchronous acknowledgement/readback verification and no write replay. New version-3 plans preserve version-1/2 approval bytes, existing pipelines, approvals, completed recovery work and the step 08-only retry. No migration or runtime dependency; hardware UAT remains separate.
 
