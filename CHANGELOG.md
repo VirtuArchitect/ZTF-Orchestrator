@@ -2,6 +2,7 @@
 
 
 ### Unreleased source
+- Stage the checked-image helper before runtime patching in clean Docker builds; verify every patcher sidecar is copied before execution.
 - Add version-5 explicit powered-off ordinary VM resource reductions and UUID-bound VM/VLAN/image name corrections, with repeated complete collision checks, exact acknowledgements/confirmations, unchanged Governance, conditional task verification and protected readback. Preserve prior plan/approval bytes, pipelines and recovery retry boundaries. Persist non-secret checked-image submission evidence before mutation to block interrupted import replay; no live hardware validation claimed.
 - Add opt-in PC image upload checks using PC-wide identity, complete inventories, independent SHA256/size/type/description/placement evidence, one v4 create per missing image and task/readback verification. Preserve legacy configuration behavior, approvals, pipelines and recovery records. Expand the console matrix to identify each remaining unsupported entity family; this does not complete issue #131.
 - Add opt-in PC-wide USER-category creation checks: exact PC UUID and key/value, explicit scope acknowledgement, complete uncached inventory, verified skips and single synchronous creates with readback. No overwrite, write replay, pipeline/recovery rewrite, migration or dependency; hardware UAT remains separate.

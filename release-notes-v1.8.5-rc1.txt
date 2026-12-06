@@ -303,3 +303,5 @@ PC category creation guard (controlled-UAT source): Add opt-in PC-wide USER-cate
 Unreleased source: opt-in PC image upload content checks, single v4 creates with task/readback verification and a detailed unsupported-scope matrix. Existing pipelines, approvals and recovery retry boundaries are unchanged. Issue #131 remains incomplete; no hardware validation is claimed.
 
 Unreleased source: version-5 reviewed VM resource reductions and VM/VLAN/image name changes; complete collision checks; original approvals and completed work retained. Durable checked-image import evidence blocks replay after interruption. No automatic shutdown, destructive replacement or pipeline replay.
+
+Clean-build packaging fix: stage the checked-image helper before runtime patching and verify all patcher sidecars are available before execution.
