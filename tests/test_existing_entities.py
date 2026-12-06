@@ -404,7 +404,8 @@ def test_patcher_preserves_original_pc_methods_and_reapplies(tmp_path, monkeypat
                ('pe/create/create_container_pe.py', 'CreateContainerPe', 'VerifiedContainers, ClusterScript'),
                ('pc/create/create_pc_vms.py', 'CreateVmsPc', 'PcScript'),
                ('pc/create/create_pc_subnets.py', 'CreateSubnetsPc', 'Script'),
-               ('pc/create/create_pc_categories.py', 'CreateCategoryPc', 'PcScript')]
+               ('pc/create/create_pc_categories.py', 'CreateCategoryPc', 'PcScript'),
+               ('pc/upload/pc_image_upload.py', 'PcImageUpload', 'Script')]
     for path, name, bases in targets:
         file = tmp_path / 'framework/scripts/python' / path; file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(f'class {name}({bases}):\n    def execute(self, **kwargs):\n        return "preserved"\n    def verify(self, **kwargs):\n        return True\n')

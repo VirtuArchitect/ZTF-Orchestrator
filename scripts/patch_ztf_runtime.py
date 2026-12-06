@@ -355,6 +355,8 @@ def patch_existing_entity_checks() -> None:
     _runtime_path('framework/helpers/existing_entities.py').write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
     category_source = Path(__file__).with_name('ztf_pc_category_guard.py')
     _runtime_path('framework/helpers/pc_category_guard.py').write_text(category_source.read_text(encoding='utf-8'), encoding='utf-8')
+    image_source = Path(__file__).with_name('ztf_pc_image_guard.py')
+    _runtime_path('framework/helpers/pc_image_guard.py').write_text(image_source.read_text(encoding='utf-8'), encoding='utf-8')
     for relative, name, bases, mixin in (
         ('pe/create/create_vm_pe.py', 'CreateVmPe', 'ClusterScript', 'CheckedPeVms'),
         ('pe/create/create_pe_subnets.py', 'CreateSubnetPe', 'ClusterScript', 'CheckedPeSubnets'),
@@ -362,10 +364,11 @@ def patch_existing_entity_checks() -> None:
         ('pc/create/create_pc_vms.py', 'CreateVmsPc', 'PcScript', 'CheckedPcVms'),
         ('pc/create/create_pc_subnets.py', 'CreateSubnetsPc', 'Script', 'CheckedPcSubnets'),
         ('pc/create/create_pc_categories.py', 'CreateCategoryPc', 'PcScript', 'CheckedPcCategories'),
+        ('pc/upload/pc_image_upload.py', 'PcImageUpload', 'Script', 'CheckedPcImages'),
     ):
         path = _runtime_path('framework/scripts/python/' + relative)
         text = path.read_text()
-        helper = 'pc_category_guard' if mixin == 'CheckedPcCategories' else 'existing_entities'
+        helper = 'pc_image_guard' if mixin == 'CheckedPcImages' else 'pc_category_guard' if mixin == 'CheckedPcCategories' else 'existing_entities'
         marker = f'from framework.helpers.{helper} import {mixin}\n'
         if marker in text:
             continue

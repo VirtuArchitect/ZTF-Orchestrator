@@ -93,7 +93,7 @@ def register_routes(app, require_role, limiter, server):
             response = jsonify({'coverage': ops.COVERAGE,
                 'creationReadbackLimits': ops.READBACK_LIMITS,
                 'approvalRequired': server._workflow_requires_approval(ops.WORKFLOW),
-                'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc'}),
+                'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc', 'PcImageUpload'}),
                 'plans': records(server)[-50:]})
         response.headers['Cache-Control'] = 'no-store'
         return response
@@ -224,13 +224,15 @@ def register_routes(app, require_role, limiter, server):
                 state = target.task(row['taskId'])
                 if state not in {'SUCCEEDED', 'FAILED', 'CANCELED', 'CANCELLED'}:
                     return jsonify({'state': 'uncertain', 'message': 'Task is unfinished or unknown; no update was resubmitted.'})
-                if ops.operation(row['plan']['intent']) == ops.IMAGE:
+                if ops.operation(row['plan']['intent']) in {ops.IMAGE} | ops.EXTENDED:
                     job = server._job_manager.get_job(row.get('jobId', ''), include_logs=False)
                     if not job or job.get('status') not in server._job_manager.TERMINAL:
                         raise ops.ReviewError('Wait for the original job to finish before reconciling its image update.')
                     if state != 'SUCCEEDED':
                         raise ops.ReviewError('The image task did not succeed. Inspect target activity manually; no replay is permitted.')
-                    current, _ = target.snapshot()
+                    current, _ = ops.readback_snapshot(row['plan'], target)
+                    if ops.operation(row['plan']['intent']) in ops.RENAMES:
+                        target.check_name(readback=True)
                     ops.verify_readback(row['plan'], None, current)
                     event(server, identity, 'reconciled', reconciledBy=actor(), taskState=state,
                           requestedPropertiesMatch=True, protectedPropertiesMatch=True)

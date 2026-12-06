@@ -299,3 +299,7 @@ The Config Wizard for PE/PC VM and VLAN subnet creation and PE containers, plus 
 PC VM timezone compatibility (updated source): accept the wizard's explicit hardware_clock_timezone: UTC and verify current timezone readback. Missing or different readback stops the checked action. The pinned builder uses UTC; other timezone requests stop before creation. Legacy non-opt-in execution is unchanged. No runtime dependency or data migration is added.
 
 PC category creation guard (controlled-UAT source): Add opt-in PC-wide USER-category creation checks: exact PC UUID and key/value, explicit scope acknowledgement, complete uncached inventory, verified skips and single synchronous creates with readback. No overwrite, write replay, pipeline/recovery rewrite, migration or dependency; hardware UAT remains separate.
+
+Unreleased source: opt-in PC image upload content checks, single v4 creates with task/readback verification and a detailed unsupported-scope matrix. Existing pipelines, approvals and recovery retry boundaries are unchanged. Issue #131 remains incomplete; no hardware validation is claimed.
+
+Unreleased source: version-5 reviewed VM resource reductions and VM/VLAN/image name changes; complete collision checks; original approvals and completed work retained. Durable checked-image import evidence blocks replay after interruption. No automatic shutdown, destructive replacement or pipeline replay.

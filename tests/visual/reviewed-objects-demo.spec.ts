@@ -41,3 +41,40 @@ test('public demo previews are labelled simulated and never approve or apply upd
   expect(apiRequests).toEqual([])
   expect(errors).toEqual([])
 })
+
+test('new name and reduction previews remain simulated with execution disabled', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', request => { if (new URL(request.url()).pathname.includes('/api/')) requests.push(request.url()) })
+  await page.goto('./')
+  await page.getByRole('link', { name: 'Configure an Existing Cluster', exact: false }).click()
+  await page.getByRole('link', { name: 'Review Existing Objects', exact: true }).click()
+  for (const operation of ['pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename', 'pc-vm-resize']) {
+    await page.getByLabel('Update operation', { exact: true }).selectOption(operation)
+    await page.getByLabel('PC HTTPS endpoint').fill('https://pc.example.com:9440')
+    await page.getByLabel('PC credential reference').selectOption({ index: 1 })
+    await page.getByLabel('Expected PC UUID').fill('00000000-0000-4000-8000-000000000001')
+    if (operation === 'pc-image-rename') {
+      await page.getByLabel('Image UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000003')
+      await page.getByLabel('Expected image name').fill('example-old')
+      await page.getByLabel('I understand this image name change is PC-wide').check()
+    } else {
+      await page.getByLabel('Cluster UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000002')
+      await page.getByLabel(operation === 'pc-vlan-rename' ? 'Subnet UUID' : 'VM UUID', { exact: true }).fill('00000000-0000-4000-8000-000000000003')
+      await page.getByLabel(operation === 'pc-vlan-rename' ? 'Expected subnet name' : 'Expected VM name').fill('example-old')
+    }
+    if (operation === 'pc-vm-resize') {
+      await page.getByLabel('CPU sockets', { exact: true }).fill('1')
+      await page.getByLabel('Cores per socket', { exact: true }).fill('1')
+      await page.getByLabel('Memory (MiB, whole GiB)').fill('1024')
+      await page.getByLabel('The requested resources meet guest and application requirements').check()
+    } else {
+      await page.getByLabel('Requested new name').fill('example-new')
+      await page.getByLabel('I have reviewed external name-based references').check()
+    }
+    await page.getByRole('button', { name: 'Preview changes (read-only)', exact: true }).click()
+    await expect(page.getByText('SIMULATED_PREVIEW', { exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: operation === 'pc-vm-resize' ? 'Apply reviewed resource resize' : 'Apply reviewed name change', exact: true })).toBeDisabled()
+    await expect(page.getByRole('cell', { name: operation === 'pc-vm-resize' ? '1073741824' : 'example-new', exact: true })).toBeVisible()
+  }
+  expect(requests).toEqual([])
+})

@@ -6120,7 +6120,7 @@ def _checked_ztf_main_arg(ztf_path: str | Path, config_path: str | Path | None, 
             if parsed['existing_entity_policy'] != 'verify-or-create':
                 raise ValueError('Unsupported existing-entity policy; execution stopped')
             supported = {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc',
-                         'CreateContainerPe', 'CreateCategoryPc', 'config-cluster'}
+                         'CreateContainerPe', 'CreateCategoryPc', 'PcImageUpload', 'config-cluster'}
             actions = action.split(',')
             if not actions or any(item not in supported for item in actions):
                 raise ValueError('Existing-entity checks are not supported for this action')
@@ -6136,6 +6136,15 @@ def _checked_ztf_main_arg(ztf_path: str | Path, config_path: str | Path | None, 
                         or not category_script.is_file()
                         or 'from framework.helpers.pc_category_guard import CheckedPcCategories' not in category_script.read_text(encoding='utf-8')):
                     raise ValueError('Checked category creation requires the updated PC category runtime guard')
+            if 'PcImageUpload' in actions:
+                from scripts.ztf_pc_image_guard import image_intent
+                image_intent(parsed)
+                image_helper = Path(ztf_path) / 'framework/helpers/pc_image_guard.py'
+                image_script = Path(ztf_path) / 'framework/scripts/python/pc/upload/pc_image_upload.py'
+                if (not image_helper.is_file() or 'IMAGE_POLICY_VERSION = 2' not in image_helper.read_text(encoding='utf-8')
+                        or not image_script.is_file()
+                        or 'from framework.helpers.pc_image_guard import CheckedPcImages' not in image_script.read_text(encoding='utf-8')):
+                    raise ValueError('Checked image upload requires the updated PC image runtime guard')
             for relative, mixin in (
                 ('pe/create/create_vm_pe.py', 'CheckedPeVms'),
                 ('pe/create/create_pe_subnets.py', 'CheckedPeSubnets'),
