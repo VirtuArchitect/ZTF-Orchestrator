@@ -79,6 +79,9 @@ def category_intent(data):
 
 
 def row_identity(row):
+    if isinstance(row, dict) and row.get('$contract') == 'v3':
+        plain(row.get('key'), 64, True); plain(row.get('value'), 64, True)
+        return row['key'], row['value']
     if (not isinstance(row, dict) or row.get('$objectType') != 'prism.v4.config.Category'
             or not isinstance(row.get('key'), str) or not row['key'].strip()
             or not isinstance(row.get('value'), str) or not row['value'].strip()):
@@ -90,10 +93,13 @@ def row_identity(row):
 def verified_row(row, wanted, previous=None):
     if row_identity(row) != (wanted['key'], wanted['value']) or row.get('type') != 'USER':
         fail('The exact USER category identity could not be verified; system/internal categories are blocked.')
-    canonical_uuid(row.get('ownerUuid'))
+    if row.get('$contract') != 'v3':
+        canonical_uuid(row.get('ownerUuid'))
     if 'description' in wanted and row.get('description') != wanted['description']:
         fail('Existing category description differs or is unreadable; use a separately reviewed description update.')
-    if previous and (row['extId'] != previous['extId'] or row['ownerUuid'] != previous['ownerUuid']):
+    if previous and row.get('$contract') == 'v3' and row != previous:
+        fail('Category evidence changed; reconcile without updating the key or value.')
+    if previous and row.get('$contract') != 'v3' and (row['extId'] != previous['extId'] or row['ownerUuid'] != previous['ownerUuid']):
         fail('Category identity or ownership changed; reconcile before another attempt.')
     return row
 
@@ -230,7 +236,11 @@ class CheckedPcCategories:
         if not getattr(self, '_category_checked', False):
             return self._existing_entities_original_execute(**kwargs)
         try:
-            self._category_client = CategoryClient(self.data)
+            if self.data.get('pc_api_version') == 'v3':
+                from framework.helpers.pc_v3_checks import CategoryClient as V3CategoryClient
+                self._category_client = V3CategoryClient(self.data)
+            else:
+                self._category_client = CategoryClient(self.data)
             rows = self._category_client.inventory()
             self._category_keys(rows)
             self._category_expected, self._category_decisions = {}, {}
@@ -246,6 +256,11 @@ class CheckedPcCategories:
                     continue
                 self._category_snapshot()
                 self.logger.info('Submitting one USER category create; uncertain results must be reconciled, never replayed.')
+                if self.data.get('pc_api_version') == 'v3':
+                    current = self._category_client.create(wanted)
+                    self._category_expected[pair] = deepcopy(verified_row(current, wanted))
+                    self._category_decisions[pair] = 'CREATED_AND_VERIFIED'
+                    continue
                 response = self._category_client.request('POST', ROOT + 'categories', wanted)
                 created = verified_row(response['data'], wanted)
                 current = self._category_client.request('GET', ROOT + 'categories/' + created['extId'])['data']

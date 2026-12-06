@@ -849,9 +849,9 @@ const securityPolicySchema = (scriptId: string, title: string): ScriptConfigSche
     security_policies: list(values, 'policy_names').map(name => ({
       name,
       ...(scriptId.startsWith('Create') ? {
-        ...(text(values, 'description') ? { description: text(values, 'description') } : {}),
+        ...(text(values, 'description') ? { desc: text(values, 'description') } : {}),
         allow_ipv6_traffic: bool(values, 'allow_ipv6_traffic'),
-        hitlog: bool(values, 'hitlog'),
+        is_policy_hitlog_enabled: bool(values, 'hitlog'),
         app_rule: {
           policy_mode: text(values, 'policy_mode') || 'MONITOR',
           target_group: {

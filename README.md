@@ -2,7 +2,7 @@
 
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
-Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. Other entity families and destructive or broad update operations remain unsupported; issue #131 is not complete.
+Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. The [Workflow 1.x PC 2024.2.0.5+ source addendum](docs/workflow-1x-existing-objects.md) adds explicit v3 checks for named PC entities and separately reviewed description corrections. NCM and other product-specific provisioning remain separate; no generic overwrite or whole-pipeline replay is enabled.
 Enable the check in the script Config
 Wizard or Configure Cluster, then review and save the generated YAML. The
 `existing_entity_policy: verify-or-create` policy creates absent objects, skips
@@ -558,6 +558,8 @@ See [CHANGELOG.md](CHANGELOG.md) for version history and
 
 ## Reviewed existing-object updates
 
+Current source: [PC 2024.2.0.5+ Workflow 1.x scope and v3 contracts](docs/workflow-1x-existing-objects.md). This addendum supersedes the older v4-only scope summary below; previous plans retain their original contracts.
+
 See the [Review Existing Objects quick guide](docs/quick-guides/workflows/review-existing-objects.md) for the original description-only procedure and a light-mode simulated example. Its dated PDF edition predates the expanded operations below.
 
 Administrators can open **Configure > Review Existing Objects** or the matching
@@ -602,9 +604,11 @@ in the reviewed intent. Credentials are resolved at execution, never embedded in
 | PC cluster VLAN subnet | Supported managed-property matches | Description only; v4.0 + ETag required |
 | PE cluster VLAN subnet | Supported managed-property matches | Manual reconciliation |
 | PE container | Supported managed-property matches | Not supported |
-| PC user category | Opt-in exact PC-wide USER key/value checks; v4.0 required | Description only; PC-wide acknowledgement, v4.0 + ETag required |
-| PC disk / ISO image | Not supported; upload guard remains separate | Description only; PC-wide acknowledgement, checksum, v4.0 + ETag required |
-| Other creation actions, Calm, overlay/VPC | Not supported | Not supported |
+| PC user category | Explicit v3 or v4.0 key/value checks | Description only; PC-wide acknowledgement, v4.0 + ETag required |
+| PC disk / ISO image | Explicit v3 or v4.0 checked upload with readable SHA256/size/placement | Description only; PC-wide acknowledgement, checksum, v4.0 + ETag required |
+| Regular VPC / security policy / protection policy / recovery plan | Explicit checked v3 creation | v3 description only; rules, routing and recovery ordering unchanged |
+| Address/service groups | Explicit checked v3 creation | No generic update |
+| NCM, IAM/identity and other product provisioning | Separate contract required | No generic override |
 
 The workspace also lists actions outside the creation guard. Configure Cluster's
 existing guard covers its container/subnet scripts only. Power operations, disks,

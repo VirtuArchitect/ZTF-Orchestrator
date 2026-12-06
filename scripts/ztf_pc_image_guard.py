@@ -362,7 +362,11 @@ class CheckedPcImages:
         original = self.data.get('images')
         try:
             self._image_wanted = image_intent(self.data)
-            self._image_client = ImageClient(self.data)
+            if self.data.get('pc_api_version') == 'v3':
+                from framework.helpers.pc_v3_checks import ImageClient as V3ImageClient
+                self._image_client = V3ImageClient(self.data)
+            else:
+                self._image_client = ImageClient(self.data)
             journal = ImageJournal(self._image_client.pc)
             clusters = self._image_client.inventory('/api/clustermgmt/v4.0/config/clusters')
             self._image_placements = {}

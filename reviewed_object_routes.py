@@ -92,8 +92,9 @@ def register_routes(app, require_role, limiter, server):
         with ops.LOCK:
             response = jsonify({'coverage': ops.COVERAGE,
                 'creationReadbackLimits': ops.READBACK_LIMITS,
+                'workflow1xBaseline': 'PC 2024.2.0.5+', 'ncmScope': 'separate',
                 'approvalRequired': server._workflow_requires_approval(ops.WORKFLOW),
-                'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc', 'PcImageUpload'}),
+                'unsupportedCreationActions': sorted(server.ALLOWED_SCRIPTS - {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc', 'PcImageUpload', 'CreateAddressGroups', 'CreateServiceGroups', 'CreateNetworkSecurityPolicy', 'CreateProtectionPolicy', 'CreateRecoveryPlan', 'CreateVPC'}),
                 'plans': records(server)[-50:]})
         response.headers['Cache-Control'] = 'no-store'
         return response

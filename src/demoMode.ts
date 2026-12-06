@@ -653,14 +653,15 @@ async function demoResponse(request: Request) {
     { entity: 'PC cluster VLAN subnet', check: 'verify-or-create', update: 'description or name only; v4.0 + ETag required' },
     { entity: 'PC user category', check: 'verify-or-create; exact PC-wide USER key/value pairs; v4.0 required', update: 'description only; PC-wide acknowledgement, v4.0 + ETag required' },
     { entity: 'PC disk / ISO image', check: 'verify-or-create; exact SHA256, size, type and placement; PC-wide acknowledgement and v4.0 required', update: 'description or name only; PC-wide acknowledgement, checksum, v4.0 + ETag required' },
-    { entity: 'VPC / overlay / security policies / users and roles / recovery policies / Calm blueprints', check: 'unsupported; version-specific adapters required', update: 'unsupported; no generic overwrite or whole-pipeline replay' },
+    { entity: 'Regular VPC / security policies / recovery policies', check: 'explicit v3 verify-or-create; PC 2024.2.0.5+ response evidence required', update: 'v3 description only; resource changes remain manual' },
+    { entity: 'NCM / IAM / other product provisioning', check: 'separate contract required', update: 'no generic overwrite or whole-pipeline replay' },
     { entity: 'Other entities/properties', check: 'See installed scope matrix', update: 'unsupported' },
   ] })
   if (path === '/api/reviewed-objects/plan') {
     const input = await requestJson(request)
     const intent = input.intent || {}
     return json({ id: 'simulated-plan', actor: 'demo-admin', state: 'simulated', expiresAt: Date.now() / 1000 + 900, approvalId: '', jobId: null,
-      plan: { objectUuid: intent.image_uuid || intent.category_uuid || intent.subnet_uuid || intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
+      plan: { objectUuid: intent.entity_uuid || intent.image_uuid || intent.category_uuid || intent.subnet_uuid || intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
         intent, before: ['pc-vm-sizing', 'pc-vm-resize'].includes(intent.operation) ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : ['pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename'].includes(intent.operation) ? { name: intent.expected_name } : { description: 'Simulated original description' }, after: ['pc-vm-sizing', 'pc-vm-resize'].includes(intent.operation) ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: Number(intent.memory_size_mib) * 1048576 } : ['pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename'].includes(intent.operation) ? { name: intent.new_name } : { description: intent.description || '' },
         impact: 'Simulated illustration only. No target read, approval or execution is performed in the public demo.' } }, { status: 201 })
   }

@@ -398,6 +398,7 @@ def test_api_launch_guard_refuses_unpatched_runtime_and_unknown_actions(tmp_path
 
 def test_patcher_preserves_original_pc_methods_and_reapplies(tmp_path, monkeypatch):
     patcher = load('patch_ztf_runtime'); monkeypatch.setattr(patcher, 'RUNTIME_ROOT', tmp_path)
+    monkeypatch.setattr(patcher, 'patch_checked_pc_workflows', lambda: None)  # Additional adapters have their own patcher contract test.
     (tmp_path / 'framework/helpers').mkdir(parents=True)
     targets = [('pe/create/create_vm_pe.py', 'CreateVmPe', 'ClusterScript'),
                ('pe/create/create_pe_subnets.py', 'CreateSubnetPe', 'ClusterScript'),

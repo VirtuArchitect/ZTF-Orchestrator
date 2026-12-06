@@ -1,3 +1,7 @@
+WORKFLOW 1.x EXISTING-OBJECT CHECKS (updated source)
+
+Explicit PC 2024.2.0.5+ v3 contracts for checked named creation and description-only reviews. No automatic fallback or broad overwrite. New version-6 plans retain prior approval bytes; pipelines, completed recovery work and step 08-only retry remain unchanged. NCM and other product-specific provisioning are separate. See docs/workflow-1x-existing-objects.md. No live hardware acceptance is claimed.
+
 REVIEWED EXISTING-OBJECT UPDATES (updated source builds)
 
 - Clarify the administrator introduction with the operational select, preview, approve where required, apply and verify sequence. This wording change preserves existing pipelines, approval rules, completed recovery work and the step 08-only retry.

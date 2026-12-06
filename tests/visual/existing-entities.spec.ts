@@ -69,7 +69,7 @@ test('PC category guard requires exact scope and preserves legacy YAML when disa
   await expect(page.getByRole('alert')).toContainText('TLS exception reason')
   await page.getByLabel('Per-run category TLS exception reason').fill('Initial deployment fixture test')
   await generate.click()
-  expect(load(await config.inputValue())).toEqual({ ...legacy, existing_entity_policy: 'verify-or-create',
+  expect(load(await config.inputValue())).toEqual({ ...legacy, existing_entity_policy: 'verify-or-create', pc_api_version: 'v3',
     expected_pc_uuid: '00000000-0000-4000-8000-000000000001', acknowledge_pc_wide: true,
     verify_tls: false, tls_bypass_reason: 'Initial deployment fixture test' })
   await check.uncheck()
@@ -103,5 +103,29 @@ test('PC image checks require content evidence and exact acknowledged scope', as
   expect(checked.images[0]).toMatchObject({ sha256: 'a'.repeat(64), size_bytes: 4096 })
   await page.getByLabel('Check existing objects before creation', { exact: true }).uncheck()
   await generate.click()
+  expect(load(await config.inputValue())).not.toHaveProperty('existing_entity_policy')
+})
+
+for(const name of ['Create VPC (PC)','Create Security Policy (PC)'])test(`named v3 creation wizard: ${name}`,async({page})=>{
+  await seed(page)
+  await page.goto('/scripts')
+  await page.getByText(name,{exact:true}).click()
+  await page.getByRole('button',{name:'Load Example',exact:true}).click()
+  const generate=page.getByRole('button',{name:'Generate YAML',exact:true})
+  await generate.click()
+  const config=page.getByPlaceholder(/Shared config passed/)
+  expect(load(await config.inputValue())).not.toHaveProperty('existing_entity_policy')
+  const check=page.getByLabel('Check existing objects before creation',{exact:true})
+  await check.check()
+  await expect(page.getByRole('combobox',{name:/PC API contract/})).toBeDisabled()
+  await generate.click()
+  await expect(page.getByRole('alert')).toContainText('exact PC UUID')
+  await page.getByLabel('Expected PC UUID',{exact:true}).fill('00000000-0000-4000-8000-000000000001')
+  await page.getByLabel('I understand checked entity creation is PC-wide').check()
+  await generate.click()
+  const value=load(await config.inputValue()) as any
+  expect(value).toMatchObject({pc_api_version:'v3',existing_entity_policy:'verify-or-create',acknowledge_pc_wide:true,verify_tls:true})
+  if(name.includes('Security')){expect(value.security_policies[0]).toHaveProperty('is_policy_hitlog_enabled');expect(value.security_policies[0]).not.toHaveProperty('hitlog')}
+  await check.uncheck();await generate.click()
   expect(load(await config.inputValue())).not.toHaveProperty('existing_entity_policy')
 })
