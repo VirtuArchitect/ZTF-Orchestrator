@@ -2,6 +2,7 @@
 
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
+Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. Other entity families and destructive or broad update operations remain unsupported; issue #131 is not complete.
 Enable the check in the script Config
 Wizard or Configure Cluster, then review and save the generated YAML. The
 `existing_entity_policy: verify-or-create` policy creates absent objects, skips
@@ -11,6 +12,8 @@ this does not make password changes or an entire workflow safe to rerun.
 See [scope, runtime requirements and readback limits](#existing-object-checks).
 For separately reviewed PC VM descriptions, powered-off CPU/memory increases, PC VLAN-subnet descriptions and PC-wide user-category descriptions, use the
 [Review Existing Objects workflow](#reviewed-existing-object-updates).
+
+Separately reviewed [name changes and powered-off resource reductions](docs/quick-guides/workflows/version-independent-corrections.md) reuse the existing conditional v4.0 adapters. New version-5 operations retain exact approvals and confirmations; old increases-only plans are unchanged. Checked image imports persist submission evidence to prevent duplicate imports after interruption. Pipelines and completed recovery work are not replayed.
 
 The administrator [Connectivity Calculator](docs/firewall-planner.md), shown with
 a network icon in the console sidebar, calculates

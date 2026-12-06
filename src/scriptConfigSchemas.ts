@@ -520,6 +520,10 @@ const pcImageSchema = (scriptId: string, title: string, section: 'images' | 'ova
     { key: 'url', label: 'Source URL', type: 'text', placeholder: 'http://repo.local/image.qcow2' },
     { key: 'image_type', label: 'Image Type', type: 'select', defaultValue: 'DISK_IMAGE', options: ['DISK_IMAGE', 'ISO_IMAGE'] },
     { key: 'cluster_names', label: 'Cluster Names', type: 'list', placeholder: 'cluster-01\ncluster-02' },
+    ...(scriptId === 'PcImageUpload' ? [
+      { key: 'sha256', label: 'Image SHA256 (required for existing-object checks)', type: 'text' as const, placeholder: '64 hexadecimal characters' },
+      { key: 'size_bytes', label: 'Exact image size in bytes (required for existing-object checks)', type: 'number' as const },
+    ] : []),
   ],
   build: values => toYaml({
     ...pcBase(values),
@@ -529,6 +533,8 @@ const pcImageSchema = (scriptId: string, title: string, section: 'images' | 'ova
         url: text(values, 'url'),
         ...(section === 'images' ? { image_type: text(values, 'image_type') || 'DISK_IMAGE' } : {}),
         ...(list(values, 'cluster_names').length ? { cluster_name_list: list(values, 'cluster_names') } : {}),
+        ...(scriptId === 'PcImageUpload' && text(values, 'sha256') ? { sha256: text(values, 'sha256') } : {}),
+        ...(scriptId === 'PcImageUpload' && integer(values, 'size_bytes') ? { size_bytes: integer(values, 'size_bytes') } : {}),
       } : {}),
     }],
   }),

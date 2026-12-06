@@ -24,8 +24,11 @@ class Target:
     row = {'extId': VM, 'name': 'example-vm', 'description': 'Original description',
            'cluster': {'extId': CLUSTER}, '$objectType': 'vmm.v4.ahv.config.Vm', 'memorySizeBytes': 2147483648}
 
-    def snapshot(self):
+    def snapshot(self, readback=False):
         return deepcopy(self.row), '"2"' if self.puts else '"1"'
+
+    def check_name(self, readback=False):
+        return None
 
     def update(self, row, etag, request_id):
         assert etag == '"1"' and request_id
@@ -126,6 +129,43 @@ try:
             assert target.puts == 1
             for name, value in originals.items():
                 assert server._storage.read_json(server.CONFIG_DIR / name) == value, name
+            expanded.append(operation)
+        for operation in ['pc-vm-resize', 'pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename']:
+            selected = {'pc_endpoint':'https://pc.example.com:9440','pc_credential':'fixture_ref',
+                        'expected_pc_uuid':PC,'cluster_uuid':CLUSTER,'vm_uuid':VM,'expected_name':'example-vm','operation':operation}
+            target.puts = 0
+            target.row = {'extId':VM,'name':'example-vm','description':'Original description','cluster':{'extId':CLUSTER},
+                '$objectType':'vmm.v4.ahv.config.Vm','memorySizeBytes':4294967296,'powerState':'OFF','numSockets':2,
+                'numCoresPerSocket':2,'isAgentVm':False,'isCpuPassthroughEnabled':False,'isVcpuHardPinningEnabled':False,
+                'numThreadsPerCore':1,'numNumaNodes':1,'protectionType':'UNPROTECTED','isCrossClusterMigrationInProgress':False}
+            if operation == 'pc-vm-resize':
+                selected.update(num_sockets=1,num_cores_per_socket=1,memory_size_mib=1024,acknowledge_guest_requirements=True)
+            else:
+                selected.update(new_name='reviewed-new-name',acknowledge_name_references=True)
+            if operation == 'pc-vlan-rename':
+                selected.pop('vm_uuid');selected['subnet_uuid']=VM
+                target.row={'extId':VM,'name':'example-vm','description':'Original subnet description'}
+            elif operation == 'pc-image-rename':
+                selected.pop('vm_uuid');selected.pop('cluster_uuid');selected.update(image_uuid=VM,acknowledge_pc_wide=True)
+                target.row={'$objectType':'vmm.v4.content.Image','extId':VM,'name':'example-vm','description':'Original image description',
+                    'type':'DISK_IMAGE','ownerExtId':PC,'sizeBytes':4096,
+                    'checksum':{'$objectType':'vmm.v4.content.ImageSha256Checksum','hexDigest':'a'*64},'categoryExtIds':[],'clusterLocationExtIds':[CLUSTER]}
+            response=client.post('/api/reviewed-objects/plan',json={'intent':selected},headers=headers)
+            assert response.status_code==201,response.json
+            plan=response.json;assert plan['plan']['version']==5 and target.puts==0
+            body={'planId':plan['id'],'confirmation':ops.confirmation(plan['plan'])}
+            response=client.post('/api/reviewed-objects/apply',json=body,headers=headers)
+            assert response.status_code==202,response.json
+            identity=response.json['id']
+            for _ in range(100):
+                job=server._job_manager.get_job(identity)
+                if job['status'] in server._job_manager.TERMINAL:break
+                time.sleep(.1)
+            assert job['status']=='success',job
+            assert target.puts==1 and routes.find(server,plan['id'])[1]['state']=='verified'
+            assert client.post('/api/reviewed-objects/apply',json=body,headers=headers).json['id']==identity
+            assert target.puts==1
+            for name,value in originals.items():assert server._storage.read_json(server.CONFIG_DIR/name)==value,name
             expanded.append(operation)
         print(json.dumps({'expandedOperations': expanded, 'job': 'success', 'previewWrites': 0, 'targetUpdates': 1,
                           'duplicateSubmission': 'original job returned', 'recordedResult': 'verified',

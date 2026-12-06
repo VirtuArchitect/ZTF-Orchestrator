@@ -2362,6 +2362,30 @@
       "disposition": "source-addendum",
       "reason": "Current controlled-UAT image-description procedure; existing dated PDF/source pair retained unchanged.",
       "documentId": null
+    },
+    {
+      "path": "docs/quick-guides/workflows/pc-image-creation-checks.md",
+      "disposition": "source-addendum",
+      "reason": "Checked PC image upload source procedure; existing dated PDF and source pairs retained unchanged.",
+      "documentId": null
+    },
+    {
+      "path": "docs/security/pc-image-creation-review.md",
+      "disposition": "maintainer-reference",
+      "reason": "Security review for checked image upload; no hardware acceptance claim.",
+      "documentId": null
+    },
+    {
+      "path": "docs/quick-guides/workflows/version-independent-corrections.md",
+      "disposition": "source-addendum",
+      "reason": "Reviewed name/resource corrections and durable image submission evidence; frozen PDF/source pairs retained.",
+      "documentId": null
+    },
+    {
+      "path": "docs/security/reviewed-corrections-review.md",
+      "disposition": "maintainer-reference",
+      "reason": "Security review for version-5 reviewed corrections and image submission journal.",
+      "documentId": null
     }
   ],
   "providedDocuments": [

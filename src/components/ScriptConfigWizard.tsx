@@ -94,9 +94,10 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
   const [generationError, setGenerationError] = useState('')
   const [checkExisting, setCheckExisting] = useState(false)
   const canCheckExisting = scriptIds.length > 0 && scriptIds.every(id =>
-    ['CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc'].includes(id))
+    ['CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc', 'CreateContainerPe', 'CreateCategoryPc', 'PcImageUpload'].includes(id))
   const [categoryScope, setCategoryScope] = useState({ uuid: '', acknowledged: false, verifyTls: true, reason: '' })
   const categoryGuard = selectedScriptId === 'CreateCategoryPc'
+  const imageGuard = selectedScriptId === 'PcImageUpload'
 
   useEffect(() => {
     if (!supportedScripts.length) {
@@ -215,8 +216,11 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
             setGenerationError('')
             try {
               let policy = canCheckExisting && checkExisting ? 'existing_entity_policy: verify-or-create\n' : ''
-              if (policy && categoryGuard) {
-                if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(categoryScope.uuid) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(categoryScope.uuid) || !categoryScope.acknowledged) { setGenerationError('Provide the exact PC UUID and acknowledge the PC-wide category scope.'); return }
+              if (policy && imageGuard && (!/^[a-fA-F0-9]{64}$/.test(String(values.sha256 ?? '')) || !Number.isSafeInteger(Number(values.size_bytes)) || Number(values.size_bytes) <= 0)) {
+                setGenerationError('Provide the image SHA256 and exact positive size in bytes before generating checked upload YAML.'); return
+              }
+              if (policy && (categoryGuard || imageGuard)) {
+                if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(categoryScope.uuid) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(categoryScope.uuid) || !categoryScope.acknowledged) { setGenerationError('Provide the exact PC UUID and acknowledge the PC-wide creation scope.'); return }
                 if (!categoryScope.verifyTls && categoryScope.reason.trim().length < 10) { setGenerationError('Provide a per-run TLS exception reason of at least 10 characters.'); return }
                 policy += dump({ expected_pc_uuid: categoryScope.uuid, acknowledge_pc_wide: true, verify_tls: categoryScope.verifyTls, ...(!categoryScope.verifyTls ? { tls_bypass_reason: categoryScope.reason } : {}) })
               }
@@ -233,12 +237,12 @@ export default function ScriptConfigWizard({ scriptIds, onGenerate }: Props) {
       </div>
       {canCheckExisting && <div className="mt-3 text-xs text-gray-500">
         <label className="flex items-center gap-2"><input type="checkbox" checked={checkExisting} onChange={event => setCheckExisting(event.target.checked)} />Check existing objects before creation</label>
-        {categoryGuard && checkExisting && <div className="mt-3 space-y-3">
-          <p>Categories are PC-wide. Check exact USER key/value pairs, skip verified matches and create only missing pairs. Existing descriptions and associations are never changed. System/internal keys and incomplete evidence stop the run. Requires the synchronous PC v4.0 API.</p>
+        {(categoryGuard || imageGuard) && checkExisting && <div className="mt-3 space-y-3">
+          <p>{imageGuard ? 'Images are PC-wide. Supply the exact SHA256 and size in bytes. Skip only a verified content, type, description and placement match; create missing images once and verify their tasks and readback. No replacement or overwrite. Requires PC v4.0.' : 'Categories are PC-wide. Check exact USER key/value pairs, skip verified matches and create only missing pairs. Existing descriptions and associations are never changed. System/internal keys and incomplete evidence stop the run. Requires the synchronous PC v4.0 API.'}</p>
           <label className="block">Expected PC UUID<input className="input mt-1" value={categoryScope.uuid} onChange={event => setCategoryScope(prev => ({ ...prev, uuid: event.target.value }))} /></label>
-          <label className="flex gap-2"><input type="checkbox" checked={categoryScope.acknowledged} onChange={event => setCategoryScope(prev => ({ ...prev, acknowledged: event.target.checked }))} />I understand checked category creation is PC-wide</label>
-          <label className="flex gap-2"><input type="checkbox" checked={categoryScope.verifyTls} onChange={event => setCategoryScope(prev => ({ ...prev, verifyTls: event.target.checked }))} />Verify PC TLS certificate for category checks</label>
-          {!categoryScope.verifyTls && <label className="block">Per-run category TLS exception reason<input className="input mt-1" maxLength={500} value={categoryScope.reason} onChange={event => setCategoryScope(prev => ({ ...prev, reason: event.target.value }))} /><span>HTTPS stays encrypted; server identity is not authenticated. This setting is included in the YAML and its normal approval review.</span></label>}
+          <label className="flex gap-2"><input type="checkbox" checked={categoryScope.acknowledged} onChange={event => setCategoryScope(prev => ({ ...prev, acknowledged: event.target.checked }))} />I understand checked {imageGuard ? 'image' : 'category'} creation is PC-wide</label>
+          <label className="flex gap-2"><input type="checkbox" checked={categoryScope.verifyTls} onChange={event => setCategoryScope(prev => ({ ...prev, verifyTls: event.target.checked }))} />Verify PC TLS certificate for {imageGuard ? 'image' : 'category'} checks</label>
+          {!categoryScope.verifyTls && <label className="block">Per-run {imageGuard ? 'image' : 'category'} TLS exception reason<input className="input mt-1" maxLength={500} value={categoryScope.reason} onChange={event => setCategoryScope(prev => ({ ...prev, reason: event.target.value }))} /><span>HTTPS stays encrypted; server identity is not authenticated. This setting is included in the YAML and its normal approval review.</span></label>}
         </div>}
         <p className="mt-1">Requires the updated ZTF 1.x runtime. Skip only verified matches; stop on differences, ambiguous identity or unreadable properties. No overwrite. This check covers the selected creation scripts, not other workflow steps.</p><Link className="text-accent text-sm" to="/configure/existing-objects">Review differences and supported updates separately</Link>
       </div>}

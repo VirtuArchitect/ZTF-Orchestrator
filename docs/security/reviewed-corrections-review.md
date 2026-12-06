@@ -1,0 +1,13 @@
+# Reviewed corrections security review
+
+Scope: version-5 explicit name/resource plans and durable checked-image creation evidence. No new dependency, role, public permission or database migration. The existing admin-only review routes, Governance rules, independent approver checks, exact typed confirmations, single-use queue binding and execution locks remain authoritative.
+
+Resource reductions have a separate operation and explicit guest/application requirements acknowledgement. The original increases-only operation, confirmations and plan versions are unchanged. Renames have explicit reference-impact acknowledgement, exact UUID binding, complete bounded inventories and repeated case-insensitive collision checks. There is no generic arbitrary-field PUT or force flag.
+
+New writes require ETag/request identity and a strict asynchronous task contract. Plans bind protected-property hashes; terminal-task success and protected readback are required for completion/reconciliation. Name readback switches the expected name only after the recorded mutation, retaining UUID and cluster binding. Old approval payloads and plan byte structure remain unchanged. VM source/customisation and power-state inputs are removed from new mutation bodies, while protected readback detects changes to them. Image updates never replay sources.
+
+The image creation journal is persisted before mutation, atomically replaced and fsynced (including its directory on Linux) under the existing cross-process creation lock. It stores hashes and request/task/image identities, not source URLs or credentials. Symlink journal paths, malformed/oversize storage and write failures block submission. Previously submitted missing images cannot be silently re-created; successful-task/content reconciliation is read-only against PC. No existing business document is rewritten.
+
+Residual risks: local locks and inventory checks do not coordinate external writers; names are not globally unique. A target rejecting a partial/conditional contract is unsupported and fails closed. CPU/memory guest sufficiency is operator-attested; hardware acceptance remains separate. Runtime journal storage is bounded and resides in the data volume, outside PostgreSQL; preserve it in backups. No automatic shutdown, rollback, migration, destructive replacement or pipeline/recovery replay is introduced.
+
+Verification includes old and new plan/API tests, independent Governance checks, lost acknowledgement/task and collision failures, original-job reconciliation, runtime queue execution and PostgreSQL backup/restore fixtures, browser tests with every API intercepted, and before/after local preservation hashes. No live Nutanix cluster mutation is part of testing.

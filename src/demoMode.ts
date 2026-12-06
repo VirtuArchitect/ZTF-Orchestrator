@@ -649,18 +649,19 @@ async function demoResponse(request: Request) {
     return json(demoCredentialOrganization)
   }
   if (path === '/api/reviewed-objects') return json({ approvalRequired: false, plans: [], unsupportedCreationActions: ['Other actions are unsupported'], coverage: [
-    { entity: 'PC AHV VM', check: 'verify-or-create', update: 'description; powered-off CPU/memory increases; v4.0 + ETag required' },
-    { entity: 'PC cluster VLAN subnet', check: 'verify-or-create', update: 'description only; v4.0 + ETag required' },
+    { entity: 'PC AHV VM', check: 'verify-or-create', update: 'description; exact-object name; powered-off resource increases and separately acknowledged reductions; v4.0 + ETag required' },
+    { entity: 'PC cluster VLAN subnet', check: 'verify-or-create', update: 'description or name only; v4.0 + ETag required' },
     { entity: 'PC user category', check: 'verify-or-create; exact PC-wide USER key/value pairs; v4.0 required', update: 'description only; PC-wide acknowledgement, v4.0 + ETag required' },
-    { entity: 'PC disk / ISO image', check: 'unsupported; upload guard not implemented', update: 'description only; PC-wide acknowledgement, checksum, v4.0 + ETag required' },
+    { entity: 'PC disk / ISO image', check: 'verify-or-create; exact SHA256, size, type and placement; PC-wide acknowledgement and v4.0 required', update: 'description or name only; PC-wide acknowledgement, checksum, v4.0 + ETag required' },
+    { entity: 'VPC / overlay / security policies / users and roles / recovery policies / Calm blueprints', check: 'unsupported; version-specific adapters required', update: 'unsupported; no generic overwrite or whole-pipeline replay' },
     { entity: 'Other entities/properties', check: 'See installed scope matrix', update: 'unsupported' },
   ] })
   if (path === '/api/reviewed-objects/plan') {
     const input = await requestJson(request)
     const intent = input.intent || {}
     return json({ id: 'simulated-plan', actor: 'demo-admin', state: 'simulated', expiresAt: Date.now() / 1000 + 900, approvalId: '', jobId: null,
-      plan: { objectUuid: intent.category_uuid || intent.subnet_uuid || intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
-        intent, before: intent.operation === 'pc-vm-sizing' ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : { description: 'Simulated original description' }, after: intent.operation === 'pc-vm-sizing' ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: Number(intent.memory_size_mib) * 1048576 } : { description: intent.description || '' },
+      plan: { objectUuid: intent.image_uuid || intent.category_uuid || intent.subnet_uuid || intent.vm_uuid || '00000000-0000-4000-8000-000000000003', decision: 'SIMULATED_PREVIEW', etag: 'simulated-etag', approvalRequired: false,
+        intent, before: ['pc-vm-sizing', 'pc-vm-resize'].includes(intent.operation) ? { numSockets: 1, numCoresPerSocket: 1, memorySizeBytes: 2147483648 } : ['pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename'].includes(intent.operation) ? { name: intent.expected_name } : { description: 'Simulated original description' }, after: ['pc-vm-sizing', 'pc-vm-resize'].includes(intent.operation) ? { numSockets: intent.num_sockets, numCoresPerSocket: intent.num_cores_per_socket, memorySizeBytes: Number(intent.memory_size_mib) * 1048576 } : ['pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename'].includes(intent.operation) ? { name: intent.new_name } : { description: intent.description || '' },
         impact: 'Simulated illustration only. No target read, approval or execution is performed in the public demo.' } }, { status: 201 })
   }
   if (path.startsWith('/api/reviewed-objects/')) return json({ error: 'The public demo never approves, applies or reconciles real updates. Use the installed console.' }, { status: 403 })
