@@ -80,7 +80,7 @@ export default function ReviewedObjects() {
   }
   return <Layout title="Review Existing Objects" subtitle="Preview differences and apply a separately reviewed, limited update">
     <div className="max-w-6xl space-y-5">
-      <p className="card">Existing creation checks and saved pipelines are unchanged. Choose a separately reviewed PC VM description, powered-off VM resource change, exact-object rename, cluster VLAN subnet description or PC-wide user-category/image description update through v4.0 with ETag protection. It never replaces an object or replays completed pipeline steps.</p>
+      <p className="card">Safely modify an existing object without rerunning its deployment. Select the exact object, preview a supported change, approve where required, then apply and verify. Existing pipelines and completed work are preserved.</p>
       {message && <p className="card text-amber-500" role="status">{message}</p>}
       <section className="card space-y-4">
         <h2 className="section-title">1. Select the exact object and requested changes</h2>
