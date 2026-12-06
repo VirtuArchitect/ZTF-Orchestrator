@@ -12,6 +12,19 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_docker_stages_runtime_patcher_sidecars_before_execution():
+    dockerfile = (ROOT / 'Dockerfile').read_text(encoding='utf-8')
+    before_patch = dockerfile.split('RUN python /tmp/patch_ztf_runtime.py', 1)[0]
+    tree = ast.parse((ROOT / 'scripts/patch_ztf_runtime.py').read_text(encoding='utf-8'))
+    helpers = {node.args[0].value for node in ast.walk(tree)
+               if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+               and node.func.attr == 'with_name' and node.args
+               and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)}
+    assert helpers
+    for helper in helpers:
+        assert f'COPY scripts/{helper} /tmp/{helper}' in before_patch, helper
+
+
 def _load_offline_package_module():
     path = ROOT / 'scripts' / 'build_offline_update_package.py'
     spec = importlib.util.spec_from_file_location('build_offline_update_package', path)
