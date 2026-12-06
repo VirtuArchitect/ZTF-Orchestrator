@@ -119,6 +119,7 @@ COPY scripts/ztf_pe_postconfig.py /tmp/ztf_pe_postconfig.py
 COPY scripts/ztf_existing_entities.py /tmp/ztf_existing_entities.py
 COPY scripts/ztf_pc_category_guard.py /tmp/ztf_pc_category_guard.py
 COPY scripts/ztf_pc_image_guard.py /tmp/ztf_pc_image_guard.py
+COPY scripts/ztf_pc_v3_checks.py /tmp/ztf_pc_v3_checks.py
 
 RUN python /tmp/prepare_ztf_requirements.py
 

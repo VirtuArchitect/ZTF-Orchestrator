@@ -167,6 +167,43 @@ try:
             assert target.puts==1
             for name,value in originals.items():assert server._storage.read_json(server.CONFIG_DIR/name)==value,name
             expanded.append(operation)
+        from scripts.ztf_pc_v3_checks import KINDS
+        class V3Target:
+            def __init__(self, value):
+                self.puts=0
+                spec={'name':'example-object','description':'before','resources':{'fixture_setting':1}}
+                self.row={'metadata':{'uuid':VM,'kind':KINDS[value['entity_type']],'spec_version':1},
+                          'spec':spec,'status':{'state':'COMPLETE',**deepcopy(spec)}}
+            def snapshot(self): return deepcopy(self.row),str(self.row['metadata']['spec_version'])
+            def update(self, row, version, request_id):
+                assert version=='1' and request_id
+                self.puts+=1
+                self.row['spec']['description']=self.row['status']['description']='after'
+                self.row['metadata']['spec_version']+=1
+                return 'fixture-task'
+            def task(self, identity): return 'SUCCEEDED'
+        for resource in ['vms','subnets','images','vpcs','network_security_rules','protection_rules','recovery_plans']:
+            selected={'operation':'pc-v3-description','pc_endpoint':'https://pc.example.com:9440',
+                      'pc_credential':'fixture_ref','expected_pc_uuid':PC,'entity_uuid':VM,'entity_type':resource,
+                      'expected_name':'example-object','description':'after','acknowledge_pc_wide':True}
+            target=V3Target(selected)
+            response=client.post('/api/reviewed-objects/plan',json={'intent':selected},headers=headers)
+            assert response.status_code==201,response.json
+            plan=response.json; assert plan['plan']['version']==6 and target.puts==0
+            body={'planId':plan['id'],'confirmation':ops.confirmation(plan['plan'])}
+            response=client.post('/api/reviewed-objects/apply',json=body,headers=headers)
+            assert response.status_code==202,response.json
+            identity=response.json['id']
+            for _ in range(100):
+                job=server._job_manager.get_job(identity)
+                if job['status'] in server._job_manager.TERMINAL: break
+                time.sleep(.1)
+            assert job['status']=='success',job
+            assert target.puts==1 and routes.find(server,plan['id'])[1]['state']=='verified'
+            assert client.post('/api/reviewed-objects/apply',json=body,headers=headers).json['id']==identity
+            assert target.puts==1
+            for name,value in originals.items():assert server._storage.read_json(server.CONFIG_DIR/name)==value,name
+            expanded.append('pc-v3-description:'+resource)
         print(json.dumps({'expandedOperations': expanded, 'job': 'success', 'previewWrites': 0, 'targetUpdates': 1,
                           'duplicateSubmission': 'original job returned', 'recordedResult': 'verified',
                           'preserved': list(originals), 'unauthenticatedRead': 401,

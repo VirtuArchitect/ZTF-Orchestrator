@@ -31,7 +31,8 @@ CATEGORY = 'pc-category-description'
 IMAGE = 'pc-image-description'
 RESIZE = 'pc-vm-resize'
 RENAMES = {'pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename'}
-EXTENDED = RENAMES | {RESIZE}
+V3_DESCRIPTION = 'pc-v3-description'
+EXTENDED = RENAMES | {RESIZE, V3_DESCRIPTION}
 
 
 def is_image(value):
@@ -54,13 +55,14 @@ COVERAGE = [
     {'entity': 'PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'description or exact-object name only; v4.0 and ETag required'},
     {'entity': 'PE cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'manual; no conditional adapter'},
     {'entity': 'PE container', 'check': 'verify-or-create', 'update': 'unsupported'},
-    {'entity': 'PC user category', 'check': 'verify-or-create; exact PC-wide USER key/value pairs; v4.0 required', 'update': 'description only; PC-wide acknowledgement, v4.0 and ETag required'},
-    {'entity': 'PC disk / ISO image', 'check': 'verify-or-create; exact SHA256, size, type and placement; PC-wide acknowledgement and v4.0 required', 'update': 'description or name only; PC-wide acknowledgement, checksum, v4.0 and ETag required'},
-    {'entity': 'PC VPC / overlay networks', 'check': 'unsupported; version-specific inventory and managed-property adapter required', 'update': 'unsupported; address, routing and dependency review required'},
-    {'entity': 'PC security policies', 'check': 'unsupported; version-specific rule comparison required', 'update': 'unsupported; rule ordering, references and traffic impact require separate review'},
+    {'entity': 'PC user category', 'check': 'verify-or-create; explicit v3 or v4.0; exact user key/value pairs and PC-wide acknowledgement', 'update': 'description only through v4.0 and ETag; v3 existing values are never overwritten'},
+    {'entity': 'PC disk / ISO image', 'check': 'verify-or-create; explicit v3 or v4.0; authoritative SHA256, size, type and placement required', 'update': 'description through v3 spec_version or v4.0 ETag; name through v4.0 only'},
+    {'entity': 'PC address / service groups', 'check': 'verify-or-create through explicit v3; complete managed properties; system groups blocked', 'update': 'manual; no validated conditional group update'},
+    {'entity': 'PC VPC / overlay networks', 'check': 'verify-or-create for regular VPCs through explicit v3; overlay subnet checks remain manual', 'update': 'v3 description only; address, routing and dependency changes remain manual'},
+    {'entity': 'PC security policies', 'check': 'verify-or-create for the pinned Workflow 1.x v3 rule model; unreadable rules block', 'update': 'v3 description only; rule ordering, references and traffic changes remain manual'},
     {'entity': 'PC users / roles', 'check': 'unsupported; identity-provider and permission semantics must be verified', 'update': 'unsupported; credential replacement and privilege changes require separate authorization'},
-    {'entity': 'PC protection policies / recovery plans', 'check': 'unsupported; recovery-site and workload references must be verified', 'update': 'unsupported; retention and recovery ordering require separate review'},
-    {'entity': 'NCM Self-Service / Calm blueprints', 'check': 'unsupported; NCM version and project-scoped revision comparison required', 'update': 'unsupported; updating a blueprint must not relaunch applications'},
+    {'entity': 'PC protection policies / recovery plans', 'check': 'verify-or-create with complete v3 spec/status and dependency evidence', 'update': 'v3 description only; retention, sites and recovery ordering remain manual'},
+    {'entity': 'NCM Self-Service / Calm blueprints (separate scope)', 'check': 'unsupported; NCM version and project-scoped revision comparison required', 'update': 'unsupported; updating a blueprint must not relaunch applications'},
     {'entity': 'SYSTEM / INTERNAL categories', 'check': 'blocked; protected category keys are never created or overwritten', 'update': 'blocked; no generic override for vendor-protected entities'},
     {'entity': 'Automatic whole-pipeline reconciliation', 'check': 'unsupported; checks are opt-in per creation script', 'update': 'blocked; completed work, approval intent and recovery retry boundaries are preserved'},
 ]
@@ -83,6 +85,9 @@ def digest(value):
 
 
 def intent(value):
+    if isinstance(value, dict) and value.get('operation') == V3_DESCRIPTION:
+        from reviewed_pc_v3 import intent as v3_intent
+        return v3_intent(value)
     if not isinstance(value, dict):
         raise ReviewError('Provide a documented reviewed-update intent.')
     operation = value.get('operation', 'pc-vm-description')
@@ -177,6 +182,8 @@ def operation(value):
 
 
 def object_uuid(value):
+    if operation(value) == V3_DESCRIPTION:
+        return value['entity_uuid']
     if is_image(value):
         return value['image_uuid']
     if operation(value) == CATEGORY:
@@ -185,6 +192,8 @@ def object_uuid(value):
 
 
 def confirmation(plan):
+    if operation(plan['intent']) == V3_DESCRIPTION:
+        return 'UPDATE PC V3 DESCRIPTION ' + plan['objectUuid']
     verb = {'pc-vm-description': 'UPDATE DESCRIPTION', 'pc-vm-sizing': 'INCREASE VM RESOURCES',
             'pc-vlan-description': 'UPDATE SUBNET DESCRIPTION', CATEGORY: 'UPDATE PC CATEGORY DESCRIPTION', IMAGE: 'UPDATE PC IMAGE DESCRIPTION',
             RESIZE: 'RESIZE POWERED-OFF VM', 'pc-vm-rename': 'RENAME PC VM',
@@ -211,6 +220,9 @@ def resource_path(value):
 
 
 def managed_properties(value, row):
+    if operation(value) == V3_DESCRIPTION:
+        from reviewed_pc_v3 import properties
+        return properties(value, row)
     requested = desired(value)
     if is_image(value):
         checksum = row.get('checksum')
@@ -266,10 +278,15 @@ def managed_properties(value, row):
 
 
 def plan_version(value):
+    if operation(value) == V3_DESCRIPTION:
+        return 6
     return 5 if operation(value) in EXTENDED else 4 if operation(value) == IMAGE else 3 if operation(value) == CATEGORY else 1 if operation(value) == 'pc-vm-description' else 2
 
 
 def protected_properties(value, row):
+    if operation(value) == V3_DESCRIPTION:
+        from reviewed_pc_v3 import protected
+        return protected(row)
     return {key: item for key, item in row.items()
             if key not in set(desired(value)) | {'updateTime', 'lastUpdateTime', 'links'}}
 
@@ -308,6 +325,11 @@ def verify_readback(plan, before, current):
 
 
 class Client:
+    def __new__(cls, value, resolver):
+        if isinstance(value, dict) and value.get('operation') == V3_DESCRIPTION:
+            from reviewed_pc_v3 import Client as V3Client
+            return V3Client(value, resolver)
+        return super().__new__(cls)
     def __init__(self, value, resolver):
         self.config = intent(value)
         self.base = self.config['pc_endpoint']
@@ -492,7 +514,8 @@ def build_plan(value, client):
     if operation(selected) in RENAMES:
         client.check_name()
     before, after = managed_properties(selected, row)
-    impact = {'pc-vm-description': 'Description only. No rename, power, sizing, disk, NIC or storage changes.',
+    impact = {V3_DESCRIPTION: 'Description only, by exact PC and object UUID. Preserve the fetched v3 specification and use spec_version concurrency. No name, resource, rule, routing, retention, ownership, application or workload changes. PC 2024.2.0.5+ evidence required.',
+              'pc-vm-description': 'Description only. No rename, power, sizing, disk, NIC or storage changes.',
               'pc-vm-sizing': 'Powered-off VM CPU/memory increases only. Capacity is validated by the target. No power, topology, disk, NIC or storage operation.',
               'pc-vlan-description': 'VLAN subnet description only. No VLAN ID, IP, DHCP, routing or virtual-switch changes.',
               IMAGE: 'PC-wide image description only. No import, file upload, rename, owner, category, placement or content change. Conditional v4.0 task and protected-property readback required.',

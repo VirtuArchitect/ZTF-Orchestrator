@@ -6121,13 +6121,43 @@ def _checked_ztf_main_arg(ztf_path: str | Path, config_path: str | Path | None, 
                 raise ValueError('Unsupported existing-entity policy; execution stopped')
             supported = {'CreateVmPe', 'CreateVmsPc', 'CreateSubnetPe', 'CreateSubnetsPc',
                          'CreateContainerPe', 'CreateCategoryPc', 'PcImageUpload', 'config-cluster'}
+            from scripts.ztf_pc_v3_checks import NAMED_ACTIONS, CONFIG_KEYS, scope as v3_scope
+            supported |= NAMED_ACTIONS | {'config-pc'}
             actions = action.split(',')
             if not actions or any(item not in supported for item in actions):
                 raise ValueError('Existing-entity checks are not supported for this action')
+            v3 = parsed.get('pc_api_version') == 'v3'
+            if 'pc_api_version' in parsed and parsed['pc_api_version'] not in {'v3','v4'}:
+                raise ValueError('Select an explicit supported PC API contract')
+            if set(actions) & (NAMED_ACTIONS | {'config-pc'}) and not v3:
+                raise ValueError('Checked PC entity workflows require the explicit v3 contract for PC 2024.2.0.5+')
+            if v3:
+                v3_scope(parsed)
+                if 'config-pc' in actions and set(parsed) - CONFIG_KEYS:
+                    raise ValueError('Checked Configure PC accepts creation settings only; separate passwords, service enablement, identity and NCM operations')
+                v3_helper = Path(ztf_path) / 'framework/helpers/pc_v3_checks.py'
+                batch = Path(ztf_path) / 'framework/scripts/python/helpers/pc_batch_op.py'
+                pc_script = Path(ztf_path) / 'framework/scripts/python/pc/pc_script.py'
+                if (not v3_helper.is_file() or 'V3_POLICY_VERSION = 1' not in v3_helper.read_text(encoding='utf-8')
+                        or not pc_script.is_file() or "self.data.get('pc_api_version') != 'v3'" not in pc_script.read_text(encoding='utf-8')
+                        or not batch.is_file() or '_existing_entities_original_batch_create' not in batch.read_text(encoding='utf-8')):
+                    raise ValueError('PC v3 checks require the updated patched Workflow 1.x runtime')
+                for filename, script in (
+                    ('create_address_groups_pc.py','CreateAddressGroups'), ('create_service_groups_pc.py','CreateServiceGroups'),
+                    ('create_security_policy_pc.py','CreateNetworkSecurityPolicy'), ('create_protection_policy_pc.py','CreateProtectionPolicy'),
+                    ('create_recovery_plan.py','CreateRecoveryPlan'), ('create_vpc_pc.py','CreateVPC')):
+                    if script in actions or 'config-pc' in actions:
+                        target = Path(ztf_path) / 'framework/scripts/python/pc/create' / filename
+                        if not target.is_file() or 'return CheckedPcEntities.verify(self, **kwargs)' not in target.read_text(encoding='utf-8'):
+                            raise ValueError('Every selected PC creation script must use the updated v3 guard')
+                if 'config-pc' in actions:
+                    target = Path(ztf_path) / 'framework/scripts/python/pc/configure_pc.py'
+                    if not target.is_file() or 'BatchScript(parallel="existing_entity_policy" not in self.data)' not in target.read_text(encoding='utf-8'):
+                        raise ValueError('Checked Configure PC requires serialized creation stages')
             helper = Path(ztf_path) / 'framework/helpers/existing_entities.py'
             if not helper.is_file() or 'POLICY_VERSION = 1' not in helper.read_text(encoding='utf-8'):
                 raise ValueError('Existing-entity checks require the updated patched ZTF 1.x runtime')
-            if 'CreateCategoryPc' in actions:
+            if 'CreateCategoryPc' in actions or 'config-pc' in actions and 'categories' in parsed:
                 from scripts.ztf_pc_category_guard import category_intent
                 category_intent(parsed)
                 category_helper = Path(ztf_path) / 'framework/helpers/pc_category_guard.py'

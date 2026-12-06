@@ -351,6 +351,8 @@ def patch_pe_tls_policy() -> None:
 
 
 def patch_existing_entity_checks() -> None:
+    v3_source = Path(__file__).with_name('ztf_pc_v3_checks.py')
+    _runtime_path('framework/helpers/pc_v3_checks.py').write_text(v3_source.read_text(encoding='utf-8'), encoding='utf-8')
     source = Path(__file__).with_name('ztf_existing_entities.py')
     _runtime_path('framework/helpers/existing_entities.py').write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
     category_source = Path(__file__).with_name('ztf_pc_category_guard.py')
@@ -390,6 +392,74 @@ def patch_existing_entity_checks() -> None:
         'main_cluster_batch_scripts = BatchScript(parallel="existing_entity_policy" not in self.data)',
         'checked cluster configuration sequencing',
     )
+    patch_checked_pc_workflows()
+
+
+def patch_checked_pc_workflows() -> None:
+    """Keep opt-in checks on v3 contracts; legacy branches remain byte-compatible."""
+    for filename, name, bases in (
+        ('create_address_groups_pc.py', 'CreateAddressGroups', 'PcScript'),
+        ('create_service_groups_pc.py', 'CreateServiceGroups', 'PcScript'),
+        ('create_security_policy_pc.py', 'CreateNetworkSecurityPolicy', 'PcScript'),
+        ('create_protection_policy_pc.py', 'CreateProtectionPolicy', 'Script'),
+        ('create_recovery_plan.py', 'CreateRecoveryPlan', 'Script'),
+        ('create_vpc_pc.py', 'CreateVPC', 'PcScript'),
+    ):
+        path = _runtime_path('framework/scripts/python/pc/create/' + filename)
+        text = path.read_text()
+        marker = 'from framework.helpers.pc_v3_checks import CheckedPcEntities\n'
+        if marker in text:
+            if '    def _existing_entities_original_verify(' not in text:
+                text = text.replace('    def verify(', '    def _existing_entities_original_verify(', 1)
+                text += '\n    def verify(self, **kwargs):\n        return CheckedPcEntities.verify(self, **kwargs)\n'
+                ast.parse(text); path.write_text(text)
+            continue
+        tree = ast.parse(text)
+        cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == name)
+        if ', '.join(ast.unparse(base) for base in cls.bases) != bases:
+            raise SystemExit('Unexpected checked PC entity runtime base: ' + filename)
+        lines = text.splitlines(keepends=True)
+        for node in ast.walk(cls):
+            if (isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
+                    and any(isinstance(op, ast.In) for op in node.test.ops)
+                    and isinstance(node.test.left, ast.Subscript)
+                    and any(isinstance(child, ast.Continue) for statement in node.body for child in ast.walk(statement))):
+                index = node.lineno - 1
+                lines[index] = lines[index].rstrip().removesuffix(':') + ' and "existing_entity_policy" not in self.data:\n'
+        text = marker + ''.join(lines).replace(f'class {name}({bases}):', f'class {name}(CheckedPcEntities, {bases}):', 1)
+        text = text.replace('    def verify(', '    def _existing_entities_original_verify(', 1)
+        text += '\n    def verify(self, **kwargs):\n        return CheckedPcEntities.verify(self, **kwargs)\n'
+        ast.parse(text); path.write_text(text)
+    batch = _runtime_path('framework/scripts/python/helpers/pc_batch_op.py')
+    text = batch.read_text()
+    marker = '    def _existing_entities_original_batch_create('
+    if marker not in text:
+        text = text.replace('    def batch_create(', marker, 1)
+        text += '\n' if not text.endswith('\n') else ''
+        # Insert inside the class, immediately before the renamed original.
+        wrapper = ('    def batch_create(self, request_payload_list):\n'
+                   '        from framework.helpers.pc_v3_checks import batch_create\n'
+                   '        return batch_create(self, request_payload_list)\n\n')
+        text = text.replace(marker, wrapper + marker, 1)
+        ast.parse(text); batch.write_text(text)
+    pc_script = _runtime_path('framework/scripts/python/pc/pc_script.py')
+    text = pc_script.read_text()
+    marker = '        # Explicit checked v3 VPC adapter\n'
+    if marker not in text:
+        text = text.replace('    def import_helpers_with_version_handling(self, entity):\n',
+            '    def import_helpers_with_version_handling(self, entity):\n' + marker +
+            '        if entity == "VPC" and self.data.get("pc_api_version") == "v3":\n'
+            '            from framework.helpers.pc_v3_checks import Vpc\n'
+            '            return Vpc(self.pc_session)\n', 1)
+        ast.parse(text); pc_script.write_text(text)
+    _replace_once(pc_script,
+        "if PcScript.compare_versions(self.data['pc_version'], ENTITY_VERSION_MAP[entity][0]):",
+        "if self.data.get('pc_api_version') != 'v3' and PcScript.compare_versions(self.data['pc_version'], ENTITY_VERSION_MAP[entity][0]):",
+        'explicit checked PC API version selection')
+    config = _runtime_path('framework/scripts/python/pc/configure_pc.py')
+    text = config.read_text()
+    text = text.replace('BatchScript(parallel=True)', 'BatchScript(parallel="existing_entity_policy" not in self.data)')
+    config.write_text(text)
 
 
 def main() -> None:

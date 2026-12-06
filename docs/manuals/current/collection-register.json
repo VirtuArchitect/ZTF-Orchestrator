@@ -2386,6 +2386,18 @@
       "disposition": "maintainer-reference",
       "reason": "Security review for version-5 reviewed corrections and image submission journal.",
       "documentId": null
+    },
+    {
+      "path": "docs/workflow-1x-existing-objects.md",
+      "disposition": "source-addendum",
+      "reason": "Workflow 1.x PC 2024.2.0.5+ scope and v3 operator procedure; dated PDF/source pairs retained.",
+      "documentId": null
+    },
+    {
+      "path": "docs/security/workflow-pc-v3-review.md",
+      "disposition": "maintainer-reference",
+      "reason": "Review of explicit v3 checked creation and version-6 metadata updates.",
+      "documentId": null
     }
   ],
   "providedDocuments": [

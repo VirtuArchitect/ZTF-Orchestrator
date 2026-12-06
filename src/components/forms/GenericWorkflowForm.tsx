@@ -12,6 +12,14 @@ interface Props {
 
 const PLACEHOLDERS: Record<string, string> = {
   'config-pc': `# Prism Central Configuration
+# Optional checked creation for PC 2024.2.0.5+: use only categories, address_groups,
+# service_groups, security_policies, protection_rules and recovery_plans.
+# Separate passwords, identity, feature enablement, NCM and other settings first.
+# existing_entity_policy: verify-or-create
+# pc_api_version: v3
+# expected_pc_uuid: REPLACE_WITH_EXACT_PC_UUID
+# acknowledge_pc_wide: true
+# verify_tls: true
 pc_ip: 10.0.0.51
 pc_credential: pc_user
 
