@@ -34,3 +34,30 @@ PC 2024.2.0.5+ baseline. No live target mutation is part of development verifica
 - NCM, IAM/identity, other product APIs, destructive changes and generic resource
   overrides remain separate explicit scopes. Isolated tests and local Docker
   verification do not constitute production certification or hardware acceptance.
+
+
+## Version-7 name and cold-VM corrections
+
+The new operations dispatch to a separate module. Existing plan versions, approval
+bytes and creation-policy defaults are unchanged. Strict field allowlists exclude
+permissions, source imports, disks/NICs, routing and policy edits. Owner UUID is
+mandatory; vendor system objects, infrastructure/agent VMs and creation-only source,
+guest and power-transition inputs are blocked. Only names or three CPU/memory
+properties are mutable; the rest of the specification and metadata are hashed for
+readback. Full fetched objects and credentials are not exported in plan evidence.
+
+Name checks use complete bounded inventories before preview, before writing and
+after the task. They reject ambiguous current/requested names and unsettled rows.
+External writers can race inventory; this is detection, not a distributed name lock.
+CPU/memory requires OFF, AHV, unprotected, standard topology and explicit readable
+agent/GPU/vTPM/pinning/passthrough/overcommit evidence. The target spec_version rejects
+stale configuration writes; independent external power actions still require
+operational coordination. No power endpoint or automatic shutdown is invoked.
+
+Existing admin authorization, owner-bound plans, configured independent approval,
+exact confirmation, single-use queue and original-task reconciliation apply. Lost
+acknowledgement is recorded before the single PUT; no automatic retry or rollback.
+Old approvals cannot authorize the new version-7 operation. No new dependency,
+database migration, pipeline rewrite or recovery retry expansion is introduced.
+NCM, IAM, category/group overwrites, routing, retention and disk/NIC changes stay
+outside this adapter. Validation is isolated and does not establish hardware UAT.

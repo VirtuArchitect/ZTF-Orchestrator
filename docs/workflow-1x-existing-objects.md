@@ -68,8 +68,32 @@ Only description changes; the fetched specification, ownership and associations 
 preserved. Obtain exact-plan approval where Governance requires it and type
 `UPDATE PC V3 DESCRIPTION <object UUID>`. Task completion and protected-property
 readback are mandatory. New version-6 plans cannot use old approvals. Existing v4
-plans and their limits remain unchanged; v4-only rename/resize operations still need
-their documented API contracts and are not assumed available on PC 2024.2.
+plans and their limits remain unchanged.
+
+Select **PC 2024.2.0.5+ name (v3)** for a name-only correction of the same seven
+entity types. Supply the new name and acknowledge external name-based references;
+they are not rewritten. Complete PC-wide inventories must be readable and settled,
+with no current/requested-name collisions, before preview, submission and readback.
+Confirm with `RENAME PC V3 OBJECT <object UUID>`.
+
+Select **PC 2024.2.0.5+ powered-off VM CPU / memory (v3)** for an ordinary AHV VM.
+Supply its exact cluster UUID, CPU sockets, cores per socket and memory in whole
+GiB (entered as MiB). Increases and explicitly acknowledged reductions are supported;
+confirm with `RESIZE PC V3 POWERED-OFF VM <object UUID>`. The VM must already be OFF,
+unprotected, and have readable standard CPU/NUMA, GPU, vTPM, agent and memory-overcommit
+evidence. Missing safety evidence blocks execution. No shutdown or power action is
+performed. Disk/NIC identities, topology, ownership and the rest of the fetched
+specification are preserved. Coordinate with other administrators: spec_version
+protects the specification, but an independent power operation is not a distributed
+lock. Do not schedule simultaneous external power or configuration changes.
+
+These new operations use version-7 plans and fresh approval where required.
+No version-1 through version-6 plan/approval is converted. Creation-only guest,
+image-source and power-transition inputs block the correction to prevent replay.
+Existing ownership must be readable, system-defined objects are blocked, and every
+write is followed by task verification and protected-property readback. A lost
+acknowledgement never triggers another write. The target must expose the documented
+conditional v3 update contract; local fixtures do not certify live interoperability.
 
 This is the bounded override: it never replaces an object or automatically changes
 rules, routing, retention, disk/NIC content, passwords or permissions. Such conflicts

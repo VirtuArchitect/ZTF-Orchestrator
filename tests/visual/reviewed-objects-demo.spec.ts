@@ -78,3 +78,33 @@ test('new name and reduction previews remain simulated with execution disabled',
   }
   expect(requests).toEqual([])
 })
+
+
+test('v3 name and cold sizing demo previews never enable execution', async ({page}) => {
+  const requests:string[]=[]
+  page.on('request',request=>{if(new URL(request.url()).pathname.includes('/api/'))requests.push(request.url())})
+  await page.goto('./')
+  await page.getByRole('link',{name:'Configure an Existing Cluster',exact:false}).click()
+  await page.getByRole('link',{name:'Review Existing Objects',exact:true}).click()
+  for(const operation of ['pc-v3-rename','pc-v3-vm-resize']) {
+    await page.getByLabel('Update operation',{exact:true}).selectOption(operation)
+    await page.getByLabel('PC HTTPS endpoint').fill('https://pc.example.com:9440')
+    await page.getByLabel('PC credential reference').selectOption({index:1})
+    await page.getByLabel('Expected PC UUID').fill('00000000-0000-4000-8000-000000000001')
+    await page.getByLabel('Object UUID',{exact:true}).fill('00000000-0000-4000-8000-000000000003')
+    await page.getByLabel('Expected object name').fill('example-old')
+    await page.getByLabel('I understand this v3 correction targets one exact PC-wide object').check()
+    if(operation==='pc-v3-rename') {
+      await page.getByLabel('Requested new name').fill('example-new')
+      await page.getByLabel('I have reviewed external name-based references').check()
+    } else {
+      await page.getByLabel('Cluster UUID',{exact:true}).fill('00000000-0000-4000-8000-000000000002')
+      await page.getByLabel('The requested resources meet guest and application requirements').check()
+    }
+    await page.getByRole('button',{name:'Preview changes (read-only)',exact:true}).click()
+    await expect(page.getByText('SIMULATED_PREVIEW',{exact:true})).toBeVisible()
+    await expect(page.getByRole('button',{name:operation==='pc-v3-rename'?'Apply reviewed name change':'Apply reviewed resource resize',exact:true})).toBeDisabled()
+    await expect(page.getByRole('cell',{name:operation==='pc-v3-rename'?'example-new':'4096',exact:true})).toBeVisible()
+  }
+  expect(requests).toEqual([])
+})

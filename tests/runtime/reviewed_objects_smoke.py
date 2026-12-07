@@ -13,6 +13,84 @@ with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.St
 import reviewed_objects as ops
 import reviewed_object_routes as routes
 
+import reviewed_pc_v3_corrections as v3
+from scripts.ztf_pc_v3_checks import KINDS
+PC='00000000-0000-4000-8000-000000000001'
+ID='00000000-0000-4000-8000-000000000002'
+TASK='00000000-0000-4000-8000-000000000003'
+INTENT={'pc_endpoint':'https://pc.example.com:9440','pc_credential':'fixture_ref','expected_pc_uuid':PC,'entity_type':'vms','entity_uuid':ID,'expected_name':'test','acknowledge_pc_wide':True,'verify_tls':True}
+def row(spec,resource):
+    return {'metadata':{'kind':KINDS[resource],'uuid':ID,'spec_version':1},'spec':deepcopy(spec),'status':{'state':'COMPLETE',**deepcopy(spec)}}
+CORRECTION_CLUSTER = '00000000-0000-4000-8000-000000000004'
+OWNER = '00000000-0000-4000-8000-000000000005'
+
+
+def correction_intent(operation=v3.RENAME, resource='vms'):
+    value = {k: v for k, v in INTENT.items() if k != 'description'}
+    value.update(operation=operation, entity_type=resource)
+    if operation == v3.RENAME:
+        value.update(new_name='reviewed-name', acknowledge_name_references=True)
+    else:
+        value.update(cluster_uuid=CORRECTION_CLUSTER, num_sockets=1, num_cores_per_socket=2,
+                     memory_size_mib=4096, acknowledge_guest_requirements=True)
+    return value
+
+
+def source(resource='vms'):
+    resources = dict(power_state='OFF', hypervisor_type='AHV', is_agent_vm=False,
+                     hardware_virtualization_enabled=False, is_vcpu_hard_pinned=False,
+                     memory_overcommit_enabled=False, num_threads_per_core=1,
+                     vnuma_config={'num_vnuma_nodes': 1}, gpu_list=[],
+                     vtpm_config={'vtpm_enabled': False}, protection_type='UNPROTECTED',
+                     num_sockets=2, num_vcpus_per_socket=2, memory_size_mib=8192,
+                     disk_list=[{'uuid': TASK}], nic_list=[{'uuid': OWNER}]) if resource == 'vms' else {'untouched': True}
+    result = row({'name': 'test', 'description': 'preserved', 'resources': resources,
+                  'cluster_reference': {'uuid': CORRECTION_CLUSTER}}, resource)
+    result['metadata']['owner_reference'] = {'uuid': OWNER, 'kind': 'user'}
+    return result
+
+
+class CorrectionTarget(v3.Client):
+    def __init__(self, value):
+        self.config = ops.intent(value)
+        self.current = source(value['entity_type'])
+        self.writes = []
+        self.calls = []
+        self.extra = []
+        self.state = 'SUCCEEDED'
+        self.lost = False
+        self.drift = False
+
+    def check_pc(self):
+        self.calls.append('pc')
+
+    def inventory(self, resource):
+        assert resource == self.config['entity_type']
+        self.calls.append('inventory')
+        return [deepcopy(self.current), *deepcopy(self.extra)]
+
+    def request(self, method, path, body=None, request_id=None):
+        assert path.endswith('/' + self.config['entity_type'] + '/' + ID)
+        self.calls.append(method)
+        if method == 'GET':
+            return deepcopy(self.current)
+        assert method == 'PUT' and request_id
+        self.writes.append(deepcopy(body))
+        self.current.update(spec=deepcopy(body['spec']))
+        self.current['metadata']['spec_version'] += 1
+        self.current['status'] = {'state': 'COMPLETE', **deepcopy(body['spec'])}
+        if self.drift:
+            self.current['metadata']['owner_reference']['uuid'] = PC
+        if self.lost:
+            raise ops.ReviewError('Acknowledgement lost; reconcile without replay.')
+        return {'task_uuid': TASK}
+
+    def task(self, task):
+        assert task == TASK
+        return self.state
+
+
+
 PC, CLUSTER, VM = [f'00000000-0000-4000-8000-{i:012d}' for i in (1, 2, 3)]
 selected = {'pc_endpoint': 'https://pc.example.com:9440', 'pc_credential': 'fixture_ref',
             'expected_pc_uuid': PC, 'cluster_uuid': CLUSTER, 'vm_uuid': VM,
@@ -204,6 +282,27 @@ try:
             assert target.puts==1
             for name,value in originals.items():assert server._storage.read_json(server.CONFIG_DIR/name)==value,name
             expanded.append('pc-v3-description:'+resource)
+        import reviewed_pc_v3_corrections as corrections
+        for operation, resource in [(corrections.RENAME, r) for r in sorted(corrections.base.RESOURCES)] + [(corrections.RESIZE, 'vms')]:
+            selected=correction_intent(operation, resource); selected['pc_credential']='fixture_ref'
+            target=CorrectionTarget(selected)
+            response=client.post('/api/reviewed-objects/plan',json={'intent':selected},headers=headers)
+            assert response.status_code==201,response.json
+            plan=response.json; assert plan['plan']['version']==7 and not target.writes
+            body={'planId':plan['id'],'confirmation':ops.confirmation(plan['plan'])}
+            response=client.post('/api/reviewed-objects/apply',json=body,headers=headers)
+            assert response.status_code==202,response.json
+            identity=response.json['id']
+            for _ in range(100):
+                job=server._job_manager.get_job(identity)
+                if job['status'] in server._job_manager.TERMINAL: break
+                time.sleep(.1)
+            assert job['status']=='success',job
+            assert len(target.writes)==1 and routes.find(server,plan['id'])[1]['state']=='verified'
+            assert client.post('/api/reviewed-objects/apply',json=body,headers=headers).json['id']==identity
+            assert len(target.writes)==1
+            for name,value in originals.items():assert server._storage.read_json(server.CONFIG_DIR/name)==value,name
+            expanded.append(operation+':'+resource)
         print(json.dumps({'expandedOperations': expanded, 'job': 'success', 'previewWrites': 0, 'targetUpdates': 1,
                           'duplicateSubmission': 'original job returned', 'recordedResult': 'verified',
                           'preserved': list(originals), 'unauthenticatedRead': 401,
