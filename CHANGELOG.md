@@ -2,6 +2,7 @@
 
 
 ### Unreleased source
+- Add version-7 PC 2024.2.0.5+ v3 name-only corrections for seven existing reviewed entity types and acknowledged powered-off ordinary AHV VM CPU/memory changes. Require exact identity, ownership, spec_version, complete name inventories, cold-VM eligibility, task and protected readback. Preserve prior plan/approval contracts, pipelines and recovery progress. NCM, category/group overwrites, IAM and topology/policy changes remain separate or manual; fixture validation only.
 - Add explicit PC 2024.2.0.5+ v3 checked creation for named Workflow 1.x entities, category/image compatibility paths, durable request evidence and version-6 description-only reviews. Preserve legacy YAML, approval bytes, pipelines and recovery retry boundaries; keep NCM and product-specific provisioning separate. Fixture validation only.
 - Clarify the Review Existing Objects introduction for operational teams: select an exact object, preview a supported change, approve where required, apply and verify without rerunning deployment or changing completed work.
 - Stage the checked-image helper before runtime patching in clean Docker builds; verify every patcher sidecar is copied before execution.

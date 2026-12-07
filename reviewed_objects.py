@@ -30,9 +30,12 @@ SIZING = {'num_sockets': 'numSockets', 'num_cores_per_socket': 'numCoresPerSocke
 CATEGORY = 'pc-category-description'
 IMAGE = 'pc-image-description'
 RESIZE = 'pc-vm-resize'
-RENAMES = {'pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename'}
+V3_RENAME = 'pc-v3-rename'
+V3_RESIZE = 'pc-v3-vm-resize'
+V3_CORRECTIONS = {V3_RENAME, V3_RESIZE}
+RENAMES = {'pc-vm-rename', 'pc-vlan-rename', 'pc-image-rename', V3_RENAME}
 V3_DESCRIPTION = 'pc-v3-description'
-EXTENDED = RENAMES | {RESIZE, V3_DESCRIPTION}
+EXTENDED = RENAMES | {RESIZE, V3_DESCRIPTION} | V3_CORRECTIONS
 
 
 def is_image(value):
@@ -50,18 +53,18 @@ READBACK_LIMITS = [
     {'property': 'PE containers and other entity types', 'handling': 'Existing supported container properties may be verified for creation skips. Conflicts require manual reconciliation; no implicit update, migration or replacement.'},
 ]
 COVERAGE = [
-    {'entity': 'PC AHV VM', 'check': 'verify-or-create', 'update': 'description; exact-object name; powered-off CPU/memory increases and separately acknowledged reductions; v4.0 and ETag required'},
+    {'entity': 'PC AHV VM', 'check': 'verify-or-create', 'update': 'description; exact-object name; powered-off CPU/memory increases and separately acknowledged reductions; v3 spec_version or v4.0 ETag required'},
     {'entity': 'PE VM', 'check': 'verify-or-create', 'update': 'unsupported; no validated conditional update adapter'},
-    {'entity': 'PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'description or exact-object name only; v4.0 and ETag required'},
+    {'entity': 'PC cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'description or exact-object name only; v3 spec_version or v4.0 ETag required'},
     {'entity': 'PE cluster VLAN subnet', 'check': 'verify-or-create', 'update': 'manual; no conditional adapter'},
     {'entity': 'PE container', 'check': 'verify-or-create', 'update': 'unsupported'},
     {'entity': 'PC user category', 'check': 'verify-or-create; explicit v3 or v4.0; exact user key/value pairs and PC-wide acknowledgement', 'update': 'description only through v4.0 and ETag; v3 existing values are never overwritten'},
-    {'entity': 'PC disk / ISO image', 'check': 'verify-or-create; explicit v3 or v4.0; authoritative SHA256, size, type and placement required', 'update': 'description through v3 spec_version or v4.0 ETag; name through v4.0 only'},
+    {'entity': 'PC disk / ISO image', 'check': 'verify-or-create; explicit v3 or v4.0; authoritative SHA256, size, type and placement required', 'update': 'description through v3 spec_version or v4.0 ETag; exact-object name through v3 spec_version or v4.0 ETag'},
     {'entity': 'PC address / service groups', 'check': 'verify-or-create through explicit v3; complete managed properties; system groups blocked', 'update': 'manual; no validated conditional group update'},
-    {'entity': 'PC VPC / overlay networks', 'check': 'verify-or-create for regular VPCs through explicit v3; overlay subnet checks remain manual', 'update': 'v3 description only; address, routing and dependency changes remain manual'},
-    {'entity': 'PC security policies', 'check': 'verify-or-create for the pinned Workflow 1.x v3 rule model; unreadable rules block', 'update': 'v3 description only; rule ordering, references and traffic changes remain manual'},
+    {'entity': 'PC VPC / overlay networks', 'check': 'verify-or-create for regular VPCs through explicit v3; overlay subnet checks remain manual', 'update': 'v3 description or exact-object name only; address, routing and dependency changes remain manual'},
+    {'entity': 'PC security policies', 'check': 'verify-or-create for the pinned Workflow 1.x v3 rule model; unreadable rules block', 'update': 'v3 description or exact-object name only; rule ordering, references and traffic changes remain manual'},
     {'entity': 'PC users / roles', 'check': 'unsupported; identity-provider and permission semantics must be verified', 'update': 'unsupported; credential replacement and privilege changes require separate authorization'},
-    {'entity': 'PC protection policies / recovery plans', 'check': 'verify-or-create with complete v3 spec/status and dependency evidence', 'update': 'v3 description only; retention, sites and recovery ordering remain manual'},
+    {'entity': 'PC protection policies / recovery plans', 'check': 'verify-or-create with complete v3 spec/status and dependency evidence', 'update': 'v3 description or exact-object name only; retention, sites and recovery ordering remain manual'},
     {'entity': 'NCM Self-Service / Calm blueprints (separate scope)', 'check': 'unsupported; NCM version and project-scoped revision comparison required', 'update': 'unsupported; updating a blueprint must not relaunch applications'},
     {'entity': 'SYSTEM / INTERNAL categories', 'check': 'blocked; protected category keys are never created or overwritten', 'update': 'blocked; no generic override for vendor-protected entities'},
     {'entity': 'Automatic whole-pipeline reconciliation', 'check': 'unsupported; checks are opt-in per creation script', 'update': 'blocked; completed work, approval intent and recovery retry boundaries are preserved'},
@@ -85,6 +88,9 @@ def digest(value):
 
 
 def intent(value):
+    if isinstance(value, dict) and value.get('operation') in V3_CORRECTIONS:
+        from reviewed_pc_v3_corrections import intent as v3_intent
+        return v3_intent(value)
     if isinstance(value, dict) and value.get('operation') == V3_DESCRIPTION:
         from reviewed_pc_v3 import intent as v3_intent
         return v3_intent(value)
@@ -182,7 +188,7 @@ def operation(value):
 
 
 def object_uuid(value):
-    if operation(value) == V3_DESCRIPTION:
+    if operation(value) in {V3_DESCRIPTION} | V3_CORRECTIONS:
         return value['entity_uuid']
     if is_image(value):
         return value['image_uuid']
@@ -192,6 +198,8 @@ def object_uuid(value):
 
 
 def confirmation(plan):
+    if operation(plan['intent']) in V3_CORRECTIONS:
+        return ('RENAME PC V3 OBJECT ' if operation(plan['intent']) == V3_RENAME else 'RESIZE PC V3 POWERED-OFF VM ') + plan['objectUuid']
     if operation(plan['intent']) == V3_DESCRIPTION:
         return 'UPDATE PC V3 DESCRIPTION ' + plan['objectUuid']
     verb = {'pc-vm-description': 'UPDATE DESCRIPTION', 'pc-vm-sizing': 'INCREASE VM RESOURCES',
@@ -202,6 +210,9 @@ def confirmation(plan):
 
 
 def desired(value):
+    if operation(value) in V3_CORRECTIONS:
+        from reviewed_pc_v3_corrections import desired as v3_desired
+        return v3_desired(value)
     if operation(value) in {'pc-vm-sizing', RESIZE}:
         return {target: value[source] * (1048576 if source == 'memory_size_mib' else 1)
                 for source, target in SIZING.items()}
@@ -220,6 +231,9 @@ def resource_path(value):
 
 
 def managed_properties(value, row):
+    if operation(value) in V3_CORRECTIONS:
+        from reviewed_pc_v3_corrections import properties
+        return properties(value, row)
     if operation(value) == V3_DESCRIPTION:
         from reviewed_pc_v3 import properties
         return properties(value, row)
@@ -278,12 +292,17 @@ def managed_properties(value, row):
 
 
 def plan_version(value):
+    if operation(value) in V3_CORRECTIONS:
+        return 7
     if operation(value) == V3_DESCRIPTION:
         return 6
     return 5 if operation(value) in EXTENDED else 4 if operation(value) == IMAGE else 3 if operation(value) == CATEGORY else 1 if operation(value) == 'pc-vm-description' else 2
 
 
 def protected_properties(value, row):
+    if operation(value) in V3_CORRECTIONS:
+        from reviewed_pc_v3_corrections import protected
+        return protected(value, row)
     if operation(value) == V3_DESCRIPTION:
         from reviewed_pc_v3 import protected
         return protected(row)
@@ -326,6 +345,9 @@ def verify_readback(plan, before, current):
 
 class Client:
     def __new__(cls, value, resolver):
+        if isinstance(value, dict) and value.get('operation') in V3_CORRECTIONS:
+            from reviewed_pc_v3_corrections import Client as V3Client
+            return V3Client(value, resolver)
         if isinstance(value, dict) and value.get('operation') == V3_DESCRIPTION:
             from reviewed_pc_v3 import Client as V3Client
             return V3Client(value, resolver)
@@ -514,7 +536,9 @@ def build_plan(value, client):
     if operation(selected) in RENAMES:
         client.check_name()
     before, after = managed_properties(selected, row)
-    impact = {V3_DESCRIPTION: 'Description only, by exact PC and object UUID. Preserve the fetched v3 specification and use spec_version concurrency. No name, resource, rule, routing, retention, ownership, application or workload changes. PC 2024.2.0.5+ evidence required.',
+    impact = {V3_RENAME: 'Exact-object name only through the conditional v3 contract. Complete PC-wide collision checks and external name-reference acknowledgement are required. No guest hostname, rule, routing, retention, ownership, image source or workload change.',
+              V3_RESIZE: 'Explicit powered-off ordinary AHV VM CPU/memory correction, including acknowledged reductions, through v3 spec_version. Preserve power, standard CPU/NUMA topology, disks, NICs, guest inputs and ownership. No power action or pipeline replay.',
+              V3_DESCRIPTION: 'Description only, by exact PC and object UUID. Preserve the fetched v3 specification and use spec_version concurrency. No name, resource, rule, routing, retention, ownership, application or workload changes. PC 2024.2.0.5+ evidence required.',
               'pc-vm-description': 'Description only. No rename, power, sizing, disk, NIC or storage changes.',
               'pc-vm-sizing': 'Powered-off VM CPU/memory increases only. Capacity is validated by the target. No power, topology, disk, NIC or storage operation.',
               'pc-vlan-description': 'VLAN subnet description only. No VLAN ID, IP, DHCP, routing or virtual-switch changes.',

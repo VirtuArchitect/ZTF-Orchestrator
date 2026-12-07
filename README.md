@@ -2,7 +2,7 @@
 
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
-Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. The [Workflow 1.x PC 2024.2.0.5+ source addendum](docs/workflow-1x-existing-objects.md) adds explicit v3 checks for named PC entities and separately reviewed description corrections. NCM and other product-specific provisioning remain separate; no generic overwrite or whole-pipeline replay is enabled.
+Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. The [Workflow 1.x PC 2024.2.0.5+ source addendum](docs/workflow-1x-existing-objects.md) adds explicit v3 checks for named PC entities and separately reviewed description, exact-object name and powered-off ordinary VM CPU/memory corrections. NCM and other product-specific provisioning remain separate; no generic overwrite or whole-pipeline replay is enabled.
 Enable the check in the script Config
 Wizard or Configure Cluster, then review and save the generated YAML. The
 `existing_entity_policy: verify-or-create` policy creates absent objects, skips
@@ -606,7 +606,7 @@ in the reviewed intent. Credentials are resolved at execution, never embedded in
 | PE container | Supported managed-property matches | Not supported |
 | PC user category | Explicit v3 or v4.0 key/value checks | Description only; PC-wide acknowledgement, v4.0 + ETag required |
 | PC disk / ISO image | Explicit v3 or v4.0 checked upload with readable SHA256/size/placement | Description only; PC-wide acknowledgement, checksum, v4.0 + ETag required |
-| Regular VPC / security policy / protection policy / recovery plan | Explicit checked v3 creation | v3 description only; rules, routing and recovery ordering unchanged |
+| Regular VPC / security policy / protection policy / recovery plan | Explicit checked v3 creation | v3 description or exact-object name; rules, routing and recovery ordering unchanged |
 | Address/service groups | Explicit checked v3 creation | No generic update |
 | NCM, IAM/identity and other product provisioning | Separate contract required | No generic override |
 
