@@ -1759,13 +1759,13 @@
       ],
       "archived": false,
       "pages": 39,
-      "bytes": 2900933,
-      "sha256": "02929676ac3219ba6b8169315cb2f5a1760242799acf91a2895c06573f35b700",
+      "bytes": 2902627,
+      "sha256": "e043b71ed790702f244dcfe20c38324fd42bc7ea41fbad5b0828b8d0fa41d990",
       "sourceDocument": "docs/user-guide.md",
       "inputSources": [
         {
           "path": "docs/user-guide.md",
-          "sha256": "7bb86f20480dabbb2d324e67576d38fc2666212ee072971b3cda8feb01b39035",
+          "sha256": "62f4e5749c0b6423de7a3d42a21c756b02fc3f96b8c24400500b6f6129b7b813",
           "normalization": "utf8-lf"
         },
         {
