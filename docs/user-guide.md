@@ -1,5 +1,7 @@
 # ZTF-Orchestrator User Guide
 
+Current stable release: **v1.8.5**. Review the [release decision and accepted site-UAT/soak exceptions](releases/v1.8.5-readiness.md) and [stable installation checklist](../install-checklist-v1.8.5.md). Historical build instructions below retain their exact image identities.
+
 ## Build #72 operator update - 26 November 2026
 
 [Verified Standard, Airgap and Minimal downloads, checksums and first-boot instructions](appliance-build-72.md)

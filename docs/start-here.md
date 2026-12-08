@@ -2,7 +2,7 @@
 
 See [current documented build and update details](current-status.md) for the current source and consolidated appliance status.
 
-Current candidate: **v1.8.5-rc1**. This is navigation around existing execution
+Current stable release: **v1.8.5**, with [documented site-UAT and soak exceptions](releases/v1.8.5-readiness.md). This is navigation around existing execution
 paths; it does not add a deployment backend or broaden hardware support.
 
 Follow the [revision 3 deployment process](cluster-deployment-process.md) for

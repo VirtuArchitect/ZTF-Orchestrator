@@ -1,6 +1,6 @@
 {
   "name": "nutanix-zerotouch-framework-ui",
-  "version": "1.8.5-rc1",
+  "version": "1.8.5",
   "private": true,
   "type": "module",
   "author": "ZTF-Orchestrator maintainers",

@@ -1,5 +1,10 @@
 # Current documentation and appliance build
 
+## Stable promotion — 8 December 2026
+
+**v1.8.5 is the stable release.** See the [release decision and accepted exceptions](releases/v1.8.5-readiness.md), [release downloads](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5) and [installation checklist](../install-checklist-v1.8.5.md). The release is cumulative through candidate source `690a8ef`, plus promotion metadata and PostgreSQL test/CI corrections. Unpublished local work is excluded. Historical packages, Build #72 disks and dated media below retain their original contents and provenance. Publishing stable does not turn outstanding site acceptance into completed validation.
+
+
 ## Connectivity addition — 30 November 2026
 
 The Connectivity Calculator is published from application source `1c64fdd` in

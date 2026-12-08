@@ -1,6 +1,6 @@
 # ZTF-Orchestrator UAT
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` (stable; [accepted site-UAT and soak exceptions](../releases/v1.8.5-readiness.md)).
 
 This folder contains controlled UAT planning and evidence structure.
 

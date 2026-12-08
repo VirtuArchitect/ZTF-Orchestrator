@@ -1,4 +1,4 @@
-# ZTF-Orchestrator · v1.8.5-rc1
+# ZTF-Orchestrator · v1.8.5
 
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
@@ -64,8 +64,8 @@ infrastructure; workload restoration remains a separate backup-platform handoff.
 task procedures and a complete current PDF collection, with prerequisites, inputs,
 execution, verification and recovery guidance.
 
-[Stable v1.8.4](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.4) |
-[Release candidate v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1) |
+[Stable v1.8.5](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5) |
+[Historical release candidate v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1) |
 [Current source and appliance status](docs/current-status.md)
 
 [![ZTF-Orchestrator console Overview in light mode with simulated data, captured 30 November 2026](docs/assets/console-captures/2026-11-30/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
@@ -84,7 +84,7 @@ current console gallery show the appliance console layout.
 — source `85bcac6`, captured 28 November 2026, with Joanna narration at its
 original 1.0× rate and burned-in English captions. Every screen is a
 **simulated controlled-UAT candidate screen**; no live infrastructure is connected
-or operated. **v1.8.4 remains the latest stable release.**
+or operated. At capture time, v1.8.4 was the latest stable release. The recording retains its original RC provenance.
 
 [Captioned MP4](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna.mp4)
 | [Transcript](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna-transcript.txt)
@@ -99,22 +99,27 @@ Updated source builds support [bulk datacentre and cluster access](docs/scoped-o
 
 The console's Dark theme uses Windows-style neutral charcoal surfaces. Use the header Theme control to choose Dark, Light or System; your saved browser preference is retained. The existing light palette, blue/teal accents and workflow controls remain available. Earlier appliance bundles retain their original palette until updated.
 
-Reviewed **28 November 2026** against repository source
-[`85bcac6`](https://github.com/VirtuArchitect/ZTF-Orchestrator/commit/85bcac6459f88442e8e2493e349a167d50850ee4).
-The consolidated **v1.8.5-rc1-85bcac6** offline update and current website media
-use this exact source baseline; see the [update downloads below](#appliance-downloads).
-The verified **Build #72** QCOW2 profiles use factory image version
-`v1.8.5-rc1-f9eee7e5b7c1`, from source `f9eee7e`; see
-[downloads and checksums](docs/appliance-build-72.md). Their application and
-bootstrap code remains current; later changes refresh documentation and media.
-Source changes, container images, offline update ZIPs and QCOW2 appliances are
-separate deliverables. Check the exact package version and checksum with your
-release maintainer; older packages are immutable.
+**Stable release: v1.8.5, 8 December 2026.** The stable source contains the
+cumulative published Workflow 1.x changes through `690a8ef`, plus release
+metadata and a PostgreSQL test-fixture/CI correction. The stable release does not
+include unpublished local dialog-restoration or guidance changes.
 
-`v1.8.5-rc1` is the current prerelease. The latest stable release remains v1.8.4.
-GitHub's **Latest** label refers to the stable release. Use the
+Use the [v1.8.5 release](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5)
+for the exact container, consolidated update ZIP and appliance build receipts.
+An application ZIP and a Standard, Airgap or Minimal QCOW2 are separate artifacts;
+older Build #72 and RC packages remain unchanged and retain their original scope.
+
+The release owner accepted documented exceptions for outstanding site UAT and
+the 3–5 working-day soak on 8 December 2026. Full systemd appliance cutover,
+interruption, disk-pressure and recovery acceptance remain site obligations;
+they are not marked passed by CI or a successful image build. See the
+[stable release decision and exceptions](docs/releases/v1.8.5-readiness.md).
+Existing workflow approvals, confirmations and verification remain enforced.
+
+The latest stable release is v1.8.5. GitHub's **Latest** label and the container
+`latest` channel refer to that stable release. The
 [release-document website](https://virtuarchitect.github.io/ZTF-Orchestrator/releases/)
-and [repository release directory](docs/releases/README.md) for versioned notes.
+and [repository release directory](docs/releases/README.md) provide versioned notes.
 
 **ZTF 1.x remains the pipeline executor.** Native opt-in, NKP and ZTF 2.x console
 setup/execution are retired. Existing Native pipeline definitions remain visible
