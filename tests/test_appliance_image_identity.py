@@ -181,7 +181,7 @@ def test_firstboot_shell_in_disconnected_sandbox(tmp_path, profile, mode, scenar
     for args in (['init'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-m', 'Fixture']):
         subprocess.run(['git', '-C', str(source), *args], check=True, capture_output=True)
     commit = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
-    version = 'v1.8.5-rc1-' + commit[:12]
+    version = 'v' + json.loads((source / 'package.json').read_text(encoding='utf-8'))['version'] + '-' + commit[:12]
     binary = tmp_path / 'bin'; binary.mkdir()
     log = tmp_path / 'calls.jsonl'; state = tmp_path / 'state.json'
     state.write_text(json.dumps({'present': mode == 'baked', 'candidate': False}))
@@ -191,7 +191,7 @@ import json,os,sys,pathlib
 args=sys.argv[1:]
 with open(os.environ['FIXTURE_LOG'],'a') as f:f.write(json.dumps(args)+'\\n')
 p=pathlib.Path(os.environ['FIXTURE_STATE']);s=json.loads(p.read_text())
-sha=os.environ['FIXTURE_COMMIT'];version='v1.8.5-rc1-'+sha[:12]
+sha=os.environ['FIXTURE_COMMIT'];version=os.environ['FIXTURE_VERSION']
 ref='ghcr.io/virtuarchitect/ztf-orchestrator:'+version
 image={'Id':'sha256:'+'b'*64,'Os':'linux','Architecture':'amd64','Config':{'Labels':{'io.ztf.appliance-update-protocol':'1'},'Env':['ZTF_BUILD_COMMIT='+sha,'ZTF_ORCHESTRATOR_VERSION=sha-'+sha]}}
 if args[:2]==['image','inspect']:
@@ -220,7 +220,7 @@ exit 0
            'ZTF_APPLIANCE_DIR': str(app), 'ZTF_LOCAL_SOURCE_DIR': str(source), 'ZTF_SOURCE_REF': commit,
            'ZTF_SOURCE_COMMIT': commit, 'ZTF_PRELOAD_DIR': str(tmp_path / 'preload'),
            'ZTF_APPLIANCE_PROFILE': profile, 'ZTF_ORCHESTRATOR_VERSION': 'auto', 'POSTGRES_PASSWORD': 'fixture-only',
-           'FIXTURE_LOG': str(log), 'FIXTURE_STATE': str(state), 'FIXTURE_COMMIT': commit,
+           'FIXTURE_LOG': str(log), 'FIXTURE_STATE': str(state), 'FIXTURE_COMMIT': commit, 'FIXTURE_VERSION': version,
            'FIXTURE_FAILED': str(tmp_path / 'failed-once')}
     env.pop('ZTF_FOUNDATION_VM_ENABLE_MUTATION', None)
     if scenario == 'disabled':

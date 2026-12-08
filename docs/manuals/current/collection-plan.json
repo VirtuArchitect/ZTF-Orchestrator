@@ -139,8 +139,9 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
-      "reviewed": "2026-11-30"
+      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "reviewed": "2026-12-08",
+      "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
       "id": "dare-workflow",
@@ -237,8 +238,9 @@
       "sourceDocument": "docs/installation-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "reviewed": "2026-12-08",
+      "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
       "id": "live-pe-drift-monitoring",
@@ -437,8 +439,9 @@
       "sourceDocument": "docs/start-here.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
-      "reviewed": "2026-11-30"
+      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "reviewed": "2026-12-08",
+      "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
       "id": "streamlined-console",
@@ -489,8 +492,9 @@
       "sourceDocument": "docs/user-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
-      "reviewed": "2026-11-30"
+      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "reviewed": "2026-12-08",
+      "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
       "id": "validation-status",

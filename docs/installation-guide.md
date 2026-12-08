@@ -23,7 +23,7 @@ Earlier application baseline: `a3c9c79`; historical appliance bundle
 `v1.8.5-rc1-636f191` (not Build #72). See [current build and documentation status](current-status.md).
 
 For source-derived v1.8.5-rc1 rebuilds, follow [Docker build identity](docker-build-identity.md)
-and use the approved versioned image. v1.8.4 remains Latest stable. After cutover,
+and use the approved versioned image. v1.8.5 is the stable release with the documented exceptions above. After cutover,
 verify the actual image and `/health` installed identity, then open
 [Start Here](start-here.md). See the [illustrated PDF manual](manuals/README.md)
 for the complete administrator/operator reference.
@@ -41,13 +41,13 @@ appliance update helper, as described in [certificate trust](pe-certificate-trus
 This guide expands the installation options from the main README into
 step-by-step deployment procedures.
 
-Current ZTF-Orchestrator release for this source tree: `v1.8.5-rc1`.
+Current ZTF-Orchestrator release for this source tree: `v1.8.5`.
 
 ## Current Scope
 
 | Item | Current guidance |
 | --- | --- |
-| Current release baseline | `v1.8.5-rc1` |
+| Current release baseline | `v1.8.5` |
 | Existing appliance update method | Appliance update package plus host-side helper |
 | Full QCOW2 appliance image | GitHub Actions artifact or durable internal artifact storage, not a GitHub Release binary |
 | ZTF runtime | Legacy ZeroTouch Framework `v1.5.2` for Workflows 1.x/Scripts 1.x, with a separate guarded ZTF `v2.0.0` runtime for ZTF 2.x IaC |
