@@ -3,6 +3,7 @@
 
 ## [1.8.5] - 2026-12-08
 
+- Resolve build-only Vite, source-map-js and selector-parser advisories with compatible locked development-tool updates; runtime dependency versions are unchanged.
 - Promote cumulative v1.8.5-rc1 source to the stable channel with explicit owner-accepted site-UAT and soak exceptions; preserve original RC artifacts and provenance.
 - Exercise PostgreSQL 16 persistence and legacy-session migration in CI; retain the account belonging to the migrated synthetic session instead of weakening authentication.
 - Preserve pipeline definitions, approvals, completed recovery work and the eligible step 08-only retry. No runtime dependency or storage migration is introduced by this promotion.

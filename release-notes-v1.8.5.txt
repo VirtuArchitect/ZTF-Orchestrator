@@ -20,6 +20,8 @@ Includes all published v1.8.5-rc1 changes through candidate source 690a8ef:
 - Fresh-image identity and first-boot support for guided appliance updates;
   host-service bootstrap remains explicit and independently checksummed.
 
+Promotion also resolves build-only Vite/source-map/selector-parser advisories with compatible locked development-tool updates. Application runtime dependencies are unchanged.
+
 Promotion also enables real PostgreSQL persistence/session-migration coverage
 in CI and corrects its retained-account fixture. Production authentication,
 approval contracts, data schemas, pipelines and recovery execution are unchanged.
