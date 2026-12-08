@@ -1,6 +1,6 @@
 # UAT Results
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` (stable; [accepted site-UAT and soak exceptions](../releases/v1.8.5-readiness.md)).
 
 This file is an index for controlled UAT outcomes. Keep detailed evidence in
 the approved evidence store or sanitized Markdown records.

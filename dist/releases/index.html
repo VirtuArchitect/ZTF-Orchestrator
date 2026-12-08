@@ -46,38 +46,95 @@
       nav { gap: 16px; }
     }
   </style>
+<!-- public-site-navigation:styles -->
+<style data-public-site-navigation>
+/* Shared public-site header. All selectors stay inside this header. */
+.ztf-site-header, .ztf-site-header * { box-sizing: border-box; }
+header.ztf-site-header {
+  display: block; flex-shrink: 0; margin: 0; padding: 0;
+  color-scheme: light; color: #17252e; background: #f6f8f9;
+  border: 0; border-bottom: 1px solid #d7e0e4;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ztf-site-header .ztf-site-header-inner {
+  width: min(96rem, calc(100% - 3rem)); margin: auto; padding: 12px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px 24px;
+}
+.ztf-site-header .ztf-site-brand {
+  display: inline-flex; flex-shrink: 0; align-items: center; gap: 12px;
+  margin: 0; padding: 0; color: #17252e; text-decoration: none;
+  font-size: 19px; font-weight: 720; letter-spacing: -.025em;
+}
+.ztf-site-header .ztf-site-brand img { display: block; width: 34px; height: 34px; max-width: none; }
+.ztf-site-header nav {
+  display: flex; flex-direction: row; align-items: center; flex-wrap: wrap;
+  justify-content: flex-end; gap: 4px 12px; max-height: none; overflow: visible;
+  margin: 0; padding: 0; font: inherit;
+}
+.ztf-site-header nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: 6px;
+  color: #4c5e69; text-decoration: none; white-space: nowrap;
+}
+.ztf-site-header nav a:hover { color: #075e53; background: #e5efec; }
+.ztf-site-header nav a[aria-current] { color: #17252e; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ztf-site-header nav a.ztf-site-home { padding-inline: 15px; background: #096c5d; color: white; font-weight: 650; }
+.ztf-site-header nav a.ztf-site-home:hover { background: #075346; color: white; }
+.ztf-site-header a:focus-visible { outline: 3px solid #0068bd; outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .ztf-site-header nav { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .ztf-site-header .ztf-site-header-inner { width: calc(100% - 2rem); gap: 10px; }
+  .ztf-site-header nav { gap: 4px 8px; }
+}
+</style>
+<!-- /public-site-navigation:styles -->
 </head>
 <body>
-  <header>
-    <div class="inner">
-      <span class="brand"><img src="../favicon.png" alt="" width="32" height="32">ZTF-Orchestrator</span>
-      <nav aria-label="Related resources"><a href="../demo/">Static demo</a><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator">Repository</a></nav>
-    </div>
-  </header>
+  <!-- public-site-navigation:start -->
+<header class="ztf-site-header" aria-label="Public website" data-public-navigation>
+  <div class="ztf-site-header-inner">
+    <a class="brand ztf-site-brand" href="../" aria-label="ZTF-Orchestrator home"><img src="../zto-logo-mark.svg" width="34" height="34" alt="">ZTF-Orchestrator</a>
+    <nav aria-label="Main navigation">
+        <a href="../" class="ztf-site-home">Home</a>
+        <a href="../#status">Current status</a>
+        <a href="../#capabilities">Capabilities</a>
+        <a href="../demo/">Demo</a>
+        <a href="../#resources">Resources</a>
+        <a href="../documentation/">Documentation</a>
+        <a href="../tutorials/">Video tutorials</a>
+        <a href="../releases/" aria-current="page">Releases</a>
+        <a href="https://github.com/VirtuArchitect/ZTF-Orchestrator">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<!-- public-site-navigation:end -->
   <main class="inner">
     <h1>Release Documents</h1>
     <p class="intro">Current release guidance and permanent references to historical release notes and installation checklists.</p>
     <div class="channels">
-      <section class="channel candidate" aria-labelledby="candidate-title">
-        <p class="state">Current release candidate</p>
-        <h2 id="candidate-title">v1.8.5-rc1</h2>
-        <p>Current prerelease. Established deployment and post-configuration paths have been used successfully for production clusters; this does not promote the candidate to Latest stable or certify every feature.</p>
-        <ul>
-          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1">Prerelease and update bundle</a></li>
-          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/v1.8.5-rc1/release-notes-v1.8.5-rc1.txt">RC release notes</a></li>
-          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/v1.8.5-rc1/install-checklist-v1.8.5-rc1.md">RC installation checklist</a></li>
-          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/main/docs/releases/v1.8.5-rc1-readiness.md">Readiness gates and pending UAT</a></li>
-        </ul>
-      </section>
       <section class="channel" aria-labelledby="stable-title">
         <p class="state">Latest stable</p>
-        <h2 id="stable-title">v1.8.4</h2>
-        <p>GitHub's Latest release label remains on v1.8.4. The RC does not replace the stable channel.</p>
-        <ul><li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.4">Stable release</a></li></ul>
-        <p class="note">Offline update ZIPs, Docker image tars and AHV appliance artifacts are separate deliverables. Verify the selected release's checksums and installation requirements.</p>
+        <h2 id="stable-title">v1.8.5</h2>
+        <p>Promoted 8 December 2026 with documented site-UAT and soak exceptions. Stable does not certify every integration or replace site acceptance.</p>
+        <ul>
+          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5">Stable release and versioned downloads</a></li>
+          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/v1.8.5/release-notes-v1.8.5.txt">Release notes</a></li>
+          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/v1.8.5/install-checklist-v1.8.5.md">Installation checklist</a></li>
+          <li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/main/docs/releases/v1.8.5-readiness.md">Release decision and exceptions</a></li>
+        </ul>
+      </section>
+      <section class="channel candidate" aria-labelledby="candidate-title">
+        <p class="state">Historical candidate</p>
+        <h2 id="candidate-title">v1.8.5-rc1</h2>
+        <p>Original candidate assets and recorded validation boundaries remain unchanged.</p>
+        <ul><li><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1">Historical prerelease</a></li></ul>
       </section>
     </div>
     <section class="history" aria-labelledby="history-title">
+      <p><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/main/docs/appliance-build-72.md">Historical Build #72 Standard, Airgap and Minimal QCOW2 downloads, checksums and first-boot guidance</a>. GitHub sign-in and Actions artifact retention apply; these disks are separate from application update ZIPs.</p>
       <h2 id="history-title">Historical Documents</h2>
       <p>Historical instructions are preserved for reference, not current installation guidance.</p>
       <p class="note">Archived snapshot pinned to commit <code>ba57890fae90a0bc5938140afc32753dfe871656</code>. These are the contents at archive time, not necessarily the original release-tag contents.</p>
@@ -101,6 +158,6 @@
       <p class="note">Previously shared GitHub <code>/blob/main/</code> or raw-file URLs do not redirect here. Use this index or the commit-pinned document links for future references.</p>
     </section>
   </main>
-  <footer><div class="inner">Independent community software. Not affiliated with or supported by Nutanix. <a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/main/docs/releases/README.md">Repository release directory</a></div></footer>
+  <footer><div class="inner">Independent project. Not affiliated with or supported by Nutanix. <a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/main/docs/releases/README.md">Repository release directory</a></div></footer>
 </body>
 </html>

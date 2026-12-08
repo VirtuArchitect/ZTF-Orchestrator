@@ -10,29 +10,30 @@ use source `f9eee7e` and include matching checksums. GitHub sign-in and Actions
 artifact retention apply. These are full new-VM disks, separate from offline
 application update ZIPs. Review the recorded first-boot and guard-check boundaries.
 
-## Current Candidate
-
-**v1.8.5-rc1** is the current prerelease. Established deployment and pipeline
-post-configuration paths have been used successfully for production clusters.
-That experience does not promote this candidate to Latest stable or certify every
-integration. Environment-specific verification and release gates still apply.
-
-- [Published prerelease and offline update ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1)
-- [Release notes](../../release-notes-v1.8.5-rc1.txt)
-- [Installation checklist](../../install-checklist-v1.8.5-rc1.md)
-- [Readiness gates and pending UAT](v1.8.5-rc1-readiness.md)
-- [Current screenshots and provenance](../assets/readme/v1.8.5-rc1/README.md)
-
-The offline update ZIP, Docker image tar and AHV appliance build artifacts are
-different deliverables. Check the release asset descriptions and checksums;
-the presence of an artifact does not establish successful site UAT.
-
 ## Stable Channel
 
-[v1.8.4](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.4)
-remains the latest stable release. GitHub's sidebar **Latest** badge,
-`/releases/latest`, and the container `latest` channel must not imply RC
-acceptance. Use the explicit RC tag link above when testing the candidate.
+**[v1.8.5](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5)**
+is the latest stable release, promoted on 8 December 2026 with
+[documented release-owner exceptions](v1.8.5-readiness.md) for site UAT and soak.
+Stable is a release channel, not certification of every Nutanix integration.
+Configured approvals, confirmations, verification and site acceptance still apply.
+
+- [Release notes](../../release-notes-v1.8.5.txt)
+- [Installation checklist](../../install-checklist-v1.8.5.md)
+- [Release decision and exceptions](v1.8.5-readiness.md)
+
+The release contains separately identified container, consolidated update ZIP and
+Standard/Airgap/Minimal QCOW2 deliverables. Check each checksum and source receipt;
+publication does not establish a successful installation on your appliance.
+
+## Historical Candidate
+
+[v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1)
+and commit-specific RC bundles remain unchanged. The
+[original readiness checklist](v1.8.5-rc1-readiness.md) retains its historical gates;
+unchecked items are not retroactively passed. Existing
+[screenshots](../assets/readme/v1.8.5-rc1/README.md), PDF/Word documents and videos
+retain their recorded versions and simulated-data boundaries.
 
 ## Historical Records
 

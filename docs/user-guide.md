@@ -1,5 +1,7 @@
 # ZTF-Orchestrator User Guide
 
+Current stable release: **v1.8.5**. Review the [release decision and accepted site-UAT/soak exceptions](releases/v1.8.5-readiness.md) and [stable installation checklist](../install-checklist-v1.8.5.md). Historical build instructions below retain their exact image identities.
+
 ## Build #72 operator update - 26 November 2026
 
 [Verified Standard, Airgap and Minimal downloads, checksums and first-boot instructions](appliance-build-72.md)
@@ -24,7 +26,7 @@ The [console retirement procedure](console-retirement.md) describes current ZTF 
 
 Earlier execution and transport review: 21 November 2026 against application source `db16219`. The earlier illustrated manual review was 19 November 2026 at `f33c9ed`; its original edition remains a dated reference. Use the [current PDF collection and dated Word/PDF editions](manuals/README.md), [current build status](current-status.md) and [light-mode screenshot provenance](assets/guide/2026-11-19/README.md).
 
-ZTF 1.x remains the pipeline executor. Native pipeline executor opt-in, NKP and ZTF 2.x console execution are retired; references below to earlier integration screens are historical. See [console retirement](console-retirement.md). Current operations include YAML Studio, Recover Cluster/Resume Recovery and guarded step 08-only retry. PE-direct uplink/DARE retain approval and verification; packaged builds enable the four reviewed network/encryption application paths; explicit false overrides retain planning mode. v1.8.5-rc1 remains prerelease; v1.8.4 remains Latest stable. Obtain exact commit-specific packages through the release maintainer.
+ZTF 1.x remains the pipeline executor. Native pipeline executor opt-in, NKP and ZTF 2.x console execution are retired; references below to earlier integration screens are historical. See [console retirement](console-retirement.md). Current operations include YAML Studio, Recover Cluster/Resume Recovery and guarded step 08-only retry. PE-direct uplink/DARE retain approval and verification; packaged builds enable the four reviewed network/encryption application paths; explicit false overrides retain planning mode. v1.8.5 is the stable release with the documented site-UAT and soak exceptions. Historical RC evidence retains its original scope. Obtain exact commit-specific packages through the release maintainer.
 
 For Disaster Recovery, use the updated manual and the focused
 [illustrated recovery setup guide](disaster-recovery-setup.md), reviewed against

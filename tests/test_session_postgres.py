@@ -28,6 +28,10 @@ def test_existing_sessions_migrate_without_relogin_and_revocation_is_shared(clie
             conn.execute('create table ztf_sessions (token text primary key, username text not null, role text not null, expires_at timestamptz not null, created_at timestamptz not null default now())')
             conn.execute('insert into ztf_sessions (token, username, role, expires_at) values (%s, %s, %s, %s)', ('legacy-token', 'legacy-user', 'viewer', expires))
         users = server._load_users()
+        # A retained session must belong to a retained account. Do not weaken
+        # production authentication to make an orphaned fixture token valid.
+        users.append({'id': str(uuid.uuid4()), 'username': 'legacy-user',
+                      'role': 'viewer', 'password_hash': 'synthetic-no-login'})
         storage = PostgresStorage(url)
         legacy = storage.get_session('legacy-token')
         assert legacy['expires'] == expires and legacy['lastActivityAt'] is None

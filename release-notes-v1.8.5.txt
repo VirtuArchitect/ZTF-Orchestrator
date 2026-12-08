@@ -1,0 +1,53 @@
+ZTF-Orchestrator v1.8.5
+Stable release — 8 December 2026
+
+Zero touch automated Nutanix cluster deployment and pipeline post-configuration,
+with governed infrastructure recovery and preserved execution evidence.
+
+Includes all published v1.8.5-rc1 changes through candidate source 690a8ef:
+- Foundation VM deployment enabled on fresh appliances with explicit opt-outs,
+  confirmations, configured approvals and truthful deployment progress retained.
+- YAML Studio guided authoring, validation, datacenter/cluster context and
+  pipeline handoff; grouped credentials, configuration files and pipelines.
+- Scoped Operator/Viewer permissions and bulk datacenter/cluster assignment.
+- PE-direct uplink, empty virtual switch, MTU and DARE workflows with
+  action-specific preflight, verification and explicit audited PE TLS exceptions.
+- Recovery workspace, retained completed work and eligible step 08-only retry.
+- Connectivity Calculator, Windows-style dark theme and console-only demo navigation.
+- Opt-in Workflow 1.x existing-object checks, checked PC image imports and
+  separately reviewed PC 2024.2.0.5+ description, exact-object name and cold-VM
+  resource corrections. NCM, unsafe topology/policy/IAM overwrites remain separate.
+- Fresh-image identity and first-boot support for guided appliance updates;
+  host-service bootstrap remains explicit and independently checksummed.
+
+Promotion also resolves build-only Vite/source-map/selector-parser advisories with compatible locked development-tool updates. Application runtime dependencies are unchanged.
+
+Promotion also enables real PostgreSQL persistence/session-migration coverage
+in CI and corrects its retained-account fixture. Production authentication,
+approval contracts, data schemas, pipelines and recovery execution are unchanged.
+No runtime dependency or database migration is introduced by this promotion.
+Unpublished local dialog-restoration and guidance work are not included.
+
+RELEASE DECISION AND EXCEPTIONS
+The release owner accepted documented exceptions on 8 December 2026 for
+outstanding site UAT and the 3–5 working-day soak. These checks are not reported
+as passed. Full real systemd appliance cutover, interrupted/reboot and disk-pressure
+recovery, complete application/data recovery and AHV import remain site acceptance
+obligations. Tests/builds and operator-reported success do not certify every path.
+See docs/releases/v1.8.5-readiness.md and the exact attached verification receipt.
+Built-in SSO/MFA remains optional roadmap work and a requirement only where
+organisational policy demands it. This independent project is not vendor supported.
+
+UPDATE AND ROLLBACK
+Use the consolidated ztf-update-v1.8.5.zip and its SHA-256 sidecar. Prior RC ZIPs
+need not be installed sequentially. Review host-service requirements, take and
+validate independent database/data backups, retain the previous image and check
+readiness before exact approval. Import stages host-service code; it never runs
+the installer automatically. Application rollback selects a retained compatible
+image; database restore and reversal of remote changes are separate operations.
+No cluster deployment or retry runs automatically during an appliance update.
+
+ARTIFACTS
+The stable container, offline application ZIP and Standard/Airgap/Minimal QCOW2
+images are separate deliverables with independent identity/checksum receipts.
+Existing RC tags/assets, Build #72 images, guides and dated videos are unchanged.

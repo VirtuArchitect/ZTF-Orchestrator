@@ -104,7 +104,7 @@ def test_public_release_directory_and_current_screenshots():
     directory = ROOT / 'docs' / 'releases' / 'README.md'
     index = directory.read_text(encoding='utf-8')
     assert f'https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/{tag}' in readme
-    assert 'latest stable release remains v1.8.4' in readme
+    assert 'latest stable release is v1.8.5' in readme
     assert 'Historical Records' in index
     # Archive navigation must remain usable without rewriting historical versions.
     for target in re.findall(r'\]\(([^)]+)\)', index):
@@ -113,16 +113,16 @@ def test_public_release_directory_and_current_screenshots():
     archive = ROOT / 'docs' / 'releases' / 'archive'
     assert len(list(archive.glob('release-notes-*.txt'))) == 11
     assert len(list(archive.glob('install-checklist-*.md'))) == 7
-    assert {path.name for path in ROOT.glob('release-notes-*.txt')} == {f'release-notes-{tag}.txt'}
-    assert {path.name for path in ROOT.glob('install-checklist-*.md')} == {f'install-checklist-{tag}.md'}
+    assert {path.name for path in ROOT.glob('release-notes-*.txt')} == {f'release-notes-{tag}.txt', 'release-notes-v1.8.5-rc1.txt'}
+    assert {path.name for path in ROOT.glob('install-checklist-*.md')} == {f'install-checklist-{tag}.md', 'install-checklist-v1.8.5-rc1.md'}
     images = re.findall(r'!\[[^\]]*\]\((docs/assets/readme/[^)]+\.png)\)', readme)
     assert len(set(images)) == 8
     for target in images:
-        assert f'/{tag}/' in target
+        assert '/v1.8.5-rc1/' in target  # Historical captures keep their provenance.
         data = (ROOT / target).read_bytes()
         assert data[:8] == b'\x89PNG\r\n\x1a\n'
         assert struct.unpack('>II', data[16:24]) == (1600, 1050)
-    provenance = (ROOT / 'docs' / 'assets' / 'readme' / tag / 'README.md').read_text(encoding='utf-8')
+    provenance = (ROOT / 'docs' / 'assets' / 'readme' / 'v1.8.5-rc1' / 'README.md').read_text(encoding='utf-8')
     assert '**simulated demo data**' in provenance
     assert '*.tsbuildinfo' in (ROOT / '.gitignore').read_text(encoding='utf-8')
 
@@ -169,9 +169,9 @@ def test_pages_release_index_preserves_pinned_historical_links():
     for link in parser.links:
         assert link in {'../', '../#status', '../#capabilities', '../demo/', '../#resources', '../documentation/', '../tutorials/', '../releases/'} or link.startswith('https://github.com/VirtuArchitect/ZTF-Orchestrator')
     assert "default-src 'none'" in page
-    assert 'Latest stable' in page and '>v1.8.4<' in page
-    assert 'v1.8.5-rc1' in page and 'Current prerelease' in page
-    assert 'does not promote the candidate to Latest stable' in page
+    assert 'Latest stable' in page and '>v1.8.5<' in page
+    assert 'v1.8.5-rc1' in page and 'Historical candidate' in page
+    assert 'documented site-UAT and soak exceptions' in page
     public_url = 'https://virtuarchitect.github.io/ZTF-Orchestrator/releases/'
     for source in ('README.md', 'docs/releases/README.md', 'docs/demo/README.md'):
         assert public_url in (ROOT / source).read_text(encoding='utf-8')
@@ -1049,3 +1049,19 @@ def delete_file_util(file_path: str) -> None:
     logger = namespace['logger']
     assert locked_log.exists()
     assert logger.messages == [f"Skipping deletion of active or locked file {str(locked_log)!r}"]
+
+
+def test_stable_release_preserves_explicit_acceptance_exceptions():
+    decision = (ROOT / 'docs/releases/v1.8.5-readiness.md').read_text(encoding='utf-8')
+    notes = (ROOT / 'release-notes-v1.8.5.txt').read_text(encoding='utf-8')
+    for value in (decision, notes):
+        assert '8 December 2026' in value
+        assert 'exceptions' in value
+        assert 'step 08-only retry' in value
+        assert 'not' in value and 'passed' in value
+    assert 'Unpublished local' in decision
+    workflow = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+    assert 'PostgreSQL persistence & session migration' in workflow
+    assert 'ZTF_TEST_DATABASE_URL:' in workflow
+    assert 'tests/test_session_postgres.py' in workflow
+    assert 'postgres:16-alpine' in workflow
