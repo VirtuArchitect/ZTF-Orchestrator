@@ -1,6 +1,6 @@
 # UAT Evidence Checklist
 
-Current release marker: `v1.8.5-rc1` (prerelease; production deployment use reported separately).
+Current release marker: `v1.8.5` stable. Site UAT and the working-day soak remain documented release exceptions; procedure-specific acceptance and support boundaries still apply. See [current release status](current-status.md).
 
 Use this checklist to capture defensible evidence for controlled
 ZTF-Orchestrator UAT. The goal is to prove what was tested, by whom, with which

@@ -3,6 +3,8 @@
 
 ## [1.8.5] - 2026-12-08
 
+- Refresh the stable documentation library, formatted Administrator and User Guide, console screenshots and 25 captioned tutorials. Preserve historical editions, approved Joanna narration, workflow approvals and release acceptance exceptions. Publish separate guide and media downloads without changing application execution or stored state.
+
 - Resolve build-only Vite, source-map-js and selector-parser advisories with compatible locked development-tool updates; runtime dependency versions are unchanged.
 - Promote cumulative v1.8.5-rc1 source to the stable channel with explicit owner-accepted site-UAT and soak exceptions; preserve original RC artifacts and provenance.
 - Exercise PostgreSQL 16 persistence and legacy-session migration in CI; retain the account belonging to the migrated synthetic session instead of weakening authentication.

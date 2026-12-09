@@ -1,0 +1,8 @@
+00:00:00.000 Calculate connectivity
+00:00:32.988 Choose services and versions
+00:00:55.549 Load a scoped site profile
+00:01:15.088 Enter separate interfaces
+00:01:37.829 Darksite and ZTF questions
+00:02:06.457 Confirm TCP and ICMP replies
+00:02:57.858 Review rules and gaps
+00:03:29.228 Export the connectivity evidence

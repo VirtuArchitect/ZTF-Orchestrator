@@ -1,0 +1,13 @@
+Choose a supported ZTF one point x workflow or script and its matching configuration. A filename alone does not select the action. For example, a PC registration file is not a storage-standard configuration. Retired Native, NKP and two point x execution routes do not provide an alternative launcher.
+
+For Cluster A, verify the actual target and purpose of every credential reference. Group labels make the list easier to navigate but never substitute the correct account. Save changed values to ZTF. A reference being present is different from the target accepting its username and password.
+
+When changing administrative access, review the exact scope and confirmation. Verify replacement authentication before later configuration stages use it. Do not automatically replay a failed password-change step: a request can succeed remotely even when the following verification fails.
+
+Set Prism Login Title changes the PE login-screen title, not the cluster, controller virtual machine or hypervisor name. Local administrator scripts need independent user and role verification. Keep version-specific prerequisites and approval policy with the selected action rather than assuming every script shares the same contract.
+
+Read the saved job output, reported stage and safe diagnostic. Distinguish credential resolution, rejected authentication, permissions, transport and response validation. Reconcile the actual target state before requesting another approved attempt. A successful process exit alone is not complete operational acceptance.
+
+For a creation step, opt in to Check existing objects before creation where supported. An absent object can be created, an exact readable match can be skipped, and conflicts stop the action. This does not make passwords, imaging or a whole pipeline safe to replay.
+
+For a supported correction, open Review Existing Objects separately. On Prism Central twenty twenty-four point two point zero point five or later, the Workflow one point x scope includes checked named creation and reviewed description or exact-object name changes for supported entities, plus eligible powered-off ordinary A H V virtual-machine CPU and memory corrections. Preview the exact object and protected properties, satisfy the applicable approval and typed confirmation, then apply once and verify. It does not power off a VM, broadly overwrite policies or replay completed work. N C M remains separate.

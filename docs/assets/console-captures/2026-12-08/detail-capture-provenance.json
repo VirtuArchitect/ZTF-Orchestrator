@@ -1,0 +1,302 @@
+{
+  "captureDate": "2026-12-08",
+  "sourceCommit": "3f280710941a11c015dc724138caeba756259a7c",
+  "frontend": "unmodified standard console frontend with demo mode disabled",
+  "browserClock": "2026-11-02T09:30:00Z fixed to match the documentation dataset",
+  "data": "synthetic responses from repository demo fixtures in a separate page",
+  "liveInfrastructureConnected": false,
+  "externalRequestsBlocked": true,
+  "imagesRetouched": false,
+  "captures": [
+    {
+      "name": "mtu",
+      "route": "/scripts/change-virtual-switch-mtu",
+      "title": "Change Virtual Switch MTU",
+      "file": "mtu.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "create-switch",
+      "route": "/configure/create-virtual-switch",
+      "title": "Create Virtual Switch",
+      "file": "create-switch.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "storage",
+      "route": "/workflows/cluster-storage-standard",
+      "title": "Cluster Storage Standard",
+      "file": "storage.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "unregister",
+      "route": "/workflows/unregister-pe-from-pc",
+      "title": "Unregister PE from PC",
+      "file": "unregister.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "initial-passwords",
+      "route": "/workflows/initial-host-cvm-password-setup",
+      "title": "Initial Host & CVM Password Setup",
+      "file": "initial-passwords.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "native-foundation",
+      "route": "/workflows/native-foundation-deploy",
+      "title": "Native Foundation Deploy",
+      "file": "native-foundation.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "evidence",
+      "route": "/validation-evidence",
+      "title": "Validation Evidence",
+      "file": "evidence.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "audit",
+      "route": "/audit-log",
+      "title": "Audit Log",
+      "file": "audit.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "drift",
+      "route": "/drift",
+      "title": "Drift Detection",
+      "file": "drift.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "setup",
+      "route": "/setup",
+      "title": "Setup & Install",
+      "file": "setup.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "foundation-central",
+      "route": "/workflows/cluster-create",
+      "title": "Cluster Create",
+      "file": "foundation-central.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "fca",
+      "route": "/workflows/cluster-create-standalone-fca",
+      "title": "Cluster Create (Standalone FCA)",
+      "file": "fca.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "governance",
+      "route": "/settings",
+      "title": "Settings",
+      "file": "governance.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "about",
+      "route": "/settings",
+      "title": "Settings",
+      "file": "about.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "backups",
+      "route": "/settings",
+      "title": "Settings",
+      "file": "backups.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "first-boot",
+      "route": "/appliance",
+      "title": "Appliance Operations",
+      "file": "first-boot.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "ztf-modes",
+      "route": "/appliance",
+      "title": "Appliance Operations",
+      "file": "ztf-modes.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "global-yaml",
+      "route": "/global-config",
+      "title": "Global Configuration",
+      "file": "global-yaml.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "studio-validation",
+      "route": "/yaml-studio",
+      "title": "YAML Studio",
+      "file": "studio-validation.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "pipeline-editor",
+      "route": "/pipelines",
+      "title": "Pipelines",
+      "file": "pipeline-editor.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "uplink-credentials",
+      "route": "/configure/ahv-uplink-migration",
+      "title": "AHV Uplink Migration",
+      "file": "uplink-credentials.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "bulk-access",
+      "route": "/access-control",
+      "title": "Access Control",
+      "file": "bulk-access.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "foundation-images",
+      "route": "/workflows/cluster-create-foundation-vm",
+      "title": "Cluster Create (Foundation VM)",
+      "file": "foundation-images.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "sessions",
+      "route": "/users",
+      "title": "Users & Roles",
+      "file": "sessions.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unhandledFixtureRequests": []
+}

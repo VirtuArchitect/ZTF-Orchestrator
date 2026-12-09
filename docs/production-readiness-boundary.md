@@ -4,7 +4,7 @@ Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-
 reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).
 
-Current release marker: `v1.8.5-rc1` (prerelease; production deployment use reported separately).
+Current release marker: `v1.8.5` stable. Site UAT and the working-day soak remain documented release exceptions; procedure-specific acceptance and support boundaries still apply. See [current release status](current-status.md).
 
 Operators report successful production AHV cluster deployments with pipeline
 post-configuration. This document distinguishes that operational use from broad

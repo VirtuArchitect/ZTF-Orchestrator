@@ -1,0 +1,9 @@
+Current pipelines run through ZTF one point x. Native pipeline opt-in, NKP and ZTF two point x console execution are retired. This replaces the former two point x preview lesson. Retiring a launch path is different from deleting old jobs, configuration or recovery records.
+
+An existing Native pipeline can remain visible but blocked. An administrator must review every action and its YAML before explicitly converting it. Do not change an executor label and assume every old action is compatible. Keep the original definition and evidence available for comparison.
+
+Existing recovery runs retain the captured snapshot, approvals and completed work. Do not rewrite their history to match a newer profile. Continue through the supported run controls and its evidence requirements. The final step zero eight retry remains conditional on actual eligibility, reconciliation and fresh health.
+
+An older image can still contain NKP or two point x files. Their presence supports inspection and rollback compatibility; it does not re-enable the retired console operations. Removing those dependencies or stored records is a separate reviewed phase.
+
+Compare the installed build with the current guide and package metadata before relying on a feature. A source merge or a downloaded ZIP does not update an appliance. Use the guided update process when needed, then verify supported workflows and retained state before operational use.

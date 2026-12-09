@@ -30,7 +30,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--render-dir', type=Path, default=ROOT / 'output/documentation-render')
     parser.add_argument('--font', type=Path, required=True, help='Installed Arial TrueType font used by the standard guide format')
+    parser.add_argument('--edition-suffix', default='', help='Optional safe suffix preserving same-day editions')
     args = parser.parse_args()
+    if args.edition_suffix and not re.fullmatch(r'[a-z0-9-]+', args.edition_suffix):
+        parser.error('Invalid edition suffix')
+    suffix = '-' + args.edition_suffix if args.edition_suffix else ''
     catalogue_path = ROOT / 'public/documentation/library.json'
     catalogue = json.loads(catalogue_path.read_text(encoding='utf-8'))
     pdfmetrics.registerFont(TTFont('GuideArial', str(args.font)))
@@ -51,7 +55,7 @@ def main():
         if not re.fullmatch(r'[0-9a-f]{40}', application):
             raise ValueError('Record the reviewed application commit')
         display_date = reviewed.strftime('%d %B %Y').lstrip('0')
-        destination = ROOT / 'docs/manuals/current' / f"ZTF-Orchestrator-{item['id']}-{reviewed.isoformat()}.pdf"
+        destination = ROOT / 'docs/manuals/current' / f"ZTF-Orchestrator-{item['id']}-{reviewed.isoformat()}{suffix}.pdf"
         body = PdfReader(args.render_dir / (item['id'] + '-body.pdf'))
         writer = PdfWriter()
         writer.append(cover, pages=(0, 1), import_outline=False)
@@ -77,7 +81,7 @@ def main():
         old = next((row for row in catalogue['documents'] if row['id'] == item['id']), None)
         if old and old['source'] != destination.relative_to(ROOT).as_posix():
             previous = dict(old)
-            previous['id'] += '-previous-' + re.search(r'(\d{4}-\d{2}-\d{2})\.pdf$', old['source']).group(1)
+            previous['id'] += '-previous-' + re.search(r'(\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?)\.pdf$', old['source']).group(1)
             previous['archived'] = True
             previous.pop('sourceDocument', None)
             previous['scope'] = 'Earlier source edition. ' + previous['scope']

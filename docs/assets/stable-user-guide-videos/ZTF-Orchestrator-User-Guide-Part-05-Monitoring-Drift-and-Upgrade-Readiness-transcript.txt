@@ -1,0 +1,9 @@
+Cluster A has a saved record, but that record is not a live health check. Review the PE endpoint, expected UUID, complete node baseline and credential reference. Select Collect PE health deliberately. The operational-health collector offers a per-collection PE TLS exception for deployment and recovery. Record its reason. HTTPS remains encrypted, but the exception does not authenticate the PE certificate. The observation retains this policy and is not labelled certificate-verified evidence.
+
+If collection fails, read the specific diagnostic. Untrusted issuer and certificate address mismatch have different fixes. An unresolved reference differs from HTTP four zero one authentication rejection or four zero three access denial. DNS, timeout, refused connection and routing errors describe transport failures. None of these alone proves an unhealthy cluster.
+
+A completed observation expires after fifteen minutes. Evidence age uses the appliance timestamps, while browser clock skew produces a separate warning. A workstation timezone display is not itself proof of clock drift. Correct invalid or future timestamps and time synchronization before relying on the result.
+
+Use Live Prism Element drift to compare the supported settings against an approved baseline. Test the comparison manually before scheduling it. Keep a failed collection distinct from a real configuration difference. A schedule needs the same valid credentials, reachability and trust as the manual check.
+
+Refresh only reloads saved records; it does not collect Prism data. Review timestamps, source and the individual checks before acceptance. A PE Good readback is not a full NCC, resilience, application or recovery acceptance test. Close historical attention reviews deliberately after investigating their source.

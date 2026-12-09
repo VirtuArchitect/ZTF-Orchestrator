@@ -1,0 +1,191 @@
+1
+00:00:00,256 --> 00:00:04,309
+Operators report consistent successful cluster deployments with pipeline
+
+2
+00:00:04,395 --> 00:00:08,804
+post-configuration and successful cluster recoveries using ZTF Orchestrator.
+
+3
+00:00:09,173 --> 00:00:11,791
+You need to build a four-node AHV cluster.
+
+4
+00:00:12,062 --> 00:00:14,345
+Which Create Cluster workflow should you choose?
+
+5
+00:00:14,665 --> 00:00:17,161
+Start with the deployment service available at the site.
+
+6
+00:00:17,481 --> 00:00:22,131
+ZTF-Orchestrator offers three paths to the same goal, but each uses a different
+
+7
+00:00:22,387 --> 00:00:23,730
+service and configuration.
+
+8
+00:00:24,195 --> 00:00:28,505
+Choose Cluster Create, Foundation VM, when you have a classic Foundation
+
+9
+00:00:28,718 --> 00:00:30,745
+VM that can reach the physical nodes.
+
+10
+00:00:31,108 --> 00:00:35,673
+This suits a local build, a remote site with its own Foundation VM, or an
+
+11
+00:00:35,758 --> 00:00:37,194
+approved cluster rebuild.
+
+12
+00:00:37,521 --> 00:00:41,916
+Review the node addresses and credential references, then select the approved images
+
+13
+00:00:42,172 --> 00:00:44,177
+already in Foundation inventory.
+
+14
+00:00:44,476 --> 00:00:49,084
+Refresh inventory, validate the payload, test IPMI credentials and
+
+15
+00:00:49,127 --> 00:00:53,514
+check progress. The IPMI test uses the Orchestrator's network path;
+
+16
+00:00:53,706 --> 00:00:57,717
+a failed direct test does not prove Foundation cannot reach the nodes.
+
+17
+00:00:58,016 --> 00:01:00,758
+Follow Foundation's reported phase and percentage.
+
+18
+00:01:01,069 --> 00:01:05,506
+Fresh stable appliances enable this deployment path by default, while retaining
+
+19
+00:01:05,591 --> 00:01:10,114
+administrator access, exact confirmation, configured approvals and explicit
+
+20
+00:01:10,199 --> 00:01:13,660
+opt-outs. Startup never launches imaging automatically.
+
+21
+00:01:14,096 --> 00:01:18,619
+Now keep the same four-node requirement, but use Foundation Central associated
+
+22
+00:01:18,747 --> 00:01:22,438
+with Prism Central. Choose the workflow named Cluster Create.
+
+23
+00:01:22,715 --> 00:01:26,518
+It uses the existing ZTF one point x execution path.
+
+24
+00:01:26,780 --> 00:01:31,089
+Configure the Foundation Central endpoint and credentials, then review eligible
+
+25
+00:01:31,260 --> 00:01:33,513
+discovered nodes and the approved images.
+
+26
+00:01:33,933 --> 00:01:37,901
+This is the appropriate choice when your deployment service and node inventory are
+
+27
+00:01:37,943 --> 00:01:40,967
+already managed through that Foundation Central environment.
+
+28
+00:01:41,384 --> 00:01:45,693
+If your deployment service is a separate Foundation Central Appliance, choose Cluster
+
+29
+00:01:45,864 --> 00:01:48,125
+Create, Standalone FCA.
+
+30
+00:01:48,509 --> 00:01:51,591
+This path uses the appliance's Lifecycle APIs.
+
+31
+00:01:51,900 --> 00:01:56,209
+Check the actual API version, inventory and hardware compatibility before
+
+32
+00:01:56,379 --> 00:02:00,603
+proceeding. Submission remains guarded and requires the explicit execution
+
+33
+00:02:00,731 --> 00:02:05,027
+acknowledgement. A workflow being available does not establish compatibility with
+
+34
+00:02:05,113 --> 00:02:07,004
+every appliance or hardware version.
+
+35
+00:02:07,459 --> 00:02:10,254
+For each path, use its matching YAML schema.
+
+36
+00:02:10,531 --> 00:02:13,210
+Do not swap configuration files between services.
+
+37
+00:02:13,628 --> 00:02:18,108
+Run the checks available in that workflow, review the exact physical targets and
+
+38
+00:02:18,151 --> 00:02:20,455
+obtain the required approval before imaging.
+
+39
+00:02:20,796 --> 00:02:23,422
+Imaging can overwrite existing installations.
+
+40
+00:02:23,982 --> 00:02:28,632
+Monitor the submitted job and inspect the real outcome before retrying a failure.
+
+41
+00:02:29,016 --> 00:02:33,326
+After cluster formation, verify Prism Element and continue with the reviewed
+
+42
+00:02:33,454 --> 00:02:35,152
+post-configuration pipeline.
+
+43
+00:02:35,442 --> 00:02:39,694
+Prism Central registration, when needed, is a separate configuration step.
+
+44
+00:02:40,093 --> 00:02:44,487
+For a broader site or multiple-cluster deployment, review Site Deploy or Site
+
+45
+00:02:44,573 --> 00:02:46,749
+Deploy, Standalone FCA.
+
+46
+00:02:47,005 --> 00:02:50,174
+Imaging Only prepares nodes without forming a cluster.
+
+47
+00:02:50,527 --> 00:02:55,092
+For our four-node example, choose the Create Cluster workflow that matches the service
+
+48
+00:02:55,263 --> 00:02:56,669
+you actually operate.

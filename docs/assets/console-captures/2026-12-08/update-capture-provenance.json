@@ -1,0 +1,26 @@
+{
+  "captureDate": "2026-12-08",
+  "sourceCommit": "3f280710941a11c015dc724138caeba756259a7c",
+  "frontend": "unmodified standard console frontend with demo mode disabled",
+  "browserClock": "2026-11-02T09:30:00Z fixed to match the documentation dataset",
+  "data": "synthetic responses from repository demo fixtures in a separate page",
+  "liveInfrastructureConnected": false,
+  "externalRequestsBlocked": true,
+  "imagesRetouched": false,
+  "captures": [
+    {
+      "name": "appliance-updates",
+      "route": "/appliance",
+      "title": "Appliance Operations",
+      "file": "appliance-updates.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unhandledFixtureRequests": []
+}

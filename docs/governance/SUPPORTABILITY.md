@@ -1,6 +1,6 @@
 # Supportability
 
-Current release marker: `v1.8.5-rc1` (prerelease; production deployment use reported separately).
+Current release marker: `v1.8.5` stable. Site UAT and the working-day soak remain documented release exceptions; procedure-specific acceptance and support boundaries still apply. See [current release status](../current-status.md).
 
 ZTF-Orchestrator is an unofficial community project. It is not affiliated with
 or supported by Nutanix.

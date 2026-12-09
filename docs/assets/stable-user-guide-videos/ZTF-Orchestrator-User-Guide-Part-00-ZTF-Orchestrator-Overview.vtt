@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.256 --> 00:00:04.181
+Operators report consistent successful cluster deployments with pipeline
+
+00:00:04.267 --> 00:00:08.747
+post-configuration and successful cluster recoveries using ZTF Orchestrator.
+
+00:00:09.088 --> 00:00:11.518
+A new cluster needs more than an installer.
+
+00:00:11.687 --> 00:00:15.826
+Its physical nodes need approved images and addresses, its services need
+
+00:00:15.868 --> 00:00:19.453
+configuration, and its recovery process needs a reviewed plan.
+
+00:00:19.751 --> 00:00:23.816
+ZTF Orchestrator brings those activities into one browser console.
+
+00:00:24.084 --> 00:00:28.564
+This walkthrough follows a simulated Cluster A; it changes no infrastructure.
+
+00:00:28.820 --> 00:00:33.471
+The Orchestrator stores reviewed YAML, credential references, approvals and job
+
+00:00:33.513 --> 00:00:37.524
+evidence. ZTF one point x remains the workflow and pipeline
+
+00:00:37.609 --> 00:00:41.596
+executor. The selected Foundation service performs imaging and cluster
+
+00:00:41.809 --> 00:00:46.332
+formation: classic Foundation VM, Foundation Central associated with
+
+00:00:46.375 --> 00:00:49.262
+Prism Central, or standalone F C A.
+
+00:00:49.547 --> 00:00:53.856
+Prism and guarded specialist adapters perform their supported target actions.
+
+00:00:54.283 --> 00:00:58.117
+The Orchestrator coordinates those systems; it does not replace Foundation.
+
+00:00:58.616 --> 00:01:03.266
+Start Here offers deployment, configuration, recovery, monitoring and
+
+00:01:03.309 --> 00:01:07.960
+saved automation. YAML Studio helps prepare a configuration and hand
+
+00:01:08.002 --> 00:01:11.295
+it to a pipeline. Saving a file starts no job.
+
+00:01:11.601 --> 00:01:15.782
+Successful authoring checks do not prove that a password works or that a target is
+
+00:01:15.825 --> 00:01:20.369
+ready. Recovery profiles preserve deployment and pipeline snapshots.
+
+00:01:20.603 --> 00:01:24.493
+Resume an existing recovery to retain approvals and completed work.
+
+00:01:24.841 --> 00:01:29.471
+Monitoring distinguishes recorded health, failed collection and expired evidence.
+
+00:01:29.876 --> 00:01:33.417
+Inspect the result behind a status before accepting the cluster for workload
+
+00:01:33.503 --> 00:01:35.544
+restoration through your backup platform.
+
+00:01:35.957 --> 00:01:40.309
+Native pipeline opt-in, NKP and ZTF two point x console
+
+00:01:40.352 --> 00:01:41.952
+execution are retired.
+
+00:01:42.272 --> 00:01:43.786
+Historical records remain.
+
+00:01:44.149 --> 00:01:47.528
+Specialist changes keep their own approval and verification gates.
+
+00:01:47.793 --> 00:01:51.227
+Version one point eight point five is now the stable release.
+
+00:01:51.718 --> 00:01:55.942
+The release owner accepted documented exceptions for outstanding site acceptance and
+
+00:01:55.985 --> 00:01:57.212
+the operational soak.
+
+00:01:57.457 --> 00:02:02.023
+Those checks are not reported as passed, and these simulated videos do not establish
+
+00:02:02.065 --> 00:02:03.452
+hardware compatibility.
+
+00:02:03.857 --> 00:02:06.567
+Begin with Start Here and the current written guide.

@@ -1,6 +1,6 @@
 # Native Foundation Engine Architecture
 
-Current release marker: `v1.8.5-rc1` (prerelease; production deployment use reported separately).
+Current release marker: `v1.8.5` stable. Site UAT and the working-day soak remain documented release exceptions; procedure-specific acceptance and support boundaries still apply. See [current release status](../current-status.md).
 
 The native Foundation engine is the planned ZTF-Orchestrator capability for
 operator-owned bare-metal deployment planning across multiple sites, hardware

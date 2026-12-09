@@ -1,6 +1,6 @@
 # Native Foundation Provider Operation Queue Admission Review
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` stable. See [release status and accepted exceptions](../current-status.md). The technical scope and any preview or controlled-UAT limitations of this document remain in force.
 
 `POST /api/native-foundation/provider-operation-queue-admission-review`
 converts the provider operation queue plan into blocked queue-admission records

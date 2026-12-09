@@ -1,0 +1,5 @@
+00:00:00.000 Choose the next action
+00:00:22.432 Understand an empty list
+00:00:42.415 Read health evidence
+00:01:02.066 Address the cause
+00:01:18.377 Close a review deliberately

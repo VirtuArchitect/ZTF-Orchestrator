@@ -1,0 +1,327 @@
+1
+00:00:00,299 --> 00:00:04,587
+Start with four prepared AHV nodes and finish with a configured cluster.
+
+2
+00:00:04,992 --> 00:00:09,515
+ZTF-Orchestrator brings deployment, post-configuration and verification into
+
+3
+00:00:09,643 --> 00:00:14,241
+one console. This walkthrough uses anonymised demonstration data, with
+
+4
+00:00:14,284 --> 00:00:16,780
+deployment progress accelerated for teaching.
+
+5
+00:00:17,014 --> 00:00:19,219
+It does not measure real deployment time.
+
+6
+00:00:19,532 --> 00:00:22,122
+From Start Here, choose Deploy a Cluster.
+
+7
+00:00:22,493 --> 00:00:27,101
+Select the workflow that matches your deployment service: Foundation VM for a classic
+
+8
+00:00:27,186 --> 00:00:31,325
+local or remote Foundation VM, Cluster Create for Foundation Central
+
+9
+00:00:31,453 --> 00:00:36,095
+associated with Prism Central, or Standalone FCA for a separate Foundation
+
+10
+00:00:36,265 --> 00:00:40,916
+Central Appliance. Each path needs its own reviewed configuration and compatible
+
+11
+00:00:41,087 --> 00:00:44,831
+environment. Our example follows the Foundation VM path.
+
+12
+00:00:45,119 --> 00:00:49,727
+Select the intended nodes, check their management addresses and credential references,
+
+13
+00:00:49,897 --> 00:00:54,121
+and choose the approved AOS and AHV images already in Foundation
+
+14
+00:00:54,292 --> 00:00:58,716
+inventory. Refresh inventory and review the available validation results.
+
+15
+00:00:59,087 --> 00:01:03,737
+Confirm the exact physical targets and satisfy the required approval before imaging.
+
+16
+00:01:04,079 --> 00:01:06,553
+Open Jobs and Queue to follow deployment.
+
+17
+00:01:06,895 --> 00:01:10,724
+Watch the reported phases advance through imaging and cluster formation.
+
+18
+00:01:11,139 --> 00:01:15,342
+The progress sequence is condensed here; the real job can take much longer.
+
+19
+00:01:15,705 --> 00:01:20,227
+When formation finishes, verify the expected cluster identity, membership
+
+20
+00:01:20,355 --> 00:01:23,204
+and reachability before starting post-configuration.
+
+21
+00:01:23,536 --> 00:01:27,845
+Record health separately and satisfy each action's own prerequisites;
+
+22
+00:01:28,187 --> 00:01:32,236
+expected bootstrap warnings do not impose a universal configuration block.
+
+23
+00:01:32,655 --> 00:01:37,135
+Open the saved ZTF one point x pipeline and review the configuration
+
+24
+00:01:37,306 --> 00:01:39,140
+filenames in execution order.
+
+25
+00:01:39,482 --> 00:01:42,511
+The first nine steps are your post-configuration sequence.
+
+26
+00:01:42,810 --> 00:01:46,123
+The final three operations use their own governed workflows.
+
+27
+00:01:46,449 --> 00:01:50,417
+They are part of the same deployment runbook, but this walkthrough does not present
+
+28
+00:01:50,630 --> 00:01:53,682
+them as twelve automatically chained pipeline actions.
+
+29
+00:01:54,240 --> 00:01:58,592
+Step one, initial configuration admin password, replaces the initial
+
+30
+00:01:58,720 --> 00:02:00,875
+Prism Element administrator password.
+
+31
+00:02:01,152 --> 00:02:05,707
+Verify the replacement login before later steps use its saved credential reference.
+
+32
+00:02:06,037 --> 00:02:08,754
+Keep password values hidden throughout the demonstration.
+
+33
+00:02:09,323 --> 00:02:12,949
+Step two accepts the EULA and applies the reviewed Pulse setting.
+
+34
+00:02:13,291 --> 00:02:16,320
+Step three configures the Data Services IP address.
+
+35
+00:02:16,619 --> 00:02:19,718
+Step four applies the intended high availability policy.
+
+36
+00:02:20,001 --> 00:02:22,988
+Step five sets rebuild capacity reservation.
+
+37
+00:02:23,329 --> 00:02:27,340
+Check the resulting settings rather than treating a successful process exit as the
+
+38
+00:02:27,383 --> 00:02:31,381
+only evidence. Step six creates the reviewed storage containers.
+
+39
+00:02:31,709 --> 00:02:36,317
+Step seven sets the Prism Element login title so operators can recognise the
+
+40
+00:02:36,360 --> 00:02:40,328
+target cluster. Step eight runs your reviewed Configure Dark Site
+
+41
+00:02:40,413 --> 00:02:45,093
+configuration. Its source and settings are site-specific; confirm they suit the
+
+42
+00:02:45,136 --> 00:02:46,416
+installed environment.
+
+43
+00:02:46,757 --> 00:02:51,194
+The filename is your supplied configuration label, not a claim that every installation
+
+44
+00:02:51,408 --> 00:02:53,307
+includes an identical built-in action.
+
+45
+00:02:53,779 --> 00:02:57,170
+Step nine registers Prism Element with Prism Central.
+
+46
+00:02:57,448 --> 00:02:59,602
+Verify registration on both sides.
+
+47
+00:02:59,880 --> 00:03:04,488
+If a step fails, inspect its output and reconcile the actual target state
+
+48
+00:03:04,616 --> 00:03:08,676
+before continuing. Registration is step nine in this demonstration.
+
+49
+00:03:08,981 --> 00:03:13,504
+Do not confuse it with the separate recovery baseline whose registration-only retry is
+
+50
+00:03:13,546 --> 00:03:14,954
+called step zero eight.
+
+51
+00:03:15,381 --> 00:03:19,615
+After the pipeline checks pass, open AHV Uplink Migration.
+
+52
+00:03:19,965 --> 00:03:24,445
+Discover the cluster, follow its progress and results, then review each host
+
+53
+00:03:24,616 --> 00:03:29,267
+individually. Choose the saved PE and CVM references by their displayed
+
+54
+00:03:29,352 --> 00:03:30,684
+reference and username.
+
+55
+00:03:30,992 --> 00:03:35,558
+Licensing and default-password alerts do not replace the network-specific identity and
+
+56
+00:03:35,600 --> 00:03:40,037
+link checks. For this example, retain two physical uplinks on v-switch
+
+57
+00:03:40,166 --> 00:03:42,491
+zero and move two to v-switch one.
+
+58
+00:03:42,726 --> 00:03:44,719
+Create the destination switch if needed.
+
+59
+00:03:45,049 --> 00:03:49,700
+The selected NICs must match the actual cabling and management path; their names
+
+60
+00:03:49,871 --> 00:03:51,122
+can differ between hosts.
+
+61
+00:03:51,407 --> 00:03:55,896
+Run read-only preflight, review the exact assignments and obtain approval.
+
+62
+00:03:56,246 --> 00:04:00,598
+The workflow applies one host at a time and verifies the retained and destination
+
+63
+00:04:00,769 --> 00:04:05,463
+uplinks. A failed or uncertain result stops the sequence for investigation.
+
+64
+00:04:05,761 --> 00:04:09,520
+It does not justify automatically replaying completed host changes.
+
+65
+00:04:10,040 --> 00:04:14,670
+Step eleven changes the virtual switch MTU using the dedicated workflow.
+
+66
+00:04:14,947 --> 00:04:19,420
+The current action targets v-switch zero and still uses Prism Central.
+
+67
+00:04:19,713 --> 00:04:24,363
+Confirm jumbo-frame support across the intended physical network, review the target
+
+68
+00:04:24,491 --> 00:04:28,459
+MTU, then approve and verify each host's readback.
+
+69
+00:04:28,801 --> 00:04:33,409
+An optional Prism Element TLS exception does not remove Prism Central certificate
+
+70
+00:04:33,451 --> 00:04:36,495
+requirements. Check end-to-end traffic separately.
+
+71
+00:04:36,921 --> 00:04:40,795
+Step twelve enables Data-at-Rest Encryption through the DARE wizard.
+
+72
+00:04:41,043 --> 00:04:45,394
+Choose the PE-direct path where appropriate, review local key-manager readiness
+
+73
+00:04:45,693 --> 00:04:48,744
+and confirm licensing and key recovery ownership.
+
+74
+00:04:49,021 --> 00:04:51,889
+Complete preflight and approval before enabling encryption.
+
+75
+00:04:52,240 --> 00:04:54,949
+Software encryption cannot be disabled afterward.
+
+76
+00:04:55,226 --> 00:04:59,578
+Verify the reported encryption configuration, follow background progress and complete
+
+77
+00:04:59,834 --> 00:05:01,136
+the key-backup procedure.
+
+78
+00:05:01,521 --> 00:05:05,489
+Finish by reviewing the deployment job, each pipeline result and the three finishing
+
+79
+00:05:05,617 --> 00:05:10,182
+workflows. Record cluster identity, health, registration, uplink
+
+80
+00:05:10,310 --> 00:05:13,224
+assignments, MTU and encryption evidence.
+
+81
+00:05:13,620 --> 00:05:17,929
+The outcome is a repeatable deployment sequence with visible checkpoints, and a clear
+
+82
+00:05:18,015 --> 00:05:20,911
+record of what completed and what still needs attention.

@@ -1,0 +1,9 @@
+Validation Evidence remains available under Advanced Automation. It supports ZTF evidence packs and retained historical downloads. It is not the former NKP execution workspace and it is not a general live health dashboard. This revised lesson replaces the earlier NKP preview instructions.
+
+For Cluster A, select the supported workflow or saved configuration source relevant to your review. Inspect the source file, job reference and collection time. A package assembled from a saved configuration demonstrates what was supplied; it does not prove the infrastructure applied every value.
+
+Open the evidence details and distinguish simulated data, declarations and actual recorded readbacks. Preserve the original result and its source. A historical record keeps the meaning and limitations it had when created; it is not upgraded into current acceptance by opening it in a newer console.
+
+New NKP setup, profile execution and NKP-specific evidence creation are retired. Earlier videos may show controls that no longer provide a supported launch path. Retain historical records under the agreed retention policy and use the retirement guide for authorized inspection.
+
+For present PE health, use the explicit cluster collection and its trust requirements. For recovery, use the evidence required by that saved run. For application restoration, complete the backup platform's acceptance process. Keep each evidence type attached to the question it can actually answer.

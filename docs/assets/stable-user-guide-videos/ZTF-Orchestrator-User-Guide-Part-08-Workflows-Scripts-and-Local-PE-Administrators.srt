@@ -1,0 +1,143 @@
+1
+00:00:00,256 --> 00:00:04,309
+Choose a supported ZTF one point x workflow or script and its matching
+
+2
+00:00:04,395 --> 00:00:08,213
+configuration. A filename alone does not select the action.
+
+3
+00:00:08,576 --> 00:00:12,288
+For example, a PC registration file is not a storage-standard
+
+4
+00:00:12,501 --> 00:00:17,144
+configuration. Retired Native, NKP and two point x execution
+
+5
+00:00:17,357 --> 00:00:19,832
+routes do not provide an alternative launcher.
+
+6
+00:00:20,258 --> 00:00:24,525
+For Cluster A, verify the actual target and purpose of every credential
+
+7
+00:00:24,738 --> 00:00:29,342
+reference. Group labels make the list easier to navigate but never substitute
+
+8
+00:00:29,385 --> 00:00:32,841
+the correct account. Save changed values to ZTF.
+
+9
+00:00:33,140 --> 00:00:36,766
+A reference being present is different from the target accepting its username and
+
+10
+00:00:36,809 --> 00:00:41,313
+password. When changing administrative access, review the exact scope
+
+11
+00:00:41,484 --> 00:00:45,836
+and confirmation. Verify replacement authentication before later configuration
+
+12
+00:00:46,007 --> 00:00:50,389
+stages use it. Do not automatically replay a failed password-change
+
+13
+00:00:50,559 --> 00:00:55,176
+step: a request can succeed remotely even when the following verification fails.
+
+14
+00:00:55,619 --> 00:01:00,270
+Set Prism Login Title changes the PE login-screen title, not the cluster,
+
+15
+00:01:00,526 --> 00:01:03,278
+controller virtual machine or hypervisor name.
+
+16
+00:01:03,555 --> 00:01:07,592
+Local administrator scripts need independent user and role verification.
+
+17
+00:01:08,002 --> 00:01:11,757
+Keep version-specific prerequisites and approval policy with the selected action
+
+18
+00:01:12,098 --> 00:01:14,757
+rather than assuming every script shares the same contract.
+
+19
+00:01:15,213 --> 00:01:19,530
+Read the saved job output, reported stage and safe diagnostic.
+
+20
+00:01:19,838 --> 00:01:24,062
+Distinguish credential resolution, rejected authentication, permissions,
+
+21
+00:01:24,275 --> 00:01:26,408
+transport and response validation.
+
+22
+00:01:26,707 --> 00:01:31,068
+Reconcile the actual target state before requesting another approved attempt.
+
+23
+00:01:31,418 --> 00:01:35,784
+A successful process exit alone is not complete operational acceptance.
+
+24
+00:01:36,325 --> 00:01:40,804
+For a creation step, opt in to Check existing objects before creation where
+
+25
+00:01:40,847 --> 00:01:45,522
+supported. An absent object can be created, an exact readable match can
+
+26
+00:01:45,564 --> 00:01:48,252
+be skipped, and conflicts stop the action.
+
+27
+00:01:48,679 --> 00:01:53,166
+This does not make passwords, imaging or a whole pipeline safe to replay.
+
+28
+00:01:53,522 --> 00:01:57,720
+For a supported correction, open Review Existing Objects separately.
+
+29
+00:01:58,035 --> 00:02:02,729
+On Prism Central twenty twenty-four point two point zero point five or later, the
+
+30
+00:02:02,771 --> 00:02:07,294
+Workflow one point x scope includes checked named creation and reviewed description
+
+31
+00:02:07,593 --> 00:02:12,142
+or exact-object name changes for supported entities, plus eligible powered-off
+
+32
+00:02:12,269 --> 00:02:16,365
+ordinary A H V virtual-machine CPU and memory corrections.
+
+33
+00:02:16,877 --> 00:02:21,315
+Preview the exact object and protected properties, satisfy the applicable approval
+
+34
+00:02:21,571 --> 00:02:24,842
+and typed confirmation, then apply once and verify.
+
+35
+00:02:25,213 --> 00:02:29,522
+It does not power off a VM, broadly overwrite policies or replay
+
+36
+00:02:29,565 --> 00:02:32,860
+completed work. N C M remains separate.

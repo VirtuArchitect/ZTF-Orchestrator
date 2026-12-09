@@ -70,3 +70,31 @@ test('rejects duplicate output filenames', t => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Duplicate PDF filename/);
 });
+
+test('copies the recorded Word companion and verifies its checksum', t => {
+  const result = fixture(t, (_, root) => {
+    const data = Buffer.from('PK fixture Word companion');
+    writeFileSync(resolve(root, 'docs/manuals/current/guide.docx'), data);
+    writeFileSync(resolve(root, 'docs/manuals/current/stable-guide-downloads.json'), JSON.stringify({ files: [{ source: 'docs/manuals/current/guide.docx', bytes: data.length, sha256: hash(data) }] }));
+  });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('rejects changed Word companion bytes', t => {
+  const result = fixture(t, (_, root) => {
+    const data = Buffer.from('PK changed fixture');
+    writeFileSync(resolve(root, 'docs/manuals/current/guide.docx'), data);
+    writeFileSync(resolve(root, 'docs/manuals/current/stable-guide-downloads.json'), JSON.stringify({ files: [{ source: 'docs/manuals/current/guide.docx', bytes: data.length, sha256: hash('original') }] }));
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Word companion integrity mismatch/);
+});
+
+test('rejects a Word companion outside the source allowlist', t => {
+  const result = fixture(t, (_, root) => {
+    writeFileSync(resolve(root, 'outside.docx'), 'PK fixture');
+    writeFileSync(resolve(root, 'docs/manuals/current/stable-guide-downloads.json'), JSON.stringify({ files: [{ source: 'outside.docx', bytes: 10, sha256: hash('PK fixture') }] }));
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /outside the documentation allowlist/);
+});

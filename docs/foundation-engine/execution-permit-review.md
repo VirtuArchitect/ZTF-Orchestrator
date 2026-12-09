@@ -1,6 +1,6 @@
 # Native Foundation Execution Permit Review
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` stable. See [release status and accepted exceptions](../current-status.md). The technical scope and any preview or controlled-UAT limitations of this document remain in force.
 
 Execution permit review composes the final read-only gate package a future
 native Foundation run would need before job submission. It binds the current

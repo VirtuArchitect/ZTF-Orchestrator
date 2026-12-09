@@ -14,7 +14,9 @@ Use an Orchestrator administrator. Complete the common preparation checklist and
 
 ## Required inputs
 
-Administrator; healthy 3–16 host AHV cluster, active-backup bond, trusted PC/PE HTTPS endpoints and references, cluster UUID, verified physical jumbo-frame support, maintenance capacity and out-of-band access.
+Administrator; supported 3–16 host AHV cluster, active-backup bond, trusted PC HTTPS and reviewed per-operation PE TLS policy, endpoints and references, cluster UUID, verified physical jumbo-frame support, maintenance capacity and out-of-band access.
+
+General PE licensing or default-password health alerts do not block this network operation. Complete target identity, link and MTU evidence, physical fabric readiness, exact approval and verification remain required. This is not a general health bypass for DARE or other actions.
 
 ## Procedure
 

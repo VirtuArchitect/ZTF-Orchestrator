@@ -1,6 +1,38 @@
 # ZTF-Orchestrator Admin Guide
 
-## Build #72 operator update - 26 November 2026
+## Stable documentation edition - 8 December 2026
+
+This edition follows **v1.8.5**, application source `3f28071`. Use the
+[stable release](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5)
+and the [current source and acceptance status](current-status.md).
+Site UAT and the working-day soak were accepted as documented exceptions; stable
+publication does not record those checks as completed. Dated build and media
+sections below retain their original identities and are historical references.
+
+[Stable Standard, Airgap and Minimal factory downloads and checksums](appliance-stable.md) are verified against the successful stable CI build; site first-boot and rollback acceptance remain separate.
+
+Current operations include datacenter/cluster pipeline organisation, reusable
+Operator/Viewer permission profiles and bulk cluster selection, credential
+dropdowns, network-specific preflight and the separate Review Existing Objects
+workflow. Saved pipelines, approval records and completed recovery work are
+preserved. The narrowly eligible final registration retry retains its existing
+reconciliation and approval checks. No documentation update executes a workflow.
+
+All three Create Cluster paths retain distinct uses: Foundation Central for its
+managed service, FCA for its supported appliance API, and classic Foundation VM
+for local imaging. Factory Foundation VM enablement retains administrator access,
+exact confirmation, configured approvals and explicit opt-outs. Initial Host &
+CVM Password Setup retains its own validation gate. DARE retains licensing,
+health and supported-state checks; general PE alerts alone do not gate uplink
+migration or the supported MTU operation. PE TLS exceptions never bypass PC TLS
+or pinned CVM SSH identity checks. Built-in SSO/MFA remains an optional roadmap
+enhancement and a release requirement only where organisational policy demands it.
+
+Fresh console figures and refreshed tutorial visuals use light mode and
+anonymised simulated data at the stable source. They show the actual console
+layout, not website navigation, and do not establish hardware acceptance.
+
+## Historical Build #72 factory baseline - 26 November 2026
 
 [Verified Standard, Airgap and Minimal downloads, checksums and first-boot instructions](appliance-build-72.md)
 use application source `f9eee7e`. Fresh QCOW2 appliances enable reviewed Foundation VM
@@ -19,7 +51,7 @@ must be read with current written procedures.
 
 Earlier execution and transport review: 21 November 2026 against application source `db16219`. The earlier illustrated manual review was 19 November 2026 at `f33c9ed`; its original edition remains a dated reference. Use the [current PDF collection and dated Word/PDF editions](manuals/README.md), [current build status](current-status.md) and [light-mode screenshot provenance](assets/guide/2026-11-19/README.md).
 
-ZTF 1.x remains the pipeline executor. Native pipeline executor opt-in, NKP and ZTF 2.x console execution are retired; references below to earlier integration screens are historical. See [console retirement](console-retirement.md). Current operations include YAML Studio, Recover Cluster/Resume Recovery and guarded step 08-only retry. PE-direct uplink/DARE retain approval and verification; packaged builds enable the four reviewed network/encryption application paths; explicit false overrides retain planning mode. v1.8.5-rc1 remains prerelease; v1.8.4 remains Latest stable. Obtain exact commit-specific packages through the release maintainer.
+ZTF 1.x remains the pipeline executor. Native pipeline executor opt-in, NKP and ZTF 2.x console execution are retired; references below to earlier integration screens are historical. See [console retirement](console-retirement.md). Current operations include YAML Studio, Recover Cluster/Resume Recovery and guarded step 08-only retry. PE-direct uplink/DARE retain approval and verification; packaged builds enable the four reviewed network/encryption application paths; explicit false overrides retain planning mode. v1.8.5 is the latest stable release. Use its cumulative offline update and source-pinned artifacts; site-UAT and soak exceptions remain documented in the release decision.
 
 The [revision 3 cluster deployment process](cluster-deployment-process.md)
 provides the diagram, text equivalent and acceptance gates. The PDF manual
@@ -31,7 +63,7 @@ features, their administrative purpose, common use cases, operating boundaries,
 and the screens admins should use during normal operations, controlled UAT,
 incident recovery, and audit review.
 
-ZTF-Orchestrator is an independent community operations layer for Nutanix
+ZTF-Orchestrator is an independent project providing an operations layer for Nutanix
 automation workflows. It is not affiliated with or supported by Nutanix.
 Production use requires environment-specific validation, change approval,
 backup planning, and operational signoff.

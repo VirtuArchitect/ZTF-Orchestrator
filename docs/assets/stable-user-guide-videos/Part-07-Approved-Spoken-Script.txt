@@ -1,0 +1,9 @@
+Prepare Cluster A under a generic datacenter group in Global Config. Keep separate references for each required purpose and preserve the exact existing keys. Save grouping stores labels only. Save to ZTF stores changed credential and provider settings. Labels do not change permissions, targets or selected vault behavior.
+
+In Config Files, organize reviewed YAML by datacenter, cluster and purpose. Existing files can remain Ungrouped until you assign them. Selecting a group narrows the library; it does not rewrite the YAML. Open the intended file and confirm its actual cluster and credential references.
+
+Open YAML Studio. Select the datacenter and cluster context, or choose a deliberate manual target. Choose a task, complete its guided fields, and review the generated YAML. Advanced YAML remains available when needed. The context helps authoring; it does not grant execution permission.
+
+Select Validate configuration. Review syntax, workflow shape and declared credential references separately. A declared reference does not prove authentication. Live preflight remains Not run until its execution-specific check is performed. Changing the draft invalidates earlier validation, so validate again before saving.
+
+Give the file a descriptive name and use Validate and save. Select an existing pipeline, review the proposed action and saved file, then confirm the handoff. It appends one reviewed step while keeping existing steps in order. Open Pipelines for approval and execution; saving and handoff start no job. Its Datacenters and clusters panel uses the shared organisation catalogue. Select the intended cluster, create the pipeline there, and review each step and saved file. Grouping does not rewrite targets, replace credential references or grant access. Existing ungrouped pipelines remain available.

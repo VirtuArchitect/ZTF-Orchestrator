@@ -19,8 +19,8 @@
       "sourceDocument": "docs/admin-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
-      "reviewed": "2026-11-30"
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "reviewed": "2026-12-08"
     },
     {
       "id": "ahv-uplink-migration",
@@ -139,7 +139,7 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
       "reviewed": "2026-12-08",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
@@ -203,7 +203,9 @@
       "category": "Technical reference",
       "sourceDocument": "docs/foundation-engine-roadmap.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "guided-appliance-updates",
@@ -221,7 +223,9 @@
       "category": "Recovery and data",
       "sourceDocument": "docs/infrastructure-recovery.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "initial-host-cvm-password-setup",
@@ -238,7 +242,7 @@
       "sourceDocument": "docs/installation-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
       "reviewed": "2026-12-08",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
@@ -284,7 +288,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/operator-controlled-uat-readiness.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "pe-admin-password-change",
@@ -387,8 +393,8 @@
       "sourceDocument": "docs/production-readiness-boundary.md",
       "archived": false,
       "kind": "reference",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "reviewed": "2026-12-08"
     },
     {
       "id": "recovery-profile-management",
@@ -404,7 +410,9 @@
       "category": "Recovery and data",
       "sourceDocument": "docs/recovery-rehearsal-checklist.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "sanitized-uat-evidence-record",
@@ -467,7 +475,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/uat-evidence-checklist.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "unregister-pe-from-pc",
@@ -492,7 +502,7 @@
       "sourceDocument": "docs/user-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
       "reviewed": "2026-12-08",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
@@ -518,7 +528,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-001-start-stop-restart.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-002-backup-restore",
@@ -526,7 +538,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-002-backup-restore.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-003-upgrade-rollback",
@@ -534,7 +548,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-003-upgrade-rollback.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-004-ztf-workflow-execution",
@@ -542,7 +558,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-004-ztf-workflow-execution.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-005-failed-job-recovery",
@@ -550,7 +568,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-005-failed-job-recovery.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-006-emergency-stop",
@@ -558,7 +578,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-006-emergency-stop.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-007-airgapped-update",
@@ -566,7 +588,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-007-airgapped-update.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-008-nkp-safe-phase-execution",
@@ -582,7 +606,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-009-user-rbac-management.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-010-database-recovery",
@@ -590,7 +616,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-010-database-recovery.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-011-security-incident",
@@ -598,7 +626,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-011-security-incident.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-012-decommission",
@@ -606,7 +636,9 @@
       "category": "Operational runbooks",
       "sourceDocument": "docs/runbooks/RB-012-decommission.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "runbooks-rb-013-test-fca-port-from-cvm",
@@ -622,7 +654,9 @@
       "category": "Architecture",
       "sourceDocument": "docs/architecture/DATA-FLOW.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "architecture-deployment-boundaries",
@@ -630,7 +664,9 @@
       "category": "Architecture",
       "sourceDocument": "docs/architecture/DEPLOYMENT-BOUNDARIES.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "architecture-native-foundation-engine",
@@ -638,7 +674,9 @@
       "category": "Architecture",
       "sourceDocument": "docs/architecture/native-foundation-engine.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "architecture-security-boundary",
@@ -646,7 +684,9 @@
       "category": "Architecture",
       "sourceDocument": "docs/architecture/SECURITY-BOUNDARY.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "governance-disaster-recovery",
@@ -654,7 +694,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/governance/DISASTER-RECOVERY.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "governance-evidence-mapping",
@@ -662,7 +704,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/governance/EVIDENCE-MAPPING.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "governance-limitations",
@@ -670,7 +714,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/governance/LIMITATIONS.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "governance-production-readiness-boundary",
@@ -678,7 +724,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/governance/PRODUCTION-READINESS-BOUNDARY.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "governance-supportability",
@@ -686,7 +734,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/governance/SUPPORTABILITY.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "testing-pe-direct-configuration",
@@ -694,7 +744,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/testing/pe-direct-configuration.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "testing-regression-guards",
@@ -702,7 +754,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/testing/REGRESSION-GUARDS.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "testing-testing-matrix",
@@ -710,7 +764,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/testing/TESTING-MATRIX.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "uat-uat-cases",
@@ -718,7 +774,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/uat/UAT-CASES.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "uat-uat-evidence",
@@ -726,7 +784,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/uat/UAT-EVIDENCE.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "uat-uat-plan",
@@ -734,7 +794,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/uat/UAT-PLAN.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-activation-review",
@@ -742,7 +804,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-activation-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-allow-list-review",
@@ -750,7 +814,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-allow-list-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-command-invocation-review",
@@ -758,7 +824,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-command-invocation-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-contracts",
@@ -766,7 +834,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-contracts.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-credential-handoff-review",
@@ -774,7 +844,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-credential-handoff-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-enablement-review",
@@ -782,7 +854,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-enablement-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-execution-preflight-review",
@@ -790,7 +864,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-execution-preflight-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-load-plan-review",
@@ -798,7 +874,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-load-plan-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-output-evidence-review",
@@ -806,7 +884,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-output-evidence-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-package-provenance-review",
@@ -814,7 +894,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-package-provenance-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-promotion-review",
@@ -822,7 +904,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-promotion-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-readiness",
@@ -830,7 +914,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-readiness.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-runtime-admission-review",
@@ -838,7 +924,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-runtime-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-runtime-isolation-review",
@@ -846,7 +934,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-runtime-isolation-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-sbom-review",
@@ -854,7 +944,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-sbom-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-target-connectivity-review",
@@ -862,7 +954,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-target-connectivity-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-adapter-uat-rehearsal",
@@ -870,7 +964,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/adapter-uat-rehearsal.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-approval-binding-review",
@@ -878,7 +974,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/approval-binding-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-backup-restore-review",
@@ -886,7 +984,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/backup-restore-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-cluster-formation-plan",
@@ -894,7 +994,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/cluster-formation-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-completion-review",
@@ -902,7 +1004,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-completion-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-entry-issuance-review",
@@ -910,7 +1014,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-entry-issuance-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-entry-persistence-admission-review",
@@ -918,7 +1024,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-entry-persistence-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-entry-review",
@@ -926,7 +1034,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-entry-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-execution-authorization-review",
@@ -934,7 +1044,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-execution-authorization-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-hardware-reservation-review",
@@ -942,7 +1054,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-hardware-reservation-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-lane-persistence-admission-review",
@@ -950,7 +1064,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-lane-persistence-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-lane-selection-review",
@@ -958,7 +1074,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-lane-selection-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-operations-review",
@@ -966,7 +1084,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-operations-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-reservation-persistence-admission-review",
@@ -974,7 +1094,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-reservation-persistence-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-runbook-review",
@@ -982,7 +1104,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-runbook-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-runner-admission-review",
@@ -990,7 +1114,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-runner-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-runner-persistence-admission-review",
@@ -998,7 +1124,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-runner-persistence-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-scope-review",
@@ -1006,7 +1134,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-scope-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-security-review",
@@ -1014,7 +1144,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-security-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-signoff-review",
@@ -1022,7 +1154,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-signoff-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-start-persistence-admission-review",
@@ -1030,7 +1164,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-start-persistence-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-controlled-uat-start-readiness-review",
@@ -1038,7 +1174,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/controlled-uat-start-readiness-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-dell-xc770-hci-deployment-requirements",
@@ -1046,7 +1184,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/dell-xc770-hci-deployment-requirements.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-policy",
@@ -1054,7 +1194,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-policy.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-scheduler-review",
@@ -1062,7 +1204,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-scheduler-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-type-support-review",
@@ -1070,7 +1214,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-type-support-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-wave-authorization-review",
@@ -1078,7 +1224,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-wave-authorization-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-wave-gates",
@@ -1086,7 +1234,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-wave-gates.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-wave-rehearsal",
@@ -1094,7 +1244,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-wave-rehearsal.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-deployment-window-reservation-review",
@@ -1102,7 +1254,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/deployment-window-reservation-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-discovery-contract",
@@ -1110,7 +1264,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/discovery-contract.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-discovery-preview",
@@ -1118,7 +1274,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/discovery-preview.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-discovery-reconciliation",
@@ -1126,7 +1284,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/discovery-reconciliation.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-dry-run-ledger",
@@ -1134,7 +1294,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/dry-run-ledger.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-evidence-pack-approval-review",
@@ -1142,7 +1304,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/evidence-pack-approval-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-evidence-packs",
@@ -1150,7 +1314,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/evidence-packs.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-adapter-contract",
@@ -1158,7 +1324,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-adapter-contract.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-admission-review",
@@ -1166,7 +1334,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-audit-plan",
@@ -1174,7 +1344,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-audit-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-graph",
@@ -1182,7 +1354,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-graph.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-lock-plan",
@@ -1190,7 +1364,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-lock-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-permit-review",
@@ -1198,7 +1374,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-permit-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-readiness",
@@ -1206,7 +1384,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-readiness.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-request-review",
@@ -1214,7 +1394,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-request-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-retention-plan",
@@ -1222,7 +1404,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-retention-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-runner-readiness",
@@ -1230,7 +1414,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-runner-readiness.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-execution-submission-review",
@@ -1238,7 +1424,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/execution-submission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-image-sources",
@@ -1246,7 +1434,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/image-sources.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-intent-schema",
@@ -1254,7 +1444,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/intent-schema.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-job-state-plan",
@@ -1262,7 +1454,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/job-state-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-mutating-adapter-binding-review",
@@ -1270,7 +1464,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/mutating-adapter-binding-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-mutating-enablement-review",
@@ -1278,7 +1474,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/mutating-enablement-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-network-manifest",
@@ -1286,7 +1484,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/network-manifest.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-node-imaging-plan",
@@ -1294,7 +1494,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/node-imaging-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-phase-advancement-review",
@@ -1302,7 +1504,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/phase-advancement-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-phase-catalog",
@@ -1310,7 +1514,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/phase-catalog.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-plan-approval-binding",
@@ -1318,7 +1524,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/plan-approval-binding.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-post-create-validation-plan",
@@ -1326,7 +1534,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/post-create-validation-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-adapters",
@@ -1334,7 +1544,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-adapters.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-operation-admission-review",
@@ -1342,7 +1554,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-operation-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-operation-catalog",
@@ -1350,7 +1564,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-operation-catalog.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-operation-queue-admission-review",
@@ -1358,7 +1574,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-operation-queue-admission-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-operation-queue-plan",
@@ -1366,7 +1584,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-operation-queue-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-preflight",
@@ -1374,7 +1594,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-preflight.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-provider-topology-matrix",
@@ -1382,7 +1604,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/provider-topology-matrix.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-queue-persistence-review",
@@ -1390,7 +1614,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/queue-persistence-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-recovery-plan",
@@ -1398,7 +1624,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/recovery-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-restart-resume-review",
@@ -1406,7 +1634,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/restart-resume-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-resume-checkpoint",
@@ -1414,7 +1644,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/resume-checkpoint.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-retained-evidence-export-review",
@@ -1422,7 +1654,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/retained-evidence-export-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-review-job",
@@ -1430,7 +1664,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/review-job.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-review-packet",
@@ -1438,7 +1674,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/review-packet.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-secret-audit-persistence-review",
@@ -1446,7 +1684,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/secret-audit-persistence-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-secret-lease-execution-review",
@@ -1454,7 +1694,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/secret-lease-execution-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-secret-references",
@@ -1462,7 +1704,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/secret-references.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-secret-resolution-plan",
@@ -1470,7 +1714,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/secret-resolution-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-secret-store-binding-review",
@@ -1478,7 +1724,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/secret-store-binding-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-secret-store-provider-contract-review",
@@ -1486,7 +1734,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/secret-store-provider-contract-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-support-matrix",
@@ -1494,7 +1744,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/support-matrix.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-topology-rules",
@@ -1502,7 +1754,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/topology-rules.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-uat-checklist",
@@ -1510,7 +1764,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/uat-checklist.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "foundation-engine-uat-evidence-acceptance-review",
@@ -1518,7 +1774,9 @@
       "category": "Native Foundation reference",
       "sourceDocument": "docs/foundation-engine/uat-evidence-acceptance-review.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "quick-guides-workflows-initial-host-cvm-password-setup",
@@ -2414,7 +2672,9 @@
       "category": "Dedicated operations",
       "sourceDocument": "docs/quick-guides/operations/change-virtual-switch-mtu.md",
       "archived": false,
-      "kind": "task"
+      "kind": "task",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "quick-guides-operations-post-deployment",
@@ -2662,7 +2922,9 @@
       "category": "Technical reference",
       "sourceDocument": "docs/demo/PRISM-CENTRAL-SIMULATOR.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
     },
     {
       "id": "pages-documentation-library",
@@ -2713,8 +2975,8 @@
       "sourceDocument": "docs/video-current-guidance.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
-      "reviewed": "2026-11-30"
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "reviewed": "2026-12-08"
     },
     {
       "id": "connectivity-calculator",
@@ -2735,6 +2997,26 @@
       "kind": "task",
       "applicationSource": "faad835191a3ef1123097bd23d02be7c2db00287",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "stable-documentation-media",
+      "title": "Stable Documentation and Media Edition",
+      "category": "Getting started",
+      "sourceDocument": "docs/stable-documentation-media.md",
+      "archived": false,
+      "kind": "guide",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "stable-appliance",
+      "title": "Stable AHV Appliance Downloads and Deployment",
+      "category": "Installation and updates",
+      "sourceDocument": "docs/appliance-stable.md",
+      "archived": false,
+      "kind": "guide",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "reviewed": "2026-12-08"
     }
   ]
 }

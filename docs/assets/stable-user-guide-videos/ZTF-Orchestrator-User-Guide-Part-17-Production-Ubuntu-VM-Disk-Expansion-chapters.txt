@@ -1,0 +1,5 @@
+00:00:00.000 Find the filesystem that needs space
+00:00:19.187 Expand the existing disk in Prism
+00:00:42.130 Extend and verify the filesystem in Ubuntu
+00:01:05.902 Check guided update readiness
+00:01:21.426 Recover from a resize failure

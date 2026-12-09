@@ -68,14 +68,14 @@ execution, verification and recovery guidance.
 [Historical release candidate v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1) |
 [Current source and appliance status](docs/current-status.md)
 
-[![ZTF-Orchestrator console Overview in light mode with simulated data, captured 30 November 2026](docs/assets/console-captures/2026-11-30/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
+[![ZTF-Orchestrator console Overview in light mode with simulated data, captured 8 December 2026](docs/assets/console-captures/2026-12-08/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
 
-*Console captured 30 November 2026 at source `7b5d9df`, in light mode with
+*Console captured 8 December 2026 at source `7b5d9df`, in light mode with
 simulated data. These captures use the normal console layout, without the public
 website navigation. They do not establish hardware validation, completed UAT or
-production readiness. [Capture details](docs/assets/console-captures/2026-11-30/README.md).*
+production readiness. [Capture details](docs/assets/console-captures/2026-12-08/README.md).*
 
-[![Watch the simulated walkthrough with Joanna narration](docs/assets/console-captures/2026-11-30/overview.png)](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
+[![Watch the simulated walkthrough with Joanna narration](docs/assets/console-captures/2026-12-08/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=23)
 
 The linked video retains its original public-demo navigation; the thumbnail and
 current console gallery show the appliance console layout.
@@ -90,6 +90,28 @@ or operated. At capture time, v1.8.4 was the latest stable release. The recordin
 | [Transcript](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna-transcript.txt)
 | [English VTT](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna.vtt)
 | [Capture and timing provenance](https://www.johngoulden.de/assets/ztf-media-provenance-85bcac6-20261128.json)
+
+[Stable Standard, Airgap and Minimal QCOW2 downloads and checksums](docs/appliance-stable.md). All three factory build jobs passed; site first-boot and rollback acceptance remain separate.
+
+### Stable documentation and tutorials
+
+The **8 December 2026 stable edition** follows v1.8.5 source `3f28071`:
+[Administrator and User Guide PDF](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf),
+[editable Word guide](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx),
+[23-part video player and ZIP](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/)
+and the deployment-progress and Connectivity supplements. The current media uses
+Joanna, light mode, English captions and anonymised actual-console captures.
+The valid disk-expansion terminal illustration retains its original edition.
+Earlier media and Release downloads remain available as historical references.
+Site-UAT and soak exceptions remain documented; simulated tutorials do not
+establish hardware acceptance.
+
+[Download the complete documentation and media pack](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-08.zip)
+| [23-part video ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-08.zip)
+| [All 25 tutorials](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-08.zip)
+| [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf)
+| [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx).
+Matching SHA-256 files accompany the ZIP downloads on the stable release.
 
 ## Current Repository Status
 
@@ -133,7 +155,7 @@ Retirement does not remove baked runtime dependencies or stored data; see
 ZTF-Orchestrator adds guided inputs, reviewable YAML, approvals, durable job logs,
 verification and recovery coordination around
 [ZeroTouch Framework](https://github.com/nutanixdev/zerotouch-framework) automation.
-It is an independent community project, not affiliated with or supported by
+It is an independent project, not affiliated with or supported by
 Nutanix. Production use requires environment-specific validation and sign-off.
 
 | Capability | Current operator experience | Guide |
@@ -451,7 +473,7 @@ The **27 November 2026** edition replaces Parts 05 and 18–21 with approved Joa
 See [video transcripts and captions](docs/user-guide-videos.md).
 
 <details>
-<summary>Current console screenshots with simulated data (30 November 2026)</summary>
+<summary>Current console screenshots with simulated data (8 December 2026)</summary>
 
 Captured from the normal console frontend at source `7b5d9df` with synthetic
 responses from the repository documentation fixtures. The public website menu
@@ -462,22 +484,22 @@ completed UAT or production readiness; v1.8.4 remains stable.
 
 | Overview | Deployment prerequisites |
 |---|---|
-| ![Overview — simulated console data](docs/assets/console-captures/2026-11-30/overview.png) | ![Deployment prerequisites — simulated console data](docs/assets/console-captures/2026-11-30/deploy.png) |
+| ![Overview — simulated console data](docs/assets/console-captures/2026-12-08/overview.png) | ![Deployment prerequisites — simulated console data](docs/assets/console-captures/2026-12-08/deploy.png) |
 
 | YAML Studio | Cluster-organised pipelines |
 |---|---|
-| ![YAML Studio — simulated console data](docs/assets/console-captures/2026-11-30/yaml-studio.png) | ![Pipelines — simulated console data](docs/assets/console-captures/2026-11-30/pipelines.png) |
+| ![YAML Studio — simulated console data](docs/assets/console-captures/2026-12-08/yaml-studio.png) | ![Pipelines — simulated console data](docs/assets/console-captures/2026-12-08/pipelines.png) |
 
 | Scoped access and permission profiles | Recovery workspace |
 |---|---|
-| ![Access Control — simulated console data](docs/assets/console-captures/2026-11-30/access-control.png) | ![Recovery — simulated console data](docs/assets/console-captures/2026-11-30/recovery.png) |
+| ![Access Control — simulated console data](docs/assets/console-captures/2026-12-08/access-control.png) | ![Recovery — simulated console data](docs/assets/console-captures/2026-12-08/recovery.png) |
 
 | Monitor and verify | Guided appliance updates |
 |---|---|
-| ![Monitor and verify — simulated console data](docs/assets/console-captures/2026-11-30/monitor.png) | ![Guided updates — simulated console data](docs/assets/console-captures/2026-11-30/appliance-updates.png) |
+| ![Monitor and verify — simulated console data](docs/assets/console-captures/2026-12-08/monitor.png) | ![Guided updates — simulated console data](docs/assets/console-captures/2026-12-08/appliance-updates.png) |
 
-[Console capture details](docs/assets/console-captures/2026-11-30/README.md)
-| [Capture provenance](docs/assets/console-captures/2026-11-30/capture-provenance.json)
+[Console capture details](docs/assets/console-captures/2026-12-08/README.md)
+| [Capture provenance](docs/assets/console-captures/2026-12-08/capture-provenance.json)
 | [Historical public-demo media](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
 
 </details>

@@ -31,7 +31,7 @@ function referenceScope(item) {
   if (item.category === 'Native Foundation reference') return 'Planning and review API reference. A successful review does not enable hardware mutation. The separate controlled-UAT adapter path requires its own deployment gates, exact intent approval and target validation. This workflow is distinct from the retired Native pipeline executor option.';
   if (item.category === 'Testing and governance') return 'Source guidance, review criteria or test template. Test plans and documented controls do not establish completed hardware or production validation.';
   if (item.kind === 'task') return 'Source-reviewed task procedure. Simulated screenshots show authoring states. Confirm the installed build, exact target and required approvals before use.';
-  return 'Reviewed against application source 48eb875. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.';
+  return 'Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.';
 }
 
 (async () => {
@@ -41,7 +41,10 @@ function referenceScope(item) {
     const context = await browser.newContext({ javaScriptEnabled: false });
     await context.route('**/*', route => route.abort());
     const filter = process.argv[2];
+    const requestedIds = process.env.DOCUMENTATION_IDS
+      ? new Set(process.env.DOCUMENTATION_IDS.split(',').filter(Boolean)) : null;
     for (const item of plan.items) {
+      if (requestedIds && !requestedIds.has(item.id)) continue;
       if (filter && !item.id.includes(filter)) continue;
       const applicationSource = item.applicationSource || plan.applicationSource;
       const reviewed = item.reviewed || plan.reviewed;

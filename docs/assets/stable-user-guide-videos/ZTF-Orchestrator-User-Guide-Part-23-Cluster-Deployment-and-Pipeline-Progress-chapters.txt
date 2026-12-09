@@ -1,0 +1,19 @@
+00:00:00.000 Overview
+00:00:19.532 Choose deployment service
+00:00:42.025 Review nodes and images
+00:01:04.079 Accelerated cluster deployment
+00:01:32.655 Review pipeline 01-09
+00:01:54.240 01 - PE administrator password
+00:02:09.323 02 - EULA and Pulse
+00:02:13.291 03 - Data Services IP
+00:02:16.619 04 - High availability
+00:02:20.001 05 - Rebuild reservation
+00:02:28.663 06 - Create containers
+00:02:31.709 07 - PE login title
+00:02:37.683 08 - Configure Dark Site
+00:02:53.779 09 - Register PE to PC
+00:03:15.381 10 - Plan uplink migration
+00:03:51.407 10 - Apply and verify per host
+00:04:10.040 11 - Change MTU
+00:04:36.921 12 - Enable DARE
+00:05:01.521 Review completion evidence
