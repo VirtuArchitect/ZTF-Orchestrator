@@ -15,4 +15,4 @@ docs/assets/connectivity-video/SHA256SUMS text eol=lf
 docs/assets/connectivity-video/project/*.csv -text -diff
 
 # Preserve the exact approved scripts and checksummed stable media companions.
-docs/assets/stable-user-guide-videos/* -text
+docs/assets/stable-user-guide-videos/* -text whitespace=cr-at-eol,-blank-at-eof
