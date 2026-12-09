@@ -13,3 +13,6 @@ docs/assets/connectivity-video/*.vtt text eol=lf
 docs/assets/connectivity-video/*.txt text eol=lf
 docs/assets/connectivity-video/SHA256SUMS text eol=lf
 docs/assets/connectivity-video/project/*.csv -text -diff
+
+# Preserve the exact approved scripts and checksummed stable media companions.
+docs/assets/stable-user-guide-videos/* -text

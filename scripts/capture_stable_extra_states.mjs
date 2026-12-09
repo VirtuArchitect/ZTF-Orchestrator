@@ -33,8 +33,8 @@ page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(({store})=>{sessionStorage.setItem('ztf-ui-store',store.replaceAll('demo-admin','example-admin'));localStorage.setItem('ztf-theme-mode','light')},{store});
 await page.route('**/*',async route=>{
  const req=route.request(); const u=new URL(req.url());
- 
-  
+
+
 if(u.pathname==='/api/pipelines')return route.fulfill({json:[{id:'baseline-eight',name:'Cluster A - eight-step post-configuration baseline',executor:'legacy',groupId:'north-a',createdAt:'2026-11-02T08:00:00Z',updatedAt:'2026-11-02T08:00:00Z',reviewRequired:false,steps:['01_initial_config_admin_pwd','02_initial_config_eula_pulse','03_DSIP','04_HA','05_Rebuild_Reservation','06_Create_Containers','07_Set_Prism_Login_Title','08_register_PE_to_PC'].map((name,i)=>({workflow:i===6?'SetPrismLoginTitlePe':'config-cluster',configFile:name+'.yml'}))}]});
 if(u.pathname==='/api/access/admin')return route.fulfill({json:{policy:{version:1,revision:0,scopes:[],assignments:{},bindings:[]},users:[{id:'op',username:'example-operator',role:'operator'},{id:'view',username:'example-viewer',role:'viewer'}],pipelines:[],requests:[],drafts:[]}});
   if(u.pathname==='/api/access/admin/bulk')return route.fulfill({json:{document:{version:1,revision:0,profiles:[{id:'viewer',name:'Viewer',role:'viewer',capabilities:['clusters.view','history.view']},{id:'operator',name:'Operator',role:'operator',capabilities:['clusters.view','history.view','pipeline.execute','requests.create']}],assignments:{}},clusters:[{id:'a',name:'Cluster A',datacenter:'DC North',datacenterId:'north',executionReady:true},{id:'b',name:'Cluster B',datacenter:'DC North',datacenterId:'north',executionReady:true},{id:'c',name:'Cluster C',datacenter:'DC South',datacenterId:'south',executionReady:false}],catalogueFingerprint:'synthetic-fixture'}});
@@ -52,7 +52,7 @@ const captures=[]; const diagnostics=[];
 for(const [name,url,title] of targets){
  await page.goto('http://127.0.0.1:18790'+url);await page.locator('h1').first().waitFor();
  if(name==='appliance-updates')await page.getByRole('button',{name:'Updates',exact:true}).click();
- 
+
  const tabs={governance:'Governance',about:'About',backups:'Storage','first-boot':'First Boot','ztf-modes':'ZTF Modes','global-yaml':'YAML Preview'};
  if(tabs[name]) await page.getByRole('button',{name:tabs[name],exact:true}).click();
  if(name==='pipeline-editor')await page.getByRole('button',{name:'Edit pipeline'}).first().click();
@@ -61,7 +61,7 @@ for(const [name,url,title] of targets){
  if(name==='foundation-images')await page.getByText('AHV ISO Checksum',{exact:true}).first().scrollIntoViewIfNeeded();
  if(name==='sessions')await page.getByTestId('sessions-panel').scrollIntoViewIfNeeded();
 
- 
+
 if(name==='login-title'){await page.getByPlaceholder('Search scripts...').fill('Set Prism Login Title');await page.getByRole('button',{name:/Set Prism Login Title/}).first().click();}
 await page.waitForTimeout(700);
  await page.evaluate(()=>{document.querySelectorAll('aside nav').forEach(e=>e.scrollTop=0)});

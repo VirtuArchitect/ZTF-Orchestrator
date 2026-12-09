@@ -16,7 +16,7 @@ const path = require('node:path');
     const page = await browser.newPage({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 4 / 3 });
     page.setDefaultTimeout(5000);
     await page.route('**/*', route => new URL(route.request().url()).origin === new URL(target).origin ? route.continue() : route.abort());
-    
+
     await page.addInitScript(()=>{sessionStorage.setItem('ztf-ui-store',JSON.stringify({state:{sessionToken:'isolated-tutorial',user:{username:'example-admin',role:'admin'},settings:{},ztfInstalled:true,sidebarOpen:true,sidebarPreferenceInitialized:true},version:0}));localStorage.setItem('ztf-theme-mode','light')});
     await page.route('**/api/**',route=>route.fulfill({json:{}}));
     await page.route('**/health',route=>route.fulfill({json:{ztf:{installed:true}}}));

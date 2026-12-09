@@ -33,7 +33,7 @@ page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(({store})=>{sessionStorage.setItem('ztf-ui-store',store.replaceAll('demo-admin','example-admin'));localStorage.setItem('ztf-theme-mode','light')},{store});
 await page.route('**/*',async route=>{
  const req=route.request(); const u=new URL(req.url());
- 
+
   if(u.pathname==='/api/access/admin')return route.fulfill({json:{policy:{version:1,revision:0,scopes:[],assignments:{},bindings:[]},users:[{id:'op',username:'example-operator',role:'operator'},{id:'view',username:'example-viewer',role:'viewer'}],pipelines:[],requests:[],drafts:[]}});
   if(u.pathname==='/api/access/admin/bulk')return route.fulfill({json:{document:{version:1,revision:0,profiles:[{id:'viewer',name:'Viewer',role:'viewer',capabilities:['clusters.view','history.view']},{id:'operator',name:'Operator',role:'operator',capabilities:['clusters.view','history.view','pipeline.execute','requests.create']}],assignments:{}},clusters:[{id:'a',name:'Cluster A',datacenter:'DC North',datacenterId:'north',executionReady:true},{id:'b',name:'Cluster B',datacenter:'DC North',datacenterId:'north',executionReady:true},{id:'c',name:'Cluster C',datacenter:'DC South',datacenterId:'south',executionReady:false}],catalogueFingerprint:'synthetic-fixture'}});
 if(u.pathname.startsWith('/api/')||u.pathname==='/health'){
