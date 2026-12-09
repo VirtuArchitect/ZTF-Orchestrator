@@ -26,6 +26,8 @@ def test_tutorial_is_complete_and_preserves_its_approved_narration():
     manifest = json.loads((MEDIA / 'manifest.json').read_text())
     assert manifest['voiceId'] == '776f9d2ff401499a8f1f2bcb4ca46004'
     assert manifest['narrationSpeed'] == 1.0 and manifest['lightMode'] is True
+    assert manifest['pictureMotion'] == 'fixed-console'
+    assert manifest['stabilityVerification']['audioStreamUnchanged'] is True
     assert manifest['simulated'] is True and manifest['liveActionsExecuted'] is False
     assert manifest['endpointTestsRun'] is False
     assert manifest['settingsSaved'] == 'in-memory demo session only'

@@ -55,5 +55,11 @@
     }
   ],
   "file": "ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.mp4",
-  "captionFormat": "Burned-in English captions plus optional VTT and SRT sidecars"
+  "captionFormat": "Burned-in English captions plus optional VTT and SRT sidecars",
+  "pictureMotion": "fixed-console",
+  "stabilityVerification": {
+    "consoleStatesChecked": 21,
+    "fixedPixelsAcrossHeldFrames": true,
+    "audioStreamUnchanged": true
+  }
 }
