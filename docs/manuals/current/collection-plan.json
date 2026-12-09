@@ -139,8 +139,8 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08",
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
+      "reviewed": "2026-12-09",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
@@ -2975,8 +2975,8 @@
       "sourceDocument": "docs/video-current-guidance.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08"
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
+      "reviewed": "2026-12-09"
     },
     {
       "id": "connectivity-calculator",
@@ -3005,8 +3005,8 @@
       "sourceDocument": "docs/stable-documentation-media.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08"
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
+      "reviewed": "2026-12-09"
     },
     {
       "id": "stable-appliance",

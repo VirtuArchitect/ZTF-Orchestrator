@@ -129,7 +129,7 @@ def main():
         ass.append(f"Dialogue: 0,{ac(cue['start'])},{ac(cue['end'])},Default,,0,0,0,,{cue['text']}")
     (folder / (STEM + '.srt')).write_text('\n'.join(srt), encoding='utf-8', newline='\n')
     (folder / (STEM + '.vtt')).write_text('\n'.join(vtt), encoding='utf-8', newline='\n')
-    (folder / (STEM + '-transcript.txt')).write_text('Part 24: Connectivity Calculator\nEnglish Joanna narration. Simulated example; no live infrastructure calls.\n\n' + text + '\n', encoding='utf-8', newline='\n')
+    (folder / (STEM + '-transcript.txt')).write_text('Part 24: Connectivity Calculator\nEnglish narration. Simulated example; no live infrastructure calls.\n\n' + text + '\n', encoding='utf-8', newline='\n')
     (project / 'captions.ass').write_text('\n'.join(ass) + '\n', encoding='utf-8')
     (project / 'cues.json').write_text(json.dumps(cues, indent=2) + '\n')
     for i, cue in enumerate(timeline):

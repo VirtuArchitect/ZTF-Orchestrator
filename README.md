@@ -77,21 +77,10 @@ simulated data. These captures use the normal console layout, without the public
 website navigation. They do not establish hardware validation, completed UAT or
 production readiness. [Capture details](docs/assets/console-captures/2026-12-08/README.md).*
 
-[![Watch the simulated walkthrough with Joanna narration](docs/assets/console-captures/2026-12-08/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=23)
+[![Watch the simulated walkthrough with English narration](docs/assets/console-captures/2026-12-08/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=23)
 
-The linked video retains its original public-demo navigation; the thumbnail and
-current console gallery show the appliance console layout.
-
-**[Watch the 95-second walkthrough](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)**
-- source `85bcac6`, captured 28 November 2026, with Joanna narration at its
-original 1.0× rate and burned-in English captions. Every screen is a
-**simulated controlled-UAT candidate screen**; no live infrastructure is connected
-or operated. At capture time, v1.8.4 was the latest stable release. The recording retains its original RC provenance.
-
-[Captioned MP4](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna.mp4)
-| [Transcript](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna-transcript.txt)
-| [English VTT](https://www.johngoulden.de/assets/ztf-orchestrator-85bcac6-simulated-candidate-walkthrough-20261128-joanna.vtt)
-| [Capture and timing provenance](https://www.johngoulden.de/assets/ztf-media-provenance-85bcac6-20261128.json)
+The walkthrough uses light-mode console screens, simulated deployment progress,
+English narration and English captions. No live infrastructure actions are shown.
 
 [Stable Standard, Airgap and Minimal QCOW2 downloads and checksums](docs/appliance-stable.md). All three factory build jobs passed; site first-boot and rollback acceptance remain separate.
 
@@ -102,15 +91,15 @@ The **8 December 2026 stable edition** follows v1.8.5 source `3f28071`:
 [editable Word guide](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx),
 [23-part video player and ZIP](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/)
 and the deployment-progress and Connectivity supplements. The current media uses
-Joanna, light mode, English captions and anonymised actual-console captures.
+English narration, light mode, English captions and anonymised actual-console captures.
 The valid disk-expansion terminal illustration retains its original edition.
 Earlier media and Release downloads remain available as historical references.
 Site-UAT and soak exceptions remain documented; simulated tutorials do not
 establish hardware acceptance.
 
-[Download the complete documentation and media pack](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-08.zip)
-| [23-part video ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-08.zip)
-| [All 25 tutorials](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-08.zip)
+[Download the complete documentation and media pack](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-09.zip)
+| [23-part video ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-09.zip)
+| [All 25 tutorials](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-09.zip)
 | [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf)
 | [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx).
 Matching SHA-256 files accompany the ZIP downloads on the stable release.
@@ -440,7 +429,7 @@ See [SECURITY.md](SECURITY.md), the
 
 [Part 24: Connectivity Calculator](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
 walks through Foundation Central + ZTF, Prism Central, Windows jump access and
-LCM Darksite with a saved site profile. English Joanna narration, light mode and
+LCM Darksite with a saved site profile. English narration, light mode and
 simulated addresses show the guided questions, reply-handling confirmation and
 exports. See the [operator guide](docs/firewall-planner.md). This is a separate
 30 November supplement; existing core video editions remain available.
@@ -461,16 +450,16 @@ Create Cluster workflows and explains when to use each.
 [Part 15](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=15)
 covers profile-based recovery; [Part 16](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=16)
 covers appliance deployment and SSH setup; [Part 17](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=17)
-covers Ubuntu disk expansion. The refreshed 23-part series uses light-mode examples, Joanna studio narration
+covers Ubuntu disk expansion. The refreshed 23-part series uses light-mode examples, English studio narration
 and English captions, including YAML Studio, PE-direct uplink/DARE and specialist
-configuration. Corrected visuals retain the existing Joanna audio, English captions
+configuration. Corrected visuals retain the existing narration audio, English captions
 and chapter timing.
 
 [Download the updated 23-part video ZIP (27 November 2026)](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-User-Guide-Videos-Revised-2026-11-27-r2.zip)
 | [SHA-256 checksum](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-User-Guide-Videos-Revised-2026-11-27-r2.zip.sha256). Includes the offline player, transcripts,
 English SRT/VTT captions and chapter files. Extract the ZIP, then open `index.html`.
 
-The **27 November 2026** edition replaces Parts 05 and 18–21 with approved Joanna narration, light-mode visuals, English captions and aligned chapters. Other core videos retain their prior recordings. See [recording dates and current guidance](docs/video-current-guidance.md).
+The **27 November 2026** edition replaces Parts 05 and 18–21 with approved English narration, light-mode visuals, English captions and aligned chapters. Other core videos retain their prior recordings. See [recording dates and current guidance](docs/video-current-guidance.md).
 
 See [video transcripts and captions](docs/user-guide-videos.md).
 

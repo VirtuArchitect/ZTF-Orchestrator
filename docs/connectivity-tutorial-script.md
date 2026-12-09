@@ -4,7 +4,7 @@
 
 Audience: cluster deployment operators and network teams. Outcome: calculate the
 applicable connectivity matrix and export its evidence without inventing missing
-network facts. English, Joanna voice matching the existing series, light mode,
+network facts. English, approved voice matching the existing series, light mode,
 1920 × 1080. Target length: about four minutes at natural speed; timings below
 are provisional. All example addresses and configuration references are simulated.
 Source review: application `1c64fdd`, 30 November 2026.

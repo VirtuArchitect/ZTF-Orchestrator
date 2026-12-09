@@ -10,8 +10,8 @@ c303c95fd750a54f2c34945103b5800af4c9d81f25871a5a5e06c8f66b9e66c3  Part-16-Approv
 3b753e7b41deffa1741db3033bcac49cd22e46442b4ddf0125cf45f2de5c6067  Part-18-Approved-Spoken-Script.txt
 7a4e3c8f2755fa2dd403c0e9bdb1ea35cfcd59fb494f7dfdc7040703acb08f77  Part-20-Approved-Spoken-Script.txt
 59d34c4b303b4241f70631c1cff0d0071430be5bf15bea10fb68bc0fd7a9d251  Part-23-Approved-Spoken-Script.txt
-56aebc601cb1e011a65ca7503576d4d959d323226f9d63b9aed4188e56aeef05  README.txt
-ba0150d8f83f03af21dc7b38e8dfb63025a0eb77813ddc17df91fd5b2a972454  series-manifest.json
+66fa681b4473fcfbb2e27f5758835b054aa7d2e0612306ff3cf3b31baecb29c3  README.txt
+4732bb372b281b6634f581e39d1db1b78b24b7e7911748d54acf280484272c6e  series-manifest.json
 f53aea9f9d7f1ed021dc12121ca16be72b8fdb1d891963a58fd373393a56e968  ZTF-Orchestrator-User-Guide-Part-00-ZTF-Orchestrator-Overview-chapters.txt
 672ab10c8e11cc3b59f8888d95d029cee17fd80d64ed6753ec53cc474c2a9d56  ZTF-Orchestrator-User-Guide-Part-00-ZTF-Orchestrator-Overview-poster.jpg
 67a70e647604fc5783c80916a3ea19535163f3f9e360a53e9f2097c6ac5015c7  ZTF-Orchestrator-User-Guide-Part-00-ZTF-Orchestrator-Overview-transcript.txt
@@ -158,7 +158,7 @@ c1a22fbcdc78ef4413e633f9e8e9cd9c38692d66c86fe69cfdf6f6aaeb005ad5  ZTF-Orchestrat
 a5370b339552f25e23672167c7e90ce366752671d7b357e1683e5e98211a1538  ZTF-Orchestrator-User-Guide-Part-23-Cluster-Deployment-and-Pipeline-Progress.vtt
 b3440b3f74e2f5fc06b6c6fb1b5c1d42efe1f7a2e041057096c88182f589b22a  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30-chapters.txt
 171fa11bccafc063a5ed479448fa4888f2cd3023f7be5e53a6c274e65cf6b275  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30-poster.jpg
-b0d522a758ae3511a0dca6b40afdc2fc2b7415746b5e2d4268d4e2dd00a4e131  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30-transcript.txt
+3ec3426d618a6ce448c9b2b8f73590176b3797419dc0c9fcc9a714efb405bd51  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30-transcript.txt
 012104bc1596753c455c5f54e674edb4eaac51dc1b923f92617b0925039bc65a  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30.mp4
 e861eb2b5ee18d6e25065e246b71433aaee0a5587f7a3b95f60b57904a300876  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30.srt
 7ac0a2e04507f1999a9bdb7cc41e1d346bf99b3f9b8834030cf3ee21cf8dafeb  ZTF-Orchestrator-User-Guide-Part-24-Connectivity-Calculator-2026-11-30.vtt
