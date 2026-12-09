@@ -64,7 +64,7 @@ def main():
         img = Image.new('RGB', (1920, 1080), '#f3f7fb')
         draw = ImageDraw.Draw(img)
         draw.text((100, 100), 'Confirm matching replies on every enforcement point', fill='#10243b', font=title_font)
-        draw.text((100, 170), 'Illustrative exchange — this does not confirm the example network', fill='#536878', font=font)
+        draw.text((100, 170), 'Illustrative exchange - this does not confirm the example network', fill='#536878', font=font)
         for x, title, address in [(100, 'Windows jump server', '192.0.2.70'), (1230, 'Cluster CVM', '198.51.100.11')]:
             draw.rounded_rectangle((x, 330, x + 590, 650), radius=18, fill='white', outline='#c1d1df', width=3)
             draw.text((x + 35, 380), title, font=title_font, fill='#10243b')

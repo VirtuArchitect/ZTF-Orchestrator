@@ -1,5 +1,5 @@
 """
-ZTF-Orchestrator — Parallel Multi-Site Execution Engine
+ZTF-Orchestrator - Parallel Multi-Site Execution Engine
 Runs the same workflow against multiple config files concurrently
 using ThreadPoolExecutor. Results stored in parallel_runs.json.
 """

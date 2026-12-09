@@ -116,7 +116,7 @@ export default function PipelineModal({ pipeline, onClose }: Props) {
       <h3 className="font-semibold">Review initial password setup · {pipeline.name}</h3>
       <p>Live writes default off pending lab validation. Obtain a fresh approval for the exact saved YAML below. The server verifies content, approval scope and resume state, and preserves completed steps.</p>
       <p role="status">{passwordCapability.liveEnabled ? 'Server live-write flag enabled; hardware validation still required.' : 'Server live-write flag off or unavailable. Pipeline execution disabled.'}</p>
-      <ul>{setupSteps.map((step, i) => <li key={i} className="font-mono break-all">{step.configFile || 'Missing saved YAML — choose a file before running'}</li>)}</ul>
+      <ul>{setupSteps.map((step, i) => <li key={i} className="font-mono break-all">{step.configFile || 'Missing saved YAML - choose a file before running'}</li>)}</ul>
       <label className="block">Password setup approval ID<input name="passwordSetupApprovalId" className="input w-full" value={passwordSetupApprovalId} onChange={e => setPasswordSetupApprovalId(e.target.value)} /></label>
       <label className="block">Password setup confirmation: {PASSWORD_SETUP_CONFIRMATION}<input aria-label="Password setup confirmation" name="passwordSetupConfirmation" className="input w-full" value={passwordSetupConfirmation} onChange={e => setPasswordSetupConfirmation(e.target.value)} /></label>
       <label className="block">Password setup resume run ID (optional)<input name="passwordSetupResumeRunId" className="input w-full" value={passwordSetupResumeRunId} onChange={e => setPasswordSetupResumeRunId(e.target.value)} /></label>
@@ -140,7 +140,7 @@ export default function PipelineModal({ pipeline, onClose }: Props) {
               <p className="text-xs text-gray-500">
                 {status === 'running' ? `Step ${activeStep + 1} of ${pipeline.steps.length} · ${pipeline.steps[activeStep]?.configFile || actionName(pipeline.steps[activeStep]?.workflow || '')}` :
                  status === 'success' ? 'Pipeline completed successfully' :
-                 'Pipeline failed — subsequent steps skipped'}
+                 'Pipeline failed - subsequent steps skipped'}
               </p>
             </div>
           </div>

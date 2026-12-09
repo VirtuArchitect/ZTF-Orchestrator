@@ -71,7 +71,7 @@ replies?** Keep **Not sure yet** until the firewall owner confirms TCP connectio
 tracking **and** matching IPv4 Echo replies across every firewall, router/switch
 ACL, host firewall and microsegmentation policy on the selected paths.
 
-Only after confirmation select **Stateful — tracks TCP connections and matching
+Only after confirmation select **Stateful : tracks TCP connections and matching
 ICMP Echo replies**, then complete the confirmation reference field:
 
 ```text

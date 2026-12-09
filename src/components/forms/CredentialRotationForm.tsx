@@ -51,7 +51,7 @@ export default function CredentialRotationForm({ onYamlChange, importedConfig }:
       <h3 className="font-semibold">CVM &amp; Dell iDRAC Password Rotation</h3>
       <p className="text-sm text-gray-400">Controlled UAT for AOS 7.5.1.8 and Dell iDRAC. Create separate current and replacement credential references in Global Config. Enter references here; keep passwords out of this configuration.</p>
       <p className="text-sm text-gray-400">Dry Run authenticates and checks every target without changing passwords. Run Workflow requires an administrator, an approval for this exact YAML, and typed confirmation.</p>
-      <label className="label" htmlFor="rotation-cvms">CVMs — all CVMs in one cluster</label>
+      <label className="label" htmlFor="rotation-cvms">CVMs - all CVMs in one cluster</label>
       <p className="text-xs text-gray-400" id="rotation-cvm-help">One per line: IP address, current reference, replacement reference, verified SHA256 SSH host-key fingerprint. All CVMs must use the same references and the nutanix username. The password changes once, followed by login verification on every CVM.</p>
       <textarea id="rotation-cvms" aria-describedby="rotation-cvm-help" className="input font-mono text-xs w-full" rows={5} value={cvms} onChange={e => setCvms(e.target.value)} placeholder="192.0.2.10, cvm_current, cvm_replacement, SHA256:..." spellCheck={false} />
       <label className="label" htmlFor="rotation-idracs">Dell iDRAC controllers</label>

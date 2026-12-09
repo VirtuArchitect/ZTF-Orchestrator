@@ -57,8 +57,8 @@ export default function PeDirectConnection({ value, onChange, disabled, cvm = fa
     return <select aria-label={{ pe_credential: 'PE credential reference', pc_credential: 'PC credential reference', cvm_credential: 'CVM credential reference' }[key]}
       className="input mt-1" value={selected} onChange={e => onChange({ [key]: e.target.value })}>
       <option value="">Select saved credential reference</option>
-      {selected && !choices.some(item => item.reference === selected) && <option value={selected} disabled>{selected} — unavailable for this field; select a saved reference</option>}
-      {choices.map(item => <option key={item.reference} value={item.reference}>{item.reference} — {item.username || 'username not declared'}</option>)}
+      {selected && !choices.some(item => item.reference === selected) && <option value={selected} disabled>{selected} - unavailable for this field; select a saved reference</option>}
+      {choices.map(item => <option key={item.reference} value={item.reference}>{item.reference} - {item.username || 'username not declared'}</option>)}
     </select>
   }
   const fields: [keyof ClusterConnection, string][] = [
@@ -69,13 +69,13 @@ export default function PeDirectConnection({ value, onChange, disabled, cvm = fa
     <legend className="font-semibold">Cluster connection</legend>
     <label className="block">Connection mode<select className="input mt-1" value={value.mode || 'pc'}
       onChange={e => onChange({ mode: e.target.value as ClusterConnection['mode'], ...(e.target.value === 'pc' && recoveryTls ? deploymentPeTls : {}), ...(recoveryTls && e.target.value === 'pe-direct' ? deploymentRecoveryTls : { verify_tls: true, tls_bypass_reason: '' }) })}>
-      <option value="pe-direct">PE direct — no Prism Central</option>{allowPc && <option value="pc">Prism Central managed</option>}
+      <option value="pe-direct">PE direct - no Prism Central</option>{allowPc && <option value="pc">Prism Central managed</option>}
     </select></label>
     <div className="grid gap-4 md:grid-cols-2">{fields.map(([key, label]) => <label className="block" key={key}>{label}
       {credentialReferences !== undefined && (key === 'pe_credential' || key === 'pc_credential') ? credentialSelect(key)
         : <input className="input mt-1" autoComplete="off" value={String(value[key] || '')} onChange={e => onChange({ [key]: e.target.value })} />}
     </label>)}</div>
-    {credentialReferences !== undefined && <p className="text-sm">Choose the PE account with Prism administrator permissions. Options show reference — username; passwords are never included. CVM SSH uses the separate nutanix account.</p>}
+    {credentialReferences !== undefined && <p className="text-sm">Choose the PE account with Prism administrator permissions. Options show reference - username; passwords are never included. CVM SSH uses the separate nutanix account.</p>}
     {!direct && <PeTlsOptions value={{ pe_verify_tls: value.pe_verify_tls !== false, pe_tls_bypass_reason: value.pe_tls_bypass_reason || '' }} onChange={onChange} disabled={disabled} />}
     {direct && <>
       {recoveryTls && <p className="text-sm">PE certificate verification is optional. New deployment and recovery drafts use a per-run exception so self-signed certificates do not block discovery. Enable verification when the PE certificate is trusted. Saved drafts retain their selected setting.</p>}
@@ -84,7 +84,7 @@ export default function PeDirectConnection({ value, onChange, disabled, cvm = fa
       {value.verify_tls === false && <>
         <p role="alert" className="text-sm text-amber-600">HTTPS remains encrypted, but the PE server identity is not authenticated. This exception is audited and included in the exact approval for this run.</p>
         <label className="block">TLS bypass reason<input className="input mt-1" maxLength={200} value={value.tls_bypass_reason || ''}
-          placeholder="Change ticket or deployment reason — no passwords" onChange={e => onChange({ tls_bypass_reason: e.target.value })} /></label>
+          placeholder="Change ticket or deployment reason - no passwords" onChange={e => onChange({ tls_bypass_reason: e.target.value })} /></label>
       </>}
       {cvm && <>
         <p className="text-sm">Cluster-local uplink changes use manage_ovs over pinned CVM SSH, one host at a time. vs1 maps to OVS bridge br1. Existing CVM-to-AHV SSH trust is also required.</p>

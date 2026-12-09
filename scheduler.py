@@ -1,5 +1,5 @@
 """
-ZTF-Orchestrator — Scheduled Execution Engine
+ZTF-Orchestrator - Scheduled Execution Engine
 Persists schedules to schedules.json. Uses APScheduler if available;
 falls back to a threading.Timer-based polling loop otherwise.
 """

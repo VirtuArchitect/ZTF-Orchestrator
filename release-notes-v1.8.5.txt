@@ -1,5 +1,5 @@
 ZTF-Orchestrator v1.8.5
-Stable release — 8 December 2026
+Stable release - 8 December 2026
 
 Zero touch automated Nutanix cluster deployment and pipeline post-configuration,
 with governed infrastructure recovery and preserved execution evidence.
@@ -53,3 +53,5 @@ images are separate deliverables with independent identity/checksum receipts.
 Existing RC tags/assets, Build #72 images, guides and dated videos are unchanged.
 
 Connection Profiles operational guidance: searchable 20-page PDF and editable Word guide with standard ZTF cover, plus a separate light-mode Joanna tutorial with English captions and nine chapters. Demonstrations use isolated simulated values; no live workflow or endpoint test was performed.
+
+Editorial cleanup: replace em dashes in authored text and console display labels. No changes to pipeline definitions, approval contracts, completed recovery state or the eligible step 08-only retry; no migration or runtime dependency change.

@@ -149,7 +149,7 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
               <h3 className="font-semibold text-gray-100">
                 {dryRun ? 'Dry Run: ' : 'Running: '}{workflow}
               </h3>
-              <p className="text-xs text-gray-500">{dryRun ? 'Pre-flight checks — no changes will be made' : configFile}</p>
+              <p className="text-xs text-gray-500">{dryRun ? 'Pre-flight checks - no changes will be made' : configFile}</p>
             </div>
           </div>
           {runningExecution?.status !== 'running' && (

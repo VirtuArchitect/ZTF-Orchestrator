@@ -52,7 +52,7 @@ Fresh console figures and refreshed tutorial visuals use light mode and
 anonymised simulated data at the stable source. They show the actual console
 layout, not website navigation, and do not establish hardware acceptance.
 
-## Connectivity: Part 24 — 30 November 2026
+## Connectivity: Part 24 : 30 November 2026
 
 [Watch Connectivity Calculator](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
 or follow the [written operator walkthrough](firewall-planner.md#operator-walkthrough-foundation-central-and-ztf).
@@ -224,7 +224,7 @@ and source provenance. Media remains excluded from Docker by the docs exclusion.
 See [current status](current-status.md), [Disaster Recovery](disaster-recovery.md)
 and [guided updates](guided-appliance-updates.md) for operational procedures.
 
-## Caption rendering repair — 19 November 2026
+## Caption rendering repair : 19 November 2026
 
 The encoded-caption audit found missing or stale captions in Parts 00–01,
 03–15 and 18–22. Those 20 picture tracks were rebuilt from their clean source
@@ -245,7 +245,7 @@ layer over an already captioned video. The FFmpeg CI regression test holds one
 image while two captions appear, change and clear, and checks audio preservation.
 This is a media-authoring tool; it adds no appliance runtime dependency.
 
-## Part 06 visual correction — 19 November 2026
+## Part 06 visual correction : 19 November 2026
 
 [Guided Appliance Updates and Rollback](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=06)
 now shows **Appliance Ops → Updates**, replacing the incorrect Setup & Install
@@ -261,7 +261,7 @@ cues and nine speech-gap samples passed decoded-frame checks. The
 [visual correction record](assets/user-guide-videos/part06-visual-correction.json)
 records scene provenance and unchanged audio/chapters. Other recordings are unchanged.
 
-## Visual-topic audit — 19 November 2026
+## Visual-topic audit : 19 November 2026
 
 After correcting Part 06, all remaining **22 videos** were checked against their
 chapter narration and aligned sentence text: **115 chapters and 434 semantic

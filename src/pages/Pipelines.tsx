@@ -253,7 +253,7 @@ export default function Pipelines() {
 
               {formSteps.length === 0 && (
                 <div className="text-center py-6 text-gray-500 text-sm border border-dashed border-border rounded-lg">
-                  No steps yet — click Add Step to begin
+                  No steps yet - click Add Step to begin
                 </div>
               )}
 

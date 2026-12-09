@@ -18,7 +18,7 @@ const CRON_PRESETS = [
 ]
 
 function StatusBadge({ status }: { status: Schedule['lastStatus'] }) {
-  if (!status) return <span className="text-gray-600 text-xs">—</span>
+  if (!status) return <span className="text-gray-600 text-xs">-</span>
   const map: Record<string, { icon: React.ReactNode; cls: string }> = {
     success: { icon: <CheckCircle size={12} />, cls: 'text-emerald-400' },
     failed:  { icon: <XCircle    size={12} />, cls: 'text-red-400'     },
@@ -164,7 +164,7 @@ export default function Schedules() {
                     </td>
                     <td className="px-4 py-3 font-mono text-gray-400 text-xs">{s.cronExpr}</td>
                     <td className="px-4 py-3 text-gray-500 text-xs">
-                      {s.lastRun ? new Date(s.lastRun).toLocaleString() : '—'}
+                      {s.lastRun ? new Date(s.lastRun).toLocaleString() : '-'}
                     </td>
                     <td className="px-4 py-3"><StatusBadge status={s.lastStatus} /></td>
                     <td className="px-4 py-3">

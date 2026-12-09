@@ -56,7 +56,7 @@ export function ScopedConfigPicker({ files, value, onChange, initialScope = 'all
     {error && <p className="text-xs text-amber-600" role="status">{error}</p>}
     <input aria-label="Search configuration files" className="input w-full" placeholder="Search filename, cluster or purpose" value={search} onChange={event => setSearch(event.target.value)} />
     <select aria-label="Configuration file" value={value} onChange={event => onChange(event.target.value)} className="input w-full">
-      <option value="">— no config file —</option>
+      <option value="">- no config file -</option>
       {value && !visible.some(file => file.name === value) && <option value={value}>{value} (current selection; outside filter or unavailable)</option>}
       {visible.map(file => <option key={file.name} value={file.name}>{file.name}</option>)}
     </select>

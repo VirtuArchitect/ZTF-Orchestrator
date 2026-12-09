@@ -41,7 +41,7 @@ def admin_token(client, isolated_data_dir):
     # Read the generated password from users.json
     import json
     users = json.loads((isolated_data_dir / 'users.json').read_text())  # type: ignore[name-defined]
-    # We need the plaintext password — only available on first creation.
+    # We need the plaintext password - only available on first creation.
     # Re-create a known admin for tests.
     import bcrypt
     pw = 'TestAdmin123!'

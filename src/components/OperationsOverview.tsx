@@ -98,7 +98,7 @@ export default function OperationsOverview({ jobs, driftRuns, pendingApprovals, 
     </section>
     <div className="card grid grid-cols-2 xl:grid-cols-4 gap-5" aria-label="Recorded operations summary">
       {metrics.map(item => <Link key={item.title} to={item.to} className="flex items-center gap-4 rounded-md focus-visible:ring-2 focus-visible:ring-nutanix-blue">
-        <item.icon size={25} className="text-gray-400 shrink-0" /><div>{item.title !== 'No managed clusters to check' && <p className="text-2xl font-semibold text-gray-100">{item.value ?? '—'}</p>}<p className="text-sm text-gray-400">{item.title}</p></div>
+        <item.icon size={25} className="text-gray-400 shrink-0" /><div>{item.title !== 'No managed clusters to check' && <p className="text-2xl font-semibold text-gray-100">{item.value ?? '-'}</p>}<p className="text-sm text-gray-400">{item.title}</p></div>
       </Link>)}
     </div>
     {error && <p role="status" className="text-sm text-yellow-400">{error}</p>}
@@ -114,9 +114,9 @@ export default function OperationsOverview({ jobs, driftRuns, pendingApprovals, 
       <section className="card" aria-labelledby="recovery-preparation-heading">
         <h2 id="recovery-preparation-heading" className="section-title">Recovery preparation</h2>
         <p className="text-sm text-gray-400 mb-5">Review dates and evidence before recovery.</p>
-        <dl className="space-y-4 text-sm">{[['Reviewed profiles', reviewed], ['Profiles with rehearsal recorded', rehearsed], ['Profiles needing review', needsReview]].map(([label, value]) => <div key={label} className="flex gap-3 justify-between"><dt className="text-gray-400">{label}</dt><dd className="font-semibold text-gray-100">{error ? '—' : value ?? '—'}</dd></div>)}</dl>
+        <dl className="space-y-4 text-sm">{[['Reviewed profiles', reviewed], ['Profiles with rehearsal recorded', rehearsed], ['Profiles needing review', needsReview]].map(([label, value]) => <div key={label} className="flex gap-3 justify-between"><dt className="text-gray-400">{label}</dt><dd className="font-semibold text-gray-100">{error ? '-' : value ?? '-'}</dd></div>)}</dl>
         <Link to="/recovery" className="inline-flex items-center gap-2 mt-6 text-sm text-nutanix-cyan">View datacenters<ArrowRight size={16} /></Link>
-        <Link to="/clusters" className="block mt-3 text-sm text-nutanix-cyan">Cluster profiles: {error ? '—' : data?.profiles.filter(p => !p.archivedAt).length ?? '—'}</Link>
+        <Link to="/clusters" className="block mt-3 text-sm text-nutanix-cyan">Cluster profiles: {error ? '-' : data?.profiles.filter(p => !p.archivedAt).length ?? '-'}</Link>
       </section>
     </div>
     <section className="card" aria-labelledby="recent-jobs-heading">

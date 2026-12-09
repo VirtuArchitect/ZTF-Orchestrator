@@ -74,7 +74,7 @@ test('recovery collection failure stays unavailable rather than reporting zero p
   await page.goto('/overview')
   await expect(page.getByTestId('operations-overview').getByRole('status')).toContainText('Recovery records unavailable')
   await expect(page.getByRole('heading', { name: 'What would you like to do?' })).toBeVisible()
-  await expect(page.getByTestId('operations-overview').getByRole('link', { name: /Cluster profiles/ })).toContainText('—')
+  await expect(page.getByTestId('operations-overview').getByRole('link', { name: /Cluster profiles/ })).toContainText('-')
 })
 
 test('viewer keeps guidance and read-only records without gaining privileged navigation', async ({ page }) => {

@@ -955,7 +955,7 @@ def test_config_create_read_delete(client, auth_headers):
                        headers=auth_headers)
     assert resp.status_code == 200
 
-    # List — should appear
+    # List - should appear
     resp = client.get('/api/configs', headers=auth_headers)
     names = [f['name'] for f in resp.get_json()]
     assert 'mycluster.yml' in names
@@ -18812,7 +18812,7 @@ def test_fire_webhook_success(monkeypatch):
 
 
 def test_fire_webhook_failure_silent(monkeypatch):
-    """_fire_webhook swallows exceptions — never raises."""
+    """_fire_webhook swallows exceptions - never raises."""
     import server
 
     def fake_urlopen(req, timeout=None):

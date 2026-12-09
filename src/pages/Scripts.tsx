@@ -190,7 +190,7 @@ export default function Scripts() {
   return (
     <Layout
       title="Scripts 1.x"
-      subtitle="Browse and run individual ZTF 1.x scripts — select multiple to run in sequence"
+      subtitle="Browse and run individual ZTF 1.x scripts - select multiple to run in sequence"
     >
       <div className="flex gap-6 h-full">
 
@@ -334,7 +334,7 @@ export default function Scripts() {
 
               {/* Config input */}
               <div className="card flex-1">
-                <label className="label mb-2">Shared Configuration (YAML/JSON) — optional</label>
+                <label className="label mb-2">Shared Configuration (YAML/JSON) - optional</label>
                 <div className="mb-3">
                   <ScriptConfigWizard scriptIds={queue} onGenerate={setConfigContent} />
                 </div>

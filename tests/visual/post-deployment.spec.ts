@@ -65,7 +65,7 @@ test('post-deployment approval, acceptance and supervised checks on mobile', asy
   await expect(page.getByText('Passed: Trusted cluster access')).toBeVisible()
   await page.getByRole('button', { name: 'PE certificate check' }).click()
   await page.getByRole('button', { name: 'Verify installed certificate' }).click()
-  await expect(page.getByRole('heading', { name: 'PE certificate readback — trust not verified' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'PE certificate readback - trust not verified' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Trusted PE certificate verified' })).toHaveCount(0)
   await expect(page.getByText(`Leaf SHA-256: ${'b'.repeat(64)}`)).toBeVisible()
   await page.getByRole('button', { name: 'CVM rename plan' }).click()

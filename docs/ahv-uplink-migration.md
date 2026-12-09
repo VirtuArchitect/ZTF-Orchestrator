@@ -4,7 +4,7 @@ Open **Configure → AHV Uplink Migration** as an administrator. The wizard chan
 
 ## PE direct: no Prism Central required
 
-1. Choose **PE direct — no Prism Central** (the default for a new draft). Select a managed cluster or enter its expected UUID, PE HTTPS endpoint on port 9440 and saved PE credential reference.
+1. Choose **PE direct : no Prism Central** (the default for a new draft). Select a managed cluster or enter its expected UUID, PE HTTPS endpoint on port 9440 and saved PE credential reference.
 2. Enter a saved **CVM credential reference** for the `nutanix` account and a JSON mapping of every CVM IPv4 address to its independently verified `SHA256:` SSH host-key fingerprint. No password is entered in the wizard. Verify fingerprints through an independently trusted console; do not treat an unverified key scan as proof of identity. CVM-to-local-AHV SSH trust must already work with strict host-key checking.
 3. New PE-direct drafts leave **Verify PE TLS certificate** unchecked and prefill an editable deployment/recovery reason, so self-signed or untrusted PE certificates do not block discovery. Enable the optional checkbox for trusted HTTPS. Review the reason before discovery; do not include passwords. HTTPS is still encrypted, but PE server identity is not authenticated. The setting and reason are part of the hashed plan, independent approval, audit events and job diagnostics. The exception affects this operation only, never global TLS or SSH trust. Saved drafts keep their explicit TLS setting; changing it invalidates discovery, preflight and approval rather than modifying an approved plan. Returning from Prism Central mode to PE direct starts with the deployment/recovery exception.
 4. Run **Discover cluster (read-only)**. PE UUID and complete AHV membership must verify. General PE health alerts, including missing licensing or default-password warnings after deployment/recovery, do not block discovery. Pinned CVM SSH reads the local AHV serial, management address and structured OVS inventory; it performs no network changes.
@@ -32,7 +32,7 @@ See [workflow execution settings](workflow-execution-settings.md) for defaults a
 
 ### Saved credential selection
 
-Select **PE credential reference**, **CVM credential reference** and, in PC-managed mode, **PC credential reference** from the saved Global Config catalogue. Each option shows **reference — username**. Choose a PE/PC account with the required Prism administrator permissions; CVM choices are limited to the `nutanix` SSH account required by the existing transport. Selection does not prove authentication, permissions or host identity.
+Select **PE credential reference**, **CVM credential reference** and, in PC-managed mode, **PC credential reference** from the saved Global Config catalogue. Each option shows **reference : username**. Choose a PE/PC account with the required Prism administrator permissions; CVM choices are limited to the `nutanix` SSH account required by the existing transport. Selection does not prove authentication, permissions or host identity.
 
 Add or correct credential definitions in **Administration → Global Config**, select **Save to ZTF**, then return and select **Refresh credentials**. Only the reference is stored in the draft and submitted to the existing workflow. The admin-only catalogue API returns declared references and usernames, never passwords, tokens or provider paths; it does not contact external secret providers or clusters. Entries without a declared username cannot unlock discovery.
 

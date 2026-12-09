@@ -70,7 +70,7 @@ export default function UserSessions() {
       {[
         ['Signed-in users', snapshot?.summary.uniqueUsers], ['Total sessions', snapshot?.summary.totalSessions],
         ['Recently active users', snapshot?.summary.recentlyActiveUsers],
-      ].map(([name, value]) => <div key={name} className="rounded-lg border border-border p-3"><p className="text-xs text-gray-500">{name}</p><p className="mt-1 text-2xl font-semibold text-gray-100">{value ?? '—'}</p></div>)}
+      ].map(([name, value]) => <div key={name} className="rounded-lg border border-border p-3"><p className="text-xs text-gray-500">{name}</p><p className="mt-1 text-2xl font-semibold text-gray-100">{value ?? '-'}</p></div>)}
     </div>
     <p className="text-xs text-gray-500">Recently active means reported console interaction within the last {Math.round((snapshot?.recentActivityWindowSeconds || 300) / 60)} minutes. Background polling does not count. An unexpired session does not prove its browser is open. Activity never extends expiry.</p>
     {error && <p role="alert" className="text-sm text-red-400">{error}</p>}

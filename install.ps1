@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# ZTF-Orchestrator — One-Command Installer (Windows PowerShell)
+# ZTF-Orchestrator - One-Command Installer (Windows PowerShell)
 #
-# Usage (run in PowerShell as your normal user — no admin required):
+# Usage (run in PowerShell as your normal user - no admin required):
 #   iex ((New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/VirtuArchitect/ZTF-Orchestrator/main/install.ps1'))
 #
 #   Or download and run with options:
@@ -35,7 +35,7 @@ function Write-Fail   { param($msg) Write-Host "[FAIL] $msg" -ForegroundColor Re
 # ── Banner ────────────────────────────────────────────────────────────────────
 Write-Host ""
 Write-Host "╔════════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "║  ZTF-Orchestrator — One-Command Installer  ║" -ForegroundColor Cyan
+Write-Host "║  ZTF-Orchestrator - One-Command Installer  ║" -ForegroundColor Cyan
 Write-Host "╚════════════════════════════════════════════╝" -ForegroundColor Cyan
 Write-Host ""
 Write-Info "Install directory : $InstallDir"
@@ -44,7 +44,7 @@ Write-Info "ZTF ref           : $ZtfRef"
 Write-Host ""
 
 # ── 1. Prerequisites ──────────────────────────────────────────────────────────
-Write-Header "Step 1 of 5 — Checking prerequisites"
+Write-Header "Step 1 of 5 - Checking prerequisites"
 
 # Python 3.10+
 $PythonExe = $null
@@ -73,19 +73,19 @@ Write-Ok "pip available"
 try { git --version | Out-Null } catch { Write-Fail "git not found. Install from https://git-scm.com and re-run." }
 Write-Ok "$(git --version)"
 
-# Port availability — warn if in Hyper-V reserved range
+# Port availability - warn if in Hyper-V reserved range
 if ([int]$ZtfPort -ge 4940 -and [int]$ZtfPort -le 5039) {
     Write-Host "[WARN] Port $ZtfPort may be reserved by Hyper-V on Windows." -ForegroundColor Yellow
     Write-Host "       If the server fails to start, re-run with: `$env:ZTF_PORT = '8080'; .\install.ps1" -ForegroundColor Yellow
 }
 
 # ── 2. Clone repositories ─────────────────────────────────────────────────────
-Write-Header "Step 2 of 5 — Cloning repositories"
+Write-Header "Step 2 of 5 - Cloning repositories"
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
 if (Test-Path "$OrchDir\.git") {
-    Write-Info "ZTF-Orchestrator already cloned — pulling latest"
+    Write-Info "ZTF-Orchestrator already cloned - pulling latest"
     git -C $OrchDir pull --ff-only
 } else {
     Write-Info "Cloning ZTF-Orchestrator..."
@@ -94,7 +94,7 @@ if (Test-Path "$OrchDir\.git") {
 Write-Ok "ZTF-Orchestrator → $OrchDir"
 
 if (Test-Path "$ZtfDir\.git") {
-    Write-Info "ZeroTouch Framework already cloned — checking out $ZtfRef"
+    Write-Info "ZeroTouch Framework already cloned - checking out $ZtfRef"
     git -C $ZtfDir fetch --depth 1 origin $ZtfRef
     git -C $ZtfDir checkout FETCH_HEAD
 } else {
@@ -104,7 +104,7 @@ if (Test-Path "$ZtfDir\.git") {
 Write-Ok "ZeroTouch Framework → $ZtfDir"
 
 # ── 3. Virtual environment ────────────────────────────────────────────────────
-Write-Header "Step 3 of 5 — Creating shared virtual environment"
+Write-Header "Step 3 of 5 - Creating shared virtual environment"
 
 if (-not (Test-Path $VenvDir)) {
     Write-Info "Creating venv at $VenvDir"
@@ -126,7 +126,7 @@ if ($null -eq $previousRuntimeRoot) {
 Write-Ok "ZeroTouch Framework runtime patches applied"
 
 # ── 4. Install dependencies ───────────────────────────────────────────────────
-Write-Header "Step 4 of 5 — Installing Python dependencies"
+Write-Header "Step 4 of 5 - Installing Python dependencies"
 
 Write-Info "Installing ZTF-Orchestrator dependencies..."
 & $PipExe install -q -r "$OrchDir\requirements.txt"
@@ -154,7 +154,7 @@ if ((Test-Path $CalmWhl) -and (Test-Path $CalmReq)) {
 }
 
 # ── 5. Launch ─────────────────────────────────────────────────────────────────
-Write-Header "Step 5 of 5 — Starting ZTF-Orchestrator"
+Write-Header "Step 5 of 5 - Starting ZTF-Orchestrator"
 
 $env:ZTF_PATH   = $ZtfDir
 $env:ZTF_PORT   = $ZtfPort
