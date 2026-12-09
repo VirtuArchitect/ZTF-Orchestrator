@@ -3,6 +3,8 @@
 
 ## [1.8.5] - 2026-12-08
 
+- Publish the Connection Profiles operational guide with the standard ZTF cover, editable Word companion, anonymised console examples, field references and explicit diagnostic and pipeline-preservation boundaries. Add a separate light-mode Joanna tutorial with English captions, nine chapters and direct guide downloads; retain the existing tutorial series and ZIP editions.
+
 - Refresh the stable documentation library, formatted Administrator and User Guide, console screenshots and 25 captioned tutorials. Preserve historical editions, approved Joanna narration, workflow approvals and release acceptance exceptions. Publish separate guide and media downloads without changing application execution or stored state.
 
 - Resolve build-only Vite, source-map-js and selector-parser advisories with compatible locked development-tool updates; runtime dependency versions are unchanged.

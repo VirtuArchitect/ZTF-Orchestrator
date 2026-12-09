@@ -1,0 +1,17 @@
+Working across sites means repeating service endpoints and credential references. Connection Profiles let you prepare those defaults once, then use them when authoring a new configuration. Here is how to prepare a profile for DC North without changing an existing pipeline.
+
+Sign in as an administrator. In Global Config, create or confirm the credential references required for your environment, and save them to ZTF. Use separate references for Prism Central, Prism Element, CVM SSH, AHV and iDRAC where the workflow requires them. A reference identifies a saved credential. It is not the password itself.
+
+Open Settings, then Connection Profiles. Click Add for an empty profile, or Duplicate to copy the current on-screen values. Enter a clear name, such as DC North Production. Choose the environment label and describe which services and cluster the defaults apply to. These labels help people identify the profile; they do not assign permissions.
+
+Enter the Prism Central endpoint and its credential reference. Review Foundation defaults separately, choosing the correct Foundation service. Under Prism Element and CVM, enter the intended cluster endpoint and the separate PE and CVM references. Supply directory, IPAM, DNS and NTP defaults where relevant. Optional sections do not enable products just because their fields are populated.
+
+Scroll to Generated ZTF Defaults Preview and check the values. Copy YAML provides a reference record, not a workflow file or a complete backup. Select the intended Active Profile and click Save Settings. This also saves other pending Settings-tab edits. Refresh Settings and confirm the profile and active selection were retained. The saved active profile is shared across the appliance, so coordinate changes with other configuration authors.
+
+Open a fresh supported workflow form. Check which values were populated and supply the remaining cluster-specific inputs. Profiles are not universal inheritance: some forms consume only selected defaults, and an already-open form may retain older values. For classic Foundation VM, check the hypervisor and cluster security references independently. Do not assume both should use the CVM reference.
+
+Inspect YAML Preview, then save the reviewed configuration to Config Files. In Pipelines, choose that explicit file for the intended step. Switching profiles does not retarget saved files, rewrite pipelines, approve changes or replay completed recovery work.
+
+Test Connection is an optional diagnostic. The PC check attempts a login but does not verify certificate trust. Other service checks primarily test the configured TCP port. A green result does not prove that a workflow can run. In this demonstration, no real endpoint is contacted.
+
+Your completion check is simple: the intended profile is saved, a fresh form has the expected inputs, and the saved YAML names the correct target. Keep the workflow's normal validation, approvals and confirmations before execution.

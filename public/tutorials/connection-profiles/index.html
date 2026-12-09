@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connection Profiles tutorial | ZTF-Orchestrator</title><style>body{margin:0;color:#10243b;background:#f3f7fb;font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 20px}a{color:#006b5b}video{display:block;width:100%;aspect-ratio:16/9;background:#10243b;border-radius:10px}h1{margin-top:0}.downloads{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.note{font-size:14px;color:#42586c}.chapters{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;border:1px solid #afc5d5;border-radius:7px;background:white;color:#10243b;padding:10px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #007f75;outline-offset:3px}</style><style data-public-site-navigation>
+/* Shared public-site header. All selectors stay inside this header. */
+.ztf-site-header, .ztf-site-header * { box-sizing: border-box; }
+header.ztf-site-header {
+  display: block; flex-shrink: 0; margin: 0; padding: 0;
+  color-scheme: light; color: #17252e; background: #f6f8f9;
+  border: 0; border-bottom: 1px solid #d7e0e4;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ztf-site-header .ztf-site-header-inner {
+  width: min(96rem, calc(100% - 3rem)); margin: auto; padding: 12px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px 24px;
+}
+.ztf-site-header .ztf-site-brand {
+  display: inline-flex; flex-shrink: 0; align-items: center; gap: 12px;
+  margin: 0; padding: 0; color: #17252e; text-decoration: none;
+  font-size: 19px; font-weight: 720; letter-spacing: -.025em;
+}
+.ztf-site-header .ztf-site-brand img { display: block; width: 34px; height: 34px; max-width: none; }
+.ztf-site-header nav {
+  display: flex; flex-direction: row; align-items: center; flex-wrap: wrap;
+  justify-content: flex-end; gap: 4px 12px; max-height: none; overflow: visible;
+  margin: 0; padding: 0; font: inherit;
+}
+.ztf-site-header nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: 6px;
+  color: #4c5e69; text-decoration: none; white-space: nowrap;
+}
+.ztf-site-header nav a:hover { color: #075e53; background: #e5efec; }
+.ztf-site-header nav a[aria-current] { color: #17252e; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ztf-site-header nav a.ztf-site-home { padding-inline: 15px; background: #096c5d; color: white; font-weight: 650; }
+.ztf-site-header nav a.ztf-site-home:hover { background: #075346; color: white; }
+.ztf-site-header a:focus-visible { outline: 3px solid #0068bd; outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .ztf-site-header nav { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .ztf-site-header .ztf-site-header-inner { width: calc(100% - 2rem); gap: 10px; }
+  .ztf-site-header nav { gap: 4px 8px; }
+}
+</style></head><body><header class="ztf-site-header" aria-label="Public website" data-public-navigation>
+  <div class="ztf-site-header-inner">
+    <a class="brand ztf-site-brand" href="../../" aria-label="ZTF-Orchestrator home"><img src="../../zto-logo-mark.svg" width="34" height="34" alt="">ZTF-Orchestrator</a>
+    <nav aria-label="Main navigation">
+        <a href="../../" class="ztf-site-home">Home</a>
+        <a href="../../#status">Current status</a>
+        <a href="../../#capabilities">Capabilities</a>
+        <a href="../../demo/">Demo</a>
+        <a href="../../#resources">Resources</a>
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../tutorials/" aria-current="page">Video tutorials</a>
+        <a href="../../releases/">Releases</a>
+        <a href="https://github.com/VirtuArchitect/ZTF-Orchestrator">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header><main><h1>Connection Profiles: create, save and use shared defaults</h1><p>A practical tutorial for appliance administrators. Joanna narration, light-mode console and English captions. Runtime 3:06.</p><p class="note">Actual console components with anonymised simulated values. Settings are saved only within the isolated demo session. No real endpoint tests or infrastructure changes were performed. This tutorial supplements the existing series; earlier media and ZIP editions are retained.</p><video id="player" controls playsinline preload="metadata" poster="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5-poster.jpg"><source src="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.mp4" type="video/mp4"><track kind="captions" src="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.vtt" srclang="en" label="English">Your browser does not support video playback.</video><p class="note">English subtitles are visible in the video. The optional caption track is provided separately; leave it off to avoid duplicate captions.</p><div class="downloads"><a download href="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.mp4">Download video</a><a href="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5-transcript.txt">Transcript</a><a download href="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.vtt">English VTT</a><a download href="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.srt">English SRT</a><a href="media/ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5-chapters.txt">Chapter file</a><a href="media/SHA256SUMS">Checksums</a></div><h2>Chapters</h2><div class="chapters" aria-label="Video chapters"><button type="button" data-time="0">0:00 Start with shared defaults</button><button type="button" data-time="15.61">0:15 Prepare credential references</button><button type="button" data-time="37.898">0:37 Create a named profile</button><button type="button" data-time="59.131">0:59 Populate service defaults</button><button type="button" data-time="83.577">1:23 Review and save</button><button type="button" data-time="111.053">1:51 Use a fresh workflow form</button><button type="button" data-time="135.852">2:15 Hand off to a pipeline</button><button type="button" data-time="153.101">2:33 Understand connection tests</button><button type="button" data-time="171.092">2:51 Completion checks</button></div><h2>Operational guide</h2><div class="downloads"><a href="../../documentation/?doc=connection-profiles-operational-guide">Open the guide in the Documentation Library</a><a download href="../../documentation/files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf">Download PDF</a><a download href="../../documentation/files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx">Download Word</a><a href="../">All User Guide Videos</a></div><p class="note">The guide explains supported defaults, credential separation, diagnostic limits and preservation of saved pipelines, approvals and completed recovery work. Narration uses the approved script at natural speed. Caption alignment, encoded frames and technical playback were checked; a listening review was not performed.</p></main><script>const player=document.getElementById('player');document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',()=>{player.currentTime=Number(button.dataset.time);const url=new URL(location.href);url.searchParams.set('t',button.dataset.time);history.replaceState(null,'',url)}));player.addEventListener('loadedmetadata',()=>{const value=Number(new URLSearchParams(location.search).get('t'));if(Number.isFinite(value)&&value>=0&&value<player.duration)player.currentTime=value});</script></body></html>

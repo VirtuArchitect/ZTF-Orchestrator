@@ -51,3 +51,5 @@ ARTIFACTS
 The stable container, offline application ZIP and Standard/Airgap/Minimal QCOW2
 images are separate deliverables with independent identity/checksum receipts.
 Existing RC tags/assets, Build #72 images, guides and dated videos are unchanged.
+
+Connection Profiles operational guidance: searchable 20-page PDF and editable Word guide with standard ZTF cover, plus a separate light-mode Joanna tutorial with English captions and nine chapters. Demonstrations use isolated simulated values; no live workflow or endpoint test was performed.

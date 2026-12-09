@@ -1,0 +1,59 @@
+{
+  "title": "Connection Profiles",
+  "duration": 185.7700680272109,
+  "narrationSpeed": 1.0,
+  "voiceName": "Joanna - Warm & Conversational",
+  "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+  "sourceCommit": "70617e7eca11185b5356f6ad7dc9821d3e04cb1b",
+  "simulated": true,
+  "lightMode": true,
+  "settingsSaved": "in-memory demo session only",
+  "endpointTestsRun": false,
+  "liveActionsExecuted": false,
+  "listeningReview": "not_performed",
+  "approval": {
+    "date": "2026-12-09",
+    "status": "approved as written",
+    "textSha256": "274d246cfb547ad0da9a696f0be0f1aa8abf2ed3e83c0c42da644c11ffc60d83"
+  },
+  "chapters": [
+    {
+      "title": "Start with shared defaults",
+      "at": 0
+    },
+    {
+      "title": "Prepare credential references",
+      "at": 15.61
+    },
+    {
+      "title": "Create a named profile",
+      "at": 37.898
+    },
+    {
+      "title": "Populate service defaults",
+      "at": 59.131
+    },
+    {
+      "title": "Review and save",
+      "at": 83.577
+    },
+    {
+      "title": "Use a fresh workflow form",
+      "at": 111.053
+    },
+    {
+      "title": "Hand off to a pipeline",
+      "at": 135.852
+    },
+    {
+      "title": "Understand connection tests",
+      "at": 153.101
+    },
+    {
+      "title": "Completion checks",
+      "at": 171.092
+    }
+  ],
+  "file": "ZTF-Orchestrator-Connection-Profiles-Tutorial-v1.8.5.mp4",
+  "captionFormat": "Burned-in English captions plus optional VTT and SRT sidecars"
+}

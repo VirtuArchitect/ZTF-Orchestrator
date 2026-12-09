@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.256 --> 00:00:04.749
+Working across sites means repeating service endpoints and credential references.
+
+00:00:04.992 --> 00:00:10.528
+Connection Profiles let you prepare those defaults once, then use them when authoring a new configuration.
+
+00:00:10.661 --> 00:00:15.332
+Here is how to prepare a profile for DC North without changing an existing pipeline.
+
+00:00:15.610 --> 00:00:21.917
+Sign in as an administrator. In Global Config, create or confirm the credential references required
+
+00:00:21.925 --> 00:00:27.373
+for your environment, and save them to ZTF. Use separate references for Prism Central,
+
+00:00:27.402 --> 00:00:33.389
+Prism Element, CVM SSH, AHV and iDRAC where the workflow requires them.
+
+00:00:33.503 --> 00:00:37.563
+A reference identifies a saved credential. It is not the password itself.
+
+00:00:37.898 --> 00:00:42.982
+Open Settings, then Connection Profiles. Click Add for an empty profile,
+
+00:00:42.990 --> 00:00:47.462
+or Duplicate to copy the current on-screen values. Enter a clear name,
+
+00:00:47.513 --> 00:00:53.145
+such as DC North Production. Choose the environment label and describe which services and cluster the
+
+00:00:53.145 --> 00:00:57.075
+defaults apply to. These labels help people identify the profile;
+
+00:00:57.211 --> 00:01:02.473
+they do not assign permissions. Enter the Prism Central endpoint and its credential reference.
+
+00:01:02.630 --> 00:01:07.047
+Review Foundation defaults separately, choosing the correct Foundation service.
+
+00:01:07.257 --> 00:01:13.798
+Under Prism Element and CVM, enter the intended cluster endpoint and the separate PE and CVM references.
+
+00:01:13.870 --> 00:01:21.222
+Supply directory, IPAM, DNS and NTP defaults where relevant. Optional sections do not enable products
+
+00:01:21.401 --> 00:01:27.665
+just because their fields are populated. Scroll to Generated ZTF Defaults Preview and check the values.
+
+00:01:27.886 --> 00:01:33.048
+Copy YAML provides a reference record, not a workflow file or a complete backup.
+
+00:01:33.192 --> 00:01:39.293
+Select the intended Active Profile and click Save Settings. This also saves other pending Settings-tab
+
+00:01:39.293 --> 00:01:44.354
+edits. Refresh Settings and confirm the profile and active selection were retained.
+
+00:01:44.567 --> 00:01:50.064
+The saved active profile is shared across the appliance, so coordinate changes with other configuration
+
+00:01:50.114 --> 00:01:56.494
+authors. Open a fresh supported workflow form. Check which values were populated and supply the remaining
+
+00:01:56.588 --> 00:02:03.406
+cluster-specific inputs. Profiles are not universal inheritance: some forms consume only selected defaults,
+
+00:02:03.457 --> 00:02:08.591
+and an already-open form may retain older values. For classic Foundation VM,
+
+00:02:08.684 --> 00:02:12.388
+check the hypervisor and cluster security references independently.
+
+00:02:12.652 --> 00:02:17.401
+Do not assume both should use the CVM reference. Inspect YAML Preview,
+
+00:02:17.601 --> 00:02:21.957
+then save the reviewed configuration to Config Files. In Pipelines,
+
+00:02:22.093 --> 00:02:28.037
+choose that explicit file for the intended step. Switching profiles does not retarget saved files,
+
+00:02:28.109 --> 00:02:32.908
+rewrite pipelines, approve changes or replay completed recovery work.
+
+00:02:33.101 --> 00:02:39.298
+Test Connection is an optional diagnostic. The PC check attempts a login but does not verify certificate
+
+00:02:39.298 --> 00:02:43.941
+trust. Other service checks primarily test the configured TCP port.
+
+00:02:44.119 --> 00:02:48.566
+A green result does not prove that a workflow can run. In this demonstration,
+
+00:02:48.745 --> 00:02:54.689
+no real endpoint is contacted. Your completion check is simple: the intended profile is saved,
+
+00:02:54.761 --> 00:03:00.096
+a fresh form has the expected inputs, and the saved YAML names the correct target.
+
+00:03:00.326 --> 00:03:05.690
+Keep the workflow's normal validation, approvals and confirmations before execution.
