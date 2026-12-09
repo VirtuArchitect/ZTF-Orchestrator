@@ -1,0 +1,38 @@
+{
+  "captureDate": "2026-12-08",
+  "sourceCommit": "3f280710941a11c015dc724138caeba756259a7c",
+  "frontend": "unmodified standard console frontend with demo mode disabled",
+  "browserClock": "2026-11-02T09:30:00Z fixed to match the documentation dataset",
+  "data": "synthetic responses from repository demo fixtures in a separate page",
+  "liveInfrastructureConnected": false,
+  "externalRequestsBlocked": true,
+  "imagesRetouched": false,
+  "captures": [
+    {
+      "name": "pipeline-baseline-eight",
+      "route": "/pipelines",
+      "title": "Pipelines",
+      "file": "pipeline-baseline-eight.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "login-title",
+      "route": "/scripts",
+      "title": "Scripts 1.x",
+      "file": "login-title.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unhandledFixtureRequests": []
+}

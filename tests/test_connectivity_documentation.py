@@ -13,10 +13,10 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def test_connectivity_player_uses_verified_supplement_and_eight_measured_chapters():
+def test_historical_connectivity_player_preserves_verified_supplement_and_chapters():
     publication = load(MEDIA / 'publication.json')
     verification = load(MEDIA / 'verification.json')
-    page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
+    page = (ROOT / 'public/tutorials/previous-2026-11-30.html').read_text(encoding='utf-8')
     entries, _ = json.JSONDecoder().raw_decode(page.split('const extendedVideos=', 1)[1])
     entry = next(e for e in entries if e['part'] == 24)
     assert entry['file'] == publication['file']
@@ -36,6 +36,21 @@ def test_connectivity_player_uses_verified_supplement_and_eight_measured_chapter
     assert verification['failedCaptionSamples'] == 0
     assert verification['speed'] == 1
     assert verification['fullHumanListeningReview'] == 'not_performed'
+
+
+def test_current_connectivity_player_uses_the_stable_visual_refresh():
+    page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
+    entries, _ = json.JSONDecoder().raw_decode(page.split('const extendedVideos=', 1)[1])
+    entry = next(e for e in entries if e['part'] == 24)
+    stable = ROOT / 'docs/assets/stable-user-guide-videos'
+    manifest = load(stable / 'series-manifest.json')
+    recording = next(v for v in manifest['verification'] if v['part'] == 24)
+    assert entry == next(v for v in manifest['playlist'] if v['part'] == 24)
+    assert entry['mediaBase'] == 'stable/' and entry['duration'] == '3:51'
+    assert len(entry['chapters']) == 8
+    original = load(MEDIA / 'publication.json')
+    assert [c['at'] for c in entry['chapters']] == [c['start'] for c in original['chapters']]
+    assert hashlib.sha256((stable / entry['file']).read_bytes()).hexdigest() == recording['sha256']
 
 
 def test_captions_and_timing_preserve_every_approved_word():

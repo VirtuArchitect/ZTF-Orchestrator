@@ -4,7 +4,7 @@ The simulated console uses the application sidebar without the public website na
 Its simulated-data banner remains visible; public landing and documentation pages retain
 their website navigation.
 
-Current release marker: `v1.8.5-rc1` (prerelease); `v1.8.4` remains Latest stable.
+Current release marker: `v1.8.5` stable. Site-UAT and soak exceptions remain documented; simulated examples do not establish hardware acceptance.
 
 The public demo and current screenshot galleries were reviewed on **2 November 2026**,
 using application baseline `ea9dcf0` plus the demo fixture corrections in this documentation

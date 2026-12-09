@@ -1,0 +1,220 @@
+[
+  {
+    "name": "start",
+    "headings": [
+      "Start Here"
+    ],
+    "errors": []
+  },
+  {
+    "name": "configure",
+    "headings": [
+      "Configure an Existing Cluster"
+    ],
+    "errors": []
+  },
+  {
+    "name": "clusters",
+    "headings": [
+      "Clusters"
+    ],
+    "errors": [
+      "A new failed PE readback can reopen a resolved observation item."
+    ]
+  },
+  {
+    "name": "global-config",
+    "headings": [
+      "Global Configuration"
+    ],
+    "errors": []
+  },
+  {
+    "name": "configs",
+    "headings": [
+      "Config Files"
+    ],
+    "errors": []
+  },
+  {
+    "name": "foundation-vm",
+    "headings": [
+      "Cluster Create (Foundation VM)"
+    ],
+    "errors": []
+  },
+  {
+    "name": "config-cluster",
+    "headings": [
+      "Configure Cluster"
+    ],
+    "errors": []
+  },
+  {
+    "name": "scripts",
+    "headings": [
+      "Scripts 1.x"
+    ],
+    "errors": []
+  },
+  {
+    "name": "reviewed-objects",
+    "headings": [
+      "Review Existing Objects"
+    ],
+    "errors": []
+  },
+  {
+    "name": "uplink",
+    "headings": [
+      "AHV Uplink Migration"
+    ],
+    "errors": []
+  },
+  {
+    "name": "dare",
+    "headings": [
+      "Enable Data-at-Rest Encryption (DARE)"
+    ],
+    "errors": []
+  },
+  {
+    "name": "jobs",
+    "headings": [
+      "Jobs / Queue"
+    ],
+    "errors": [
+      "Failed",
+      "Failed (1)",
+      "failed",
+      "id: demo-job-failed"
+    ]
+  },
+  {
+    "name": "executions",
+    "headings": [
+      "Execution History"
+    ],
+    "errors": [
+      "Failed (1)",
+      "failed"
+    ]
+  },
+  {
+    "name": "approvals",
+    "headings": [
+      "Approval Gates",
+      " Approval Gates2"
+    ],
+    "errors": []
+  },
+  {
+    "name": "schedules",
+    "headings": [
+      "Scheduled Executions",
+      " Scheduled Executions"
+    ],
+    "errors": []
+  },
+  {
+    "name": "parallel",
+    "headings": [
+      "Parallel Execution",
+      " Parallel Execution"
+    ],
+    "errors": []
+  },
+  {
+    "name": "upgrade-advisor",
+    "headings": [
+      "Upgrade Advisor"
+    ],
+    "errors": [
+      "Failed"
+    ]
+  },
+  {
+    "name": "users",
+    "headings": [
+      "Users & Roles"
+    ],
+    "errors": []
+  },
+  {
+    "name": "settings",
+    "headings": [
+      "Settings"
+    ],
+    "errors": []
+  },
+  {
+    "name": "connectivity",
+    "headings": [
+      "Connectivity",
+      "Connectivity calculator"
+    ],
+    "errors": []
+  },
+  {
+    "name": "overview",
+    "headings": [
+      "Overview"
+    ],
+    "errors": [
+      "A new failed PE readback can reopen a resolved observation item.",
+      "failed\t02/11/2026, 08:32:00\tView job",
+      "Host update service: Unavailable / not configured"
+    ]
+  },
+  {
+    "name": "deploy",
+    "headings": [
+      "Deploy a Cluster"
+    ],
+    "errors": []
+  },
+  {
+    "name": "yaml-studio",
+    "headings": [
+      "YAML Studio"
+    ],
+    "errors": []
+  },
+  {
+    "name": "pipelines",
+    "headings": [
+      "Pipelines"
+    ],
+    "errors": []
+  },
+  {
+    "name": "access-control",
+    "headings": [
+      "Access Control"
+    ],
+    "errors": []
+  },
+  {
+    "name": "recovery",
+    "headings": [
+      "Disaster Recovery"
+    ],
+    "errors": []
+  },
+  {
+    "name": "monitor",
+    "headings": [
+      "Monitor & Verify"
+    ],
+    "errors": []
+  },
+  {
+    "name": "appliance-updates",
+    "headings": [
+      "Appliance Operations"
+    ],
+    "errors": [
+      "Guided host updates are unavailable in this simulated demo. No appliance is modified."
+    ]
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "name": "mtu",
+    "headings": [
+      "Change Virtual Switch MTU"
+    ],
+    "errors": []
+  },
+  {
+    "name": "create-switch",
+    "headings": [
+      "Create Virtual Switch"
+    ],
+    "errors": []
+  },
+  {
+    "name": "storage",
+    "headings": [
+      "Cluster Storage Standard"
+    ],
+    "errors": []
+  },
+  {
+    "name": "unregister",
+    "headings": [
+      "Unregister PE from PC"
+    ],
+    "errors": [
+      "Generation is local and makes no target requests. Passwords stay in the selected global vault. The PC must support the Prism and Cluster Management v4.2 APIs; unavailable APIs block the action."
+    ]
+  },
+  {
+    "name": "initial-passwords",
+    "headings": [
+      "Initial Host & CVM Password Setup"
+    ],
+    "errors": [
+      "Server live-write flag off or unavailable. Execution and resume disabled; read-only checks remain available."
+    ]
+  },
+  {
+    "name": "native-foundation",
+    "headings": [
+      "Native Foundation Deploy"
+    ],
+    "errors": []
+  },
+  {
+    "name": "evidence",
+    "headings": [
+      "Validation Evidence"
+    ],
+    "errors": [
+      "config-cluster / failed / 02/11/2026, 08:32:00"
+    ]
+  },
+  {
+    "name": "audit",
+    "headings": [
+      "Audit Log"
+    ],
+    "errors": []
+  },
+  {
+    "name": "drift",
+    "headings": [
+      "Drift Detection"
+    ],
+    "errors": []
+  },
+  {
+    "name": "setup",
+    "headings": [
+      "Setup & Install"
+    ],
+    "errors": []
+  },
+  {
+    "name": "foundation-central",
+    "headings": [
+      "Cluster Create"
+    ],
+    "errors": []
+  },
+  {
+    "name": "fca",
+    "headings": [
+      "Cluster Create (Standalone FCA)"
+    ],
+    "errors": []
+  },
+  {
+    "name": "governance",
+    "headings": [
+      "Settings"
+    ],
+    "errors": []
+  },
+  {
+    "name": "about",
+    "headings": [
+      "Settings"
+    ],
+    "errors": []
+  },
+  {
+    "name": "backups",
+    "headings": [
+      "Settings"
+    ],
+    "errors": []
+  },
+  {
+    "name": "first-boot",
+    "headings": [
+      "Appliance Operations"
+    ],
+    "errors": []
+  },
+  {
+    "name": "ztf-modes",
+    "headings": [
+      "Appliance Operations"
+    ],
+    "errors": []
+  },
+  {
+    "name": "global-yaml",
+    "headings": [
+      "Global Configuration"
+    ],
+    "errors": []
+  },
+  {
+    "name": "studio-validation",
+    "headings": [
+      "YAML Studio"
+    ],
+    "errors": []
+  },
+  {
+    "name": "pipeline-editor",
+    "headings": [
+      "Pipelines"
+    ],
+    "errors": []
+  },
+  {
+    "name": "uplink-credentials",
+    "headings": [
+      "AHV Uplink Migration"
+    ],
+    "errors": []
+  },
+  {
+    "name": "bulk-access",
+    "headings": [
+      "Access Control"
+    ],
+    "errors": []
+  },
+  {
+    "name": "foundation-images",
+    "headings": [
+      "Cluster Create (Foundation VM)"
+    ],
+    "errors": []
+  },
+  {
+    "name": "sessions",
+    "headings": [
+      "Users & Roles"
+    ],
+    "errors": []
+  }
+]

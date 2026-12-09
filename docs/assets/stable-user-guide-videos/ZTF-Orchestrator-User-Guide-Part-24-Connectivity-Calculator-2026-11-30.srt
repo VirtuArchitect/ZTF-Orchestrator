@@ -1,0 +1,243 @@
+1
+00:00:00,256 --> 00:00:02,171
+You are deploying a new cluster.
+
+2
+00:00:02,517 --> 00:00:04,731
+Which firewall rules need to be opened?
+
+3
+00:00:04,992 --> 00:00:07,440
+Open Operations, then Connectivity.
+
+4
+00:00:07,723 --> 00:00:12,770
+This calculator turns your deployment choices and addresses into a connectivity matrix.
+
+5
+00:00:13,007 --> 00:00:17,723
+Your organisation handles firewall requests and approvals outside the application.
+
+6
+00:00:18,212 --> 00:00:22,964
+We will use a simulated example with Foundation Central, ZTF-Orchestrator,
+
+7
+00:00:23,204 --> 00:00:28,048
+Prism Central, a Windows jump server and an LCM Darksite repository.
+
+8
+00:00:28,252 --> 00:00:32,670
+The example does not contact a cluster or prove that a firewall permits the traffic.
+
+9
+00:00:32,988 --> 00:00:34,817
+Start in Deployment and services.
+
+10
+00:00:35,164 --> 00:00:38,390
+Select AHV and enter the actual software versions.
+
+11
+00:00:38,598 --> 00:00:41,814
+Choose the Foundation Central method that matches your deployment.
+
+12
+00:00:41,968 --> 00:00:47,216
+Enable Prism Central management, ZTF-Orchestrator, jump-server access and
+
+13
+00:00:47,216 --> 00:00:48,534
+Darksite updates.
+
+14
+00:00:48,838 --> 00:00:52,039
+These choices determine which catalogue entries can apply.
+
+15
+00:00:52,264 --> 00:00:55,174
+Do not change a version just to make a warning disappear.
+
+16
+00:00:55,549 --> 00:00:59,448
+Load your company or site network profile to reuse shared services.
+
+17
+00:00:59,730 --> 00:01:02,999
+Check its site, scope and evidence before using it.
+
+18
+00:01:03,163 --> 00:01:07,659
+A profile can provide DNS, time servers and directory settings.
+
+19
+00:01:07,856 --> 00:01:11,909
+It does not replace the new cluster's node inventory, and an old firewall
+
+20
+00:01:11,909 --> 00:01:14,699
+confirmation may not cover a new network path.
+
+21
+00:01:15,088 --> 00:01:20,160
+In Addresses, enter each host, controller virtual machine and hardware-management
+
+22
+00:01:20,165 --> 00:01:21,260
+address separately.
+
+23
+00:01:21,470 --> 00:01:26,372
+Add the cluster virtual addresses, Prism Central nodes and backplane interfaces,
+
+24
+00:01:26,548 --> 00:01:29,700
+the jump server and the orchestrator's execution address.
+
+25
+00:01:30,004 --> 00:01:33,079
+Use the network zones to show where each endpoint sits.
+
+26
+00:01:33,349 --> 00:01:37,283
+A virtual address is not automatically the interface that starts a connection.
+
+27
+00:01:37,829 --> 00:01:41,652
+Configuration questions explain what is still needed in plain language.
+
+28
+00:01:41,945 --> 00:01:47,663
+For Darksite, supply the LCM version, repository URL, any redirect and the
+
+29
+00:01:47,663 --> 00:01:51,689
+exact CVM and Prism Central interfaces that download updates.
+
+30
+00:01:52,015 --> 00:01:55,007
+The configured URLs determine the repository ports.
+
+31
+00:01:55,279 --> 00:02:00,500
+For each of the six ZTF paths, supply the real caller, destination, port,
+
+32
+00:02:00,612 --> 00:02:03,167
+access phase and configuration reference.
+
+33
+00:02:03,300 --> 00:02:06,054
+Add any company requirements with their own evidence.
+
+34
+00:02:06,457 --> 00:02:08,057
+Now consider replies.
+
+35
+00:02:08,302 --> 00:02:12,905
+If the firewall's behaviour has not been confirmed, keep Not sure yet.
+
+36
+00:02:13,124 --> 00:02:17,236
+Ask the firewall team to check every enforcement point on these paths.
+
+37
+00:02:17,476 --> 00:02:21,809
+Does it allow matching established TCP replies back to the original client port?
+
+38
+00:02:22,015 --> 00:02:25,188
+Does it track matching IPv4 ping replies?
+
+39
+00:02:25,471 --> 00:02:30,210
+Have routing, network address translation and high-availability paths been covered?
+
+40
+00:02:30,488 --> 00:02:34,706
+Only select Stateful after that scope is confirmed, and record the reviewer,
+
+41
+00:02:34,797 --> 00:02:37,650
+date, devices, policies and evidence.
+
+42
+00:02:37,997 --> 00:02:40,953
+Live tests may still be pending: say so.
+
+43
+00:02:41,189 --> 00:02:46,943
+For administrator diagnostics, select IPv4 ping only when that is the requirement.
+
+44
+00:02:47,205 --> 00:02:50,819
+The calculator does not need permission for every ICMP type.
+
+45
+00:02:51,031 --> 00:02:54,845
+A stateless or mixed path needs a separate return-traffic design;
+
+46
+00:02:55,127 --> 00:02:57,653
+broad client-port ranges are not guessed.
+
+47
+00:02:57,858 --> 00:02:59,645
+Open Rules and gaps.
+
+48
+00:02:59,949 --> 00:03:04,125
+The calculator evaluates every original catalogue entry, plus the additional
+
+49
+00:03:04,258 --> 00:03:05,642
+configured requirements.
+
+50
+00:03:05,886 --> 00:03:09,912
+Included, excluded and unresolved entries remain traceable.
+
+51
+00:03:10,152 --> 00:03:13,070
+A rule count is not a completeness guarantee.
+
+52
+00:03:13,267 --> 00:03:15,395
+Missing addresses are operator inputs;
+
+53
+00:03:15,443 --> 00:03:19,861
+a genuine release-specific documentation ambiguity is shown separately.
+
+54
+00:03:20,109 --> 00:03:24,968
+For the documented modern profile, TCP port twenty-one-oh-six retains both
+
+55
+00:03:25,058 --> 00:03:28,832
+initiating directions between CVMs and Prism Central nodes.
+
+56
+00:03:29,228 --> 00:03:33,452
+Export the matrix CSV for the network team, full source coverage for the
+
+57
+00:03:33,452 --> 00:03:37,031
+evidence, and missing details if anything remains unresolved.
+
+58
+00:03:37,249 --> 00:03:39,409
+Save the configuration to continue later.
+
+59
+00:03:39,659 --> 00:03:44,240
+These files contain network inventory, so store them in your approved location.
+
+60
+00:03:44,523 --> 00:03:48,571
+A complete calculation still needs your organisation's firewall implementation
+
+61
+00:03:48,747 --> 00:03:51,211
+and connectivity testing before deployment.

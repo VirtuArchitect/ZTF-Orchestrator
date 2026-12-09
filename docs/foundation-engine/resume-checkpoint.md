@@ -1,6 +1,6 @@
 # Native Foundation Resume Checkpoint
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` stable. See [release status and accepted exceptions](../current-status.md). The technical scope and any preview or controlled-UAT limitations of this document remain in force.
 
 Native Foundation resume checkpoints are read-only restart-position manifests.
 They describe where a future native Foundation job could resume after an

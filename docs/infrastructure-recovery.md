@@ -1,6 +1,6 @@
 # Infrastructure Recovery Preparation and Rebuild
 
-Current release marker: `v1.8.5-rc1` (prerelease; production deployment use reported separately).
+Current release marker: `v1.8.5` stable. Site UAT and the working-day soak remain documented release exceptions; procedure-specific acceptance and support boundaries still apply. See [current release status](current-status.md).
 
 > Backups preserve what you need to recover. Our focus is preparing and
 > rehearsing how to rebuild the infrastructure you recover onto.

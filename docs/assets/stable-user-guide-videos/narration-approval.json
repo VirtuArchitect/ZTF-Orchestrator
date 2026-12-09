@@ -1,0 +1,105 @@
+{
+  "approvedAt": "2026-12-08T09:06:43.360516+00:00",
+  "source": "3f280710941a11c015dc724138caeba756259a7c",
+  "scripts": [
+    {
+      "part": 0,
+      "file": "Part-00-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "58b147869e30e5e078f333cf80b62cff3de8cab00467dad7ef2d26341c2e3d21",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "1a7c370a53367f3a5f967cd28e7989728ead5a528f0a597a0f50e2d95c0bc2c0",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 2,
+      "file": "Part-02-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "4e77bb53972b99ac85b4d9435efcca5b8b367ac00f7d1b4ae40b601f20f4938f",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "33005415c3eaf56c71752d61e7a02a04138fae9aaa7ed59448f5a9514bc0d753",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 6,
+      "file": "Part-06-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "9fb7e5717425831792ed149487218970c4585fa6a0fb2eadec1f6578be462a42",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "34af6766687510d2e635e7c41a770dd2a67c8724a1fc63764ff09d84f5ab7c4f",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 7,
+      "file": "Part-07-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "448b24fe4a29efe4988ac108538b2997d58a08b15fb13f3da111322b554c3377",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "0b6d6217e0b6e9faa32e1155d279f8b9fbde03b60d3a8d7ee084134c378eb874",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 8,
+      "file": "Part-08-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "90f5d7b480a65950a3fc706d7037c6bc2b92ea2de374f0bd5562f71869c26fec",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "7ffed7fe6413a5c27aba533611b046cff73ed79c453a015b9531ccb9aabbb04e",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 10,
+      "file": "Part-10-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "182768e914d8abc206e203d9947dd8edab0d19af89a1f5f86173518fc05e46a8",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "c16777ce2a4763fb31015054c79582e5e74019a3dd336f42295dec4deb4b2fce",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 11,
+      "file": "Part-11-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "e01092553511f8f2e530a1d1eeda380caea6bcda050d7f04423bb3dd39f9983d",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "5e0115a17c622aa295dae6e389e7be49841340339a7f7221056f741c9f79f83c",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 16,
+      "file": "Part-16-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "3799f7586453fe19a36d8697e1c28d72be5b4c9f406ba29fc1fc765c931042f6",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "c303c95fd750a54f2c34945103b5800af4c9d81f25871a5a5e06c8f66b9e66c3",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 18,
+      "file": "Part-18-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "677b27cdc98060cae8c946da563976c7a6f119182b132067f4b1ab7596301a13",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "3b753e7b41deffa1741db3033bcac49cd22e46442b4ddf0125cf45f2de5c6067",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 20,
+      "file": "Part-20-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "319f767e77380af9d3b0a3b453a987a97859a232fcbf1facadf51e3c01ddb174",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "7a4e3c8f2755fa2dd403c0e9bdb1ea35cfcd59fb494f7dfdc7040703acb08f77",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    },
+    {
+      "part": 23,
+      "file": "Part-23-Approved-Spoken-Script.txt",
+      "approvedTextSha256": "0ef88dee25fb0d87ef579224f15ca3027ccf85ece2cb78eb24b3b048dc96bc23",
+      "normalization": "UTF-8, LF, outer whitespace stripped",
+      "sha256": "59d34c4b303b4241f70631c1cff0d0071430be5bf15bea10fb68bc0fd7a9d251",
+      "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+      "approval": "approved as written"
+    }
+  ]
+}

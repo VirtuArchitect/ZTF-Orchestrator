@@ -57,4 +57,19 @@ for (const document of catalogue.documents) {
 writeFileSync(resolve(output, 'library.json'), JSON.stringify(catalogue, null, 2) + '\n');
 writeFileSync(resolve(output, 'SHA256SUMS.txt'), checksums.join('\n') + '\n');
 copyFileSync(resolve(root, 'docs/manuals/current/collection-register.json'), resolve(output, 'collection-register.json'));
+// Copy explicitly recorded current Word companions, verifying their exact bytes.
+const companionPath = resolve(root, 'docs/manuals/current/stable-guide-downloads.json');
+if (readdirSync(dirname(companionPath)).includes('stable-guide-downloads.json')) {
+  const companion = JSON.parse(readFileSync(companionPath, 'utf8'));
+  for (const item of companion.files.filter(item => item.source.endsWith('.docx'))) {
+    const path = containedSource(item.source);
+    if (!path.endsWith('.docx')) throw new Error('Unsupported companion file type.');
+    const data = readFileSync(path);
+    const digest = createHash('sha256').update(data).digest('hex');
+    if (digest !== item.sha256 || data.length !== item.bytes || data.subarray(0, 2).toString() !== 'PK') throw new Error('Word companion integrity mismatch.');
+    copyFileSync(path, resolve(output, 'files', basename(path)));
+    checksums.push(`${digest}  files/${basename(path)}`);
+  }
+  writeFileSync(resolve(output, 'SHA256SUMS.txt'), checksums.join('\n') + '\n');
+}
 console.log(`Built documentation library: ${catalogue.documents.length} verified PDFs.`);

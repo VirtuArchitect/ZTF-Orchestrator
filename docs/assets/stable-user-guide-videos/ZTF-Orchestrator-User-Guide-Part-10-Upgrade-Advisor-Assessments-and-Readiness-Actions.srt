@@ -1,0 +1,107 @@
+1
+00:00:00,256 --> 00:00:04,096
+Upgrade Advisor is a read-only risk assessment, not an upgrade
+
+2
+00:00:04,224 --> 00:00:08,405
+executor. For Cluster A, enter the intended current and target
+
+3
+00:00:08,576 --> 00:00:13,269
+versions. Use saved PE and optional PC credential references for
+
+4
+00:00:13,312 --> 00:00:14,885
+the supported inventory reads.
+
+5
+00:00:15,136 --> 00:00:18,869
+Review the PE and PC certificate choices before collection.
+
+6
+00:00:19,317 --> 00:00:23,883
+For an administrator, the current PE draft permits a scoped exception, while
+
+7
+00:00:23,925 --> 00:00:26,101
+PC verification starts enabled.
+
+8
+00:00:26,357 --> 00:00:29,699
+Enable verification whenever the endpoint certificate is trusted.
+
+9
+00:00:30,069 --> 00:00:34,208
+The PE and PC inventory controls have separate request-scoped TLS
+
+10
+00:00:34,293 --> 00:00:38,652
+settings. An administrator can make a deliberate temporary exception where permitted.
+
+11
+00:00:39,044 --> 00:00:43,609
+The exception is audited and retained with collection results, and the controls reset
+
+12
+00:00:43,695 --> 00:00:45,892
+to their role-specific defaults afterward.
+
+13
+00:00:46,169 --> 00:00:50,527
+It does not change recovery health, drift or other workflows' trust settings.
+
+14
+00:00:50,965 --> 00:00:55,189
+Review what the collection actually returned and what remains Unknown.
+
+15
+00:00:55,487 --> 00:00:58,047
+A failed read is not a version value.
+
+16
+00:00:58,389 --> 00:01:02,826
+NCC, LCM prechecks, firmware, Foundation and
+
+17
+00:01:02,869 --> 00:01:06,246
+compatibility evidence are not all collected automatically.
+
+18
+00:01:06,550 --> 00:01:10,561
+Supply missing information through the appropriate independent procedure and retain
+
+19
+00:01:10,647 --> 00:01:13,889
+its source. Run the assessment and open each finding.
+
+20
+00:01:14,188 --> 00:01:18,454
+Check its source, affected version or feature, severity and recommended
+
+21
+00:01:18,625 --> 00:01:23,205
+action. A saved declaration that release notes or compatibility were reviewed
+
+22
+00:01:23,290 --> 00:01:25,445
+is not an automatic vendor check.
+
+23
+00:01:25,722 --> 00:01:29,946
+Resolve the finding through its documented evidence, not by changing a label to look
+
+24
+00:01:29,989 --> 00:01:34,278
+ready. Save the assessment snapshot with its inputs, collection provenance and
+
+25
+00:01:34,321 --> 00:01:37,841
+findings. Reassess when the target or evidence changes.
+
+26
+00:01:38,246 --> 00:01:42,338
+Use the result alongside the vendor upgrade process and site change approval.
+
+27
+00:01:42,632 --> 00:01:46,936
+It does not certify every hardware combination or submit an upgrade.

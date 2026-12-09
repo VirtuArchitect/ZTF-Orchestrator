@@ -474,7 +474,9 @@ def test_native_foundation_phase_catalog_docs_match_server_contract():
     assert 'GET /api/native-foundation/phases' in roadmap
     assert 'GET /api/native-foundation/phases' in architecture
     assert 'GET /api/native-foundation/phases' in support_matrix
-    assert 'GET /api/native-foundation/phases' in user_guide
+    # Keep the operational guide concise while retaining the detailed API contract.
+    assert 'architecture/native-foundation-engine.md' in user_guide
+    assert 'separate read-only planning and review surface' in user_guide
     assert 'POST /api/native-foundation/phases/advancement-review' in advancement_doc
     assert 'POST /api/native-foundation/phases/advancement-review' in architecture
     assert 'POST /api/native-foundation/phases/advancement-review' in support_matrix

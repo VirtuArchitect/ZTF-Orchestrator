@@ -1,0 +1,350 @@
+{
+  "captureDate": "2026-12-08",
+  "sourceCommit": "3f280710941a11c015dc724138caeba756259a7c",
+  "frontend": "unmodified standard console frontend with demo mode disabled",
+  "browserClock": "2026-11-02T09:30:00Z fixed to match the documentation dataset",
+  "data": "synthetic responses from repository demo fixtures in a separate page",
+  "liveInfrastructureConnected": false,
+  "externalRequestsBlocked": true,
+  "imagesRetouched": false,
+  "captures": [
+    {
+      "name": "start",
+      "route": "/start",
+      "title": "Start Here",
+      "file": "start.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "configure",
+      "route": "/start/configure",
+      "title": "Configure an Existing Cluster",
+      "file": "configure.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "clusters",
+      "route": "/clusters",
+      "title": "Clusters",
+      "file": "clusters.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "global-config",
+      "route": "/global-config",
+      "title": "Global Configuration",
+      "file": "global-config.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "configs",
+      "route": "/configs",
+      "title": "Config Files",
+      "file": "configs.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "foundation-vm",
+      "route": "/workflows/cluster-create-foundation-vm",
+      "title": "Cluster Create (Foundation VM)",
+      "file": "foundation-vm.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "config-cluster",
+      "route": "/workflows/config-cluster",
+      "title": "Configure Cluster",
+      "file": "config-cluster.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "scripts",
+      "route": "/scripts",
+      "title": "Scripts 1.x",
+      "file": "scripts.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "reviewed-objects",
+      "route": "/workflows/review-existing-objects",
+      "title": "Review Existing Objects",
+      "file": "reviewed-objects.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "uplink",
+      "route": "/configure/ahv-uplink-migration",
+      "title": "AHV Uplink Migration",
+      "file": "uplink.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "dare",
+      "route": "/configure/dare",
+      "title": "Enable Data-at-Rest Encryption (DARE)",
+      "file": "dare.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "jobs",
+      "route": "/jobs",
+      "title": "Jobs / Queue",
+      "file": "jobs.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "executions",
+      "route": "/executions",
+      "title": "Execution History",
+      "file": "executions.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "approvals",
+      "route": "/approvals",
+      "title": "Approval Gates  Approval Gates2",
+      "file": "approvals.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "schedules",
+      "route": "/schedules",
+      "title": "Scheduled Executions  Scheduled Executions",
+      "file": "schedules.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "parallel",
+      "route": "/parallel",
+      "title": "Parallel Execution  Parallel Execution",
+      "file": "parallel.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "upgrade-advisor",
+      "route": "/upgrade-advisor",
+      "title": "Upgrade Advisor",
+      "file": "upgrade-advisor.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "users",
+      "route": "/users",
+      "title": "Users & Roles",
+      "file": "users.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "settings",
+      "route": "/settings",
+      "title": "Settings",
+      "file": "settings.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "connectivity",
+      "route": "/firewall-planner",
+      "title": "Connectivity Connectivity calculator",
+      "file": "connectivity.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "overview",
+      "route": "/overview",
+      "title": "Overview",
+      "file": "overview.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "deploy",
+      "route": "/start/deploy",
+      "title": "Deploy a Cluster",
+      "file": "deploy.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "yaml-studio",
+      "route": "/yaml-studio",
+      "title": "YAML Studio",
+      "file": "yaml-studio.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "pipelines",
+      "route": "/pipelines",
+      "title": "Pipelines",
+      "file": "pipelines.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "access-control",
+      "route": "/access-control",
+      "title": "Access Control",
+      "file": "access-control.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "recovery",
+      "route": "/recovery",
+      "title": "Disaster Recovery",
+      "file": "recovery.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "monitor",
+      "route": "/start/monitor",
+      "title": "Monitor & Verify",
+      "file": "monitor.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    },
+    {
+      "name": "appliance-updates",
+      "route": "/appliance",
+      "title": "Appliance Operations",
+      "file": "appliance-updates.png",
+      "publicWebsiteNavigationCount": 0,
+      "headerTop": 0,
+      "viewport": {
+        "width": 1600,
+        "height": 1050
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unhandledFixtureRequests": []
+}

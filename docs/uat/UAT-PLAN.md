@@ -1,6 +1,6 @@
 # UAT Plan
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` stable. See [release status and accepted exceptions](../current-status.md). The technical scope and any preview or controlled-UAT limitations of this document remain in force.
 
 Controlled UAT proves that a specific ZTF-Orchestrator deployment can be
 operated with named users, approvals, backups, validation, evidence capture, and

@@ -1,6 +1,6 @@
 # Native Foundation Plan And Approval Binding
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` stable. See [release status and accepted exceptions](../current-status.md). The technical scope and any preview or controlled-UAT limitations of this document remain in force.
 
 Native Foundation plan generation creates deterministic read-only metadata for
 a `native-foundation-deploy` intent. The plan does not authorize or run

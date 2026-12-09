@@ -1,5 +1,35 @@
 # ZTF-Orchestrator Documentation Collection
 
+## Stable documentation edition - 8 December 2026
+
+This edition follows **v1.8.5**, application source `3f28071`. Use the
+[stable release](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5)
+and the [current source and acceptance status](../current-status.md).
+Site UAT and the working-day soak were accepted as documented exceptions; stable
+publication does not record those checks as completed. Dated build and media
+sections below retain their original identities and are historical references.
+
+Current operations include datacenter/cluster pipeline organisation, reusable
+Operator/Viewer permission profiles and bulk cluster selection, credential
+dropdowns, network-specific preflight and the separate Review Existing Objects
+workflow. Saved pipelines, approval records and completed recovery work are
+preserved. The narrowly eligible final registration retry retains its existing
+reconciliation and approval checks. No documentation update executes a workflow.
+
+All three Create Cluster paths retain distinct uses: Foundation Central for its
+managed service, FCA for its supported appliance API, and classic Foundation VM
+for local imaging. Factory Foundation VM enablement retains administrator access,
+exact confirmation, configured approvals and explicit opt-outs. Initial Host &
+CVM Password Setup retains its own validation gate. DARE retains licensing,
+health and supported-state checks; general PE alerts alone do not gate uplink
+migration or the supported MTU operation. PE TLS exceptions never bypass PC TLS
+or pinned CVM SSH identity checks. Built-in SSO/MFA remains an optional roadmap
+enhancement and a release requirement only where organisational policy demands it.
+
+Fresh console figures and refreshed tutorial visuals use light mode and
+anonymised simulated data at the stable source. They show the actual console
+layout, not website navigation, and do not establish hardware acceptance.
+
 Browse the [PDF documentation library](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) to search the collection, preview guides and download individual PDFs.
 
 ## Current video edition

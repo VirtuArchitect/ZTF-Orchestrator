@@ -1,0 +1,147 @@
+1
+00:00:00,256 --> 00:00:04,864
+Under Configure, open AHV Uplink Migration and choose PE direct.
+
+2
+00:00:05,205 --> 00:00:07,467
+Prism Central is not required for this path.
+
+3
+00:00:07,723 --> 00:00:11,284
+Enter the expected cluster UUID and PE endpoint.
+
+4
+00:00:11,474 --> 00:00:15,954
+Select the PE credential from Global Config using its reference and username.
+
+5
+00:00:16,210 --> 00:00:20,733
+Select the separate nutanix CVM credential reference, then provide independently
+
+6
+00:00:20,904 --> 00:00:24,669
+verified SSH host-key fingerprints for every CVM.
+
+7
+00:00:24,935 --> 00:00:27,666
+Keep the required CVM-to-host trust intact.
+
+8
+00:00:28,093 --> 00:00:32,573
+New deployment and recovery drafts leave PE certificate verification optional with a
+
+9
+00:00:32,615 --> 00:00:34,100
+per-run exception reason.
+
+10
+00:00:34,434 --> 00:00:38,999
+Review that reason and the risk: HTTPS remains encrypted, but the
+
+11
+00:00:39,041 --> 00:00:42,071
+certificate no longer authenticates the PE endpoint.
+
+12
+00:00:42,412 --> 00:00:46,338
+The exception is included in the plan, independent approval and audit.
+
+13
+00:00:46,508 --> 00:00:49,471
+It never bypasses SSH host-key checks.
+
+14
+00:00:49,849 --> 00:00:54,158
+Run read-only discovery and verify identity, complete membership and
+
+15
+00:00:54,201 --> 00:00:55,460
+network inventory.
+
+16
+00:00:55,822 --> 00:00:58,510
+Watch the progress, result and error panel.
+
+17
+00:00:58,809 --> 00:01:02,143
+Continue stays disabled until usable discovery completes.
+
+18
+00:01:02,447 --> 00:01:06,970
+Review licensing and default-password alerts separately: aggregate PE health is
+
+19
+00:01:07,055 --> 00:01:09,615
+not a network discovery or migration gate.
+
+20
+00:01:09,914 --> 00:01:14,095
+Operational uplinks, management connectivity, complete evidence and the
+
+21
+00:01:14,138 --> 00:01:16,128
+action-specific checks still apply.
+
+22
+00:01:16,411 --> 00:01:21,062
+Choose Create a new virtual switch, such as V S one, or a consistent
+
+23
+00:01:21,232 --> 00:01:22,491
+existing destination.
+
+24
+00:01:22,811 --> 00:01:27,389
+In PE-direct mode, V S one maps to local bridge B R one.
+
+25
+00:01:27,701 --> 00:01:32,352
+For every host, retain at least two operational uplinks on B R zero and
+
+26
+00:01:32,394 --> 00:01:36,704
+two at the destination. Review cabling, VLANs, MTU,
+
+27
+00:01:36,917 --> 00:01:38,890
+capacity and console access.
+
+28
+00:01:39,328 --> 00:01:43,168
+Run read-only preflight and have a different administrator approve the exact
+
+29
+00:01:43,338 --> 00:01:48,032
+assignments. Packaged appliances enable reviewed live application by default.
+
+30
+00:01:48,288 --> 00:01:51,199
+An explicit host override can retain planning mode.
+
+31
+00:01:51,508 --> 00:01:55,945
+Confirm representative hardware validation for your environment; a passed draft
+
+32
+00:01:56,201 --> 00:01:58,258
+or mock test does not establish it.
+
+33
+00:01:58,618 --> 00:02:03,056
+After the required checks and confirmation, the approved worker processes hosts
+
+34
+00:02:03,184 --> 00:02:07,792
+sequentially and verifies retained management connectivity and both assignments.
+
+35
+00:02:08,090 --> 00:02:11,172
+A failed or uncertain action stops later hosts.
+
+36
+00:02:11,480 --> 00:02:15,576
+Keep completed work recorded and reconcile the actual bridges before a new
+
+37
+00:02:15,618 --> 00:02:19,406
+plan; there is no automatic retry or rollback.

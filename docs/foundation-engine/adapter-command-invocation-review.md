@@ -1,6 +1,6 @@
 # Native Foundation Adapter Command Invocation Review
 
-Current release marker: `v1.8.5-rc1` (controlled-UAT release candidate).
+Current release marker: `v1.8.5` stable. See [release status and accepted exceptions](../current-status.md). The technical scope and any preview or controlled-UAT limitations of this document remain in force.
 
 Adapter command invocation review records the owner, private command catalog
 reference, invocation policy reference, execution identity reference, and output

@@ -1,0 +1,18 @@
+{
+  "version": "1.8.5",
+  "date": "2026-12-08",
+  "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+  "publicationStatus": "Prepared locally; not a published GitHub Release asset",
+  "files": [
+    {
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx",
+      "sha256": "ca07800eac9790073389dff6e7755f46e7d2485200fdaeafba19537a3af2ee1f",
+      "bytes": 3326122
+    },
+    {
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
+      "sha256": "7455d89e72afc90b1a1b5bd0d1ed83b54cf6cf1414311df87aa9c3588a974765",
+      "bytes": 2171748
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+1
+00:00:00,256 --> 00:00:04,907
+In Administration, Setup and Install, verify the compatible ZTF one
+
+2
+00:00:04,992 --> 00:00:09,301
+point x runtime. Framework status starts as Checking framework while detection
+
+3
+00:00:09,515 --> 00:00:13,263
+runs. Installed framework files do not prove cluster health.
+
+4
+00:00:13,471 --> 00:00:18,036
+Retained NKP or two point x binaries do not make their retired console
+
+5
+00:00:18,079 --> 00:00:22,516
+execution available. Open Users, then Sessions as an administrator.
+
+6
+00:00:22,857 --> 00:00:27,380
+Three signed-in users and five sessions can represent several sign-ins by the same
+
+7
+00:00:27,465 --> 00:00:32,126
+account. Recently active means recorded interaction within five minutes; an
+
+8
+00:00:32,169 --> 00:00:36,180
+unexpired session is not proof that a person is currently using the console.
+
+9
+00:00:36,521 --> 00:00:40,532
+Review username, sign-in role and time, last activity and
+
+10
+00:00:40,617 --> 00:00:45,157
+expiry. Passive polling does not itself prove activity, and activity does
+
+11
+00:00:45,200 --> 00:00:46,715
+not extend expiry.
+
+12
+00:00:47,035 --> 00:00:51,642
+To revoke one session, review its identifier and confirmation, then inspect the
+
+13
+00:00:51,685 --> 00:00:55,907
+audit record. Do not confuse revocation with deleting the user account.
+
+14
+00:00:56,191 --> 00:00:59,988
+Back up configuration and the matching database and application data through the
+
+15
+00:01:00,031 --> 00:01:01,695
+approved maintenance procedure.
+
+16
+00:01:01,994 --> 00:01:04,566
+Keep verified copies outside the appliance.
+
+17
+00:01:04,919 --> 00:01:09,528
+Preserve credentials, pipelines, approval records and recovery progress
+
+18
+00:01:09,784 --> 00:01:14,003
+together. Do not use unrelated backup halves as a restore pair.
+
+19
+00:01:14,421 --> 00:01:19,072
+For support, record the running image and health build identity, relevant job
+
+20
+00:01:19,157 --> 00:01:21,504
+identifiers and safe audit evidence.
+
+21
+00:01:21,931 --> 00:01:25,185
+A downloaded update is not an installed update.
+
+22
+00:01:25,495 --> 00:01:29,761
+Keep passwords, private keys and customer details out of screenshots and
+
+23
+00:01:29,804 --> 00:01:31,319
+exported diagnostics.
+
+24
+00:01:31,681 --> 00:01:34,748
+Use the current written guide for the version-specific procedure.
+
+25
+00:01:35,163 --> 00:01:39,814
+Use Access Control to assign reusable Viewer or Operator permission profiles.
+
+26
+00:01:40,155 --> 00:01:44,571
+Select one or more accounts, then the intended datacenters and clusters.
+
+27
+00:01:44,891 --> 00:01:47,563
+Datacenter inheritance is an explicit choice.
+
+28
+00:01:47,846 --> 00:01:52,049
+Existing Operator and Viewer accounts receive no implicit cluster grants.
+
+29
+00:01:52,369 --> 00:01:56,529
+Their Operations workspace shows only assigned scope; raw credentials,
+
+30
+00:01:56,721 --> 00:02:01,143
+YAML, logs, administration and approvals remain restricted.
+
+31
+00:02:01,385 --> 00:02:06,035
+Group labels in Global Config do not grant permission, and a reviewed pipeline needs
+
+32
+00:02:06,163 --> 00:02:08,246
+its explicit execution binding.

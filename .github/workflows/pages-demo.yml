@@ -44,7 +44,7 @@ jobs:
           cp public/favicon.png public/favicon.svg public/zto-logo-mark.svg dist-demo/
           cp -R docs/pages/project/. dist-demo/
           cp docs/pages/project-redirect.html dist-demo/project/index.html
-          cp docs/assets/readme-hero/interactive-demo-overview-light.png dist-demo/demo-overview-light.png
+          cp docs/assets/console-captures/2026-12-08/overview.png dist-demo/demo-overview-light.png
           cp dist-demo/social-preview.png dist-demo/demo-overview-light.png dist-demo/project/
 
       - name: Assemble verified PDF documentation library
@@ -76,6 +76,10 @@ jobs:
           mkdir -p "$output"
           cp "$source"/*.mp4 "$source"/*.jpg "$source"/*.srt "$source"/*.vtt "$source"/*-transcript.txt "$source"/*-chapters.txt "$source"/SHA256SUMS "$output/"
           (cd "$output" && sha256sum -c SHA256SUMS)
+
+      - name: Assemble stable tutorial edition
+        # Current media is separate from retained November editions.
+        run: python3 scripts/package-stable-tutorials.py dist-demo/tutorials/stable
 
       - name: Record published source identity
         env:

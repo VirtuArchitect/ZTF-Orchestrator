@@ -5,6 +5,21 @@
 **v1.8.5 is the stable release.** See the [release decision and accepted exceptions](releases/v1.8.5-readiness.md), [release downloads](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5) and [installation checklist](../install-checklist-v1.8.5.md). The release is cumulative through candidate source `690a8ef`, plus promotion metadata and PostgreSQL test/CI corrections. Unpublished local work is excluded. Historical packages, Build #72 disks and dated media below retain their original contents and provenance. Publishing stable does not turn outstanding site acceptance into completed validation.
 
 
+## Stable factory builds and documentation edition - 8 December 2026
+
+All three factory profiles passed [run 48022451641](https://github.com/VirtuArchitect/ZTF-Orchestrator/actions/runs/48022451641)
+at stable source `3f28071`. Use [Standard, Airgap and Minimal downloads and
+checksums](appliance-stable.md). These are Actions artifact archives; the matching
+receipts are Release assets. First boot, guided cutover and rollback acceptance
+on a real AHV appliance remain distinct from build success.
+
+The [stable documentation and media edition](stable-documentation-media.md)
+refreshes the combined Word/PDF guide, source PDFs, current console figures and
+tutorials. Eleven approved narration revisions use the existing Joanna voice,
+light mode and English captions. The source edition is prepared locally and
+requires separate publication; existing Release downloads remain unchanged.
+
+
 ## Connectivity addition — 30 November 2026
 
 The Connectivity Calculator is published from application source `1c64fdd` in

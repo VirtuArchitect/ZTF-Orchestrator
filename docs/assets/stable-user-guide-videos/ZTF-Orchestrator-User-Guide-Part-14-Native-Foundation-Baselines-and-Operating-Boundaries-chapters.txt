@@ -1,0 +1,5 @@
+00:00:00.000 Ask what actually ran
+00:00:17.311 Review the intended target
+00:00:34.631 Choose the established deployment
+00:00:51.799 Verify beyond a probe
+00:01:10.142 Keep evidence bounded

@@ -1,4 +1,7 @@
-"""Ensure the published guide, source provenance and Pages media stay in sync."""
+"""Verify retained media editions and their original publication provenance.
+
+Current stable player and media checks are in test_stable_documentation_media.py.
+"""
 import hashlib
 import json
 import re
@@ -21,7 +24,7 @@ def test_extended_deployment_walkthrough_is_separate_and_verified():
     folder = ROOT / 'docs/assets/deployment-progress-video'
     publication = json.loads((folder / 'publication.json').read_text(encoding='utf-8'))
     verification = json.loads((folder / 'verification.json').read_text(encoding='utf-8'))
-    page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
+    page = (ROOT / 'public/tutorials/previous-2026-11-30.html').read_text(encoding='utf-8')
     extended, _ = json.JSONDecoder().raw_decode(page.split('const extendedVideos=', 1)[1])
     assert [entry['part'] for entry in extended] == [23, 24]
     entry = next(entry for entry in extended if entry['part'] == 23)
@@ -271,7 +274,7 @@ def test_visual_topic_audit_preserves_all_audio_captions_and_chapter_links():
         for name, expected_hash in row['companionSha256'].items():
             assert Path(name).name == name
             assert recording.get('companionSha256', {}).get(name, hashlib.sha256((media / name).read_bytes()).hexdigest()) == expected_hash
-    page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
+    page = (ROOT / 'public/tutorials/previous-2026-11-30.html').read_text(encoding='utf-8')
     assert 'media/Update-verification.json' in page
 
 
@@ -286,7 +289,7 @@ def test_training_media_integrity_and_pages_packaging():
     assert files == {p.name for p in media.iterdir() if p.is_file() and p.name != 'SHA256SUMS'}
     manifest = json.loads((media / 'series-manifest.json').read_text(encoding='utf-8'))
     assert manifest['liveActionsExecuted'] is False
-    page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
+    page = (ROOT / 'public/tutorials/previous-2026-11-30.html').read_text(encoding='utf-8')
     assert 'ZTF-Orchestrator Overview' in page and 'media/' in page
     catalogue, _ = json.JSONDecoder().raw_decode(page.split('const videos=', 1)[1])
     assert len(catalogue) == len(manifest['verification']) == manifest['parts']
@@ -438,7 +441,7 @@ def test_current_operator_documentation_local_link_targets_exist():
 
 
 def test_part_02_compares_all_create_cluster_workflows():
-    page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
+    page = (ROOT / 'public/tutorials/previous-2026-11-30.html').read_text(encoding='utf-8')
     catalogue, _ = json.JSONDecoder().raw_decode(page.split('const videos=', 1)[1])
     part = catalogue[2]
     assert part['title'] == 'Create Cluster Workflows and Deployment Use Cases'
