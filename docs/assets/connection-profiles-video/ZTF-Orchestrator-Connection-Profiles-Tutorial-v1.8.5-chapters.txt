@@ -1,0 +1,9 @@
+0:00 Start with shared defaults
+0:15 Prepare credential references
+0:37 Create a named profile
+0:59 Populate service defaults
+1:23 Review and save
+1:51 Use a fresh workflow form
+2:15 Hand off to a pipeline
+2:33 Understand connection tests
+2:51 Completion checks

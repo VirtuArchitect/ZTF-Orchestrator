@@ -77,6 +77,15 @@ jobs:
           cp "$source"/*.mp4 "$source"/*.jpg "$source"/*.srt "$source"/*.vtt "$source"/*-transcript.txt "$source"/*-chapters.txt "$source"/SHA256SUMS "$output/"
           (cd "$output" && sha256sum -c SHA256SUMS)
 
+      - name: Add Connection Profiles walkthrough
+        run: |
+          source=docs/assets/connection-profiles-video
+          output=dist-demo/tutorials/connection-profiles/media
+          (cd "$source" && sha256sum -c SHA256SUMS)
+          mkdir -p "$output"
+          cp "$source"/* "$output/"
+          (cd "$output" && sha256sum -c SHA256SUMS)
+
       - name: Assemble stable tutorial edition
         # Current media is separate from retained November editions.
         run: python3 scripts/package-stable-tutorials.py dist-demo/tutorials/stable

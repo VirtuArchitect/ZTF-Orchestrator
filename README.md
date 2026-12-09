@@ -29,6 +29,8 @@ website navigation stays on the public landing and documentation pages.
 
 Browse the [PDF documentation library](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/) to search the collection, preview guides and download individual PDFs.
 
+For shared service defaults and multi-site configuration authoring, use the [Connection Profiles Operational Guide](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/?doc=connection-profiles-operational-guide), with PDF and editable Word editions.
+
 ![ZTF-Orchestrator banner with three teal-linked server clusters on a pale background](docs/assets/readme-hero/ztf-orchestrator-banner-light.webp)
 
 Prepare cluster configuration, run governed ZTF 1.x pipelines, and recover

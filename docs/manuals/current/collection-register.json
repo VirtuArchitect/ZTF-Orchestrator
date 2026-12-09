@@ -1,7 +1,7 @@
 {
   "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
   "reviewed": "2026-12-08",
-  "currentDocuments": 322,
+  "currentDocuments": 323,
   "historicalDocuments": 209,
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
@@ -2424,6 +2424,11 @@
       "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx",
       "disposition": "published-current",
       "reason": "Editable stable combined Administrator and User Guide companion."
+    },
+    {
+      "path": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
+      "disposition": "published-current",
+      "reason": "Editable Connection Profiles operational guide with retained standard ZTF cover and anonymised examples."
     }
   ],
   "providedDocuments": [
@@ -13583,6 +13588,18 @@
         {
           "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx",
           "sha256": "ca07800eac9790073389dff6e7755f46e7d2485200fdaeafba19537a3af2ee1f",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "connection-profiles-operational-guide",
+      "source": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
+      "sha256": "6d6f26f4f05577a3a2f7a7f688ce1bf427b281e3fd4989d4fd5650089af5fdb6",
+      "inputSources": [
+        {
+          "path": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
+          "sha256": "299f164704d6f46684201b2621f977c94146a1a3db3c3922f3955c571e92073f",
           "normalization": "binary"
         }
       ]

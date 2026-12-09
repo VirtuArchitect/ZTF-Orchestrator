@@ -26,7 +26,10 @@ function selectDocument(item, updateUrl = true, moveFocus = false) {
   if (item.sourceDocument) byId('source-document').href = `https://github.com/VirtuArchitect/ZTF-Orchestrator/blob/main/${item.sourceDocument}`;
   byId('pdf').src = `${item.pdf}#view=FitH`;
   byId('pdf').title = `${item.title} PDF preview`;
-  byId('tutorial').hidden = item.tutorial === undefined;
+  byId('word-download').hidden = !item.word;
+  if (item.word) byId('word-download').href = item.word;
+  byId('tutorial').hidden = item.tutorial === undefined && !item.walkthrough;
+  if (item.walkthrough) byId('tutorial').href = `../tutorials/${item.walkthrough}/`;
   if (item.tutorial !== undefined) byId('tutorial').href = `../tutorials/?part=${item.tutorial}`;
   if (updateUrl) {
     const url = new URL(location.href);
@@ -73,7 +76,7 @@ async function initialize() {
     const catalogue = await response.json();
     documents = catalogue.documents;
     // Only catalogue IDs and packaged PDF paths can reach the viewer; query strings never become URLs.
-    if (!documents.length || !documents.every(item => /^[a-z0-9-]+$/.test(item.id) && /^files\/[A-Za-z0-9.-]+\.pdf$/.test(item.pdf) && /^docs\/[A-Za-z0-9/._-]+\.pdf$/.test(item.source) && !item.source.includes('..') && (!item.coverFile || /^[a-z0-9-]+\.jpg$/.test(item.coverFile)) && (!item.sourceDocument || /^[A-Za-z0-9/._-]+\.(md|docx)$/.test(item.sourceDocument) && !item.sourceDocument.includes('..')))) throw new Error('Invalid catalogue');
+    if (!documents.length || !documents.every(item => /^[a-z0-9-]+$/.test(item.id) && /^files\/[A-Za-z0-9.-]+\.pdf$/.test(item.pdf) && /^docs\/[A-Za-z0-9/._-]+\.pdf$/.test(item.source) && !item.source.includes('..') && (!item.coverFile || /^[a-z0-9-]+\.jpg$/.test(item.coverFile)) && (!item.word || /^files\/[A-Za-z0-9.-]+\.docx$/.test(item.word)) && (!item.walkthrough || /^[a-z0-9-]+$/.test(item.walkthrough)) && (!item.sourceDocument || /^[A-Za-z0-9/._-]+\.(md|docx)$/.test(item.sourceDocument) && !item.sourceDocument.includes('..')))) throw new Error('Invalid catalogue');
     const currentCount = documents.filter(item => !item.archived).length;
     const reviewed = new Date(`${catalogue.updated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     byId('collection-status').textContent = `${currentCount} current guides and references · ${documents.length - currentCount} historical documents · Source ${catalogue.applicationSource.slice(0, 7)} · ${reviewed}`;

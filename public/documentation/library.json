@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-  "currentDocuments": 322,
+  "currentDocuments": 323,
   "historicalDocuments": 209,
   "documents": [
     {
@@ -24052,6 +24052,47 @@
           "normalization": "binary"
         }
       ]
+    },
+    {
+      "id": "connection-profiles-operational-guide",
+      "title": "Connection Profiles Operational Guide",
+      "category": "Administration and security",
+      "source": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
+      "pdf": "files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
+      "sourceDocument": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
+      "description": "Create, save and use connection profiles across sites. Includes field references, credential separation, workflow and pipeline handoff, diagnostic limits, backup and troubleshooting. Editable Word companion available through Source document.",
+      "edition": "9 December 2026, stable v1.8.5",
+      "scope": "Source-verified authoring behaviour at 70617e7. Anonymised light-mode console examples; no endpoint tests or live workflow actions. Profiles do not retarget saved configurations, change permissions or replay recovery work.",
+      "archived": false,
+      "kind": "guide",
+      "pages": 20,
+      "bytes": 799711,
+      "sha256": "6d6f26f4f05577a3a2f7a7f688ce1bf427b281e3fd4989d4fd5650089af5fdb6",
+      "applicationSource": "70617e7eca11185b5356f6ad7dc9821d3e04cb1b",
+      "reviewed": "2026-12-09",
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "connection profiles",
+        "Settings",
+        "Global Config",
+        "PC",
+        "PE",
+        "CVM",
+        "Foundation",
+        "multi-site",
+        "credentials",
+        "Word",
+        "v1.8.5"
+      ],
+      "inputSources": [
+        {
+          "path": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
+          "sha256": "299f164704d6f46684201b2621f977c94146a1a3db3c3922f3955c571e92073f",
+          "normalization": "binary"
+        }
+      ],
+      "walkthrough": "connection-profiles",
+      "word": "files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx"
     }
   ],
   "addressAnonymisation": {
