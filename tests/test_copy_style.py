@@ -13,7 +13,7 @@ TEXT_EXTENSIONS = {
 
 def test_tracked_authored_text_does_not_use_em_dashes():
     paths = subprocess.check_output(
-        ['git', 'ls-files', '-z'], cwd=ROOT, text=True,
+        ['git', '-c', f'safe.directory={ROOT}', 'ls-files', '-z'], cwd=ROOT, text=True,
     ).split('\0')
     offenders = []
     for relative in paths:
