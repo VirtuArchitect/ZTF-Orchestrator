@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-# ZTF-Orchestrator — One-command installer (Linux / macOS)
+# ZTF-Orchestrator - One-command installer (Linux / macOS)
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/VirtuArchitect/ZTF-Orchestrator/main/install.sh | bash
@@ -41,7 +41,7 @@ hdr()   { echo -e "\n${BOLD}$*${RESET}"; }
 # ── Banner ────────────────────────────────────────────────────────────────────
 echo ""
 echo -e "${BOLD}╔════════════════════════════════════════════╗${RESET}"
-echo -e "${BOLD}║  ZTF-Orchestrator — One-Command Installer  ║${RESET}"
+echo -e "${BOLD}║  ZTF-Orchestrator - One-Command Installer  ║${RESET}"
 echo -e "${BOLD}╚════════════════════════════════════════════╝${RESET}"
 echo ""
 info "Install directory : $INSTALL_DIR"
@@ -50,7 +50,7 @@ info "ZTF ref           : $ZTF_REF"
 echo ""
 
 # ── 1. Prerequisites ──────────────────────────────────────────────────────────
-hdr "Step 1 of 5 — Checking prerequisites"
+hdr "Step 1 of 5 - Checking prerequisites"
 
 # Python 3.10+
 PYTHON=""
@@ -76,11 +76,11 @@ command -v git &>/dev/null || fail "git is required but was not found. Install g
 ok "git $(git --version | awk '{print $3}')"
 
 # ── 2. Clone repositories ─────────────────────────────────────────────────────
-hdr "Step 2 of 5 — Cloning repositories"
+hdr "Step 2 of 5 - Cloning repositories"
 mkdir -p "$INSTALL_DIR"
 
 if [ -d "$ORCH_DIR/.git" ]; then
-    info "ZTF-Orchestrator already cloned — pulling latest"
+    info "ZTF-Orchestrator already cloned - pulling latest"
     git -C "$ORCH_DIR" pull --ff-only
 else
     info "Cloning ZTF-Orchestrator..."
@@ -89,7 +89,7 @@ fi
 ok "ZTF-Orchestrator → $ORCH_DIR"
 
 if [ -d "$ZTF_DIR/.git" ]; then
-    info "ZeroTouch Framework already cloned — checking out $ZTF_REF"
+    info "ZeroTouch Framework already cloned - checking out $ZTF_REF"
     git -C "$ZTF_DIR" fetch --depth 1 origin "$ZTF_REF"
     git -C "$ZTF_DIR" checkout FETCH_HEAD
 else
@@ -99,7 +99,7 @@ fi
 ok "ZeroTouch Framework → $ZTF_DIR"
 
 # ── 3. Virtual environment ────────────────────────────────────────────────────
-hdr "Step 3 of 5 — Creating shared virtual environment"
+hdr "Step 3 of 5 - Creating shared virtual environment"
 if [ ! -d "$VENV_DIR" ]; then
     info "Creating venv at $VENV_DIR"
     $PYTHON -m venv "$VENV_DIR"
@@ -113,7 +113,7 @@ ZTF_RUNTIME_ROOT="$ZTF_DIR" python "$ORCH_DIR/scripts/patch_ztf_runtime.py"
 ok "ZeroTouch Framework runtime patches applied"
 
 # ── 4. Install dependencies ───────────────────────────────────────────────────
-hdr "Step 4 of 5 — Installing Python dependencies"
+hdr "Step 4 of 5 - Installing Python dependencies"
 
 info "Installing ZTF-Orchestrator dependencies..."
 pip install -q -r "$ORCH_DIR/requirements.txt"
@@ -132,7 +132,7 @@ fi
 pip install -q -r "$REQ"
 ok "ZTF Framework dependencies installed (from $REQ)"
 
-# Bundled Calm DSL wheels (if present — for air-gapped Calm support)
+# Bundled Calm DSL wheels (if present - for air-gapped Calm support)
 if [ -d "$ZTF_DIR/calm-whl" ] && [ -f "$ZTF_DIR/calm-whl/requirements.txt" ]; then
     info "Installing bundled Calm DSL wheels..."
     pip install -q --no-index --find-links "$ZTF_DIR/calm-whl" \
@@ -141,7 +141,7 @@ if [ -d "$ZTF_DIR/calm-whl" ] && [ -f "$ZTF_DIR/calm-whl/requirements.txt" ]; th
 fi
 
 # ── 5. Launch ─────────────────────────────────────────────────────────────────
-hdr "Step 5 of 5 — Starting ZTF-Orchestrator"
+hdr "Step 5 of 5 - Starting ZTF-Orchestrator"
 
 export ZTF_PATH="$ZTF_DIR"
 export ZTF_PORT="$ZTF_PORT"

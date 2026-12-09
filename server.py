@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZeroTouch Enterprise Orchestrator — Flask Backend (production-hardened)"""
+"""ZeroTouch Enterprise Orchestrator - Flask Backend (production-hardened)"""
 
 import datetime
 import ast
@@ -3328,8 +3328,8 @@ def _nkp_approval_error(
 # ─── Dry-run preflight definitions ───────────────────────────────────────────
 # required: top-level YAML keys that must be present and non-empty
 # ip_fields: keys whose values must be valid IP addresses
-# connect: [(field_key, port, label)] — TCP reachability checks
-# cluster_dict_connect: (port, label) — check each key of a clusters:{ip: ...} map
+# connect: [(field_key, port, label)] - TCP reachability checks
+# cluster_dict_connect: (port, label) - check each key of a clusters:{ip: ...} map
 # cluster_dict_required_keys: nested keys that each clusters:{ip: ...} value must include
 def _approval_required_workflows(settings: dict | None = None) -> set[str]:
     configured = (settings or get_settings()).get('approvalRequiredWorkflows', None)
@@ -6603,7 +6603,7 @@ def _ensure_default_admin():
         'created_at':   datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f') + 'Z',
     }])
     print('\n' + '=' * 60)
-    print('  First run — default admin account created')
+    print('  First run - default admin account created')
     print(f'  Username: admin')
     print(f'  Password: {password}')
     print('  Change this immediately via Settings > Users.')
@@ -33986,7 +33986,7 @@ def _run_preflight(workflow: str, config_content: str, execution_id: str) -> Gen
     failed = 0
 
     yield from send('start', {'command': f'dry-run --workflow {workflow}', 'workingDir': ''})
-    yield from send('stdout', f'ZeroTouch Enterprise Orchestrator — Dry Run Pre-flight')
+    yield from send('stdout', f'ZeroTouch Enterprise Orchestrator - Dry Run Pre-flight')
     yield from send('stdout', f'Workflow : {workflow}')
     yield from send('stdout', '-' * 52)
 
@@ -34085,7 +34085,7 @@ def _run_preflight(workflow: str, config_content: str, execution_id: str) -> Gen
             return
         config = scoped_config
     if not preflight:
-        yield from send('stdout', f'[INFO] No preflight schema defined for "{workflow}" — YAML check only')
+        yield from send('stdout', f'[INFO] No preflight schema defined for "{workflow}" - YAML check only')
 
     # ── 2. Required fields ───────────────────────────────────────────────────
     for field in preflight.get('required', []):
@@ -34468,7 +34468,7 @@ def _validate_webhook_url(url: str) -> tuple[bool, str]:
 
 
 def _fire_webhook(url: str, payload: dict) -> None:
-    """Best-effort webhook POST — runs in a daemon thread, never raises."""
+    """Best-effort webhook POST - runs in a daemon thread, never raises."""
     import urllib.request as _req
     try:
         ok, reason = _validate_webhook_url(url)
@@ -37394,16 +37394,16 @@ def favicon():
 def spa_fallback(path):
     if path == 'api' or path.startswith('api/'):
         return jsonify({'error': 'Not found'}), 404
-    """React Router catch-all — serve index.html for all non-API client routes."""
+    """React Router catch-all - serve index.html for all non-API client routes."""
     # Let Flask serve real static assets (JS, CSS, images) from dist/
     dist = Path(app.static_folder)
     asset = dist / path
     if asset.exists() and asset.is_file():
         return send_from_directory('dist', path)
-    # Everything else is a React route — hand back index.html
+    # Everything else is a React route - hand back index.html
     return send_from_directory('dist', 'index.html')
 
-# ─── Health (public — no auth) ────────────────────────────────────────────────
+# ─── Health (public - no auth) ────────────────────────────────────────────────
 
 def _bounded_int_arg(name: str, default: int, minimum: int, maximum: int):
     raw = request.args.get(name, default)
@@ -37888,7 +37888,7 @@ def system_check():
         },
     ]
     if ztf_installed:
-        # Use the same dynamic lookup as the install endpoint —
+        # Use the same dynamic lookup as the install endpoint -
         # ZTF ships prod.txt not requirements.txt
         req_file = _ztf_requirements_file(ztf_path)
         checks.append({
@@ -38025,7 +38025,7 @@ def install_ztf():
                                        cwd=ztf_path, env=scrypt_env)
                     yield from send('log', 'scrypt installed (CyberArk vault support enabled)')
                 except RuntimeError:
-                    yield from send('log', 'scrypt optional — CyberArk vault unavailable. Install OpenSSL to enable.')
+                    yield from send('log', 'scrypt optional - CyberArk vault unavailable. Install OpenSSL to enable.')
 
             yield from send('done', 'ZeroTouch Framework installed successfully!')
         except GeneratorExit:
@@ -43415,7 +43415,7 @@ def execute_workflow():
     if standalone_fca_error and not dry_run:
         return jsonify({'error': standalone_fca_error, 'destructiveAction': True}), 403
 
-    # Dry-run: run pre-flight checks only — no subprocess, no concurrency lock
+    # Dry-run: run pre-flight checks only - no subprocess, no concurrency lock
     if dry_run:
         import time as _tm
         execution_id = str(int(_tm.time() * 1000))
@@ -43544,7 +43544,7 @@ def execute_workflow():
     python_path = settings['pythonPath']
     configs_dir = get_configs_dir()
 
-    # Concurrency lock — one execution per workflow at a time
+    # Concurrency lock - one execution per workflow at a time
     lock_key = workflow or script
     with _RUNNING_LOCK:
         if lock_key in _RUNNING:
@@ -43631,7 +43631,7 @@ def execute_workflow():
             kill_timer = threading.Timer(EXEC_TIMEOUT, _timeout_kill)
             kill_timer.start()
 
-            # Thread readers — cross-platform stdout/stderr streaming
+            # Thread readers - cross-platform stdout/stderr streaming
             combined: queue.Queue = queue.Queue()
 
             def _reader(stream, label):
@@ -43656,7 +43656,7 @@ def execute_workflow():
             proc.wait()
 
         except GeneratorExit:
-            # Client disconnected — kill the subprocess
+            # Client disconnected - kill the subprocess
             if proc and proc.poll() is None:
                 proc.kill()
                 log.info('execution_cancelled', extra={'user': current_user, 'workflow': workflow or script})

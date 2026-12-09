@@ -22,7 +22,7 @@ project directory.
 
 ---
 
-## Step 1 — Create the Service Account
+## Step 1 : Create the Service Account
 
 ```bash
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin ztf-svc
@@ -40,7 +40,7 @@ sudo chown -R ztf-svc:ztf-svc /opt/ztf/ZTF-Orchestrator \
 
 ---
 
-## Step 2 — Install the Unit File
+## Step 2 : Install the Unit File
 
 Create `/etc/systemd/system/ztf-orchestrator.service`:
 
@@ -109,7 +109,7 @@ WantedBy=multi-user.target
 
 ---
 
-## Step 3 — Enable and Start
+## Step 3 : Enable and Start
 
 ```bash
 sudo systemctl daemon-reload
@@ -137,7 +137,7 @@ sudo journalctl -u ztf-orchestrator --no-pager | grep "default admin"
 
 ---
 
-## Step 4 — Environment File (optional, for secrets)
+## Step 4 : Environment File (optional, for secrets)
 
 Create `/etc/ztf-orchestrator/env` (mode 0600, owned by `ztf-svc`):
 
@@ -176,10 +176,10 @@ sudo systemctl restart ztf-orchestrator
 
 | BSI Control | Implementation |
 |---|---|
-| SYS.1.3.A1 — Least privilege | `User=ztf-svc`, `CapabilityBoundingSet=` (no capabilities) |
-| SYS.1.3.A3 — Minimal processes | `PrivateDevices=true`, `RestrictNamespaces=true` |
-| SYS.1.3.A5 — Minimal services | `ProtectSystem=strict`, read-write only to data dirs |
-| SYS.1.3.A6 — Auto-restart | `Restart=on-failure`, `RestartSec=10` |
-| SYS.1.3.A15 — Mandatory Access | `NoNewPrivileges=true`, `LockPersonality=true` |
-| OPS.1.1.2.A9 — Resource limits | `MemoryMax=512M`, `CPUQuota=80%`, `LimitNOFILE=65536` |
-| OPS.1.1.5 — Logging | Structured JSON to journald via `SyslogIdentifier` |
+| SYS.1.3.A1 : Least privilege | `User=ztf-svc`, `CapabilityBoundingSet=` (no capabilities) |
+| SYS.1.3.A3 : Minimal processes | `PrivateDevices=true`, `RestrictNamespaces=true` |
+| SYS.1.3.A5 : Minimal services | `ProtectSystem=strict`, read-write only to data dirs |
+| SYS.1.3.A6 : Auto-restart | `Restart=on-failure`, `RestartSec=10` |
+| SYS.1.3.A15 : Mandatory Access | `NoNewPrivileges=true`, `LockPersonality=true` |
+| OPS.1.1.2.A9 : Resource limits | `MemoryMax=512M`, `CPUQuota=80%`, `LimitNOFILE=65536` |
+| OPS.1.1.5 : Logging | Structured JSON to journald via `SyslogIdentifier` |

@@ -3,6 +3,8 @@
 
 ## [1.8.5] - 2026-12-08
 
+- Replace em dashes in editable console copy, messages and documentation with standard punctuation. Retain historical binary media and unchanged Markdown-exported PDFs, and add copy-style regression checks. Pipelines, approvals, completed recovery work and the eligible step 08-only retry are unchanged.
+
 - Publish the Connection Profiles operational guide with the standard ZTF cover, editable Word companion, anonymised console examples, field references and explicit diagnostic and pipeline-preservation boundaries. Add a separate light-mode Joanna tutorial with English captions, nine chapters and direct guide downloads; retain the existing tutorial series and ZIP editions.
 
 - Refresh the stable documentation library, formatted Administrator and User Guide, console screenshots and 25 captioned tutorials. Preserve historical editions, approved Joanna narration, workflow approvals and release acceptance exceptions. Publish separate guide and media downloads without changing application execution or stored state.
@@ -1312,7 +1314,7 @@ executions now run through a durable background job worker.
 
 ---
 
-## [1.2.6] — 2026-05-31
+## [1.2.6] - 2026-05-31
 
 ### Summary
 Feature release: Scheduled Executions, Parallel Multi-Site Execution, and
@@ -1322,37 +1324,37 @@ systemd deployment guides, and new data-store files for each feature.
 ### Added
 
 #### Scheduled Executions
-- **`scheduler.py`** — APScheduler-backed cron engine (degrades gracefully to
+- **`scheduler.py`** - APScheduler-backed cron engine (degrades gracefully to
   threading-based polling if APScheduler is not installed). Persists schedules
   to `schedules.json`; restores all enabled jobs on restart.
-- **Schedules page** — create, edit, toggle, delete, and run-now named
+- **Schedules page** - create, edit, toggle, delete, and run-now named
   schedules; 5-field cron expressions with preset shortcuts; YAML config
   content stored per schedule; last-run status badge.
-- **API** — `GET/POST /api/schedules`, `GET/PUT/DELETE /api/schedules/<id>`,
+- **API** - `GET/POST /api/schedules`, `GET/PUT/DELETE /api/schedules/<id>`,
   `POST /api/schedules/<id>/run-now`. Viewer role can list; admin/operator
   can create and modify; only admin can delete.
 - Scheduled runs are recorded in `history.json` and fire the webhook on
   completion.
 
 #### Parallel Multi-Site Execution
-- **`parallel_exec.py`** — `ThreadPoolExecutor`-based engine. Runs the same
+- **`parallel_exec.py`** - `ThreadPoolExecutor`-based engine. Runs the same
   workflow against up to 10 sites simultaneously; per-site output buffers and
   status tracking; overall status `success` / `partial` / `failed`.
-- **Parallel Execution page** — build a run with 2–10 labelled sites (each
+- **Parallel Execution page** - build a run with 2–10 labelled sites (each
   with its own YAML config), submit, and watch per-site progress in real time
   (3 s poll while running). Per-site terminal output expandable inline.
-- **API** — `GET /api/parallel-runs`, `POST /api/parallel-runs` (rate-limited
+- **API** - `GET /api/parallel-runs`, `POST /api/parallel-runs` (rate-limited
   5/min), `GET/DELETE /api/parallel-runs/<id>`.
 
 #### Execution Approval Gates
-- **`approvals.py`** — state machine: `pending → approved / rejected / expired`.
+- **`approvals.py`** - state machine: `pending → approved / rejected / expired`.
   `threading.Event` for blocking pipeline integration. 24-hour auto-expire via
   daemon timer. Webhook notification on request creation and decision.
-- **Approvals page** — operators submit approval requests with workflow, YAML
+- **Approvals page** - operators submit approval requests with workflow, YAML
   config, and notes; admins approve or reject with an optional decision note;
   status-filter tabs (pending / approved / rejected / expired); pending-count
   badge on sidebar item.
-- **API** — `GET/POST /api/approvals`, `GET /api/approvals/<id>`,
+- **API** - `GET/POST /api/approvals`, `GET /api/approvals/<id>`,
   `POST /api/approvals/<id>/approve` (admin only),
   `POST /api/approvals/<id>/reject` (admin only),
   `DELETE /api/approvals/<id>` (admin only).
@@ -1362,22 +1364,22 @@ systemd deployment guides, and new data-store files for each feature.
   software update workflow).
 
 #### Deployment Guides
-- **`docs/nginx-tls.md`** — nginx reverse proxy guide: TLS 1.2+, HSTS,
+- **`docs/nginx-tls.md`** - nginx reverse proxy guide: TLS 1.2+, HSTS,
   SSE-safe proxy settings, rate limiting, UFW firewall rules, BSI
   IT-Grundschutz alignment table.
-- **`docs/systemd.md`** — systemd unit file with `NoNewPrivileges`,
+- **`docs/systemd.md`** - systemd unit file with `NoNewPrivileges`,
   `PrivateTmp`, `ProtectSystem=strict`, `CapabilityBoundingSet=`, resource
   limits (`MemoryMax=512M`, `CPUQuota=80%`), journald logging, update
   procedure, BSI IT-Grundschutz alignment table.
 
 ### Changed
-- `requirements.txt` — added `apscheduler==3.10.4`
-- `server.py` — added `SCHEDULES_FILE`, `PARALLEL_FILE`, `APPROVALS_FILE`
+- `requirements.txt` - added `apscheduler==3.10.4`
+- `server.py` - added `SCHEDULES_FILE`, `PARALLEL_FILE`, `APPROVALS_FILE`
   constants; engines initialised at startup via `_init_engines()`; atexit
   shutdown hook for scheduler
-- `src/components/Sidebar.tsx` — added Schedules (Clock), Parallel Exec
+- `src/components/Sidebar.tsx` - added Schedules (Clock), Parallel Exec
   (Layers), and Approvals (ShieldCheck) nav items; version bumped to v1.2.6
-- `src/types.ts` — added `Schedule`, `ParallelRun`, `ParallelSiteResult`,
+- `src/types.ts` - added `Schedule`, `ParallelRun`, `ParallelSiteResult`,
   `ParallelSiteInput`, `ApprovalRequest`, `ApprovalStatus` interfaces
 
 ## [Unreleased]
@@ -1410,20 +1412,20 @@ remaining explicit gaps from the architecture document.
 ### Added
 
 #### Multi-Script Composition
-- **Script queue** — clicking a script now toggles it in an ordered queue;
+- **Script queue** - clicking a script now toggles it in an ordered queue;
   numbered badges show queue position directly in the list
-- **Reordering** — up/down arrows within the queue panel
-- **Execution** — Run passes the full queue to ZTF as
+- **Reordering** - up/down arrows within the queue panel
+- **Execution** - Run passes the full queue to ZTF as
   `--script A,B,C` in a single invocation; ZTF executes scripts sequentially
-- **Backend** — `script` parameter now accepts a JSON array or a
+- **Backend** - `script` parameter now accepts a JSON array or a
   comma-separated string; every ID is validated against the allowlist
   before execution
 
 #### Audit Log UI
-- **`GET /api/audit-log`** — reads `ztf-orchestrator.log`, parses
+- **`GET /api/audit-log`** - reads `ztf-orchestrator.log`, parses
   structured JSON lines, returns last N entries (default 200, max 1000);
   supports `?level=`, `?user=`, `?action=` query filters; admin-only
-- **Audit Log page** — newest-first list with timestamp, level badge,
+- **Audit Log page** - newest-first list with timestamp, level badge,
   message, user, IP, and status; expandable rows show all additional
   structured fields; free-text search and level filter buttons
   (ALL / INFO / WARNING / ERROR)
@@ -1446,27 +1448,27 @@ end-to-end Nutanix site deployments.
 ### Added
 
 #### Pipeline Builder
-- **Pipelines page** — create, edit, delete, and run named pipelines
+- **Pipelines page** - create, edit, delete, and run named pipelines
   from the sidebar. Each pipeline is an ordered list of workflow + config
   file pairs stored in `~/.ztf-ui/pipelines.json`.
-- **Builder UI** — per-step workflow selector (all 13 workflows) and
+- **Builder UI** - per-step workflow selector (all 13 workflows) and
   config file picker, with up/down reordering and add/remove controls.
-- **Sequential execution engine** — `POST /api/pipelines/<id>/run`
+- **Sequential execution engine** - `POST /api/pipelines/<id>/run`
   chains ZTF subprocess invocations inside a single SSE stream. Each
   step only starts if the previous step exited with return code 0. On
   first failure, remaining steps are marked skipped and the stream closes.
-- **Step progress rail** — the execution modal shows all steps with live
+- **Step progress rail** - the execution modal shows all steps with live
   status: pending → running (spinner) → success / failed / skipped.
   Terminal output is combined with step-separator headers between steps.
-- **History integration** — pipeline runs recorded with `type: pipeline`,
+- **History integration** - pipeline runs recorded with `type: pipeline`,
   full `steps[]` result array, and webhook notification on completion.
-- **RBAC** — admin and operator can create/edit/delete/run; viewer can
+- **RBAC** - admin and operator can create/edit/delete/run; viewer can
   list only.
 
 #### API
-- `GET/POST /api/pipelines` — list and create
-- `GET/PUT/DELETE /api/pipelines/<id>` — read, update, delete
-- `POST /api/pipelines/<id>/run` — SSE execution stream
+- `GET/POST /api/pipelines` - list and create
+- `GET/PUT/DELETE /api/pipelines/<id>` - read, update, delete
+- `POST /api/pipelines/<id>/run` - SSE execution stream
 
 ### Changed
 - Sidebar: Pipelines nav item (GitBranch icon) between Executions and Users
@@ -1496,7 +1498,7 @@ fixes the favicon, and corrects the sidebar version string.
 - **Sidebar version string** the bottom-left sidebar showed `ZTF UI v1.0.0`
   regardless of the installed version. Updated to `v1.2.2` and aligned with
   the other version strings in `server.py`, `package.json`, and `Settings.tsx`.
-- **`backup_config` Windows compatibility** — `Path.rename()` raises
+- **`backup_config` Windows compatibility** - `Path.rename()` raises
   `FileExistsError` on Windows when the `.bak.1` target already exists.
   Replaced with `Path.replace()`, which is atomic and overwrites on all
   platforms.
@@ -1518,16 +1520,16 @@ CI pipeline, and adds webhook notifications.
 ### Fixed
 
 #### UI
-- **Global Config round-trip** — opening the Global Config page no longer
+- **Global Config round-trip** - opening the Global Config page no longer
   resets all fields to defaults. The fetched `global.yml` is now parsed back
   into form state: vault type, IP allocation method, credentials, CyberArk
   settings, and Infoblox settings all populate correctly on load.
-- **Config backup restore unreachable** — the server-side `.bak.N` backup
+- **Config backup restore unreachable** - the server-side `.bak.N` backup
   files created on every config overwrite were previously inaccessible from
   the UI. A **History** button now appears when backups exist; clicking it
   shows all versions with timestamps and sizes, each with a **Restore**
   action (the current file is backed up before restoring).
-- **Dashboard no auto-refresh** — the dashboard fetched system checks and
+- **Dashboard no auto-refresh** - the dashboard fetched system checks and
   execution history once on mount and never updated. It now polls every
   30 seconds and includes a manual **Refresh** button with a spinner.
 
@@ -1535,29 +1537,29 @@ CI pipeline, and adds webhook notifications.
 - `npm ci` was failing with a peer dependency conflict: `@vitejs/plugin-react@4.x`
   declares `vite@"^4–7"` as its peer but the lockfile had `vite@8`. Upgraded
   to `@vitejs/plugin-react@^6.0.2` which targets `vite@^8`.
-- `tests/conftest.py` — `admin_token` fixture referenced `isolated_data_dir`
+- `tests/conftest.py` - `admin_token` fixture referenced `isolated_data_dir`
   without declaring it as a parameter, causing pytest to inject the raw fixture
   function instead of the resolved `Path`. Fixed parameter declaration; added
   `server._ensure_default_admin()` call after module reload so `users.json`
   exists before any test reads it.
 - Four POST path-traversal test assertions updated to accept HTTP 405 alongside
-  400/404 — Werkzeug normalises `../../etc/passwd` URLs before routing, landing
+  400/404 - Werkzeug normalises `../../etc/passwd` URLs before routing, landing
   on the GET-only SPA fallback.
 - Added 11 targeted tests (backup list/restore, executions, global config,
   user role update) to restore coverage above the 70% CI gate.
 
 ### Added
-- **Webhook notifications** — set a URL in **Settings → Notifications** to
+- **Webhook notifications** - set a URL in **Settings → Notifications** to
   receive a `POST` on every workflow or script completion. Payload includes
   `workflow`, `status`, `returnCode`, `user`, `timestamp`, and `executionId`.
   Fired in a daemon thread using stdlib `urllib` (no new dependency); failures
   are logged and never interrupt an execution.
-- **Favicon** — `static/favicon.png`: dark-navy background with a faceted
+- **Favicon** - `static/favicon.png`: dark-navy background with a faceted
   teal prism and automation arc.
 
 ### Security
-- `flask` upgraded `3.0.3 → 3.1.3` — resolves **CVE-2026-27205**.
-- `flask-cors` upgraded `4.0.1 → 6.0.2` — resolves **CVE-2024-6844**,
+- `flask` upgraded `3.0.3 → 3.1.3` - resolves **CVE-2026-27205**.
+- `flask-cors` upgraded `4.0.1 → 6.0.2` - resolves **CVE-2024-6844**,
   **CVE-2024-6866**, **CVE-2024-6839**, **PYSEC-2024-71**, **PYSEC-2024-260**.
   `PYSEC-2024-271` (CRLF log injection in debug mode, no fix available in any
   release) suppressed in `pip-audit` with documented justification; app binds
@@ -1565,7 +1567,7 @@ CI pipeline, and adds webhook notifications.
 
 ### Changed
 - `.gitignore` expanded to exclude `__pycache__/`, `*.pyc`, `.coverage`,
-  `.pytest_cache/` — generated artefacts are no longer committable.
+  `.pytest_cache/` - generated artefacts are no longer committable.
 - `dist/` rebuilt against `@vitejs/plugin-react@6` and new frontend changes.
 
 ---
@@ -1588,10 +1590,10 @@ pytest test suite.
 - `GET /api/auth/me` returns current user info
 - Three roles: `admin`, `operator`, `viewer` enforced on every endpoint
 - Role matrix:
-  - **admin** — full access including settings, global config, and user management
-  - **operator** — execute workflows, manage config files, read executions
-  - **viewer** — read-only access to configs, executions, and system check
-- User management endpoints (`GET/POST /api/users`, `PUT/DELETE /api/users/:username`) — admin only
+  - **admin** - full access including settings, global config, and user management
+  - **operator** - execute workflows, manage config files, read executions
+  - **viewer** - read-only access to configs, executions, and system check
+- User management endpoints (`GET/POST /api/users`, `PUT/DELETE /api/users/:username`) - admin only
 - First-run default admin account created automatically; credentials printed to console
 
 #### Reliability
@@ -1604,7 +1606,7 @@ pytest test suite.
 - Structured JSON logging to stderr and `$ZTF_DATA_DIR/ztf-orchestrator.log`
 - Every request logged with method, path, user, and remote IP
 - Execution events logged: start, complete, timeout, cancel, error
-- `/health` endpoint (public, no auth) — returns `status`, `ztf_installed`, `version`; used by Docker `HEALTHCHECK` and load balancers
+- `/health` endpoint (public, no auth) - returns `status`, `ztf_installed`, `version`; used by Docker `HEALTHCHECK` and load balancers
 
 #### Security
 - Rate limiting via Flask-Limiter: 10/min on `/api/auth/login` (brute force protection), 10/min on `/api/execute`, 2/min on `/api/install`
@@ -1615,19 +1617,19 @@ pytest test suite.
 
 #### Configuration
 - All paths, ports, timeouts, and TTLs configurable via environment variables
-- No hardcoded `~` home directory paths — use `ZTF_DATA_DIR` instead
+- No hardcoded `~` home directory paths - use `ZTF_DATA_DIR` instead
 - `.env.example` documents every supported environment variable
 
 #### Deployment
-- `Dockerfile` — non-root `ztf-svc` service account, `HEALTHCHECK`, all config via env
-- `docker-compose.yml` — persistent named volumes, localhost-only port binding, log rotation
+- `Dockerfile` - non-root `ztf-svc` service account, `HEALTHCHECK`, all config via env
+- `docker-compose.yml` - persistent named volumes, localhost-only port binding, log rotation
 - `start.sh` superseded by Docker and systemd (see README)
 
 #### Testing
-- `tests/conftest.py` — isolated temp directory fixtures; no tests touch `~/.ztf-ui`
-- `tests/test_auth.py` — login/logout/token lifecycle, public health endpoint
-- `tests/test_validation.py` — allowlist injection, path traversal (8 variants), YAML bombs, body size, settings key filtering
-- `tests/test_api.py` — RBAC enforcement per role, config CRUD, backup verification, user management, security headers
+- `tests/conftest.py` - isolated temp directory fixtures; no tests touch `~/.ztf-ui`
+- `tests/test_auth.py` - login/logout/token lifecycle, public health endpoint
+- `tests/test_validation.py` - allowlist injection, path traversal (8 variants), YAML bombs, body size, settings key filtering
+- `tests/test_api.py` - RBAC enforcement per role, config CRUD, backup verification, user management, security headers
 
 #### CI Pipeline
 - `.github/workflows/ci.yml`:
@@ -1639,19 +1641,19 @@ pytest test suite.
   - Docker image build + `/health` smoke test (on `main` only)
 
 ### Changed
-- `requirements.txt` — pinned to exact versions; added `bcrypt==4.2.1` and `flask-limiter==3.8.0`
-- `package.json` — bumped to `1.2.0`; removed `concurrently`, `express`, `cors` dev dependencies
-- `src/store.ts` — replaced `apiKey` field with `sessionToken` + `user` object (persisted to localStorage)
-- `src/utils/api.ts` — `apiFetch()` now sends `Authorization: Bearer <token>` instead of `X-API-Key`
-- `src/components/Header.tsx` — shows logged-in username, role badge, and logout button
-- `src/pages/Settings.tsx` — removed API key field; settings are read-only for non-admin roles
-- `src/App.tsx` — added `RequireAuth` guard; unauthenticated users redirected to `/login`
+- `requirements.txt` - pinned to exact versions; added `bcrypt==4.2.1` and `flask-limiter==3.8.0`
+- `package.json` - bumped to `1.2.0`; removed `concurrently`, `express`, `cors` dev dependencies
+- `src/store.ts` - replaced `apiKey` field with `sessionToken` + `user` object (persisted to localStorage)
+- `src/utils/api.ts` - `apiFetch()` now sends `Authorization: Bearer <token>` instead of `X-API-Key`
+- `src/components/Header.tsx` - shows logged-in username, role badge, and logout button
+- `src/pages/Settings.tsx` - removed API key field; settings are read-only for non-admin roles
+- `src/App.tsx` - added `RequireAuth` guard; unauthenticated users redirected to `/login`
 - Execution history limit increased from 100 to 1000 records
 - `ZTF_DATA_DIR` now used for all file I/O (was hardcoded `~/.ztf-ui`)
 
 ### Removed
-- `server.js` — duplicate Express.js backend deleted; Flask (`server.py`) is the single canonical backend
-- Shared API key authentication — replaced by per-user session tokens
+- `server.js` - duplicate Express.js backend deleted; Flask (`server.py`) is the single canonical backend
+- Shared API key authentication - replaced by per-user session tokens
 - `apiKey` field from `Settings` type and Zustand store
 
 ---
@@ -1665,43 +1667,43 @@ vulnerabilities identified in the initial validation review.
 ### Fixed
 
 #### Critical
-- **Command injection** — all subprocess calls converted from `shell=True` + string
+- **Command injection** - all subprocess calls converted from `shell=True` + string
   concatenation to argument lists. `workflow` and `script` values validated against
   hardcoded allowlists (`ALLOWED_WORKFLOWS`, `ALLOWED_SCRIPTS`) before any subprocess
   call. Applies to both `server.py` and `server.js`.
-- **Path traversal** — config file names resolved and checked to remain within the
+- **Path traversal** - config file names resolved and checked to remain within the
   configured `configs` directory using `Path.resolve()` + `relative_to()` before any
   read, write, or delete operation.
 
 #### High
-- **Missing authentication** — all API endpoints protected by `X-API-Key` header
+- **Missing authentication** - all API endpoints protected by `X-API-Key` header
   validation using `secrets.compare_digest()` (Python) / `crypto.timingSafeEqual()`
   (Node.js). Key auto-generated as 64-char hex on first start, stored at
   `$ZTF_DATA_DIR/.api_key` (0600 permissions).
-- **Unrestricted CORS** — replaced `CORS(app)` / `cors()` (wildcard) with explicit
+- **Unrestricted CORS** - replaced `CORS(app)` / `cors()` (wildcard) with explicit
   localhost-only origin lists.
 
 #### Medium
-- **Exception leakage** — full exception stack traces no longer sent to browser via
+- **Exception leakage** - full exception stack traces no longer sent to browser via
   SSE. Full detail logged server-side; generic message sent to client.
-- **Insecure file permissions** — `~/.ztf-ui/` created with 0700; all files within
+- **Insecure file permissions** - `~/.ztf-ui/` created with 0700; all files within
   created with 0600 on every write.
-- **Sensitive execution history** — full command strings and config file paths removed
+- **Sensitive execution history** - full command strings and config file paths removed
   from `history.json`.
-- **YAML injection** — `yaml.safe_load()` validation applied to all user-submitted
+- **YAML injection** - `yaml.safe_load()` validation applied to all user-submitted
   YAML content before acceptance.
-- **Arbitrary repo clone** — `ALLOWED_REPOS` set enforces only the official ZTF
+- **Arbitrary repo clone** - `ALLOWED_REPOS` set enforces only the official ZTF
   GitHub URL during install.
 
 #### Low
-- **Request body size** — 1 MB cap enforced via `before_request` hook (Flask) and
+- **Request body size** - 1 MB cap enforced via `before_request` hook (Flask) and
   `express.json({ limit: '1mb' })` (Node.js).
-- **Security headers** — `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+- **Security headers** - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
   `Cache-Control: no-store` added to all responses.
-- **Server bind address** — Flask bound to `127.0.0.1` only (was `0.0.0.0`).
+- **Server bind address** - Flask bound to `127.0.0.1` only (was `0.0.0.0`).
 
 ### Added
-- `src/utils/api.ts` — `apiFetch()` wrapper injects `X-API-Key` on every request
+- `src/utils/api.ts` - `apiFetch()` wrapper injects `X-API-Key` on every request
 - `apiKey` field in `Settings` type and Zustand store (stored in localStorage only,
   never sent to server as part of the settings payload)
 - API Key field in Settings page with show/hide toggle
@@ -1709,10 +1711,10 @@ vulnerabilities identified in the initial validation review.
   cross-platform subprocess output streaming (Windows compatibility)
 
 ### Changed
-- `server.py` — `shell=True` removed from all subprocess calls
-- `server.js` — `spawn('bash', ['-c', cmd])` replaced with `spawn(args[0], args.slice(1))`
+- `server.py` - `shell=True` removed from all subprocess calls
+- `server.js` - `spawn('bash', ['-c', cmd])` replaced with `spawn(args[0], args.slice(1))`
 - All frontend `fetch()` calls replaced with `apiFetch()`
-- `README.md` — added Security Model section, deployment boundaries table,
+- `README.md` - added Security Model section, deployment boundaries table,
   updated first-time setup instructions
 
 ---

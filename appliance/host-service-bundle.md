@@ -1,4 +1,4 @@
-# Guided update host-service kit — {{VERSION}}
+# Guided update host-service kit - {{VERSION}}
 
 Application image: `ghcr.io/virtuarchitect/ztf-orchestrator:{{VERSION}}`.
 Source revision: `{{SOURCE_REF}}`.

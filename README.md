@@ -45,7 +45,7 @@ with a clear next action, readable pipeline steps, recorded failure stages and a
 exportable handover summary. Existing approval, health and step 08-only retry
 controls are retained.
 
-**Operational experience — operator-reported, 22 November 2026:**
+**Operational experience - operator-reported, 22 November 2026:**
 
 Operators report consistent successful cluster deployments with pipeline post-configuration and successful cluster recoveries using ZTF Orchestrator.
 
@@ -83,7 +83,7 @@ The linked video retains its original public-demo navigation; the thumbnail and
 current console gallery show the appliance console layout.
 
 **[Watch the 95-second walkthrough](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)**
-— source `85bcac6`, captured 28 November 2026, with Joanna narration at its
+- source `85bcac6`, captured 28 November 2026, with Joanna narration at its
 original 1.0× rate and burned-in English captions. Every screen is a
 **simulated controlled-UAT candidate screen**; no live infrastructure is connected
 or operated. At capture time, v1.8.4 was the latest stable release. The recording retains its original RC provenance.
@@ -486,19 +486,19 @@ completed UAT or production readiness; v1.8.4 remains stable.
 
 | Overview | Deployment prerequisites |
 |---|---|
-| ![Overview — simulated console data](docs/assets/console-captures/2026-12-08/overview.png) | ![Deployment prerequisites — simulated console data](docs/assets/console-captures/2026-12-08/deploy.png) |
+| ![Overview - simulated console data](docs/assets/console-captures/2026-12-08/overview.png) | ![Deployment prerequisites - simulated console data](docs/assets/console-captures/2026-12-08/deploy.png) |
 
 | YAML Studio | Cluster-organised pipelines |
 |---|---|
-| ![YAML Studio — simulated console data](docs/assets/console-captures/2026-12-08/yaml-studio.png) | ![Pipelines — simulated console data](docs/assets/console-captures/2026-12-08/pipelines.png) |
+| ![YAML Studio - simulated console data](docs/assets/console-captures/2026-12-08/yaml-studio.png) | ![Pipelines - simulated console data](docs/assets/console-captures/2026-12-08/pipelines.png) |
 
 | Scoped access and permission profiles | Recovery workspace |
 |---|---|
-| ![Access Control — simulated console data](docs/assets/console-captures/2026-12-08/access-control.png) | ![Recovery — simulated console data](docs/assets/console-captures/2026-12-08/recovery.png) |
+| ![Access Control - simulated console data](docs/assets/console-captures/2026-12-08/access-control.png) | ![Recovery - simulated console data](docs/assets/console-captures/2026-12-08/recovery.png) |
 
 | Monitor and verify | Guided appliance updates |
 |---|---|
-| ![Monitor and verify — simulated console data](docs/assets/console-captures/2026-12-08/monitor.png) | ![Guided updates — simulated console data](docs/assets/console-captures/2026-12-08/appliance-updates.png) |
+| ![Monitor and verify - simulated console data](docs/assets/console-captures/2026-12-08/monitor.png) | ![Guided updates - simulated console data](docs/assets/console-captures/2026-12-08/appliance-updates.png) |
 
 [Console capture details](docs/assets/console-captures/2026-12-08/README.md)
 | [Capture provenance](docs/assets/console-captures/2026-12-08/capture-provenance.json)

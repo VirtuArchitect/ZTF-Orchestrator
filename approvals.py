@@ -1,5 +1,5 @@
 """
-ZTF-Orchestrator — Execution Approval Gates
+ZTF-Orchestrator - Execution Approval Gates
 Operators create approval requests; admins approve or reject them.
 Requests auto-expire after 24 hours. State persisted in approvals.json.
 """
@@ -207,7 +207,7 @@ class ApprovalManager:
         """
         Block until the approval is decided or expires.
         Returns the final status string.
-        Intended for pipeline integration — call from a worker thread, not a Flask route.
+        Intended for pipeline integration - call from a worker thread, not a Flask route.
         """
         event = self._gates.get(aid)
         if event:

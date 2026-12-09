@@ -52,7 +52,7 @@ Fresh console figures and refreshed tutorial visuals use light mode and
 anonymised simulated data at the stable source. They show the actual console
 layout, not website navigation, and do not establish hardware acceptance.
 
-## Connectivity supplement — 30 November 2026
+## Connectivity supplement : 30 November 2026
 
 [Part 24](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
 adds the Connectivity Calculator at **Operations → Connectivity**, source

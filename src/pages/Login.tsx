@@ -14,7 +14,7 @@ export default function Login() {
   const [error,    setError]    = useState('')
   const [loading,  setLoading]  = useState(false)
 
-  // Already authenticated — skip the login page entirely
+  // Already authenticated - skip the login page entirely
   if (sessionToken) return <Navigate to="/" replace />
 
   const submit = async (e: FormEvent) => {

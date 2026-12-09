@@ -350,7 +350,7 @@
   },
   "details": {
     "hardwareModel": "EXAMPLE Dell PowerEdge R750; not a verified Nutanix compatibility claim",
-    "bmcFirmware": "EXAMPLE iDRAC firmware placeholder \u2014 replace with installed build",
+    "bmcFirmware": "EXAMPLE iDRAC firmware placeholder - replace with installed build",
     "compatibilityEvidence": "SIMULATED scenario AOS 7.6 / AHV 11.0 / PC 2024.3 / embedded FC 1.11. Compatibility has NOT been checked; actual deployment needs a supported-build matrix reference.",
     "networkEvidence": "SIMULATED EXAMPLE ONLY. No real infrastructure or compatibility validation. Three nodes, separate bootstrap pool and a DHCP relay. Client-side DHCP filtering on VLAN120 / EXAMPLE-FW interface SITE-CLIENT. No NAT. All same-zone internal paths retained for host-ACL review. Existing firewall implementation is unknown.",
     "sharedServicesEvidence": "SIMULATED declared configuration: AHV/CVM and PC use the entered DNS/NTP servers; PE and PC use LDAPS 636. Additional PC shared-service and ZTF OS dependencies are explicitly listed as local design requirements, not Nutanix-certified catalogue additions.",
@@ -440,7 +440,7 @@
     }
   },
   "request": {
-    "service": "SIMULATED CLUSTER EXAMPLE \u2014 REPLY HANDLING NOT CONFIRMED \u2014 DO NOT IMPLEMENT",
+    "service": "SIMULATED CLUSTER EXAMPLE - REPLY HANDLING NOT CONFIRMED - DO NOT IMPLEMENT",
     "requester": "EXAMPLE Platform Team",
     "email": "platform@example.invalid",
     "phone": "",

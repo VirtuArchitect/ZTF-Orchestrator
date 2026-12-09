@@ -23,7 +23,7 @@ def test_unknown_script_rejected(client, auth_headers):
 
 
 def test_known_workflow_passes_allowlist(client, auth_headers, monkeypatch):
-    """Allowlist should accept cluster-create — subprocess is mocked so it won't actually run."""
+    """Allowlist should accept cluster-create - subprocess is mocked so it won't actually run."""
     import subprocess
 
     class FakeProc:
@@ -114,7 +114,7 @@ def test_oversized_body_rejected(client, auth_headers, monkeypatch):
                        content_type='application/json',
                        headers={'Authorization': auth_headers['Authorization'],
                                 'Content-Length': '200'})
-    # Either 413 or the content passes — depends on Flask's enforcement
+    # Either 413 or the content passes - depends on Flask's enforcement
     # At minimum must not be 500
     assert resp.status_code != 500
 
@@ -126,7 +126,7 @@ def test_settings_unknown_keys_discarded(client, auth_headers):
                        json={'ztfPath': '/tmp/ztf', 'EVIL_KEY': 'injected'},
                        headers=auth_headers)
     assert resp.status_code == 200
-    # Read back — EVIL_KEY must not appear
+    # Read back - EVIL_KEY must not appear
     resp2 = client.get('/api/settings', headers=auth_headers)
     data = resp2.get_json()
     assert 'EVIL_KEY' not in data

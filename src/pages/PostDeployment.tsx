@@ -182,7 +182,7 @@ export default function PostDeployment() {
             and encryption completion and key backup where required.</p>
         </section>}
         {certificate && <section aria-labelledby="post-deployment-certificate" className="space-y-3 border-t border-border pt-4">
-          <h2 className="section-title" id="post-deployment-certificate">{certificate.pe_verify_tls === false ? 'PE certificate readback — trust not verified' : 'Trusted PE certificate verified'}</h2>
+          <h2 className="section-title" id="post-deployment-certificate">{certificate.pe_verify_tls === false ? 'PE certificate readback - trust not verified' : 'Trusted PE certificate verified'}</h2>
           <p className="break-all text-sm">{certificate.fqdn}</p>
           <ul className="space-y-2 text-sm">
             {certificate.endpoints.map(endpoint => <li key={endpoint.address}>

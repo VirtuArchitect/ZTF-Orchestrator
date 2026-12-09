@@ -1,6 +1,6 @@
 # Current documentation and appliance build
 
-## Stable promotion — 8 December 2026
+## Stable promotion : 8 December 2026
 
 **v1.8.5 is the stable release.** See the [release decision and accepted exceptions](releases/v1.8.5-readiness.md), [release downloads](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5) and [installation checklist](../install-checklist-v1.8.5.md). The release is cumulative through candidate source `690a8ef`, plus promotion metadata and PostgreSQL test/CI corrections. Unpublished local work is excluded. Historical packages, Build #72 disks and dated media below retain their original contents and provenance. Publishing stable does not turn outstanding site acceptance into completed validation.
 
@@ -20,7 +20,7 @@ light mode and English captions. The source edition is prepared locally and
 requires separate publication; existing Release downloads remain unchanged.
 
 
-## Connectivity addition — 30 November 2026
+## Connectivity addition : 30 November 2026
 
 The Connectivity Calculator is published from application source `1c64fdd` in
 the separate prerelease
@@ -39,7 +39,7 @@ The calculator has no request/approval stages and makes no infrastructure calls.
 Older packages and Build #72 disks below retain their stated source and scope;
 an update ZIP and a factory QCOW2 image are separate artifacts.
 
-## Earlier controlled-UAT update and media — 28 November 2026
+## Earlier controlled-UAT update and media : 28 November 2026
 
 The current consolidated offline update is **v1.8.5-rc1-85bcac6**, built from
 source `85bcac6459f88442e8e2493e349a167d50850ee4`.
@@ -86,7 +86,7 @@ completed recovery work and the eligible step 08-only recovery retry are preserv
 must be read with current written procedures.
 
 
-## Recovery workspace — updated source, 23 November 2026
+## Recovery workspace : updated source, 23 November 2026
 
 The recovery workspace combines one next action, recorded stage status, current
 execution, readable pipeline steps and an exportable shift handover snapshot.
@@ -95,11 +95,11 @@ policy changes are introduced. Existing appliance ZIPs remain unchanged; a local
 frontend preview is not a newly published appliance release. See the
 [recovery workspace](disaster-recovery.md#recovery-workspace-updated-source-builds).
 
-## Source additions — 22 November 2026
+## Source additions : 22 November 2026
 
 AHV Uplink Migration now selects saved Global Config references through dropdowns showing reference and username. CVM choices use the required `nutanix` account. Loading, empty and failed catalogues, and unavailable saved references, block discovery with refresh/correction guidance. The additive admin-only catalogue API returns declarations only and never resolves secret providers or exposes passwords. Existing ZTF 1.x pipelines, approvals, completed recovery work and the step 08-only retry are unchanged. See [saved credential selection](ahv-uplink-migration.md#saved-credential-selection). Existing appliance ZIPs are immutable; use the consolidated update published with this source change.
 
-## Source additions — 21 November 2026
+## Source additions : 21 November 2026
 
 AHV Uplink Migration now explains disabled assignment controls and reports discovery Running/Passed/Failed, elapsed request time, per-host NIC counts and HTTP errors. Connection changes require rediscovery; a failed refresh clears old inventory. See [uplink discovery feedback](ahv-uplink-migration.md#discovery-and-continue-feedback). No automatic discovery or cluster operation is introduced.
 
@@ -109,7 +109,7 @@ Create Virtual Switch creates empty cluster-local bridges without moving NICs an
 
 Local mocked verification covered PE TLS isolation, canonical approvals, partial switch creation, uncertain submissions, per-host readback and the registration-only recovery rehearsal. Local Docker was updated without modifying live clusters; source and package release evidence remain separate.
 
-## Historical source review — 19 November 2026
+## Historical source review : 19 November 2026
 
 Application source reviewed at [`f33c9ed`](https://github.com/VirtuArchitect/ZTF-Orchestrator/commit/f33c9ed02fc40cd40e3399fd96d5ca5a8fa386a2) (PR #202). v1.8.5-rc1 remains the current prerelease; v1.8.4 remains Latest stable. The corresponding consolidated appliance build is `v1.8.5-rc1-f33c9ed`. This source review does not assert that the matching ZIP is a public GitHub Release asset; obtain the exact versioned package and checksum from your release maintainer. Earlier ZIPs are immutable.
 
@@ -123,7 +123,7 @@ Required checks on PR #202 passed. Separate local Docker verification of the exa
 
 The [Administrator and User Guide](manuals/README.md) is now a 156-page Word/PDF edition reviewed on 19 November 2026 against this source baseline and the refreshed README. It preserves the original layout and labels unchanged older illustrations as historical.
 
-## Historical published package baseline — 2 November 2026
+## Historical published package baseline : 2 November 2026
 
 Reviewed 2 November 2026 against merged application source `a3c9c79832efe4552cab5b208d5fbe49936dcbf8` (PR #149). The historical consolidated offline appliance bundle was **v1.8.5-rc1-636f191**, built from commit `636f19177a913e6b1c21d1c13703000dd1e08a38`; its source tree matches that merge. v1.8.5-rc1 remains a prerelease and v1.8.4 remains Latest stable.
 

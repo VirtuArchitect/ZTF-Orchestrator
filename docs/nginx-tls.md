@@ -64,7 +64,7 @@ server {
     add_header X-Content-Type-Options    nosniff                               always;
     add_header Referrer-Policy           strict-origin-when-cross-origin       always;
 
-    # ── Rate limiting (defence-in-depth — Flask-Limiter also limits) ─────────
+    # ── Rate limiting (defence-in-depth : Flask-Limiter also limits) ─────────
     limit_req_zone $binary_remote_addr zone=ztf_login:10m rate=10r/m;
     limit_req_zone $binary_remote_addr zone=ztf_api:10m   rate=60r/m;
 
@@ -73,7 +73,7 @@ server {
         proxy_pass         http://127.0.0.1:5001;
         proxy_http_version 1.1;
 
-        # Required for SSE — disable buffering
+        # Required for SSE : disable buffering
         proxy_buffering            off;
         proxy_cache                off;
         proxy_read_timeout         3600s;   # match ZTF_EXEC_TIMEOUT
@@ -85,7 +85,7 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # ── Login endpoint — stricter rate limit ──────────────────────────────────
+    # ── Login endpoint : stricter rate limit ──────────────────────────────────
     location /api/auth/login {
         limit_req zone=ztf_login burst=5 nodelay;
         proxy_pass http://127.0.0.1:5001;
@@ -94,7 +94,7 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 
-    # ── SSE execution streams — no buffering, long timeout ───────────────────
+    # ── SSE execution streams : no buffering, long timeout ───────────────────
     location ~ ^/api/(execute|install|pipelines/.*/run) {
         proxy_pass             http://127.0.0.1:5001;
         proxy_http_version     1.1;
@@ -151,8 +151,8 @@ server: {
 
 | BSI Control | Implementation |
 |---|---|
-| APP.3.2.A2 — TLS | TLS 1.2+ enforced; TLS 1.0/1.1 disabled |
-| APP.3.2.A4 — HTTP headers | HSTS, X-Frame-Options, X-Content-Type-Options |
-| APP.3.2.A8 — Rate limiting | nginx + Flask-Limiter defence-in-depth |
-| NET.1.1.A5 — Network segmentation | Flask bound to 127.0.0.1; nginx is the only public listener |
-| SYS.1.3.A5 — Minimal services | Port 5001 blocked at firewall; only 443 exposed |
+| APP.3.2.A2 : TLS | TLS 1.2+ enforced; TLS 1.0/1.1 disabled |
+| APP.3.2.A4 : HTTP headers | HSTS, X-Frame-Options, X-Content-Type-Options |
+| APP.3.2.A8 : Rate limiting | nginx + Flask-Limiter defence-in-depth |
+| NET.1.1.A5 : Network segmentation | Flask bound to 127.0.0.1; nginx is the only public listener |
+| SYS.1.3.A5 : Minimal services | Port 5001 blocked at firewall; only 443 exposed |

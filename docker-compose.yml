@@ -1,4 +1,4 @@
-# ── ZTF-Orchestrator — all-in-one deployment ──────────────────────────────────
+# ── ZTF-Orchestrator - all-in-one deployment ──────────────────────────────────
 #
 # ZeroTouch Framework 1.x and 2.x are baked into the image at build time.
 # PostgreSQL is the default state backend for users, sessions, history, schedules,
@@ -37,7 +37,7 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "${ZTF_HOST_BIND:-127.0.0.1}:${ZTF_HOST_PORT:-15001}:5001"   # localhost only by default — put nginx in front for TLS
+      - "${ZTF_HOST_BIND:-127.0.0.1}:${ZTF_HOST_PORT:-15001}:5001"   # localhost only by default - put nginx in front for TLS
     volumes:
       - ztf-data:/var/lib/ztf-orchestrator   # users, history, configs, logs, pipelines
       - ztf-logs:/var/log/ztf-orchestrator

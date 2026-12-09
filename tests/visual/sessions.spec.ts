@@ -79,7 +79,7 @@ test('unavailable session data is not presented as zero active users', async ({ 
   await page.goto('/users')
   const panel = page.getByTestId('sessions-panel')
   await expect(panel.getByRole('alert')).toContainText('Session information is unavailable')
-  await expect(panel.getByText('Total sessions', { exact: true }).locator('..')).toContainText('—')
+  await expect(panel.getByText('Total sessions', { exact: true }).locator('..')).toContainText('-')
   await expect(panel.locator('tbody tr')).toHaveCount(0)
 })
 

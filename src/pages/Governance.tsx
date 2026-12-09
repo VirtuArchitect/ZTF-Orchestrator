@@ -16,9 +16,9 @@ export default function Governance() {
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div className="text-gray-500">Signed in as</div>
-            <div className="text-gray-200 font-medium">{user?.username ?? '—'}</div>
+            <div className="text-gray-200 font-medium">{user?.username ?? '-'}</div>
             <div className="text-gray-500">Role</div>
-            <div className="text-gray-200">{user?.role ?? '—'}</div>
+            <div className="text-gray-200">{user?.role ?? '-'}</div>
           </div>
         </div>
 
@@ -26,9 +26,9 @@ export default function Governance() {
           <h3 className="font-semibold text-gray-100 mb-3">Role Permissions</h3>
           <div className="space-y-3 text-sm">
             {[
-              { role: 'admin',    perms: 'Full access — settings, global config, user management, all workflows' },
+              { role: 'admin',    perms: 'Full access - settings, global config, user management, all workflows' },
               { role: 'operator', perms: 'Execute workflows and scripts, manage config files, view executions' },
-              { role: 'viewer',   perms: 'Read-only — view configs, execution history, and system status' },
+              { role: 'viewer',   perms: 'Read-only - view configs, execution history, and system status' },
             ].map(r => (
               <div key={r.role}
                 className={`p-3 rounded-lg border ${user?.role === r.role

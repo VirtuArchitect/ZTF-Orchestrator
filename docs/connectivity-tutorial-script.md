@@ -1,6 +1,6 @@
-# Part 24 — Connectivity Calculator: operator walkthrough
+# Part 24 : Connectivity Calculator: operator walkthrough
 
-**Approved narration script — 30 November 2026.**
+**Approved narration script : 30 November 2026.**
 
 Audience: cluster deployment operators and network teams. Outcome: calculate the
 applicable connectivity matrix and export its evidence without inventing missing

@@ -255,10 +255,10 @@ export default function AhvUplinkMigration() {
             <h3 className="font-semibold">Cluster discovery</h3>
             <p>General PE health alerts, including missing licensing and default-password warnings, do not block network configuration. Discovery checks identity and network inventory; it is not a cluster-health assessment.</p>
             <p role="status" className={discovery.state === 'failed' ? 'text-red-600' : discovery.state === 'passed' ? 'text-emerald-600' : ''}>
-              {discovery.state === 'running' ? 'Running — waiting for host and uplink inventory.'
-                : discovery.state === 'passed' && inventory ? `Passed — ${inventory.clusterName} · ${inventory.hosts.length} hosts discovered`
-                : discovery.state === 'failed' ? 'Failed — discovery did not complete.'
-                : discovery.state === 'stale' ? 'Discovery required again — connection or TLS settings changed.' : 'Not run — complete the connection details, then discover the cluster.'}
+              {discovery.state === 'running' ? 'Running - waiting for host and uplink inventory.'
+                : discovery.state === 'passed' && inventory ? `Passed - ${inventory.clusterName} · ${inventory.hosts.length} hosts discovered`
+                : discovery.state === 'failed' ? 'Failed - discovery did not complete.'
+                : discovery.state === 'stale' ? 'Discovery required again - connection or TLS settings changed.' : 'Not run - complete the connection details, then discover the cluster.'}
             </p>
             {discovery.state === 'running' && <p aria-live="off">Elapsed: {discoverySeconds}s. This read-only request does not change cluster settings.</p>}
             {discovery.state === 'failed' && <>
@@ -386,7 +386,7 @@ export default function AhvUplinkMigration() {
           catch { setError('Browser storage is unavailable.') }
         }}>Save draft</button>}
         {step === 0 && <div className="ml-auto max-w-xl space-y-2">
-          <p id="uplink-assignment-guidance" role="status" className="text-sm">{continueBlocker || 'Ready — discovery completed and a destination switch is selected. Continue to choose NICs for each host.'}</p>
+          <p id="uplink-assignment-guidance" role="status" className="text-sm">{continueBlocker || 'Ready - discovery completed and a destination switch is selected. Continue to choose NICs for each host.'}</p>
           <button className="btn-primary" disabled={Boolean(continueBlocker)} aria-describedby="uplink-assignment-guidance"
             onClick={() => setDraft(value => ({ ...value, step: 1 }))}>Continue to uplink assignment</button>
         </div>}

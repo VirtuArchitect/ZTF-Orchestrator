@@ -1,6 +1,6 @@
 #!/bin/bash
 # ZTF-Orchestrator quick-start script (Linux / macOS)
-# For Windows use PowerShell — see README.md
+# For Windows use PowerShell - see README.md
 set -e
 
 cd "$(dirname "$0")"

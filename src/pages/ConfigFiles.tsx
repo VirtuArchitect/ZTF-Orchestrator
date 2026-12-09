@@ -328,7 +328,7 @@ export default function ConfigFiles() {
                         <div className="flex-1 min-w-0">
                           <p className="text-sm text-gray-300 font-medium">Version {bak.version}</p>
                           <p className="text-xs text-gray-500">
-                            {new Date(bak.modified * 1000).toLocaleString()} &mdash; {(bak.size / 1024).toFixed(1)} KB
+                            {new Date(bak.modified * 1000).toLocaleString()} - {(bak.size / 1024).toFixed(1)} KB
                           </p>
                         </div>
                         <button
