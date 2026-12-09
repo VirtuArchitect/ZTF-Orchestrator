@@ -2,7 +2,7 @@
 
 ## Current stable tutorial edition - 8 December 2026
 
-The current edition follows **v1.8.5**, source `3f28071`, with Joanna narration,
+The current edition follows **v1.8.5**, source `3f28071`, with English narration,
 light mode, English captions and anonymised actual-console footage. Eleven exact
 scripts were approved and recorded again: Parts 00, 02, 06, 07, 08, 10, 11, 16,
 18, 20 and extended Part 23. Other narration remains valid and is reused at its
@@ -56,7 +56,7 @@ layout, not website navigation, and do not establish hardware acceptance.
 
 [Watch Connectivity Calculator](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
 or follow the [written operator walkthrough](firewall-planner.md#operator-walkthrough-foundation-central-and-ztf).
-This new English Joanna supplement uses the light-mode calculator with reserved
+This new English narration supplement uses the light-mode calculator with reserved
 addresses: saved site profile, Foundation Central, ZTF, Prism Central, Windows
 jump access and LCM Darksite. It shows guided questions, scoped TCP/IPv4 ping
 reply confirmation, rules/gaps and matrix/source/missing-detail exports.
@@ -91,7 +91,7 @@ must be read with current written procedures.
 **v1.8.5-rc1 | 27 November 2026 | 23 core videos plus the separate extended Part 23**
 
 [Watch the refreshed series](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=00).
-The light-mode player provides Joanna studio narration, burned-in English captions,
+The light-mode player provides English studio narration, burned-in English captions,
 MP4 downloads, transcripts, SRT/VTT captions and seekable chapters. After opening a
 transcript, use Back to return to the same part and timestamp, paused.
 
@@ -102,14 +102,14 @@ Extract the ZIP completely, then open `index.html`.
 
 ## Current narration revision: 27 November 2026
 
-Parts **05 and 18–21** use the five approved replacement scripts and the same Joanna voice. Light-mode illustrated controls, burned-in English captions, transcripts, SRT/VTT and all five chapter sets were rebuilt against actual speech timings. The new recordings explain per-operation PE TLS exceptions and current live-application defaults while preserving identity, approval and verification requirements.
+Parts **05 and 18–21** use the five approved replacement scripts and the same approved voice. Light-mode illustrated controls, burned-in English captions, transcripts, SRT/VTT and all five chapter sets were rebuilt against actual speech timings. The new recordings explain per-operation PE TLS exceptions and current live-application defaults while preserving identity, approval and verification requirements.
 
 The other 18 core videos and the separate extended Part 23 are unchanged. The new 23-part ZIP includes the five replacements. ZIP revision 2 uses LF checksum files for direct Windows and Linux verification; the videos are unchanged from the initial 27 November archive. Earlier ZIPs remain available as dated editions. [Current verification](assets/user-guide-videos/Narration-refresh-verification.json).
 
 ## Extended walkthrough: Part 23
 
 [Watch Cluster Deployment and Pipeline Progress (4:56)](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=23).
-Added 23 November 2026 with Joanna narration, light mode and English captions.
+Added 23 November 2026 with English narration, light mode and English captions.
 Actual Jobs / Queue and pipeline-runner UI captures use anonymised simulated
 telemetry; accelerated progress is not a measured live deployment. No cluster
 was contacted. Steps 01–09 are the example pipeline; Uplink Migration, VS0 MTU
@@ -126,7 +126,7 @@ extended walkthrough. Existing Parts 00–22 and their URLs are retained.
 
 Operators report consistent successful cluster deployments with pipeline post-configuration and successful cluster recoveries using ZTF Orchestrator.
 
-Parts 00, 02, 03, 04 and 15 use this exact introduction, with Joanna studio
+Parts 00, 02, 03, 04 and 15 use this exact introduction, with English narration studio
 narration, light-mode visuals and timed English captions. Numeric deployment and
 recovery totals are omitted. The overview labels Foundation VM as the selected
 example while showing Foundation Central associated with Prism Central and
@@ -255,7 +255,7 @@ previous-image rollback controls. Rollback restores the application image;
 database/data recovery is separate and target-side changes are not undone.
 
 The actual light-mode interface uses intercepted example responses. No appliance
-update or rollback was executed. Existing Joanna narration, English caption
+update or rollback was executed. Existing English narration, English caption
 wording, chapter timings and the Part 06 URL remain unchanged. All 26 caption
 cues and nine speech-gap samples passed decoded-frame checks. The
 [visual correction record](assets/user-guide-videos/part06-visual-correction.json)
@@ -268,7 +268,7 @@ chapter narration and aligned sentence text: **115 chapters and 434 semantic
 visual states**. Mismatched controls, example states and explanatory graphics
 were corrected in all 22 picture tracks. Part 06 remains byte-for-byte unchanged.
 
-Existing Joanna AAC audio, decoded audio, packet timing, English SRT/VTT and
+Existing English narration AAC audio, decoded audio, packet timing, English SRT/VTT and
 transcript wording, embedded chapter metadata and player chapter links are
 preserved. All **891 caption/gap samples** in the revised tracks passed decoded
 frame checks. Corrections received a second visual review; this is not a complete

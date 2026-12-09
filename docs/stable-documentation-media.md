@@ -32,7 +32,7 @@ the Connectivity supplement. The stable ZIPs include an offline player,
 transcripts, English SRT/VTT captions and chapters.
 
 The exact revised narration for Parts 00, 02, 06, 07, 08, 10, 11, 16, 18, 20 and
-23 was approved before recording with the existing Joanna voice. Other valid
+23 was approved before recording with the existing approved voice. Other valid
 narration is reused at its original speed. Part 17 retains its valid terminal
 illustration and source edition. A full human listening review has not been
 performed. Technical audio checks cannot establish pronunciation quality.

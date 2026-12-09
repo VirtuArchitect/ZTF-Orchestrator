@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-09",
-  "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+  "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
   "currentDocuments": 323,
-  "historicalDocuments": 209,
+  "historicalDocuments": 212,
   "documents": [
     {
       "id": "collection-overview",
@@ -40,6 +40,47 @@
       "reviewed": "2026-11-30",
       "beforeAddressAnonymisationSha256": "473fb8a8664cd92b6b90503df11ed693b1434a07b944b39376c4cde58fa788ec",
       "addressAnonymisation": "2026-11-22"
+    },
+    {
+      "id": "connection-profiles-operational-guide",
+      "title": "Connection Profiles Operational Guide",
+      "category": "Administration and security",
+      "source": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
+      "pdf": "files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
+      "sourceDocument": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
+      "description": "Create, save and use connection profiles across sites. Includes field references, credential separation, workflow and pipeline handoff, diagnostic limits, backup and troubleshooting. Editable Word companion available through Source document.",
+      "edition": "9 December 2026, stable v1.8.5",
+      "scope": "Source-verified authoring behaviour at 70617e7. Anonymised light-mode console examples; no endpoint tests or live workflow actions. Profiles do not retarget saved configurations, change permissions or replay recovery work.",
+      "archived": false,
+      "kind": "guide",
+      "pages": 20,
+      "bytes": 799711,
+      "sha256": "6d6f26f4f05577a3a2f7a7f688ce1bf427b281e3fd4989d4fd5650089af5fdb6",
+      "applicationSource": "70617e7eca11185b5356f6ad7dc9821d3e04cb1b",
+      "reviewed": "2026-12-09",
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "connection profiles",
+        "Settings",
+        "Global Config",
+        "PC",
+        "PE",
+        "CVM",
+        "Foundation",
+        "multi-site",
+        "credentials",
+        "Word",
+        "v1.8.5"
+      ],
+      "inputSources": [
+        {
+          "path": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
+          "sha256": "299f164704d6f46684201b2621f977c94146a1a3db3c3922f3955c571e92073f",
+          "normalization": "binary"
+        }
+      ],
+      "walkthrough": "connection-profiles",
+      "word": "files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx"
     },
     {
       "id": "architecture-data-flow",
@@ -1267,13 +1308,45 @@
       "reviewed": "2026-11-21"
     },
     {
+      "id": "administrator-user-guide-stable",
+      "title": "Administrator and User Guide - stable v1.8.5",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
+      "pdf": "files/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
+      "description": "Combined current Administrator and User Guide with stable console figures and preserved ZTF formatting.",
+      "edition": "8 December 2026 stable edition",
+      "scope": "Stable source 3f28071. Site-UAT and soak exceptions remain documented. Light-mode figures contain simulated data; earlier illustrated editions remain historical references.",
+      "archived": false,
+      "kind": "guide",
+      "pages": 61,
+      "bytes": 2171748,
+      "sha256": "7455d89e72afc90b1a1b5bd0d1ed83b54cf6cf1414311df87aa9c3588a974765",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "reviewed": "2026-12-08",
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "administrator",
+        "user",
+        "stable",
+        "Word",
+        "v1.8.5"
+      ],
+      "inputSources": [
+        {
+          "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx",
+          "sha256": "ca07800eac9790073389dff6e7755f46e7d2485200fdaeafba19537a3af2ee1f",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
       "id": "current-status",
       "title": "Current documentation and appliance build",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-08-stable-r2.pdf",
-      "pdf": "files/ZTF-Orchestrator-current-status-2026-12-08-stable-r2.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
+      "pdf": "files/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
       "description": "Current documentation and appliance build. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 8 December 2026",
+      "edition": "Source snapshot 9 December 2026",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
@@ -1283,13 +1356,13 @@
       ],
       "archived": false,
       "pages": 8,
-      "bytes": 894926,
-      "sha256": "dd6c066155034fa43e286941b757dd99b65401f4c93c7d2c7ab593ac3e45fd5f",
+      "bytes": 895748,
+      "sha256": "03a363240d573a013197bda0403b9fcdd039ccaf1d4be9b24e8a39f1cc5a130a",
       "sourceDocument": "docs/current-status.md",
       "inputSources": [
         {
           "path": "docs/current-status.md",
-          "sha256": "95f4c6a1fb687992ee74a00346635b6f9e8daa6ec9c19ae7f1460e3e66ea8985",
+          "sha256": "6fe4f73bfe3f57ef57980c1a5f60d32436c225bb3a77e3c97974006c0a6badb9",
           "normalization": "utf8-lf"
         },
         {
@@ -1298,10 +1371,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-09"
     },
     {
       "id": "stable-documentation-media",
@@ -1311,19 +1384,19 @@
       "kind": "guide",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "sourceDocument": "docs/stable-documentation-media.md",
-      "source": "docs/manuals/current/ZTF-Orchestrator-stable-documentation-media-2026-12-08-stable-r2.pdf",
-      "pdf": "files/ZTF-Orchestrator-stable-documentation-media-2026-12-08-stable-r2.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-stable-documentation-media-2026-12-09-narrator-neutral.pdf",
+      "pdf": "files/ZTF-Orchestrator-stable-documentation-media-2026-12-09-narrator-neutral.pdf",
       "description": "Stable Documentation and Media Edition",
-      "edition": "Source snapshot 8 December 2026",
+      "edition": "Source snapshot 9 December 2026",
       "pages": 3,
-      "bytes": 543401,
-      "sha256": "5156d683dd9c8eba7c2350f986bec323ec0b5331b7eb0553ae5f82830caa8057",
-      "reviewed": "2026-12-08",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "bytes": 544407,
+      "sha256": "0598db003905b4535ef67a711a016c5553c382d88dd141b84023938624341e7f",
+      "reviewed": "2026-12-09",
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
       "inputSources": [
         {
           "path": "docs/stable-documentation-media.md",
-          "sha256": "2af84417e1d2145192bb7150f111fa1eb59a66bfcee8b9a5818b30ee8645d2f4",
+          "sha256": "cc0e5d1ecc1c29f313477a7dacd6acfac8bb897e2b9d1b691b50106545897798",
           "normalization": "utf8-lf"
         },
         {
@@ -2710,19 +2783,19 @@
       "kind": "guide",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "sourceDocument": "docs/video-current-guidance.md",
-      "source": "docs/manuals/current/ZTF-Orchestrator-video-current-guidance-2026-12-08-stable-r2.pdf",
-      "pdf": "files/ZTF-Orchestrator-video-current-guidance-2026-12-08-stable-r2.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-video-current-guidance-2026-12-09-narrator-neutral.pdf",
+      "pdf": "files/ZTF-Orchestrator-video-current-guidance-2026-12-09-narrator-neutral.pdf",
       "description": "Video Currency and Current Operating Guidance. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 8 December 2026",
+      "edition": "Source snapshot 9 December 2026",
       "pages": 5,
-      "bytes": 663630,
-      "sha256": "806cbdce86f0d44f4d45313378dcce983c1a0224fde78c54d760d93736aff292",
-      "reviewed": "2026-12-08",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "bytes": 664068,
+      "sha256": "276360541968bda8d45cf7056f0cc0672a3bf0fd301fd0e8d72410561b817a6b",
+      "reviewed": "2026-12-09",
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
       "inputSources": [
         {
           "path": "docs/video-current-guidance.md",
-          "sha256": "cc955ab3bcf737b2eb071140fab4d35bc318730578ce5004bed8fbd95d56817e",
+          "sha256": "291976c3c48aa6d878e29664116209fbddccab335d0a0d8bb8f1916cc1d1e433",
           "normalization": "utf8-lf"
         },
         {
@@ -15460,6 +15533,42 @@
       "reviewed": "2026-12-08"
     },
     {
+      "id": "current-status-previous-2026-12-08-stable-r2",
+      "title": "Current documentation and appliance build",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-08-stable-r2.pdf",
+      "pdf": "files/ZTF-Orchestrator-current-status-2026-12-08-stable-r2.pdf",
+      "description": "Current documentation and appliance build. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 8 December 2026",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/current-status.md",
+        "85bcac6",
+        "Build #72"
+      ],
+      "archived": true,
+      "pages": 8,
+      "bytes": 894926,
+      "sha256": "dd6c066155034fa43e286941b757dd99b65401f4c93c7d2c7ab593ac3e45fd5f",
+      "inputSources": [
+        {
+          "path": "docs/current-status.md",
+          "sha256": "95f4c6a1fb687992ee74a00346635b6f9e8daa6ec9c19ae7f1460e3e66ea8985",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-08"
+    },
+    {
       "id": "collection-overview-previous-2026-11-21",
       "title": "Documentation Collection Overview",
       "category": "Getting started",
@@ -15530,6 +15639,40 @@
       "reviewed": "2026-11-26",
       "beforeAddressAnonymisationSha256": "473fb8a8664cd92b6b90503df11ed693b1434a07b944b39376c4cde58fa788ec",
       "addressAnonymisation": "2026-11-22"
+    },
+    {
+      "id": "stable-documentation-media-previous-2026-12-08-stable-r2",
+      "title": "Stable Documentation and Media Edition",
+      "category": "Getting started",
+      "archived": true,
+      "kind": "guide",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "source": "docs/manuals/current/ZTF-Orchestrator-stable-documentation-media-2026-12-08-stable-r2.pdf",
+      "pdf": "files/ZTF-Orchestrator-stable-documentation-media-2026-12-08-stable-r2.pdf",
+      "description": "Stable Documentation and Media Edition",
+      "edition": "Source snapshot 8 December 2026",
+      "pages": 3,
+      "bytes": 543401,
+      "sha256": "5156d683dd9c8eba7c2350f986bec323ec0b5331b7eb0553ae5f82830caa8057",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "inputSources": [
+        {
+          "path": "docs/stable-documentation-media.md",
+          "sha256": "2af84417e1d2145192bb7150f111fa1eb59a66bfcee8b9a5818b30ee8645d2f4",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "Getting started",
+        "docs/stable-documentation-media.md"
+      ]
     },
     {
       "id": "start-here-previous-2026-11-21",
@@ -17916,6 +18059,40 @@
         {
           "path": "docs/video-current-guidance.md",
           "sha256": "a6c62adbe36ee448c61067086d477e55b3cbe489003cf287d5433cac3d0f83ef",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "Installation and updates",
+        "docs/video-current-guidance.md"
+      ]
+    },
+    {
+      "id": "video-current-guidance-previous-2026-12-08-stable-r2",
+      "title": "Video Currency and Current Operating Guidance",
+      "category": "Installation and updates",
+      "archived": true,
+      "kind": "guide",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "source": "docs/manuals/current/ZTF-Orchestrator-video-current-guidance-2026-12-08-stable-r2.pdf",
+      "pdf": "files/ZTF-Orchestrator-video-current-guidance-2026-12-08-stable-r2.pdf",
+      "description": "Video Currency and Current Operating Guidance. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 8 December 2026",
+      "pages": 5,
+      "bytes": 663630,
+      "sha256": "806cbdce86f0d44f4d45313378dcce983c1a0224fde78c54d760d93736aff292",
+      "reviewed": "2026-12-08",
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "inputSources": [
+        {
+          "path": "docs/video-current-guidance.md",
+          "sha256": "cc955ab3bcf737b2eb071140fab4d35bc318730578ce5004bed8fbd95d56817e",
           "normalization": "utf8-lf"
         },
         {
@@ -24020,79 +24197,6 @@
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
       "reviewed": "2026-11-21"
-    },
-    {
-      "id": "administrator-user-guide-stable",
-      "title": "Administrator and User Guide - stable v1.8.5",
-      "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
-      "pdf": "files/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
-      "description": "Combined current Administrator and User Guide with stable console figures and preserved ZTF formatting.",
-      "edition": "8 December 2026 stable edition",
-      "scope": "Stable source 3f28071. Site-UAT and soak exceptions remain documented. Light-mode figures contain simulated data; earlier illustrated editions remain historical references.",
-      "archived": false,
-      "kind": "guide",
-      "pages": 61,
-      "bytes": 2171748,
-      "sha256": "7455d89e72afc90b1a1b5bd0d1ed83b54cf6cf1414311df87aa9c3588a974765",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08",
-      "coverFile": "ztf-standard-cover.jpg",
-      "tags": [
-        "administrator",
-        "user",
-        "stable",
-        "Word",
-        "v1.8.5"
-      ],
-      "inputSources": [
-        {
-          "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx",
-          "sha256": "ca07800eac9790073389dff6e7755f46e7d2485200fdaeafba19537a3af2ee1f",
-          "normalization": "binary"
-        }
-      ]
-    },
-    {
-      "id": "connection-profiles-operational-guide",
-      "title": "Connection Profiles Operational Guide",
-      "category": "Administration and security",
-      "source": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
-      "pdf": "files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
-      "sourceDocument": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
-      "description": "Create, save and use connection profiles across sites. Includes field references, credential separation, workflow and pipeline handoff, diagnostic limits, backup and troubleshooting. Editable Word companion available through Source document.",
-      "edition": "9 December 2026, stable v1.8.5",
-      "scope": "Source-verified authoring behaviour at 70617e7. Anonymised light-mode console examples; no endpoint tests or live workflow actions. Profiles do not retarget saved configurations, change permissions or replay recovery work.",
-      "archived": false,
-      "kind": "guide",
-      "pages": 20,
-      "bytes": 799711,
-      "sha256": "6d6f26f4f05577a3a2f7a7f688ce1bf427b281e3fd4989d4fd5650089af5fdb6",
-      "applicationSource": "70617e7eca11185b5356f6ad7dc9821d3e04cb1b",
-      "reviewed": "2026-12-09",
-      "coverFile": "ztf-standard-cover.jpg",
-      "tags": [
-        "connection profiles",
-        "Settings",
-        "Global Config",
-        "PC",
-        "PE",
-        "CVM",
-        "Foundation",
-        "multi-site",
-        "credentials",
-        "Word",
-        "v1.8.5"
-      ],
-      "inputSources": [
-        {
-          "path": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
-          "sha256": "299f164704d6f46684201b2621f977c94146a1a3db3c3922f3955c571e92073f",
-          "normalization": "binary"
-        }
-      ],
-      "walkthrough": "connection-profiles",
-      "word": "files/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx"
     }
   ],
   "addressAnonymisation": {

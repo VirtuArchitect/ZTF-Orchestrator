@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / 'docs/assets/stable-user-guide-videos'
 
 
-def test_approved_narration_preserves_exact_wording_and_joanna_voice():
+def test_approved_narration_preserves_exact_wording_and_approved_voice():
     approval = json.loads((MEDIA / 'narration-approval.json').read_text(encoding='utf-8'))
     assert {row['part'] for row in approval['scripts']} == {0, 2, 6, 7, 8, 10, 11, 16, 18, 20, 23}
     for row in approval['scripts']:

@@ -15,7 +15,7 @@ on a real AHV appliance remain distinct from build success.
 
 The [stable documentation and media edition](stable-documentation-media.md)
 refreshes the combined Word/PDF guide, source PDFs, current console figures and
-tutorials. Eleven approved narration revisions use the existing Joanna voice,
+tutorials. Eleven approved narration revisions use the existing approved voice,
 light mode and English captions. The source edition is prepared locally and
 requires separate publication; existing Release downloads remain unchanged.
 
@@ -56,7 +56,7 @@ Older-image rollback restores its older permission model.
 
 Build #72 QCOW2 images remain separate factory artifacts from source `f9eee7e`,
 image version `v1.8.5-rc1-f9eee7e5b7c1`. The update ZIP is not a QCOW2 disk.
-The 28 November screenshots and 95-second Joanna walkthrough use isolated,
+The 28 November screenshots and 95-second English narration walkthrough use isolated,
 simulated controlled-UAT candidate screens from source `85bcac6`. Historical media
 retains its original dates and scope. Media, mocked tests and package checks do
 not establish live appliance activation, completed hardware UAT or production acceptance.

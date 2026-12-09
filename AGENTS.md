@@ -35,6 +35,14 @@ instructions for all code changes in this repo.
   names or automation references that would appear in GitHub Actions, releases,
   or public commit history.
 
+## Narration and Public Copy
+
+- Use narrator-neutral wording such as "English narration" in public pages,
+  documentation, release notes, captions, media manifests and future updates.
+  Do not credit individual narration voice names.
+- Attribution edits preserve approved voice identifiers, narration audio, exact
+  approved spoken wording, light mode, English captions and chapter timing.
+
 ## ZTF-Orchestrator Specific Rules
 
 - Verify `cwd`, repository identity, branch, remote, and `git status --short`

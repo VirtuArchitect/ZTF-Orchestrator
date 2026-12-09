@@ -23,7 +23,7 @@
   "lightMode": true,
   "liveActionsExecuted": false,
   "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
-  "narration": "Joanna",
+  "narration": "English narration",
   "listeningReview": "not_performed",
   "captions": "English burned-in and SRT/VTT",
   "publicationStatus": "Prepared locally; not yet published",
@@ -2248,5 +2248,7 @@
     }
   ],
   "retainedMediaNote": "Part 17 preserves the valid existing terminal illustration, narration and source edition. Part 16 reuses valid installation-command illustrations with revised narration and an explicit retained-illustration label. Other visuals use actual stable console components with anonymised simulated API data. Website navigation is absent from console footage.",
-  "acceptanceBoundary": "Stable site-UAT and soak exceptions remain documented. Tutorial simulation is not target validation."
+  "acceptanceBoundary": "Stable site-UAT and soak exceptions remain documented. Tutorial simulation is not target validation.",
+  "packageEdition": "2026-12-09",
+  "attributionPolicy": "narrator-neutral"
 }

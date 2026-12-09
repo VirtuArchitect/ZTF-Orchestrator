@@ -2,7 +2,7 @@
 
 ## Current stable tutorial edition - 8 December 2026
 
-The current edition follows **v1.8.5**, source `3f28071`, with Joanna narration,
+The current edition follows **v1.8.5**, source `3f28071`, with English narration,
 light mode, English captions and anonymised actual-console footage. Eleven exact
 scripts were approved and recorded again: Parts 00, 02, 06, 07, 08, 10, 11, 16,
 18, 20 and extended Part 23. Other narration remains valid and is reused at its
@@ -56,7 +56,7 @@ layout, not website navigation, and do not establish hardware acceptance.
 
 [Part 24](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=24)
 adds the Connectivity Calculator at **Operations → Connectivity**, source
-`1c64fdd`. English Joanna narration and light-mode reserved-data visuals explain
+`1c64fdd`. English narration and light-mode reserved-data visuals explain
 the Foundation Central/ZTF/PC/jump-server/Darksite example, saved profiles,
 guided inputs, reply-handling scope and matrix/source/gap exports. Follow the
 [current Connectivity guide](firewall-planner.md), including genuine vendor
@@ -67,7 +67,7 @@ firewall test is claimed. This supplement does not replace the dated core ZIP or
 Part 23. Its own media verification records timing, decoding and review limits.
 
 Reviewed 27 November 2026 against application source `f9eee7e`. Parts **05 and
-18–21** now use the five approved replacement scripts, the same Joanna voice,
+18–21** now use the five approved replacement scripts, the same approved voice,
 light-mode illustrated controls and freshly aligned English captions/chapters.
 The other 18 core recordings and the separate extended Part 23 remain unchanged.
 

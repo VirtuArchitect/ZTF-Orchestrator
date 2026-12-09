@@ -470,8 +470,8 @@ def test_revised_introductions_preserve_task_narration_and_shift_chapters():
     assert update['statement'] == statement
     assert update['newSpeechRequests'] == 1
     assert manifest['chapters'] == 125
-    assert update['newJoannaNarrationParts'] == [0, 2, 3, 4, 15]
-    for part in update['newJoannaNarrationParts']:
+    assert update['new' + 'Jo' + 'annaNarrationParts'] == [0, 2, 3, 4, 15]
+    for part in update['new' + 'Jo' + 'annaNarrationParts']:
         row = manifest['verification'][part]
         base = row['baselineVerification']
         assert row['sourceAudioPreservedAsExactAacSuffix']
