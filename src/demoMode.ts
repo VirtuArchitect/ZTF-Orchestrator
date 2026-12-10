@@ -464,6 +464,14 @@ async function demoResponse(request: Request) {
     jobs: [], recoveryProfiles: [{ id: 'demo-recovery-profile', name: 'HCI-CLUSTER-01', revision: 1, reviewed: false, drifted: false }],
     recoveryRuns: [], pipelines: [{ id: 'demo-pipeline-001', name: 'Post-deployment baseline (simulated)' }],
   })
+  if (path === '/api/operations/clusters/demo-cluster-01/workspace' && method === 'GET') return json({
+    collectedAt: iso(0), clusters: [{ id: 'demo-cluster-01', name: 'HCI-CLUSTER-01', datacenter: 'DC-A' }],
+    cluster: { id: 'demo-cluster-01', name: 'HCI-CLUSTER-01', datacenter: 'DC-A', owner: 'Infrastructure team', nodeCount: 0, configFiles: ['cluster-baseline-demo.yml'], observedStatus: 'unknown' },
+    pipeline: { id: studioDemoPipeline.id, name: studioDemoPipeline.name, source: 'saved_definition', completedStages: 0,
+      stages: studioDemoPipeline.steps.map((step, index) => ({ ...step, index, status: 'not_recorded', jobId: '' })) },
+    recoveryProfile: { id: 'demo-recovery-profile', name: 'HCI-CLUSTER-01', reviewed: false }, recoveryRun: null,
+    deployment: null, jobs: [], approvals: [], nextAction: { title: 'Review the linked configuration pipeline', detail: 'Simulated saved definition. No infrastructure action is available from this workspace.', target: 'pipeline', recordId: studioDemoPipeline.id },
+  })
   if (path.startsWith('/api/operations')) return json({ error: 'Operational record changes and PE collection require a connected authorized backend. Demo data is illustrative only.' }, { status: 403 })
 
   if (path === '/api/auth/login') {

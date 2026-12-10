@@ -1,5 +1,10 @@
 # ZTF-Orchestrator · v1.8.5
 
+Updated source adds a [cluster-centred operational workspace](docs/cluster-workspace.md):
+open **Clusters > Open workspace** to see a cluster's recorded deployment,
+configuration pipeline, recovery progress and linked evidence together. Existing
+execution, approvals and recovery retry controls remain in their original screens.
+
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
 Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. The [Workflow 1.x PC 2024.2.0.5+ source addendum](docs/workflow-1x-existing-objects.md) adds explicit v3 checks for named PC entities and separately reviewed description, exact-object name and powered-off ordinary VM CPU/memory corrections. NCM and other product-specific provisioning remain separate; no generic overwrite or whole-pipeline replay is enabled.

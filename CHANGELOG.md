@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a cluster-centred administrator workspace with datacenter/cluster navigation, recorded deployment and pipeline results, recovery context, next-review links and local handover summaries. Preserve existing scoped-role boundaries, pipelines, approval records, completed work and the eligible step 08-only recovery retry. Viewing or refreshing this workspace submits no infrastructure work and rewrites no operational records.
+
 
 ## [1.8.5] - 2026-12-08
 
