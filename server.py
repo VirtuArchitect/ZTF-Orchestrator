@@ -45488,6 +45488,10 @@ _operations_service = OperationsService({
 }, _job_manager._lock)
 register_operations_routes(app, _operations_service, require_role, limiter)
 
+from cluster_workspace import register_routes as register_cluster_workspace_routes
+register_cluster_workspace_routes(app, _operations_service, require_role, limiter,
+                                 lambda: read_json(APPROVALS_FILE, []), _recovery_service.load)
+
 studio_routes.register_routes(app, require_role, sys.modules[__name__])
 reviewed_object_routes.register_routes(app, require_role, limiter, sys.modules[__name__])
 

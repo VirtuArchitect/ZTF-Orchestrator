@@ -27,6 +27,7 @@ export default function Pipelines() {
     window.history.replaceState(null, '', url)
   }
   const [search, setSearch] = useState('')
+  const [focusedPipeline, setFocusedPipeline] = useState(() => new URLSearchParams(window.location.search).get('pipeline') || '')
   const [formGroup, setFormGroup] = useState('')
   const groupFor = (id?: string) => organization.groups.find(group => group.id === id)
   const [actions, setActions] = useState<PipelineAction[]>([])
@@ -67,6 +68,7 @@ export default function Pipelines() {
   const [creating,    setCreating]    = useState(false)
 
   const visiblePipelines = pipelines.filter(pipeline => {
+    if (focusedPipeline && pipeline.id !== focusedPipeline) return false
     const group = groupFor(pipeline.groupId)
     const inScope = scope === 'all' || (scope === 'ungrouped' ? !group : scope.startsWith('dc:') ? group?.datacenter === scope.slice(3) : group?.id === scope)
     return inScope && `${pipeline.name} ${group?.name || ''} ${group?.datacenter || ''} ${pipeline.steps.map(step => step.configFile).join(' ')}`.toLowerCase().includes(search.toLowerCase())
@@ -196,6 +198,7 @@ export default function Pipelines() {
             <ConfigScope organization={organization} scope={scope} onChange={changeScope} allLabel="All pipelines" hint="Manage groups in Global Config. Grouping does not change YAML targets or permissions." />
           </aside>
           <section className="min-w-0 w-full flex-1" aria-label="Pipeline workspace">
+            {focusedPipeline && <div className="card mb-4 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-gray-400">Showing the linked cluster pipeline. Opening this view does not execute it.</p><button className="btn-secondary" onClick={() => { setFocusedPipeline(''); const url = new URL(window.location.href); url.searchParams.delete('pipeline'); window.history.replaceState(null, '', url) }}>Show all pipelines</button></div>}
             <h2 className="font-semibold mb-2">{scope === 'all' ? 'All pipelines' : scope === 'ungrouped' ? 'Ungrouped' : scope.startsWith('dc:') ? scope.slice(3) : groupFor(scope)?.name || 'Group unavailable'}</h2>
             <input className="input w-full mb-4" aria-label="Search pipelines" placeholder="Search pipelines, cluster or configuration file" value={search} onChange={event => setSearch(event.target.value)} />
         {creating && (

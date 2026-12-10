@@ -1,8 +1,8 @@
 {
-  "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
-  "reviewed": "2026-12-09",
-  "currentDocuments": 323,
-  "historicalDocuments": 212,
+  "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+  "reviewed": "2026-12-10",
+  "currentDocuments": 324,
+  "historicalDocuments": 218,
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
@@ -2429,6 +2429,17 @@
       "path": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.docx",
       "disposition": "published-current",
       "reason": "Editable Connection Profiles operational guide with retained standard ZTF cover and anonymised examples."
+    },
+    {
+      "path": "docs/cluster-workspace.md",
+      "disposition": "published-current",
+      "reason": "Cluster workspace operational guide with recorded-evidence and preservation boundaries.",
+      "documentId": "cluster-workspace"
+    },
+    {
+      "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
+      "disposition": "published-current",
+      "reason": "Combined guide with retained original formatting and new workspace supplement."
     }
   ],
   "providedDocuments": [
@@ -2640,13 +2651,50 @@
       ]
     },
     {
+      "id": "cluster-workspace",
+      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-workspace-2026-12-10.pdf",
+      "sha256": "cad51238dd78d1e859fc668c9b99ccb1af4c2b1517f9862939912a9520179383",
+      "inputSources": [
+        {
+          "path": "docs/cluster-workspace.md",
+          "sha256": "9290915ce3be259894d46b113e887d5181411b841893935014e7656600c5dd0c",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/overview.png",
+          "sha256": "bdd29dea3f8f5da10d849577d8fe7eaa3f1dbebf9a54e98e089f743d588fed9f",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/pipeline.png",
+          "sha256": "e8996e09614edbcf8506012cb4a83e15089b324c977d2bed0db8ff345f9ec114",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/recovery.png",
+          "sha256": "1bd8ae8c0c8a9914b2f4650ceaafac16f6b1bd18c4087201bc2fef5afdc1de1f",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/history.png",
+          "sha256": "c181172b6588ba8cc727660e412b7b3a2b8631a0fe98624fee19d529c6c5ed7f",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
       "id": "cluster-operations",
-      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-operations-2026-11-21.pdf",
-      "sha256": "b14522f9907fcc4166d805a385c5d0f01062e5094bc82131e9f1c84ad128aa0e",
+      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-operations-2026-12-10.pdf",
+      "sha256": "b4b46655ac79bdc277bcb21032d2a16123e22ca063d13f36812b98fc2df12c52",
       "inputSources": [
         {
           "path": "docs/cluster-operations.md",
-          "sha256": "7db736c6dcb9b2e64f7d637f520ea8bf7a4a724459f3712afc98e30c15604701",
+          "sha256": "394254a7d29bb9b9dc723ad009f50ea919d9f5aa65654fe129e8b9e31c8b3928",
           "normalization": "utf8-lf"
         },
         {
@@ -3059,7 +3107,7 @@
       ]
     },
     {
-      "id": "administrator-user-guide-stable",
+      "id": "administrator-user-guide-stable-previous-2026-12-08",
       "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
       "sha256": "7455d89e72afc90b1a1b5bd0d1ed83b54cf6cf1414311df87aa9c3588a974765",
       "inputSources": [
@@ -3072,12 +3120,12 @@
     },
     {
       "id": "current-status",
-      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
-      "sha256": "03a363240d573a013197bda0403b9fcdd039ccaf1d4be9b24e8a39f1cc5a130a",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-10.pdf",
+      "sha256": "d398acbef0174974cf5cdef0a42441359723c6eb099ef0d279a050d2ec430641",
       "inputSources": [
         {
           "path": "docs/current-status.md",
-          "sha256": "6fe4f73bfe3f57ef57980c1a5f60d32436c225bb3a77e3c97974006c0a6badb9",
+          "sha256": "be8671970d30286d72f805ca0ecf969f4a61713853a2639f049ca3642b095899",
           "normalization": "utf8-lf"
         },
         {
@@ -3809,12 +3857,12 @@
     },
     {
       "id": "admin-guide",
-      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-08-stable-r2.pdf",
-      "sha256": "8e4b9bae6dd62870c28a07436c5a736de13a07cce9ae2bea8fff40db2a6fdb7e",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
+      "sha256": "cf8e6709a70ea850825ba659c3286b3724c4473bea7403d7314e791cb3967524",
       "inputSources": [
         {
           "path": "docs/admin-guide.md",
-          "sha256": "5f81bdeb3d46f1ab9883cc0f9bf55c46a1dc95b793853fb7ba991f4f80a37bf9",
+          "sha256": "f1fd51206179579c5a6fb9c8352c4171e27cf68f8c463c74e52a320aff95d56c",
           "normalization": "utf8-lf"
         },
         {
@@ -3836,12 +3884,12 @@
     },
     {
       "id": "user-guide",
-      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-08-stable-r2.pdf",
-      "sha256": "c04fa5ed323ca9b4f5390e65e6ad7b2e394735a50b62c46b960d4cc84b7d06b0",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
+      "sha256": "1b6e293ca96f299c1316edd2e036e35d1041f312eed9f753dd8c216913ab3d40",
       "inputSources": [
         {
           "path": "docs/user-guide.md",
-          "sha256": "99b7efc04546ca5abcaf29e7b955363ee0ece48e8cc0af39506feef5a4b5288a",
+          "sha256": "82789effa84c99007a988f3144aa1f7db377be2300d023e1b4faf8167c0b7ee7",
           "normalization": "utf8-lf"
         },
         {
@@ -5945,12 +5993,12 @@
     },
     {
       "id": "disaster-recovery",
-      "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-2026-11-26.pdf",
-      "sha256": "0b1f312c64c191c949c4c75e64cbe446fdc71da6a69842888caf22682f56a3c5",
+      "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-2026-12-10.pdf",
+      "sha256": "4d4cdf93242edf657f3454609cf63684f0daf41f822c43aa32c06f43876d0fc1",
       "inputSources": [
         {
           "path": "docs/disaster-recovery.md",
-          "sha256": "395c80d3e02e9caa888c9ac2764c396e1f4be48ebbef05fd570f19b9356dc082",
+          "sha256": "5c72fec1619fa4e5bc4b42045ca6ed2b59752eaa337daf5f08115197bfff0867",
           "normalization": "utf8-lf"
         },
         {
@@ -9431,6 +9479,23 @@
       ]
     },
     {
+      "id": "cluster-operations-previous-2026-11-21",
+      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-operations-2026-11-21.pdf",
+      "sha256": "b14522f9907fcc4166d805a385c5d0f01062e5094bc82131e9f1c84ad128aa0e",
+      "inputSources": [
+        {
+          "path": "docs/cluster-operations.md",
+          "sha256": "7db736c6dcb9b2e64f7d637f520ea8bf7a4a724459f3712afc98e30c15604701",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
       "id": "create-virtual-switch-previous-2026-11-21",
       "source": "docs/manuals/current/ZTF-Orchestrator-create-virtual-switch-2026-11-21.pdf",
       "sha256": "d7a701ad0ad5bd46dcea1bf28a7053ab527dd4b460efa2bb427c7bef5e51a9de",
@@ -9642,6 +9707,23 @@
         {
           "path": "docs/current-status.md",
           "sha256": "95f4c6a1fb687992ee74a00346635b6f9e8daa6ec9c19ae7f1460e3e66ea8985",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "current-status-previous-2026-12-09-narrator-neutral",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
+      "sha256": "03a363240d573a013197bda0403b9fcdd039ccaf1d4be9b24e8a39f1cc5a130a",
+      "inputSources": [
+        {
+          "path": "docs/current-status.md",
+          "sha256": "6fe4f73bfe3f57ef57980c1a5f60d32436c225bb3a77e3c97974006c0a6badb9",
           "normalization": "utf8-lf"
         },
         {
@@ -10555,6 +10637,33 @@
       ]
     },
     {
+      "id": "admin-guide-previous-2026-12-08-stable-r2",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-08-stable-r2.pdf",
+      "sha256": "8e4b9bae6dd62870c28a07436c5a736de13a07cce9ae2bea8fff40db2a6fdb7e",
+      "inputSources": [
+        {
+          "path": "docs/admin-guide.md",
+          "sha256": "5f81bdeb3d46f1ab9883cc0f9bf55c46a1dc95b793853fb7ba991f4f80a37bf9",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/post-configuration.png",
+          "sha256": "2d9bc6be8b60f25b5b7aec778fe1e9928027d0f164ef81a88eec0b69a80ba1c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
       "id": "user-guide-previous-2026-11-21",
       "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-11-21.pdf",
       "sha256": "40f712842ed31f30f35e965575b3134c2474b5510f1ad42148f0453d8aa6c71f",
@@ -10673,6 +10782,43 @@
         {
           "path": "docs/user-guide.md",
           "sha256": "62f4e5749c0b6423de7a3d42a21c756b02fc3f96b8c24400500b6f6129b7b813",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/config-groups.png",
+          "sha256": "2c020d9c09a091d538629833cc0b5601dee818e9e6e3084eaa5fc5ff8d8741c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pipeline-config-groups.png",
+          "sha256": "ce6865fcc5f5163a7385470b6851ed40e51c0e4e53edbdf56b396230abf416fa",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pe-login-title.png",
+          "sha256": "69aac0f5916d05f88c377fedc3cb2133004eb22fb1d09dc01b80c1e1e5bb4e9e",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "user-guide-previous-2026-12-08-stable-r2",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-08-stable-r2.pdf",
+      "sha256": "c04fa5ed323ca9b4f5390e65e6ad7b2e394735a50b62c46b960d4cc84b7d06b0",
+      "inputSources": [
+        {
+          "path": "docs/user-guide.md",
+          "sha256": "99b7efc04546ca5abcaf29e7b955363ee0ece48e8cc0af39506feef5a4b5288a",
           "normalization": "utf8-lf"
         },
         {
@@ -13111,6 +13257,28 @@
       ]
     },
     {
+      "id": "disaster-recovery-previous-2026-11-26",
+      "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-2026-11-26.pdf",
+      "sha256": "0b1f312c64c191c949c4c75e64cbe446fdc71da6a69842888caf22682f56a3c5",
+      "inputSources": [
+        {
+          "path": "docs/disaster-recovery.md",
+          "sha256": "395c80d3e02e9caa888c9ac2764c396e1f4be48ebbef05fd570f19b9356dc082",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/disaster-recovery/overview.png",
+          "sha256": "06e4ad3aae1dd1b29c5ae0b792fb0471e3df3b8cfa403a8414a02a9531e75ae7",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
       "id": "disaster-recovery-setup-previous-2026-11-21",
       "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-setup-2026-11-21.pdf",
       "sha256": "91dec85deb0372949c3f0e73427d14d5c6be68bf7086b781d37398aa2b09c963",
@@ -13651,6 +13819,18 @@
         {
           "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
           "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "administrator-user-guide-stable",
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf",
+      "sha256": "1bcf9fc6c9d15dda7af6594044befc90964b7be84ce7d8b956766bf8e2fd949b",
+      "inputSources": [
+        {
+          "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
+          "sha256": "87cef9e44c94fe57cbfaa7a0f1b1097e78a6b8c24d646598c191242cb5f43e7d",
           "normalization": "binary"
         }
       ]

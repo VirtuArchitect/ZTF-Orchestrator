@@ -1,5 +1,10 @@
 # ZTF-Orchestrator · v1.8.5
 
+Updated source adds a [cluster-centred operational workspace](docs/cluster-workspace.md):
+open **Clusters > Open workspace** to see a cluster's recorded deployment,
+configuration pipeline, recovery progress and linked evidence together. Existing
+execution, approvals and recovery retry controls remain in their original screens.
+
 Updated source adds opt-in **existing-object checks** for ZTF 1.x PE/PC VM and
 VLAN subnet creation, PE containers and PC-wide USER category key/value pairs.
 Updated source also adds [checked PC image uploads](docs/quick-guides/workflows/pc-image-creation-checks.md), requiring independently obtained SHA256, exact size, type and placement evidence. The [Workflow 1.x PC 2024.2.0.5+ source addendum](docs/workflow-1x-existing-objects.md) adds explicit v3 checks for named PC entities and separately reviewed description, exact-object name and powered-off ordinary VM CPU/memory corrections. NCM and other product-specific provisioning remain separate; no generic overwrite or whole-pipeline replay is enabled.
@@ -87,8 +92,8 @@ English narration and English captions. No live infrastructure actions are shown
 ### Stable documentation and tutorials
 
 The **8 December 2026 stable edition** follows v1.8.5 source `3f28071`:
-[Administrator and User Guide PDF](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf),
-[editable Word guide](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx),
+[Administrator and User Guide PDF](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf),
+[editable Word guide](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx),
 [23-part video player and ZIP](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/)
 and the deployment-progress and Connectivity supplements. The current media uses
 English narration, light mode, English captions and anonymised actual-console captures.
@@ -100,8 +105,8 @@ establish hardware acceptance.
 [Download the complete documentation and media pack](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-09.zip)
 | [23-part video ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-09.zip)
 | [All 25 tutorials](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-09.zip)
-| [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf)
-| [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx).
+| [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf)
+| [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx).
 Matching SHA-256 files accompany the ZIP downloads on the stable release.
 
 ## Current Repository Status

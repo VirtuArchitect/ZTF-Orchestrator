@@ -19,8 +19,8 @@
       "sourceDocument": "docs/admin-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08"
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "reviewed": "2026-12-10"
     },
     {
       "id": "ahv-uplink-migration",
@@ -76,7 +76,9 @@
       "category": "Cluster operations",
       "sourceDocument": "docs/cluster-operations.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "reviewed": "2026-12-10"
     },
     {
       "id": "cluster-storage-standard",
@@ -139,8 +141,8 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
-      "reviewed": "2026-12-09",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "reviewed": "2026-12-10",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
@@ -176,8 +178,8 @@
       "sourceDocument": "docs/disaster-recovery.md",
       "archived": false,
       "kind": "guide",
-      "reviewed": "2026-11-26",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3"
+      "reviewed": "2026-12-10",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed"
     },
     {
       "id": "docker-build-identity",
@@ -502,8 +504,8 @@
       "sourceDocument": "docs/user-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "reviewed": "2026-12-10",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
@@ -3017,6 +3019,16 @@
       "kind": "guide",
       "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
       "reviewed": "2026-12-08"
+    },
+    {
+      "id": "cluster-workspace",
+      "title": "Cluster Workspace Operational Guide",
+      "category": "Cluster operations",
+      "sourceDocument": "docs/cluster-workspace.md",
+      "archived": false,
+      "kind": "guide",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "reviewed": "2026-12-10"
     }
   ]
 }

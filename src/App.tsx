@@ -12,6 +12,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from './router'
 import { useStore } from './store'
 import Dashboard     from './pages/Dashboard'
 import Clusters from './pages/Clusters'
+import ClusterCentre from './pages/ClusterCentre'
 import StartHere, { LandingPage, OperatorJourney } from './pages/StartHere'
 import Setup         from './pages/Setup'
 import GlobalConfig  from './pages/GlobalConfig'
@@ -108,6 +109,7 @@ export default function App() {
           <RequireAuth><Dashboard /></RequireAuth>
         } />
         <Route path="/clusters" element={<RequireAuth><Clusters /></RequireAuth>} />
+        <Route path="/clusters/:id" element={<RequireRole roles={['admin']}><ClusterCentre /></RequireRole>} />
         <Route path="/recovery" element={<RequireAuth><DisasterRecovery /></RequireAuth>} />
         <Route path="/recovery/runs" element={<RequireAuth><DisasterRecovery /></RequireAuth>} />
         <Route path="/recovery/rehearsals" element={<RequireAuth><DisasterRecovery /></RequireAuth>} />

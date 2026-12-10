@@ -16,6 +16,7 @@ export default function Clusters() {
   const profiles = data?.profiles.filter(profile => !profile.archivedAt && (!datacenter || profile.datacenterId === datacenter) && profile.name.toLowerCase().includes(search.toLowerCase())) || []
   return <Layout title="Clusters" subtitle="Managed cluster records, observations and saved recovery profiles">
     <div className="space-y-5">
+      <div className="card"><h2 className="section-title mb-2">Cluster-centred operations</h2><p className="text-sm text-gray-400">Select <strong>Open workspace</strong> beside a managed cluster to bring its deployment, linked pipeline, recovery progress and evidence together. If no cluster is listed, use <strong>Add cluster record</strong> below and link its existing automation. Adding a record does not deploy or change the cluster.</p></div>
       {admin && operations.data && <ClusterRecordEditor data={operations.data} refresh={operations.refresh} />}
       <ClusterWorkspace {...operations} editable />
       <PersistentAttention {...operations} />

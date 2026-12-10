@@ -16,3 +16,10 @@ docs/assets/connectivity-video/project/*.csv -text -diff
 
 # Preserve the exact approved scripts and checksummed stable media companions.
 docs/assets/stable-user-guide-videos/* -text whitespace=cr-at-eol,-blank-at-eof
+
+# Keep cluster workspace companion checksums consistent on every platform.
+docs/assets/cluster-workspace-video/*.txt text eol=lf
+docs/assets/cluster-workspace-video/*.json text eol=lf
+docs/assets/cluster-workspace-video/*.srt text eol=lf whitespace=-blank-at-eof
+docs/assets/cluster-workspace-video/*.vtt text eol=lf
+docs/assets/cluster-workspace-video/SHA256SUMS text eol=lf

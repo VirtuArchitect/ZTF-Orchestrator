@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-09",
-  "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
-  "currentDocuments": 323,
-  "historicalDocuments": 212,
+  "updated": "2026-12-10",
+  "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+  "currentDocuments": 324,
+  "historicalDocuments": 218,
   "documents": [
     {
       "id": "collection-overview",
@@ -403,14 +403,69 @@
       "reviewed": "2026-11-21"
     },
     {
+      "id": "cluster-workspace",
+      "title": "Cluster Workspace Operational Guide",
+      "category": "Cluster operations",
+      "archived": false,
+      "kind": "guide",
+      "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "sourceDocument": "docs/cluster-workspace.md",
+      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-workspace-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-cluster-workspace-2026-12-10.pdf",
+      "description": "Cluster Workspace Operational Guide",
+      "edition": "Source snapshot 10 December 2026",
+      "pages": 7,
+      "bytes": 942527,
+      "sha256": "cad51238dd78d1e859fc668c9b99ccb1af4c2b1517f9862939912a9520179383",
+      "reviewed": "2026-12-10",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "inputSources": [
+        {
+          "path": "docs/cluster-workspace.md",
+          "sha256": "9290915ce3be259894d46b113e887d5181411b841893935014e7656600c5dd0c",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/overview.png",
+          "sha256": "bdd29dea3f8f5da10d849577d8fe7eaa3f1dbebf9a54e98e089f743d588fed9f",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/pipeline.png",
+          "sha256": "e8996e09614edbcf8506012cb4a83e15089b324c977d2bed0db8ff345f9ec114",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/recovery.png",
+          "sha256": "1bd8ae8c0c8a9914b2f4650ceaafac16f6b1bd18c4087201bc2fef5afdc1de1f",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/cluster-workspace/history.png",
+          "sha256": "c181172b6588ba8cc727660e412b7b3a2b8631a0fe98624fee19d529c6c5ed7f",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "Cluster operations",
+        "docs/cluster-workspace.md"
+      ]
+    },
+    {
       "id": "cluster-operations",
       "title": "Cluster-focused operations",
       "category": "Cluster operations",
-      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-operations-2026-11-21.pdf",
-      "pdf": "files/ZTF-Orchestrator-cluster-operations-2026-11-21.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-operations-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-cluster-operations-2026-12-10.pdf",
       "description": "Source addition for v1.8.5-rc1. This guide describes the managed-cluster workspace, persistent attention records and read-only PE observations. It does not change the contents of previously published appliance bundles or promote the prer...",
-      "edition": "Source snapshot 21 November 2026",
-      "scope": "Reviewed against application source db16219. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "edition": "Source snapshot 10 December 2026",
+      "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Cluster operations",
         "docs/cluster-operations.md",
@@ -421,14 +476,14 @@
         "Retry-After"
       ],
       "archived": false,
-      "pages": 4,
-      "bytes": 659329,
-      "sha256": "b14522f9907fcc4166d805a385c5d0f01062e5094bc82131e9f1c84ad128aa0e",
+      "pages": 5,
+      "bytes": 702700,
+      "sha256": "b4b46655ac79bdc277bcb21032d2a16123e22ca063d13f36812b98fc2df12c52",
       "sourceDocument": "docs/cluster-operations.md",
       "inputSources": [
         {
           "path": "docs/cluster-operations.md",
-          "sha256": "7db736c6dcb9b2e64f7d637f520ea8bf7a4a724459f3712afc98e30c15604701",
+          "sha256": "394254a7d29bb9b9dc723ad009f50ea919d9f5aa65654fe129e8b9e31c8b3928",
           "normalization": "utf8-lf"
         },
         {
@@ -437,10 +492,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "db162199f8b89a2f1a82b21581a28a7bc204ef59",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-11-21"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "connectivity-calculator",
@@ -1308,7 +1363,7 @@
       "reviewed": "2026-11-21"
     },
     {
-      "id": "administrator-user-guide-stable",
+      "id": "administrator-user-guide-stable-previous-2026-12-08",
       "title": "Administrator and User Guide - stable v1.8.5",
       "category": "Getting started",
       "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf",
@@ -1316,7 +1371,7 @@
       "description": "Combined current Administrator and User Guide with stable console figures and preserved ZTF formatting.",
       "edition": "8 December 2026 stable edition",
       "scope": "Stable source 3f28071. Site-UAT and soak exceptions remain documented. Light-mode figures contain simulated data; earlier illustrated editions remain historical references.",
-      "archived": false,
+      "archived": true,
       "kind": "guide",
       "pages": 61,
       "bytes": 2171748,
@@ -1343,10 +1398,10 @@
       "id": "current-status",
       "title": "Current documentation and appliance build",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
-      "pdf": "files/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-current-status-2026-12-10.pdf",
       "description": "Current documentation and appliance build. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 9 December 2026",
+      "edition": "Source snapshot 10 December 2026",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
@@ -1356,13 +1411,13 @@
       ],
       "archived": false,
       "pages": 8,
-      "bytes": 895748,
-      "sha256": "03a363240d573a013197bda0403b9fcdd039ccaf1d4be9b24e8a39f1cc5a130a",
+      "bytes": 904538,
+      "sha256": "d398acbef0174974cf5cdef0a42441359723c6eb099ef0d279a050d2ec430641",
       "sourceDocument": "docs/current-status.md",
       "inputSources": [
         {
           "path": "docs/current-status.md",
-          "sha256": "6fe4f73bfe3f57ef57980c1a5f60d32436c225bb3a77e3c97974006c0a6badb9",
+          "sha256": "be8671970d30286d72f805ca0ecf969f4a61713853a2639f049ca3642b095899",
           "normalization": "utf8-lf"
         },
         {
@@ -1371,10 +1426,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-09"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "stable-documentation-media",
@@ -2314,10 +2369,10 @@
       "id": "admin-guide",
       "title": "ZTF-Orchestrator Admin Guide",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-08-stable-r2.pdf",
-      "pdf": "files/ZTF-Orchestrator-admin-guide-2026-12-08-stable-r2.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
       "description": "ZTF-Orchestrator Admin Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 8 December 2026",
+      "edition": "Source snapshot 10 December 2026",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
@@ -2333,13 +2388,13 @@
       ],
       "archived": false,
       "pages": 33,
-      "bytes": 2291703,
-      "sha256": "8e4b9bae6dd62870c28a07436c5a736de13a07cce9ae2bea8fff40db2a6fdb7e",
+      "bytes": 2328956,
+      "sha256": "cf8e6709a70ea850825ba659c3286b3724c4473bea7403d7314e791cb3967524",
       "sourceDocument": "docs/admin-guide.md",
       "inputSources": [
         {
           "path": "docs/admin-guide.md",
-          "sha256": "5f81bdeb3d46f1ab9883cc0f9bf55c46a1dc95b793853fb7ba991f4f80a37bf9",
+          "sha256": "f1fd51206179579c5a6fb9c8352c4171e27cf68f8c463c74e52a320aff95d56c",
           "normalization": "utf8-lf"
         },
         {
@@ -2358,19 +2413,19 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "user-guide",
       "title": "ZTF-Orchestrator User Guide",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-08-stable-r2.pdf",
-      "pdf": "files/ZTF-Orchestrator-user-guide-2026-12-08-stable-r2.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
       "description": "ZTF-Orchestrator User Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 8 December 2026",
+      "edition": "Source snapshot 10 December 2026",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
@@ -2403,14 +2458,14 @@
         "native-foundation-deploy"
       ],
       "archived": false,
-      "pages": 33,
-      "bytes": 2257909,
-      "sha256": "c04fa5ed323ca9b4f5390e65e6ad7b2e394735a50b62c46b960d4cc84b7d06b0",
+      "pages": 34,
+      "bytes": 2301678,
+      "sha256": "1b6e293ca96f299c1316edd2e036e35d1041f312eed9f753dd8c216913ab3d40",
       "sourceDocument": "docs/user-guide.md",
       "inputSources": [
         {
           "path": "docs/user-guide.md",
-          "sha256": "99b7efc04546ca5abcaf29e7b955363ee0ece48e8cc0af39506feef5a4b5288a",
+          "sha256": "82789effa84c99007a988f3144aa1f7db377be2300d023e1b4faf8167c0b7ee7",
           "normalization": "utf8-lf"
         },
         {
@@ -2439,10 +2494,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "cluster-deployment-process",
@@ -7509,11 +7564,11 @@
       "id": "disaster-recovery",
       "title": "Disaster Recovery: datacenters and cluster rebuilds",
       "category": "Recovery and data",
-      "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-2026-11-26.pdf",
-      "pdf": "files/ZTF-Orchestrator-disaster-recovery-2026-11-26.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-disaster-recovery-2026-12-10.pdf",
       "description": "Disaster Recovery: datacenters and cluster rebuilds. Refreshed 26 November 2026; match the per-document source and current Build 72 guidance to the installed appliance.",
-      "edition": "Source snapshot 26 November 2026",
-      "scope": "Reviewed against application source f9eee7e. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "edition": "Source snapshot 10 December 2026",
+      "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Recovery and data",
         "docs/disaster-recovery.md",
@@ -7529,13 +7584,13 @@
       ],
       "archived": false,
       "pages": 8,
-      "bytes": 989754,
-      "sha256": "0b1f312c64c191c949c4c75e64cbe446fdc71da6a69842888caf22682f56a3c5",
+      "bytes": 1029671,
+      "sha256": "4d4cdf93242edf657f3454609cf63684f0daf41f822c43aa32c06f43876d0fc1",
       "sourceDocument": "docs/disaster-recovery.md",
       "inputSources": [
         {
           "path": "docs/disaster-recovery.md",
-          "sha256": "395c80d3e02e9caa888c9ac2764c396e1f4be48ebbef05fd570f19b9356dc082",
+          "sha256": "5c72fec1619fa4e5bc4b42045ca6ed2b59752eaa337daf5f08115197bfff0867",
           "normalization": "utf8-lf"
         },
         {
@@ -7549,10 +7604,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-11-26"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "disaster-recovery-setup",
@@ -15041,6 +15096,45 @@
       "reviewed": "2026-11-21"
     },
     {
+      "id": "cluster-operations-previous-2026-11-21",
+      "title": "Cluster-focused operations",
+      "category": "Cluster operations",
+      "source": "docs/manuals/current/ZTF-Orchestrator-cluster-operations-2026-11-21.pdf",
+      "pdf": "files/ZTF-Orchestrator-cluster-operations-2026-11-21.pdf",
+      "description": "Source addition for v1.8.5-rc1. This guide describes the managed-cluster workspace, persistent attention records and read-only PE observations. It does not change the contents of previously published appliance bundles or promote the prer...",
+      "edition": "Source snapshot 21 November 2026",
+      "scope": "Earlier source edition. Reviewed against application source db16219. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Cluster operations",
+        "docs/cluster-operations.md",
+        "serial",
+        "hostIp",
+        "cvmIp",
+        "Good",
+        "Retry-After"
+      ],
+      "archived": true,
+      "pages": 4,
+      "bytes": 659329,
+      "sha256": "b14522f9907fcc4166d805a385c5d0f01062e5094bc82131e9f1c84ad128aa0e",
+      "inputSources": [
+        {
+          "path": "docs/cluster-operations.md",
+          "sha256": "7db736c6dcb9b2e64f7d637f520ea8bf7a4a724459f3712afc98e30c15604701",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "db162199f8b89a2f1a82b21581a28a7bc204ef59",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-11-21"
+    },
+    {
       "id": "create-virtual-switch-previous-2026-11-21",
       "title": "Create Virtual Switch",
       "category": "Cluster operations",
@@ -15567,6 +15661,42 @@
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
       "reviewed": "2026-12-08"
+    },
+    {
+      "id": "current-status-previous-2026-12-09-narrator-neutral",
+      "title": "Current documentation and appliance build",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
+      "pdf": "files/ZTF-Orchestrator-current-status-2026-12-09-narrator-neutral.pdf",
+      "description": "Current documentation and appliance build. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 9 December 2026",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/current-status.md",
+        "85bcac6",
+        "Build #72"
+      ],
+      "archived": true,
+      "pages": 8,
+      "bytes": 895748,
+      "sha256": "03a363240d573a013197bda0403b9fcdd039ccaf1d4be9b24e8a39f1cc5a130a",
+      "inputSources": [
+        {
+          "path": "docs/current-status.md",
+          "sha256": "6fe4f73bfe3f57ef57980c1a5f60d32436c225bb3a77e3c97974006c0a6badb9",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-09"
     },
     {
       "id": "collection-overview-previous-2026-11-21",
@@ -16937,6 +17067,58 @@
       "reviewed": "2026-11-30"
     },
     {
+      "id": "admin-guide-previous-2026-12-08-stable-r2",
+      "title": "ZTF-Orchestrator Admin Guide",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-08-stable-r2.pdf",
+      "pdf": "files/ZTF-Orchestrator-admin-guide-2026-12-08-stable-r2.pdf",
+      "description": "ZTF-Orchestrator Admin Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 8 December 2026",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/admin-guide.md",
+        "f33c9ed",
+        "a3c9c79",
+        "pc_user",
+        "foundation_central",
+        "pe_user",
+        "ncm_user",
+        "cvm_credential",
+        "new_pe_admin_credential"
+      ],
+      "archived": true,
+      "pages": 33,
+      "bytes": 2291703,
+      "sha256": "8e4b9bae6dd62870c28a07436c5a736de13a07cce9ae2bea8fff40db2a6fdb7e",
+      "inputSources": [
+        {
+          "path": "docs/admin-guide.md",
+          "sha256": "5f81bdeb3d46f1ab9883cc0f9bf55c46a1dc95b793853fb7ba991f4f80a37bf9",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/post-configuration.png",
+          "sha256": "2d9bc6be8b60f25b5b7aec778fe1e9928027d0f164ef81a88eec0b69a80ba1c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-08"
+    },
+    {
       "id": "user-guide-previous-2026-11-21",
       "title": "ZTF-Orchestrator User Guide",
       "category": "Getting started",
@@ -17252,6 +17434,86 @@
         }
       ],
       "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "user-guide-previous-2026-12-08-stable-r2",
+      "title": "ZTF-Orchestrator User Guide",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-08-stable-r2.pdf",
+      "pdf": "files/ZTF-Orchestrator-user-guide-2026-12-08-stable-r2.pdf",
+      "description": "ZTF-Orchestrator User Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 8 December 2026",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/user-guide.md",
+        "f33c9ed",
+        "a3c9c79",
+        "pc_user",
+        "foundation_central",
+        "pe_user",
+        "ncm_user",
+        "cvm_credential",
+        "ipmi_config",
+        "image_nodes",
+        "apply",
+        "evidence",
+        "manual",
+        "blocked",
+        "apply",
+        "blocks",
+        "clusters",
+        "false",
+        "image_nodes",
+        "ipmi_config",
+        "ZTF_FOUNDATION_VM_IMAGE_MAX_UPLOAD",
+        "foundation_vm_options",
+        "aos_hypervisor_images",
+        "common_network_settings",
+        "create_clusters",
+        "evidenceId",
+        "native-foundation-deploy"
+      ],
+      "archived": true,
+      "pages": 33,
+      "bytes": 2257909,
+      "sha256": "c04fa5ed323ca9b4f5390e65e6ad7b2e394735a50b62c46b960d4cc84b7d06b0",
+      "inputSources": [
+        {
+          "path": "docs/user-guide.md",
+          "sha256": "99b7efc04546ca5abcaf29e7b955363ee0ece48e8cc0af39506feef5a4b5288a",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/config-groups.png",
+          "sha256": "2c020d9c09a091d538629833cc0b5601dee818e9e6e3084eaa5fc5ff8d8741c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pipeline-config-groups.png",
+          "sha256": "ce6865fcc5f5163a7385470b6851ed40e51c0e4e53edbdf56b396230abf416fa",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pe-login-title.png",
+          "sha256": "69aac0f5916d05f88c377fedc3cb2133004eb22fb1d09dc01b80c1e1e5bb4e9e",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
       "reviewed": "2026-12-08"
@@ -23045,6 +23307,54 @@
       "reviewed": "2026-11-23"
     },
     {
+      "id": "disaster-recovery-previous-2026-11-26",
+      "title": "Disaster Recovery: datacenters and cluster rebuilds",
+      "category": "Recovery and data",
+      "source": "docs/manuals/current/ZTF-Orchestrator-disaster-recovery-2026-11-26.pdf",
+      "pdf": "files/ZTF-Orchestrator-disaster-recovery-2026-11-26.pdf",
+      "description": "Disaster Recovery: datacenters and cluster rebuilds. Refreshed 26 November 2026; match the per-document source and current Build 72 guidance to the installed appliance.",
+      "edition": "Source snapshot 26 November 2026",
+      "scope": "Earlier source edition. Reviewed against application source f9eee7e. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Recovery and data",
+        "docs/disaster-recovery.md",
+        "a3c9c79",
+        "clusters",
+        "name",
+        "pe_credential",
+        "new_pe_admin_credential",
+        "eula",
+        "enable_pulse",
+        "RUN",
+        "Good"
+      ],
+      "archived": true,
+      "pages": 8,
+      "bytes": 989754,
+      "sha256": "0b1f312c64c191c949c4c75e64cbe446fdc71da6a69842888caf22682f56a3c5",
+      "inputSources": [
+        {
+          "path": "docs/disaster-recovery.md",
+          "sha256": "395c80d3e02e9caa888c9ac2764c396e1f4be48ebbef05fd570f19b9356dc082",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/disaster-recovery/overview.png",
+          "sha256": "06e4ad3aae1dd1b29c5ae0b792fb0471e3df3b8cfa403a8414a02a9531e75ae7",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-11-26"
+    },
+    {
       "id": "disaster-recovery-setup-previous-2026-11-21",
       "title": "Illustrated Disaster Recovery setup",
       "category": "Recovery and data",
@@ -24197,6 +24507,39 @@
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
       "reviewed": "2026-11-21"
+    },
+    {
+      "id": "administrator-user-guide-stable",
+      "title": "Administrator and User Guide - stable v1.8.5",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf",
+      "description": "Combined Administrator and User Guide with cluster workspace supplement. Editable Word companion available through Source document.",
+      "edition": "10 December 2026, cluster workspace supplement",
+      "scope": "Retains the earlier guide and its stated dates; adds the cluster workspace at application source 04f2746. Simulated console examples; no live workflow actions.",
+      "archived": false,
+      "kind": "guide",
+      "pages": 65,
+      "bytes": 2551785,
+      "sha256": "1bcf9fc6c9d15dda7af6594044befc90964b7be84ce7d8b956766bf8e2fd949b",
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "reviewed": "2026-12-10",
+      "coverFile": "ztf-standard-cover.jpg",
+      "tags": [
+        "administrator",
+        "user",
+        "stable",
+        "Word",
+        "v1.8.5"
+      ],
+      "inputSources": [
+        {
+          "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
+          "sha256": "87cef9e44c94fe57cbfaa7a0f1b1097e78a6b8c24d646598c191242cb5f43e7d",
+          "normalization": "binary"
+        }
+      ],
+      "sourceDocument": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx"
     }
   ],
   "addressAnonymisation": {

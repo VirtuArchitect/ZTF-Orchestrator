@@ -1,0 +1,15 @@
+Start with the cluster you need to manage. The cluster workspace brings its saved pipeline, recovery progress and linked operational evidence into one place.
+
+Sign in as an administrator and open Clusters. If the cluster already has a managed record, choose Open workspace beside it. Otherwise, use Add cluster record and link its existing pipeline and recovery profile. Adding a record does not deploy or change the cluster.
+
+Select the datacenter and cluster. Overview shows the recorded deployment status and a suggested next review. These examples use simulated records. No live infrastructure is connected.
+
+Open Pipeline to inspect the saved sequence. Completed stages require retained recovery results. A successful job using the same filename is only a navigation hint. It does not prove that a stage completed for this cluster.
+
+Open Recovery to inspect the retained run and completed work. Follow the link to the existing recovery screen for reconciliation or an eligible retry. The workspace does not replay completed stages or change the final registration retry rules.
+
+Open Activity and evidence to review related jobs and approval records, or download a local handover summary. The summary contains recorded information, not a new health check or acceptance certificate.
+
+Refresh the browser. The selected cluster and tab remain in the address. Navigation does not submit workflows, collect fresh health evidence or approve requests. Existing action permissions, confirmations and approvals still apply.
+
+Use the cluster workspace as your starting point, then follow its links to the established operational controls.
