@@ -1,5 +1,32 @@
 # Disaster Recovery: datacenters and cluster rebuilds
 
+## Cluster-centred workspace, 10 December 2026
+
+Administrators can open **Clusters > Open workspace** beside a managed cluster.
+Choose its datacenter and cluster to bring recorded deployment, its linked
+configuration pipeline, retained recovery progress, related jobs and approval
+records together. The cluster and active tab remain selected after browser refresh.
+
+If no managed record exists, use **Add cluster record** in Clusters and link the
+existing pipeline and recovery profile. Adding a record does not deploy a cluster.
+The workspace does not infer a deployment or completed stages from filenames.
+Missing durable stage results display **Not recorded**. Recovery results retain
+the saved run sequence even when a pipeline definition changes.
+
+Use the suggested next review to open the existing operational screen. Action
+permissions, confirmations and approvals remain there. Refreshing records does
+not contact PE or submit a workflow. Completed work is retained; the eligible
+final registration retry remains subject to existing reconciliation and approval
+checks. Operator and Viewer permissions remain unchanged in their scoped workspace.
+
+Use **Activity & evidence > Download handover summary** for a local summary of
+recorded information. It excludes raw YAML, credential references and job output.
+It is not a fresh health check, acceptance certificate or workload-restoration result.
+
+See the [Cluster Workspace Operational Guide](cluster-workspace.md) for tab-by-tab
+instructions, missing-record handling, troubleshooting and verification boundaries.
+
+
 Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-build-72.md),
 reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).

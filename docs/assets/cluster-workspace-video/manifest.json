@@ -1,0 +1,52 @@
+{
+  "title": "Cluster Workspace",
+  "version": "1.8.5",
+  "date": "2026-12-10",
+  "file": "ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5.mp4",
+  "duration": 98.37437641723356,
+  "sourceCommit": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+  "simulated": true,
+  "actualConsole": true,
+  "lightMode": true,
+  "narration": "English narration at natural speed",
+  "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
+  "captions": "English SRT and VTT, with visible captions",
+  "framing": "Fixed console captures, hard cuts, no zoom, pan or crop",
+  "chapters": [
+    {
+      "at": 0,
+      "screen": "overview",
+      "title": "Start with the cluster"
+    },
+    {
+      "at": 36.92,
+      "screen": "pipeline",
+      "title": "Read recorded pipeline results"
+    },
+    {
+      "at": 50.732,
+      "screen": "recovery",
+      "title": "Preserve recovery progress"
+    },
+    {
+      "at": 65.348,
+      "screen": "history",
+      "title": "Activity and handover"
+    },
+    {
+      "at": 77.233,
+      "screen": "history",
+      "title": "Refresh and retain context"
+    }
+  ],
+  "liveActionsExecuted": false,
+  "approval": {
+    "status": "approved as written",
+    "date": "2026-12-10",
+    "textSha256": "bb6fae4df6a2de4be5db90478b50c60ee86b40ce8a9eff1dab5be39e41ce898b"
+  },
+  "review": {
+    "fullDecode": "passed",
+    "fullHumanListening": "not performed"
+  }
+}

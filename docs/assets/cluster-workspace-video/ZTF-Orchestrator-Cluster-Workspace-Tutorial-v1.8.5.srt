@@ -1,0 +1,92 @@
+1
+00:00:00,256 --> 00:00:04,437
+Start with the cluster you need to manage. The cluster workspace brings its saved
+
+2
+00:00:04,565 --> 00:00:09,145
+pipeline, recovery progress and linked operational evidence into one place.
+
+3
+00:00:09,600 --> 00:00:12,220
+Sign in as an administrator and open Clusters.
+
+4
+00:00:12,408 --> 00:00:16,781
+If the cluster already has a managed record, choose Open workspace beside it.
+
+5
+00:00:17,016 --> 00:00:22,221
+Otherwise, use Add cluster record and link its existing pipeline and recovery profile.
+
+6
+00:00:22,520 --> 00:00:25,343
+Adding a record does not deploy or change the cluster.
+
+7
+00:00:25,784 --> 00:00:30,563
+Select the datacenter and cluster. Overview shows the recorded deployment status and
+
+8
+00:00:30,605 --> 00:00:34,403
+a suggested next review. These examples use simulated records.
+
+9
+00:00:34,701 --> 00:00:39,616
+No live infrastructure is connected. Open Pipeline to inspect the saved sequence.
+
+10
+00:00:39,965 --> 00:00:42,994
+Completed stages require retained recovery results.
+
+11
+00:00:43,336 --> 00:00:47,240
+A successful job using the same filename is only a navigation hint.
+
+12
+00:00:47,474 --> 00:00:50,267
+It does not prove that a stage completed for this cluster.
+
+13
+00:00:50,732 --> 00:00:54,252
+Open Recovery to inspect the retained run and completed work.
+
+14
+00:00:54,615 --> 00:00:58,626
+Follow the link to the existing recovery screen for reconciliation or an eligible
+
+15
+00:00:58,754 --> 00:01:03,854
+retry. The workspace does not replay completed stages or change the final registration
+
+16
+00:01:04,068 --> 00:01:09,166
+retry rules. Open Activity and evidence to review related jobs and approval records,
+
+17
+00:01:09,316 --> 00:01:14,630
+or download a local handover summary. The summary contains recorded information, not
+
+18
+00:01:14,673 --> 00:01:18,513
+a new health check or acceptance certificate. Refresh the browser.
+
+19
+00:01:18,769 --> 00:01:21,660
+The selected cluster and tab remain in the address.
+
+20
+00:01:21,990 --> 00:01:27,110
+Navigation does not submit workflows, collect fresh health evidence or approve requests.
+
+21
+00:01:27,366 --> 00:01:31,458
+Existing action permissions, confirmations and approvals still apply.
+
+22
+00:01:31,875 --> 00:01:36,526
+Use the cluster workspace as your starting point, then follow its links to the established
+
+23
+00:01:36,654 --> 00:01:38,180
+operational controls.
+

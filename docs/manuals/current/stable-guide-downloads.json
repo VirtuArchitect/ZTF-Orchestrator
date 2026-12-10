@@ -1,7 +1,7 @@
 {
   "version": "1.8.5",
-  "date": "2026-12-08",
-  "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
+  "date": "2026-12-10",
+  "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
   "publicationStatus": "GitHub Pages companion files; GitHub Release assets are tracked separately.",
   "files": [
     {
@@ -23,6 +23,16 @@
       "source": "docs/manuals/current/ZTF-Orchestrator-Connection-Profiles-Operational-Guide-v1.8.5-2026-12-09.pdf",
       "sha256": "6d6f26f4f05577a3a2f7a7f688ce1bf427b281e3fd4989d4fd5650089af5fdb6",
       "bytes": 799711
+    },
+    {
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
+      "sha256": "290ece1fe38efdde2ccbead338924c561abad08c74c3c0945cef18de0f83f2a9",
+      "bytes": 3472933
+    },
+    {
+      "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf",
+      "sha256": "42c0544c41ae53abe746dbbc6f15901abb08f64ef8ef52bc6e1b94f7fd1ed5c3",
+      "bytes": 2548704
     }
   ]
 }

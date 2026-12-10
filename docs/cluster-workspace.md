@@ -1,4 +1,4 @@
-# Cluster-centred operational workspace
+# Cluster Workspace Operational Guide
 
 Updated source adds **Clusters > Open workspace** for each managed cluster
 record. Administrators can select a datacenter and cluster, then inspect its
@@ -50,3 +50,39 @@ registration retry remain under the existing recovery service.
 This administrator view does not broaden Operator or Viewer permissions. Those
 roles continue to use their assigned clusters and reviewed actions in the scoped
 Operations workspace. No live infrastructure request occurs on navigation.
+
+## Quick start
+
+1. Sign in as an administrator and open Clusters.
+2. Locate the managed record. If absent, use Add cluster record and link the existing pipeline and recovery profile. Keep the existing automation definitions intact.
+3. Choose Open workspace beside the cluster. Select its datacenter and cluster from the controls.
+4. Review Overview and the suggested next review. Unknown deployment status means no deployment job is explicitly linked; it does not mean deployment failed.
+5. Open Configuration pipeline. A saved definition supplies the stage list; retained recovery receipts supply completion where available.
+6. Open Recovery to inspect the saved run and follow Review existing recovery run when reconciliation is required. Do not start a replacement run to recover the view.
+7. Open Activity & evidence to follow linked jobs and approval records or download the handover summary.
+8. Refresh the browser to retain the selected cluster and tab. Explicitly opening an existing action still requires its usual review and approval process.
+
+## Troubleshooting
+
+| What you see | Meaning and operator response |
+| --- | --- |
+| No managed clusters | Add a cluster record through Clusters and link existing automation. This is a local record, not a deployment. |
+| No pipeline or recovery profile linked | Edit the managed record. The workspace does not guess ownership from names or files. |
+| Not recorded | No durable stage receipt is available. Review the originating job and recovery run; do not mark a stage complete from a matching filename. |
+| Unknown deployment | No explicitly linked deployment job is available. Inspect the retained run and job records. |
+| Previously displayed records may be stale | Retry Refresh records when the application is available. Review the original operational screen before proceeding. |
+| Cluster record no longer available | Return to Clusters and select a current record. Existing automation is not deleted by navigation. |
+| Operator or Viewer cannot open this page | Use the assigned-cluster Operations workspace. This administrator view does not broaden permissions. |
+
+## Console examples
+
+These are actual light-mode console captures with anonymised simulated records.
+No live cluster is connected and no workflow is submitted.
+
+![Cluster workspace overview](assets/cluster-workspace/overview.png)
+
+![Saved configuration pipeline and recorded results](assets/cluster-workspace/pipeline.png)
+
+![Retained recovery run](assets/cluster-workspace/recovery.png)
+
+![Activity and handover evidence](assets/cluster-workspace/history.png)

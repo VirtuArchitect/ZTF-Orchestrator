@@ -86,6 +86,15 @@ jobs:
           cp "$source"/* "$output/"
           (cd "$output" && sha256sum -c SHA256SUMS)
 
+      - name: Add Cluster Workspace walkthrough
+        run: |
+          source=docs/assets/cluster-workspace-video
+          output=dist-demo/tutorials/cluster-workspace/media
+          (cd "$source" && sha256sum -c SHA256SUMS)
+          mkdir -p "$output"
+          cp "$source"/* "$output/"
+          (cd "$output" && sha256sum -c SHA256SUMS)
+
       - name: Assemble stable tutorial edition
         # Current media is separate from retained November editions.
         run: python3 scripts/package-stable-tutorials.py dist-demo/tutorials/stable

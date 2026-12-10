@@ -57,3 +57,10 @@ Connection Profiles operational guidance: searchable 20-page PDF and editable Wo
 Editorial cleanup: update punctuation in authored text and console display labels. No changes to pipeline definitions, approval contracts, completed recovery state or the eligible step 08-only retry; no migration or runtime dependency change.
 
 Public copy uses English narration without named voice credits. Existing audio, approved spoken scripts, caption/chapter timings and workflow state are preserved. Future authoring guidance and regression checks enforce narrator-neutral wording.
+
+Cluster workspace update, 10 December 2026
+- Adds administrator cluster-centred navigation for recorded deployment, saved pipelines, retained recovery progress, jobs and approvals.
+- Keeps the selected cluster and tab in the URL after browser refresh.
+- Adds a local handover summary without raw configuration, credential references or job output.
+- Preserves pipelines, approvals, completed recovery work and the existing eligible final registration retry. No migration or infrastructure action is required.
+- Consolidated appliance images include the v1.8.5-5365950 baseline and subsequent merged changes. Installing the rollup does not require installing the baseline again.

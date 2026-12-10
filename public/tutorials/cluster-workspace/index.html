@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cluster Workspace tutorial | ZTF-Orchestrator</title><style>body{margin:0;color:#10243b;background:#f3f7fb;font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 20px}a{color:#006b5b}video{display:block;width:100%;aspect-ratio:16/9;background:#10243b;border-radius:10px}h1{margin-top:0}.downloads{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.note{font-size:14px;color:#42586c}.chapters{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;border:1px solid #afc5d5;border-radius:7px;background:white;color:#10243b;padding:10px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #007f75;outline-offset:3px}</style><style data-public-site-navigation>
+/* Shared public-site header. All selectors stay inside this header. */
+.ztf-site-header, .ztf-site-header * { box-sizing: border-box; }
+header.ztf-site-header {
+  display: block; flex-shrink: 0; margin: 0; padding: 0;
+  color-scheme: light; color: #17252e; background: #f6f8f9;
+  border: 0; border-bottom: 1px solid #d7e0e4;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ztf-site-header .ztf-site-header-inner {
+  width: min(96rem, calc(100% - 3rem)); margin: auto; padding: 12px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px 24px;
+}
+.ztf-site-header .ztf-site-brand {
+  display: inline-flex; flex-shrink: 0; align-items: center; gap: 12px;
+  margin: 0; padding: 0; color: #17252e; text-decoration: none;
+  font-size: 19px; font-weight: 720; letter-spacing: -.025em;
+}
+.ztf-site-header .ztf-site-brand img { display: block; width: 34px; height: 34px; max-width: none; }
+.ztf-site-header nav {
+  display: flex; flex-direction: row; align-items: center; flex-wrap: wrap;
+  justify-content: flex-end; gap: 4px 12px; max-height: none; overflow: visible;
+  margin: 0; padding: 0; font: inherit;
+}
+.ztf-site-header nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: 6px;
+  color: #4c5e69; text-decoration: none; white-space: nowrap;
+}
+.ztf-site-header nav a:hover { color: #075e53; background: #e5efec; }
+.ztf-site-header nav a[aria-current] { color: #17252e; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ztf-site-header nav a.ztf-site-home { padding-inline: 15px; background: #096c5d; color: white; font-weight: 650; }
+.ztf-site-header nav a.ztf-site-home:hover { background: #075346; color: white; }
+.ztf-site-header a:focus-visible { outline: 3px solid #0068bd; outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .ztf-site-header nav { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .ztf-site-header .ztf-site-header-inner { width: calc(100% - 2rem); gap: 10px; }
+  .ztf-site-header nav { gap: 4px 8px; }
+}
+</style></head><body><header class="ztf-site-header" aria-label="Public website" data-public-navigation>
+  <div class="ztf-site-header-inner">
+    <a class="brand ztf-site-brand" href="../../" aria-label="ZTF-Orchestrator home"><img src="../../zto-logo-mark.svg" width="34" height="34" alt="">ZTF-Orchestrator</a>
+    <nav aria-label="Main navigation">
+        <a href="../../" class="ztf-site-home">Home</a>
+        <a href="../../#status">Current status</a>
+        <a href="../../#capabilities">Capabilities</a>
+        <a href="../../demo/">Demo</a>
+        <a href="../../#resources">Resources</a>
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../tutorials/" aria-current="page">Video tutorials</a>
+        <a href="../../releases/">Releases</a>
+        <a href="https://github.com/VirtuArchitect/ZTF-Orchestrator">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header><main><h1>Cluster Workspace tutorial</h1><p>Start with a cluster, inspect its recorded pipeline and retained recovery progress, then follow the existing review controls.</p><p class="note">Actual light-mode console captures with anonymised simulated records. No live infrastructure actions. English narration at natural speed, fixed framing and English captions. Full automated decode passed; full human listening review has not been performed.</p><video id="tutorial" controls preload="metadata" playsinline poster="media/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5-poster.jpg"><source src="media/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5.mp4" type="video/mp4"><track kind="captions" src="media/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5.vtt" srclang="en" label="English" default></video><p class="downloads"><a href="media/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5.mp4" download>Download video</a><a href="media/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5.vtt" download>English captions</a><a href="media/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5-transcript.txt">Transcript</a><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Cluster-Workspace-Tutorial-v1.8.5.zip">Video and companions ZIP</a><a href="../../documentation/?doc=cluster-workspace">Operational guide</a></p><h2>Chapters</h2><div class="chapters" id="chapters"><button type="button" data-at="0">0:00 Start with the cluster</button><button type="button" data-at="36.92">0:36 Read recorded pipeline results</button><button type="button" data-at="50.732">0:50 Preserve recovery progress</button><button type="button" data-at="65.348">1:05 Activity and handover</button><button type="button" data-at="77.233">1:17 Refresh and retain context</button></div><p><a href="../">All User Guide Videos</a></p></main><script>const player=document.getElementById('tutorial'); document.querySelectorAll('[data-at]').forEach(button=>button.addEventListener('click',()=>{player.currentTime=Number(button.dataset.at);player.play().catch(()=>{});history.replaceState(null,'','#t='+button.dataset.at)}));const at=new URLSearchParams(location.hash.slice(1)).get('t');if(at)player.addEventListener('loadedmetadata',()=>{player.currentTime=Math.max(0,Math.min(player.duration,Number(at)||0))},{once:true});</script></body></html>

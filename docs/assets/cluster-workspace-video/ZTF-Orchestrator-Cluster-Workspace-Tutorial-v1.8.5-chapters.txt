@@ -1,0 +1,5 @@
+0:00 Start with the cluster
+0:36 Read recorded pipeline results
+0:50 Preserve recovery progress
+1:05 Activity and handover
+1:17 Refresh and retain context

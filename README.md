@@ -92,8 +92,8 @@ English narration and English captions. No live infrastructure actions are shown
 ### Stable documentation and tutorials
 
 The **8 December 2026 stable edition** follows v1.8.5 source `3f28071`:
-[Administrator and User Guide PDF](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf),
-[editable Word guide](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx),
+[Administrator and User Guide PDF](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf),
+[editable Word guide](docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx),
 [23-part video player and ZIP](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/)
 and the deployment-progress and Connectivity supplements. The current media uses
 English narration, light mode, English captions and anonymised actual-console captures.
@@ -105,8 +105,8 @@ establish hardware acceptance.
 [Download the complete documentation and media pack](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-09.zip)
 | [23-part video ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-09.zip)
 | [All 25 tutorials](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-09.zip)
-| [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf)
-| [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx).
+| [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf)
+| [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx).
 Matching SHA-256 files accompany the ZIP downloads on the stable release.
 
 ## Current Repository Status
