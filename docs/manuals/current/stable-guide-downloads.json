@@ -26,13 +26,13 @@
     },
     {
       "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
-      "sha256": "290ece1fe38efdde2ccbead338924c561abad08c74c3c0945cef18de0f83f2a9",
-      "bytes": 3472933
+      "sha256": "d9251871ef7bcb1c67211e8f4c2dc292ac063b180383515e1b83a64711f1ba70",
+      "bytes": 3779305
     },
     {
       "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf",
-      "sha256": "42c0544c41ae53abe746dbbc6f15901abb08f64ef8ef52bc6e1b94f7fd1ed5c3",
-      "bytes": 2548704
+      "sha256": "ac898fce45d88e3b05fb3e061d19c28f8da7afce5d20c9c7a0f798c0f7388131",
+      "bytes": 2552631
     }
   ]
 }

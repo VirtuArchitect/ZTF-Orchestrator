@@ -10,7 +10,7 @@
   "lightMode": true,
   "narration": "English narration at natural speed",
   "voiceId": "776f9d2ff401499a8f1f2bcb4ca46004",
-  "captions": "English SRT and VTT, with visible captions",
+  "captions": "English embedded subtitle stream, SRT and VTT; the web player displays the VTT track",
   "framing": "Fixed console captures, hard cuts, no zoom, pan or crop",
   "chapters": [
     {
