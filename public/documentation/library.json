@@ -24519,9 +24519,9 @@
       "scope": "Retains the earlier guide and its stated dates; adds the cluster workspace at application source 04f2746. Simulated console examples; no live workflow actions.",
       "archived": false,
       "kind": "guide",
-      "pages": 66,
-      "bytes": 2552631,
-      "sha256": "ac898fce45d88e3b05fb3e061d19c28f8da7afce5d20c9c7a0f798c0f7388131",
+      "pages": 65,
+      "bytes": 2551785,
+      "sha256": "1bcf9fc6c9d15dda7af6594044befc90964b7be84ce7d8b956766bf8e2fd949b",
       "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
       "reviewed": "2026-12-10",
       "coverFile": "ztf-standard-cover.jpg",
@@ -24535,7 +24535,7 @@
       "inputSources": [
         {
           "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
-          "sha256": "d9251871ef7bcb1c67211e8f4c2dc292ac063b180383515e1b83a64711f1ba70",
+          "sha256": "87cef9e44c94fe57cbfaa7a0f1b1097e78a6b8c24d646598c191242cb5f43e7d",
           "normalization": "binary"
         }
       ],
