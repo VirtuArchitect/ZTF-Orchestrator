@@ -8,7 +8,7 @@
 ## [1.8.5] - 2026-12-08
 
 - Use narrator-neutral public tutorial and documentation copy. Preserve the approved recordings and voice identifiers, update media metadata/checksums and prevent named narrator credits in future authored text. Runtime APIs, pipelines, approvals and recovery behavior are unchanged.
-- Replace em dashes in editable console copy, messages and documentation with standard punctuation. Retain historical binary media and unchanged Markdown-exported PDFs, and add copy-style regression checks. Pipelines, approvals, completed recovery work and the eligible step 08-only retry are unchanged.
+- Update editable console copy, messages and documentation to use standard punctuation. Retain historical binary media and unchanged Markdown-exported PDFs, and add copy-style regression checks. Pipelines, approvals, completed recovery work and the eligible step 08-only retry are unchanged.
 
 - Publish the Connection Profiles operational guide with the standard ZTF cover, editable Word companion, anonymised console examples, field references and explicit diagnostic and pipeline-preservation boundaries. Add a separate light-mode English narration tutorial with English captions, nine chapters and direct guide downloads; retain the existing tutorial series and ZIP editions.
 
