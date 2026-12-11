@@ -1,8 +1,8 @@
 {
-  "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
-  "reviewed": "2026-12-10",
+  "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
+  "reviewed": "2026-12-11",
   "currentDocuments": 324,
-  "historicalDocuments": 218,
+  "historicalDocuments": 220,
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
@@ -3857,12 +3857,12 @@
     },
     {
       "id": "admin-guide",
-      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
-      "sha256": "cf8e6709a70ea850825ba659c3286b3724c4473bea7403d7314e791cb3967524",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-11.pdf",
+      "sha256": "e1deaabbcd94fcecf1b885f7d0c8475e92abe28adda095d8032ca73074958311",
       "inputSources": [
         {
           "path": "docs/admin-guide.md",
-          "sha256": "f1fd51206179579c5a6fb9c8352c4171e27cf68f8c463c74e52a320aff95d56c",
+          "sha256": "d504652653d4190412a4db558763cf653500e4fc374a539114b165464c072492",
           "normalization": "utf8-lf"
         },
         {
@@ -3884,12 +3884,12 @@
     },
     {
       "id": "user-guide",
-      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
-      "sha256": "1b6e293ca96f299c1316edd2e036e35d1041f312eed9f753dd8c216913ab3d40",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-11.pdf",
+      "sha256": "7aa7c7a97694948cae254a8926da7880dee698fc8d2186f93b698009f7ae5c1a",
       "inputSources": [
         {
           "path": "docs/user-guide.md",
-          "sha256": "82789effa84c99007a988f3144aa1f7db377be2300d023e1b4faf8167c0b7ee7",
+          "sha256": "effdc1fd339127bb47411922a7e1691d2e4668520c64c393c8987f19aa2c6790",
           "normalization": "utf8-lf"
         },
         {
@@ -13831,6 +13831,70 @@
         {
           "path": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx",
           "sha256": "87cef9e44c94fe57cbfaa7a0f1b1097e78a6b8c24d646598c191242cb5f43e7d",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "admin-guide-previous-2026-12-10",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
+      "sha256": "cf8e6709a70ea850825ba659c3286b3724c4473bea7403d7314e791cb3967524",
+      "inputSources": [
+        {
+          "path": "docs/admin-guide.md",
+          "sha256": "f1fd51206179579c5a6fb9c8352c4171e27cf68f8c463c74e52a320aff95d56c",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/post-configuration.png",
+          "sha256": "2d9bc6be8b60f25b5b7aec778fe1e9928027d0f164ef81a88eec0b69a80ba1c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "user-guide-previous-2026-12-10",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
+      "sha256": "1b6e293ca96f299c1316edd2e036e35d1041f312eed9f753dd8c216913ab3d40",
+      "inputSources": [
+        {
+          "path": "docs/user-guide.md",
+          "sha256": "82789effa84c99007a988f3144aa1f7db377be2300d023e1b4faf8167c0b7ee7",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/config-groups.png",
+          "sha256": "2c020d9c09a091d538629833cc0b5601dee818e9e6e3084eaa5fc5ff8d8741c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pipeline-config-groups.png",
+          "sha256": "ce6865fcc5f5163a7385470b6851ed40e51c0e4e53edbdf56b396230abf416fa",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pe-login-title.png",
+          "sha256": "69aac0f5916d05f88c377fedc3cb2133004eb22fb1d09dc01b80c1e1e5bb4e9e",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
           "normalization": "binary"
         }
       ]
