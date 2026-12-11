@@ -1,5 +1,11 @@
 # ZTF-Orchestrator · v1.8.5
 
+Global Config uses **Local** as the default credential source for new configurations.
+Expand **Advanced credential sources** in Vault Settings for alternative providers.
+Saved provider selections and credential references are retained. Adapter targets
+require a compatible, validated execution adapter; an external vault is optional
+unless organisational policy requires one.
+
 Updated source adds a [cluster-centred operational workspace](docs/cluster-workspace.md):
 open **Clusters > Open workspace** to see a cluster's recorded deployment,
 configuration pipeline, recovery progress and linked evidence together. Existing

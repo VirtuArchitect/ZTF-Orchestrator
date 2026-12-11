@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-10",
-  "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+  "updated": "2026-12-11",
+  "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
   "currentDocuments": 324,
-  "historicalDocuments": 218,
+  "historicalDocuments": 220,
   "documents": [
     {
       "id": "collection-overview",
@@ -2369,10 +2369,10 @@
       "id": "admin-guide",
       "title": "ZTF-Orchestrator Admin Guide",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
-      "pdf": "files/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-11.pdf",
+      "pdf": "files/ZTF-Orchestrator-admin-guide-2026-12-11.pdf",
       "description": "ZTF-Orchestrator Admin Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 10 December 2026",
+      "edition": "Source snapshot 11 December 2026",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
@@ -2388,13 +2388,13 @@
       ],
       "archived": false,
       "pages": 33,
-      "bytes": 2328956,
-      "sha256": "cf8e6709a70ea850825ba659c3286b3724c4473bea7403d7314e791cb3967524",
+      "bytes": 2339361,
+      "sha256": "e1deaabbcd94fcecf1b885f7d0c8475e92abe28adda095d8032ca73074958311",
       "sourceDocument": "docs/admin-guide.md",
       "inputSources": [
         {
           "path": "docs/admin-guide.md",
-          "sha256": "f1fd51206179579c5a6fb9c8352c4171e27cf68f8c463c74e52a320aff95d56c",
+          "sha256": "d504652653d4190412a4db558763cf653500e4fc374a539114b165464c072492",
           "normalization": "utf8-lf"
         },
         {
@@ -2413,19 +2413,19 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-11"
     },
     {
       "id": "user-guide",
       "title": "ZTF-Orchestrator User Guide",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
-      "pdf": "files/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-11.pdf",
+      "pdf": "files/ZTF-Orchestrator-user-guide-2026-12-11.pdf",
       "description": "ZTF-Orchestrator User Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 10 December 2026",
+      "edition": "Source snapshot 11 December 2026",
       "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
@@ -2459,13 +2459,13 @@
       ],
       "archived": false,
       "pages": 34,
-      "bytes": 2301678,
-      "sha256": "1b6e293ca96f299c1316edd2e036e35d1041f312eed9f753dd8c216913ab3d40",
+      "bytes": 2303273,
+      "sha256": "7aa7c7a97694948cae254a8926da7880dee698fc8d2186f93b698009f7ae5c1a",
       "sourceDocument": "docs/user-guide.md",
       "inputSources": [
         {
           "path": "docs/user-guide.md",
-          "sha256": "82789effa84c99007a988f3144aa1f7db377be2300d023e1b4faf8167c0b7ee7",
+          "sha256": "effdc1fd339127bb47411922a7e1691d2e4668520c64c393c8987f19aa2c6790",
           "normalization": "utf8-lf"
         },
         {
@@ -2494,10 +2494,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-11"
     },
     {
       "id": "cluster-deployment-process",
@@ -24540,6 +24540,138 @@
         }
       ],
       "sourceDocument": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx"
+    },
+    {
+      "id": "admin-guide-previous-2026-12-10",
+      "title": "ZTF-Orchestrator Admin Guide",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-admin-guide-2026-12-10.pdf",
+      "description": "ZTF-Orchestrator Admin Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 10 December 2026",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/admin-guide.md",
+        "f33c9ed",
+        "a3c9c79",
+        "pc_user",
+        "foundation_central",
+        "pe_user",
+        "ncm_user",
+        "cvm_credential",
+        "new_pe_admin_credential"
+      ],
+      "archived": true,
+      "pages": 33,
+      "bytes": 2328956,
+      "sha256": "cf8e6709a70ea850825ba659c3286b3724c4473bea7403d7314e791cb3967524",
+      "inputSources": [
+        {
+          "path": "docs/admin-guide.md",
+          "sha256": "f1fd51206179579c5a6fb9c8352c4171e27cf68f8c463c74e52a320aff95d56c",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/post-configuration.png",
+          "sha256": "2d9bc6be8b60f25b5b7aec778fe1e9928027d0f164ef81a88eec0b69a80ba1c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-10"
+    },
+    {
+      "id": "user-guide-previous-2026-12-10",
+      "title": "ZTF-Orchestrator User Guide",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
+      "pdf": "files/ZTF-Orchestrator-user-guide-2026-12-10.pdf",
+      "description": "ZTF-Orchestrator User Guide. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 10 December 2026",
+      "scope": "Earlier source edition. Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/user-guide.md",
+        "f33c9ed",
+        "a3c9c79",
+        "pc_user",
+        "foundation_central",
+        "pe_user",
+        "ncm_user",
+        "cvm_credential",
+        "ipmi_config",
+        "image_nodes",
+        "apply",
+        "evidence",
+        "manual",
+        "blocked",
+        "apply",
+        "blocks",
+        "clusters",
+        "false",
+        "image_nodes",
+        "ipmi_config",
+        "ZTF_FOUNDATION_VM_IMAGE_MAX_UPLOAD",
+        "foundation_vm_options",
+        "aos_hypervisor_images",
+        "common_network_settings",
+        "create_clusters",
+        "evidenceId",
+        "native-foundation-deploy"
+      ],
+      "archived": true,
+      "pages": 34,
+      "bytes": 2301678,
+      "sha256": "1b6e293ca96f299c1316edd2e036e35d1041f312eed9f753dd8c216913ab3d40",
+      "inputSources": [
+        {
+          "path": "docs/user-guide.md",
+          "sha256": "82789effa84c99007a988f3144aa1f7db377be2300d023e1b4faf8167c0b7ee7",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/config-groups.png",
+          "sha256": "2c020d9c09a091d538629833cc0b5601dee818e9e6e3084eaa5fc5ff8d8741c0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pipeline-config-groups.png",
+          "sha256": "ce6865fcc5f5163a7385470b6851ed40e51c0e4e53edbdf56b396230abf416fa",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/pe-login-title.png",
+          "sha256": "69aac0f5916d05f88c377fedc3cb2133004eb22fb1d09dc01b80c1e1e5bb4e9e",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-10"
     }
   ],
   "addressAnonymisation": {

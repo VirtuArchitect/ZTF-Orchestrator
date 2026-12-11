@@ -19,8 +19,8 @@
       "sourceDocument": "docs/admin-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
-      "reviewed": "2026-12-10"
+      "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
+      "reviewed": "2026-12-11"
     },
     {
       "id": "ahv-uplink-migration",
@@ -504,8 +504,8 @@
       "sourceDocument": "docs/user-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
-      "reviewed": "2026-12-10",
+      "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
+      "reviewed": "2026-12-11",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
