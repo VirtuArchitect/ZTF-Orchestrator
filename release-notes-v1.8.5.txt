@@ -1,5 +1,11 @@
 ZTF-Orchestrator v1.8.5
 
+Start Here operational guidance update
+- Add an appliance-setup path and datacentre/cluster selector for continuing existing work.
+- Display recorded deployment, pipeline and recovery results without inferring completion from filenames. Show linked jobs and pending approvals using explicit associations.
+- Keep saved browser guidance position and unassessed readiness distinct from actual execution results. Commissioning advisories do not create a blanket Good-health gate.
+- Preserve existing role restrictions, credential references, pipelines, approvals, recovery progress and the eligible step 08-only retry. No migration or runtime dependency change.
+
 Local credential-source update, 11 December 2026
 - Local remains the default for new configurations. Alternative providers are available in the expandable Advanced credential sources section of Global Config, Vault Settings.
 - Saved non-local sources open the section automatically. Collapsing it does not change providers, credentials or saved configuration.

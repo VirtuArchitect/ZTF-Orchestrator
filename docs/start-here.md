@@ -8,7 +8,33 @@ paths; it does not add a deployment backend or broaden hardware support.
 Follow the [revision 3 deployment process](cluster-deployment-process.md) for
 the full design-to-acceptance sequence, including post-configuration gates.
 
-## Choose an outcome
+## Set up the appliance and continue existing work
+
+Administrators can use **Set up this appliance** to review runtime settings,
+Global Config credential references, Connection Profiles, datacentre/cluster
+organisation and connectivity. These links open the existing settings. Setup
+guidance does not save configuration or mark prerequisites complete.
+
+**Continue work on a cluster** provides datacentre and cluster selection. The
+selection is retained in the URL after refresh. Saved workspace records provide
+deployment status, linked pipeline information, recovery progress and explicitly
+associated jobs and pending approvals. Opening a review link never runs, retries
+or approves work. Shared filenames are not proof of completion or ownership.
+Missing receipts remain **Not recorded**. Failed refreshes remove stale progress
+and review links until records are successfully reloaded.
+
+The saved deployment-guide position is shown separately. It is local to this
+user and browser and does not establish saved configuration, execution completion
+or readiness. The readiness review is explicitly **Not assessed** by this page.
+Use the chosen action's connection, authentication and service checks. General
+licensing or default-password alerts are commissioning advisories, not a blanket
+Good-health requirement for configuration; action-specific prerequisites still
+apply.
+
+Operator and Viewer users continue to use their assigned-cluster Operations
+workspace. The administrator entry page does not expand their permissions.
+
+## Existing outcome paths
 
 After signing in, users without a landing preference open **Start Here**.
 The choices are Deploy a Cluster, Configure an Existing Cluster, Recover
@@ -78,7 +104,9 @@ without forming a cluster.
    per-node status, execution logs and recovery controls. Inspect target state
    before retrying a partial deployment.
 7. At **Continue with post-configuration**, confirm deployment completion and
-   fresh PE health, then open the post-configuration guidance and Pipelines.
+   the selected action's authentication, connection and service prerequisites,
+   then open the post-configuration guidance and Pipelines. General commissioning
+   advisories are not a blanket Good-health gate.
    The deployment workflow also offers this guidance link directly.
 
 **Save and continue later** saves only the selected deployment method and guide

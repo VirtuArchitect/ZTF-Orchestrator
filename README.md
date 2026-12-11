@@ -1,5 +1,11 @@
 # ZTF-Orchestrator · v1.8.5
 
+Start Here adds administrator appliance-setup guidance and datacentre/cluster
+selection for continuing saved work. Recorded progress remains separate from
+browser guidance position and action-specific readiness checks. Existing roles,
+credential references, pipelines, approvals and recovery controls are retained.
+See the [Start Here operational guide](docs/start-here.md).
+
 Global Config uses **Local** as the default credential source for new configurations.
 Expand **Advanced credential sources** in Vault Settings for alternative providers.
 Saved provider selections and credential references are retained. Adapter targets
