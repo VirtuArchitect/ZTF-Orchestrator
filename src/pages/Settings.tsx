@@ -379,7 +379,7 @@ export default function Settings() {
   const [form, setForm] = useState<AppSettings>(() => normalizeSettings(settings))
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [activeTab, setActiveTab] = useState<'runtime' | 'storage' | 'connections' | 'governance' | 'notifications' | 'about'>('runtime')
+  const [activeTab, setActiveTab] = useState<'runtime' | 'storage' | 'connections' | 'governance' | 'notifications' | 'about'>(() => new URLSearchParams(window.location.search).get('tab') === 'connections' ? 'connections' : 'runtime')
   const [copied, setCopied] = useState(false)
   const [copiedBuild, setCopiedBuild] = useState(false)
   const [health, setHealth] = useState<PlatformHealth | null>(null)

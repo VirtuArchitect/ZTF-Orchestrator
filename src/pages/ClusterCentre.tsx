@@ -8,7 +8,7 @@ import { actionName } from '../startGuide'
 import { when } from '../components/ClusterOperations'
 
 type Stage = { index: number; workflow: string; configFile: string; status: string; jobId: string }
-type Snapshot = {
+export type Snapshot = {
   collectedAt: string
   clusters: { id: string; name: string; datacenter: string }[]
   cluster: { id: string; name: string; datacenter: string; owner: string; nodeCount: number; configFiles: string[]; observedStatus: string; observedAt?: string }

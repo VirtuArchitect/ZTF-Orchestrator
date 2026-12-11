@@ -50,7 +50,7 @@ export function workflowPrerequisite(id: string, category: string) {
 
 // Guidance only: never append to or rewrite saved pipelines.
 export const CONFIGURATION_SEQUENCE = [
-  { id: 'connection_review', text: 'Confirm PE health and review the selected workflow’s connection requirements. Prepare this cluster’s administrator credential references.' },
+  { id: 'connection_review', text: 'Review the selected workflow\'s connection and service prerequisites. General licensing or default-password alerts are commissioning advisories, not a blanket Good-health gate for configuration. Prepare this cluster\'s administrator credential references.' },
   { id: 'initial_config_admin_pwd', text: 'Change the PE administrator password only when required. Verify the new login before subsequent stages use it.',
     individualAction: { id: 'initial-host-cvm-password-setup', name: 'Initial Host & CVM Password Setup' } },
   { id: 'cluster_baseline', text: 'Prepare Configure Cluster configurations for EULA acceptance, approved Pulse setting, DNS and NTP.' },

@@ -449,8 +449,8 @@
       "sourceDocument": "docs/start-here.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
-      "reviewed": "2026-12-08",
+      "applicationSource": "8e553504c136e65e5078a412c35ce459e4f4b8a3",
+      "reviewed": "2026-12-11",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {

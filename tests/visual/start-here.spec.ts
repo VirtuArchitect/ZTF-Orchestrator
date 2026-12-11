@@ -58,14 +58,13 @@ test('all deployment methods resolve to existing execution forms', async ({ page
   }
 })
 
-test('viewer guidance preserves protected routes and hides execution links', async ({ page }) => {
+test('viewer guidance URLs preserve the scoped Operations boundary', async ({ page }) => {
   await seed(page, 'viewer')
   await page.goto('/start/deploy')
-  await page.getByRole('button', { name: '2. Connect to the deployment service', exact: true }).click()
-  await expect(page.getByText(/Your viewer role cannot open/)).toBeVisible()
+  await expect(page).toHaveURL(/\/operations$/)
   await expect(page.getByRole('link', { name: 'Open Foundation VM configuration' })).toHaveCount(0)
   await page.goto('/workflows/cluster-create-foundation-vm')
-  await expect(page.getByRole('heading', { name: 'Access Denied' })).toBeVisible()
+  await expect(page).toHaveURL(/\/operations$/)
 })
 
 test('invalid saved guide data falls back safely and mobile guidance fits', async ({ page }) => {
