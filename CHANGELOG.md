@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Simplify Global Config credential-source selection: keep Local as the default for new configurations and place alternative sources in an expandable Advanced credential sources section. Retain saved provider selections, credential references and provider settings. Expanding or collapsing performs no save. Pipelines, approvals, recovery progress and the eligible step 08-only retry are unchanged.
+
 - Add a cluster-centred administrator workspace with datacenter/cluster navigation, recorded deployment and pipeline results, recovery context, next-review links and local handover summaries. Preserve existing scoped-role boundaries, pipelines, approval records, completed work and the eligible step 08-only recovery retry. Viewing or refreshing this workspace submits no infrastructure work and rewrites no operational records.
 
 

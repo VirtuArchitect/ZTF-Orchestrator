@@ -276,7 +276,7 @@ Tabs and functions:
 | Tab | Function |
 |---|---|
 | Credentials | Defines named credential references such as `pc_user`, `foundation_central`, `pe_user`, `ncm_user`, and `cvm_credential`. Workflow YAML uses these references instead of embedding usernames everywhere. |
-| Vault Settings | Selects the credential source. Built-in options include local and environment-based resolution; configured and adapter-target options include HashiCorp Vault, CyberArk, Azure Key Vault, AWS Secrets Manager, Delinea, BeyondTrust, and a custom API profile. |
+| Vault Settings | Local is the default for new configurations. Expand **Advanced credential sources** for environment-backed, configured or adapter-target options. Saved provider selections open the section automatically and are retained. Adapter targets require a compatible, validated execution adapter. |
 | IPAM | Selects the address source of truth. Built-in options include static and CSV/reservation-file allocation; configured and adapter-target options include NetBox, Nautobot, phpIPAM, Infoblox, BlueCat, EfficientIP, Microsoft DHCP/IPAM, and a custom API profile. |
 | YAML Preview | Shows the generated `global.yml` content before saving or downloading. |
 

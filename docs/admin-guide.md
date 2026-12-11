@@ -305,7 +305,7 @@ Feature areas:
 | Area | Purpose | Use cases |
 |---|---|---|
 | Credentials | Define named credential references such as `pc_user`, `foundation_central`, `pe_user`, `ncm_user`, `cvm_credential`, and service-account references. | Standardize workflow references and avoid repeatedly editing credentials into every workflow YAML. |
-| Vault settings | Record selected credential-source metadata. | Prepare for local, environment-backed, HashiCorp Vault, CyberArk, Azure Key Vault, AWS Secrets Manager, Delinea, BeyondTrust, or custom API integration patterns. |
+| Vault settings | Local is the default for new configurations. Expand **Advanced credential sources** to review alternatives. | Retain saved provider selections and credential references. Expanding or collapsing does not save or change configuration. External vaults are optional unless organisational policy requires them; adapter targets need a compatible, validated execution adapter. Protect local global.yml and backups. |
 | IPAM settings | Record address-source metadata. | Align static, CSV, reservation-file, NetBox, Nautobot, phpIPAM, Infoblox, BlueCat, EfficientIP, Microsoft DHCP/IPAM, or custom API patterns. |
 | YAML preview | Show the generated `global.yml` before saving or downloading. | Review exact output before writing to the configured ZTF runtime. |
 

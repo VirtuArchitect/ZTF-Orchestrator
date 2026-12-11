@@ -77,7 +77,7 @@ const DEFAULT_CREDS: Credential[] = [
 ]
 
 const VAULT_OPTIONS: ProviderOption<VaultType>[] = [
-  { id: 'local', label: 'Local', description: 'Store credentials in global.yml for lab and isolated use.', status: 'Built-in' },
+  { id: 'local', label: 'Local', description: 'Use the credential references and accounts defined in global.yml.', status: 'Built-in' },
   { id: 'environment', label: 'Environment', description: 'Resolve credentials from appliance or container environment variables.', status: 'Built-in' },
   { id: 'hashicorp_vault', label: 'HashiCorp Vault', description: 'Configuration target for Vault-backed credential retrieval.', status: 'Adapter Target' },
   { id: 'cyberark', label: 'CyberArk', description: 'Configured CyberArk credential source using host and certificate material.', status: 'Configured' },
@@ -301,6 +301,7 @@ export default function GlobalConfig() {
   const [organizationSaving, setOrganizationSaving] = useState(false)
   const [organizationError, setOrganizationError] = useState('')
   const [vaultType, setVaultType] = useState<VaultType>('local')
+  const [advancedSourcesOpen, setAdvancedSourcesOpen] = useState(false)
   const [ipMethod, setIpMethod] = useState<IpamMethod>('static')
   const [credentials, setCredentials] = useState<Credential[]>(DEFAULT_CREDS)
   const credentialError = credentials.some(credential => !credential.ref.trim()) ? 'Every credential needs a nonempty reference.' : new Set(credentials.map(credential => credential.ref)).size !== credentials.length ? 'Credential references must be unique; saving would overwrite a matching reference.' : ''
@@ -331,6 +332,7 @@ export default function GlobalConfig() {
 
         if (isVaultType(parsed.vault_to_use)) {
           setVaultType(parsed.vault_to_use)
+          setAdvancedSourcesOpen(parsed.vault_to_use !== 'local')
         }
         if (isIpamMethod(parsed.ip_allocation_method)) {
           setIpMethod(parsed.ip_allocation_method)
@@ -545,16 +547,30 @@ export default function GlobalConfig() {
               <KeyRound size={18} />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-100">Vault Configuration</h3>
-              <p className="mt-1 text-sm text-gray-500">Select how workflow credentials are resolved at execution time.</p>
+              <h3 className="font-semibold text-gray-100">Credential sources</h3>
+              <p className="mt-1 text-sm text-gray-500">Local is the default for new configurations. An external vault is optional unless your organisation requires one.</p>
             </div>
           </div>
 
           <div className="space-y-5">
             <div>
-              <label className="label">Vault Type</label>
+              <p className="label">Current credential source: {VAULT_OPTIONS.find(option => option.id === vaultType)?.label}</p>
+              <div className="max-w-xl">
+                <ProviderCard option={VAULT_OPTIONS[0]} selected={vaultType === 'local'} name="vaultType" onSelect={setVaultType} />
+              </div>
+            </div>
+
+            {vaultType === 'local' && (
+              <div className="rounded-lg border border-border bg-surface-elevated px-4 py-3 text-sm text-gray-500">
+                Local credentials are stored in global.yml. Protect the file and its backups according to your organisation's policy. No external vault is required for local credential resolution.
+              </div>
+            )}
+
+            <details open={advancedSourcesOpen} onToggle={event => setAdvancedSourcesOpen(event.currentTarget.open)} className="rounded-lg border border-border p-4">
+              <summary className="cursor-pointer font-semibold text-gray-100">Advanced credential sources</summary>
+              <p className="my-3 text-sm text-gray-500">Choose an alternative only when required. Adapter Target entries need a compatible, validated execution adapter; selecting one does not install an integration. Expanding or collapsing this section does not change the selected source or saved references.</p>
               <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
-                {VAULT_OPTIONS.map(option => (
+                {VAULT_OPTIONS.filter(option => option.id !== 'local').map(option => (
                   <ProviderCard
                     key={option.id}
                     option={option}
@@ -564,13 +580,6 @@ export default function GlobalConfig() {
                   />
                 ))}
               </div>
-            </div>
-
-            {vaultType === 'local' && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-                Local storage is practical for labs and isolated UAT. Use an external provider for production credential custody.
-              </div>
-            )}
 
             {vaultType === 'environment' && (
               <div className="form-section">
@@ -635,6 +644,7 @@ export default function GlobalConfig() {
                 </div>
               </div>
             )}
+            </details>
           </div>
         </div>
       )}

@@ -1,4 +1,11 @@
 ZTF-Orchestrator v1.8.5
+
+Local credential-source update, 11 December 2026
+- Local remains the default for new configurations. Alternative providers are available in the expandable Advanced credential sources section of Global Config, Vault Settings.
+- Saved non-local sources open the section automatically. Collapsing it does not change providers, credentials or saved configuration.
+- Adapter Target labels remain explicit. No adapter, credential resolver, permission, approval or recovery behavior changes.
+- The consolidated appliance update includes the v1.8.5-c91dd95 baseline. Pipelines, approvals, completed recovery work and the eligible step 08-only retry are retained.
+
 Stable release - 8 December 2026
 
 Zero touch automated Nutanix cluster deployment and pipeline post-configuration,
