@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-11",
-  "applicationSource": "dd903dc0438019274575ed123594a07d858b9f50",
+  "applicationSource": "8e553504c136e65e5078a412c35ce459e4f4b8a3",
   "currentDocuments": 324,
-  "historicalDocuments": 220,
+  "historicalDocuments": 221,
   "documents": [
     {
       "id": "collection-overview",
@@ -1470,11 +1470,11 @@
       "id": "start-here",
       "title": "Start Here and cluster deployment guidance",
       "category": "Getting started",
-      "source": "docs/manuals/current/ZTF-Orchestrator-start-here-2026-12-08.pdf",
-      "pdf": "files/ZTF-Orchestrator-start-here-2026-12-08.pdf",
+      "source": "docs/manuals/current/ZTF-Orchestrator-start-here-2026-12-11-start-here-operations.pdf",
+      "pdf": "files/ZTF-Orchestrator-start-here-2026-12-11-start-here-operations.pdf",
       "description": "Start Here and cluster deployment guidance. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
-      "edition": "Source snapshot 8 December 2026",
-      "scope": "Reviewed against application source 444ef46. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "edition": "Source snapshot 11 December 2026",
+      "scope": "Release-aligned source documentation. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
       "tags": [
         "Getting started",
         "docs/start-here.md",
@@ -1482,13 +1482,13 @@
       ],
       "archived": false,
       "pages": 7,
-      "bytes": 928781,
-      "sha256": "93c20f96f745c3ff647db9afd52627ad692e7d9169e516fc570aeedd17f18dad",
+      "bytes": 967421,
+      "sha256": "f1c3f64c37e673a6b770b731e73d5a66f977c07b7deb8afa2a885438a6bc2d2c",
       "sourceDocument": "docs/start-here.md",
       "inputSources": [
         {
           "path": "docs/start-here.md",
-          "sha256": "c990bd249e5917379a12bf2d92d3ca68f9ab8020175410246de3164e855a38e5",
+          "sha256": "a22353743279f02b39e321950f6e22b0115f968c1e46a49e64dfd2672e30b36d",
           "normalization": "utf8-lf"
         },
         {
@@ -1512,10 +1512,10 @@
           "normalization": "binary"
         }
       ],
-      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "applicationSource": "8e553504c136e65e5078a412c35ce459e4f4b8a3",
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-11"
     },
     {
       "id": "streamlined-console",
@@ -24672,6 +24672,56 @@
       "kind": "guide",
       "coverFile": "ztf-standard-cover.jpg",
       "reviewed": "2026-12-10"
+    },
+    {
+      "id": "start-here-previous-2026-12-08",
+      "title": "Start Here and cluster deployment guidance",
+      "category": "Getting started",
+      "source": "docs/manuals/current/ZTF-Orchestrator-start-here-2026-12-08.pdf",
+      "pdf": "files/ZTF-Orchestrator-start-here-2026-12-08.pdf",
+      "description": "Start Here and cluster deployment guidance. Connectivity addition reviewed 30 November 2026; other sections retain their stated review dates and boundaries.",
+      "edition": "Source snapshot 8 December 2026",
+      "scope": "Earlier source edition. Reviewed against application source 444ef46. Match the guide to the installed build and retain the procedure-specific approval and validation boundaries.",
+      "tags": [
+        "Getting started",
+        "docs/start-here.md",
+        "a3c9c79"
+      ],
+      "archived": true,
+      "pages": 7,
+      "bytes": 928781,
+      "sha256": "93c20f96f745c3ff647db9afd52627ad692e7d9169e516fc570aeedd17f18dad",
+      "inputSources": [
+        {
+          "path": "docs/start-here.md",
+          "sha256": "c990bd249e5917379a12bf2d92d3ca68f9ab8020175410246de3164e855a38e5",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/assets/guide/v1.8.5-rc1/deployment-guide.png",
+          "sha256": "20f05091386ce496756696bb1950700f722287e06eed7a173c5a6844afea4240",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/images/start-here.png",
+          "sha256": "ea9aa87aae76782e03e1fe35418e6b0805d0f74597108969ffb7e5b74d80d0e0",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/images/deployment-guide.png",
+          "sha256": "9fc2b2121ab6d8eb288c5d01ca2f2aceda7eafd731b7e72f76a4de1bcaf89243",
+          "normalization": "binary"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ],
+      "applicationSource": "444ef46fc01cd6bf1573c9f8d685ddda2bec8c22",
+      "kind": "guide",
+      "coverFile": "ztf-standard-cover.jpg",
+      "reviewed": "2026-12-08"
     }
   ],
   "addressAnonymisation": {
