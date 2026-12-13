@@ -1,0 +1,22 @@
+Which clusters need attention, and what can you confidently hand over to the next team? Fleet Operations brings saved work across your datacentres into one view. Deployment handover turns the selected cluster's recorded evidence into a branded report. This walkthrough uses the actual ZTF-Orchestrator console with fictional records. No live infrastructure is connected, and no deployment or recovery is performed.
+
+
+Sign in as an administrator and open Fleet Operations. Operator and Viewer accounts continue to use their assigned Operations workspace. Start with the fleet totals, then choose a datacentre. Use Show to find clusters needing review, linked active jobs or linked pending approvals. Find a cluster searches its name or owner. These values come from saved associations. A matching filename does not prove that a job belongs to a cluster or that a stage completed.
+
+
+Select the clusters you want to inspect and choose Review exact selection. Confirm every cluster name and datacentre before continuing. Selection can include clusters hidden by your current filters, so check the outside-this-view count. You can check up to fifty clusters at a time. Selecting a cluster does not approve any action or start a workflow.
+
+
+Choose Run saved record checks. The results inspect saved links, referenced configuration file availability, retained evidence and its age. They do not authenticate to Prism, resolve credentials or test connectivity. A passed record check therefore does not mean the infrastructure is ready to change. Missing information remains not recorded or not checked. If records change or become unavailable, refresh, review the exact selection again and repeat the record checks. Browser refresh retains your filters and selection, but clears previous check results.
+
+
+Open the relevant review link to inspect the existing cluster workspace, pipeline, approval or recovery run. Here, seven of eight recovery stages are recorded complete. Opening this view does not replay them. Existing reconciliation, confirmations and approvals still control any later action. The existing final registration retry remains limited to its eligible pending step. This tutorial does not execute that retry.
+
+
+In the cluster workspace, open Activity and evidence and choose Generate deployment handover. Leave anonymisation off for an internal report. Leave the optional run reference blank to use the latest linked recovery run, or enter another run linked to the same recovery profile. Generate the report and inspect the preview. It shows the actual saved pipeline and workflow names, together with each stage's configuration filename. Repeated Configure Cluster stages remain distinguishable. Retained execution snapshots are kept separate from the current requested definition.
+
+
+Read the report's qualifications. Requested configuration, recorded execution, retained observations and unknown information have different meanings. A successful job is not operational acceptance. Missing receipts stay not recorded. For external sharing, enable Anonymise names, configuration filenames and record references, then generate a new report. Aliases such as Pipeline one and Workflow one are intentional in this mode. Review dates, statuses and other operational metadata before sharing either version.
+
+
+Download branded HTML and JSON evidence from the same generated snapshot. The displayed checksum identifies the exported JSON evidence; it is not a digital signature. Choose Print or Save as PDF for the branded document. Use Letter paper at one hundred percent scale, enable background graphics and disable browser headers and footers. The approved ZTF cover and document layout are included, and report text remains selectable. Keep the report with the change or handover record. Fleet review and report generation preserve credential references, pipelines, approvals and recovery progress. Review the evidence, then hand over the recorded facts and the outstanding actions.

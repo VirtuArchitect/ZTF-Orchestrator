@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fleet Operations and Deployment Handover | ZTF-Orchestrator</title><style>body{margin:0;color:#10243b;background:#f3f7fb;font:16px/1.5 Arial,sans-serif}main{max-width:1180px;margin:auto;padding:28px 20px}a{color:#006b5b}video{display:block;width:100%;aspect-ratio:16/9;background:#10243b;border-radius:8px}.downloads,.chapters{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.note{font-size:14px;color:#42586c}button{font:inherit;border:1px solid #afc5d5;border-radius:7px;background:white;color:#10243b;padding:10px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #007f75;outline-offset:3px}::cue{font:22px Arial;background:#10243be8;color:white}</style><style data-public-site-navigation>
+/* Shared public-site header. All selectors stay inside this header. */
+.ztf-site-header, .ztf-site-header * { box-sizing: border-box; }
+header.ztf-site-header {
+  display: block; flex-shrink: 0; margin: 0; padding: 0;
+  color-scheme: light; color: #17252e; background: #f6f8f9;
+  border: 0; border-bottom: 1px solid #d7e0e4;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ztf-site-header .ztf-site-header-inner {
+  width: min(96rem, calc(100% - 3rem)); margin: auto; padding: 12px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px 24px;
+}
+.ztf-site-header .ztf-site-brand {
+  display: inline-flex; flex-shrink: 0; align-items: center; gap: 12px;
+  margin: 0; padding: 0; color: #17252e; text-decoration: none;
+  font-size: 19px; font-weight: 720; letter-spacing: -.025em;
+}
+.ztf-site-header .ztf-site-brand img { display: block; width: 34px; height: 34px; max-width: none; }
+.ztf-site-header nav {
+  display: flex; flex-direction: row; align-items: center; flex-wrap: wrap;
+  justify-content: flex-end; gap: 4px 12px; max-height: none; overflow: visible;
+  margin: 0; padding: 0; font: inherit;
+}
+.ztf-site-header nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: 6px;
+  color: #4c5e69; text-decoration: none; white-space: nowrap;
+}
+.ztf-site-header nav a:hover { color: #075e53; background: #e5efec; }
+.ztf-site-header nav a[aria-current] { color: #17252e; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ztf-site-header nav a.ztf-site-home { padding-inline: 15px; background: #096c5d; color: white; font-weight: 650; }
+.ztf-site-header nav a.ztf-site-home:hover { background: #075346; color: white; }
+.ztf-site-header a:focus-visible { outline: 3px solid #0068bd; outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .ztf-site-header nav { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .ztf-site-header .ztf-site-header-inner { width: calc(100% - 2rem); gap: 10px; }
+  .ztf-site-header nav { gap: 4px 8px; }
+}
+</style></head><body><header class="ztf-site-header" aria-label="Public website" data-public-navigation>
+  <div class="ztf-site-header-inner">
+    <a class="brand ztf-site-brand" href="../../" aria-label="ZTF-Orchestrator home"><img src="../../zto-logo-mark.svg" width="34" height="34" alt="">ZTF-Orchestrator</a>
+    <nav aria-label="Main navigation">
+        <a href="../../" class="ztf-site-home">Home</a>
+        <a href="../../#status">Current status</a>
+        <a href="../../#capabilities">Capabilities</a>
+        <a href="../../demo/">Demo</a>
+        <a href="../../#resources">Resources</a>
+        <a href="../../documentation/">Documentation</a>
+        <a href="../../tutorials/" aria-current="page">Video tutorials</a>
+        <a href="../../releases/">Releases</a>
+        <a href="https://github.com/VirtuArchitect/ZTF-Orchestrator">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header><main><h1>Fleet Operations and Deployment Handover</h1><p>Review saved work across datacentres, inspect the exact selected clusters and produce a clearly qualified branded handover report.</p><p class="note">Actual console recording from v1.8.5, source 0251e74, with fictional records. Light mode, English narration at natural speed, English captions and fixed framing. No live infrastructure was contacted and no deployment, recovery or approval action was submitted. Full automated decode and audio-presence checks passed. Full human listening review has not been performed.</p><video id="tutorial" controls preload="metadata" playsinline poster="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5-poster.jpg"><source src="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5.mp4" type="video/mp4"><track kind="captions" src="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5.vtt" srclang="en" label="English" default></video><p class="downloads"><a href="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5.mp4" download>Download video</a><a href="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5.vtt" download>English captions</a><a href="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5.srt" download>SRT captions</a><a href="media/ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5-transcript.txt">Transcript</a><a href="../../documentation/?doc=fleet-operations-handover-guide">Operational guide</a><a href="../../documentation/files/ZTF-Orchestrator-Fleet-Operations-and-Handover-Guide-v1.8.5-2026-12-13.pdf" download>Download PDF guide</a><a href="../../documentation/files/ZTF-Orchestrator-Fleet-Operations-and-Handover-Guide-v1.8.5-2026-12-13.docx" download>Download Word guide</a><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Fleet-Operations-Handover-Guides-and-Video-v1.8.5.zip">Video and guides ZIP</a><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Fleet-Operations-Handover-Guides-and-Video-v1.8.5.zip.sha256">ZIP SHA-256</a></p><h2>Chapters</h2><div class="chapters" id="chapters"><button type="button" data-at="0">0:00 Start with the operational question</button><button type="button" data-at="25.678">0:25 Open and filter the fleet</button><button type="button" data-at="53.44">0:53 Review selected targets</button><button type="button" data-at="74.212">1:14 Run saved record checks</button><button type="button" data-at="108.458">1:48 Preserve retained progress</button><button type="button" data-at="134.904">2:14 Generate an internal handover</button><button type="button" data-at="169.332">2:49 Prepare an externally shareable report</button><button type="button" data-at="203.107">3:23 Export the handover</button></div><p><a href="../">All User Guide Videos</a></p></main><script>const player=document.getElementById('tutorial');document.querySelectorAll('[data-at]').forEach(button=>button.addEventListener('click',()=>{player.currentTime=Number(button.dataset.at);player.play().catch(()=>{});history.replaceState(null,'','#t='+button.dataset.at)}));const at=new URLSearchParams(location.hash.slice(1)).get('t');if(at)player.addEventListener('loadedmetadata',()=>{player.currentTime=Math.max(0,Math.min(player.duration,Number(at)||0))},{once:true});</script></body></html>

@@ -1,5 +1,16 @@
 # ZTF-Orchestrator Admin Guide
 
+## Fleet Operations and branded deployment handover, 13 December 2026
+
+Administrators can use **Workspace > Fleet Operations** to filter saved cluster
+records, review an exact selection of up to 50 clusters and run saved-record
+checks. Open a cluster workspace and choose **Generate deployment handover** for
+the approved ZTF report, companion JSON evidence and PDF export. Internal reports
+show actual names and configuration filenames; explicit sharing mode uses aliases.
+See the [Fleet Operations and Deployment Handover Operational Guide](fleet-operations-handover.md)
+for the procedure and evidence limits. These features do not contact infrastructure,
+approve actions or modify pipelines, credential references or recovery progress.
+
 ## Cluster-centred workspace, 10 December 2026
 
 Administrators can open **Clusters > Open workspace** beside a managed cluster.

@@ -1,5 +1,15 @@
 # ZTF-Orchestrator User Guide
 
+## Fleet Operations and branded deployment handover, 13 December 2026
+
+Fleet Operations and branded deployment handover are administrator views.
+Operator and Viewer accounts retain their assigned-cluster Operations workspace.
+Administrators can review saved fleet records and export a cluster's recorded
+evidence without running infrastructure checks. Follow the
+[Fleet Operations and Deployment Handover Operational Guide](fleet-operations-handover.md)
+for exact selection, internal names, anonymised sharing and clear PDF output.
+Existing approvals, completed work and recovery controls remain in place.
+
 ## Cluster-centred workspace, 10 December 2026
 
 Administrators can open **Clusters > Open workspace** beside a managed cluster.

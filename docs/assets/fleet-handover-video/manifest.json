@@ -1,0 +1,64 @@
+{
+  "title": "Fleet Operations and Deployment Handover",
+  "version": "1.8.5",
+  "date": "2026-12-13",
+  "sourceCommit": "0251e748ccb02e2cef3326b6ae19f45979343b04",
+  "file": "ZTF-Orchestrator-Fleet-Operations-and-Handover-Tutorial-v1.8.5.mp4",
+  "duration": 245.1145351473923,
+  "width": 1920,
+  "height": 1080,
+  "actualConsole": true,
+  "simulated": true,
+  "lightMode": true,
+  "websiteNavigation": false,
+  "narration": "English narration at natural speed",
+  "captions": "English default embedded subtitle stream, SRT and VTT",
+  "framing": "Fixed native console viewport; actual pointer actions and scrolling; no zoom or shake effects",
+  "chapters": [
+    {
+      "title": "Start with the operational question",
+      "start": 0
+    },
+    {
+      "title": "Open and filter the fleet",
+      "start": 25.678
+    },
+    {
+      "title": "Review selected targets",
+      "start": 53.44
+    },
+    {
+      "title": "Run saved record checks",
+      "start": 74.212
+    },
+    {
+      "title": "Preserve retained progress",
+      "start": 108.458
+    },
+    {
+      "title": "Generate an internal handover",
+      "start": 134.904
+    },
+    {
+      "title": "Prepare an externally shareable report",
+      "start": 169.332
+    },
+    {
+      "title": "Export the handover",
+      "start": 203.107
+    }
+  ],
+  "liveInfrastructureContacted": false,
+  "approval": {
+    "status": "approved as written",
+    "date": "2026-12-13",
+    "textSha256": "867f6ff86c96f3abae0f18b14244a3dfe8da77cc7fd27ed069691d6dad4999df"
+  },
+  "review": {
+    "fullDecode": "passed",
+    "audioMeanDb": -19.1,
+    "fullHumanListening": "not performed"
+  },
+  "sourceVideoSeconds": 245.16,
+  "sourceInSeconds": 0.04546485260769373
+}

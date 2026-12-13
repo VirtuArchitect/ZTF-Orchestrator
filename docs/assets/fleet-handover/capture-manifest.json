@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-13",
+  "applicationSource": "0251e748ccb02e2cef3326b6ae19f45979343b04",
+  "actualConsole": true,
+  "simulated": true,
+  "lightMode": true,
+  "websiteNavigation": false,
+  "infrastructureContacted": false,
+  "screens": [
+    {
+      "file": "exact-selection.png",
+      "sha256": "5d4470d33bf3d3084b61d1a4caa25ca38a637e06828fe388411b74d9832c2f2a"
+    },
+    {
+      "file": "fleet-overview.png",
+      "sha256": "4773895134e847cda194f8e652984b3ceacc2e811b68a1a3fd6d9d3db2792e3c"
+    },
+    {
+      "file": "handover-aliases.png",
+      "sha256": "772a5a477392fb1d2545af3d9d17d9df3db9a7569ea563ceec9fcdfdc5f41e8c"
+    },
+    {
+      "file": "handover-cover.png",
+      "sha256": "f0a06ede8935f8d3ac70af66f0b892a4006808a867679c76de0b250dd8afc7d4"
+    },
+    {
+      "file": "handover-internal.png",
+      "sha256": "abb5cfe7d103fba80f7431b9b912db667881009d3a1a843438bd8cce4719f822"
+    },
+    {
+      "file": "handover-options.png",
+      "sha256": "158bf7ee25fe0de53729dcf69119642c9e385371592950f9497d84c6098216e6"
+    },
+    {
+      "file": "handover-qualifications.png",
+      "sha256": "f2fb69286fee776948cb081406fc4dc3f2b385bfd16f9ccbe187c54ecd3929e7"
+    },
+    {
+      "file": "handover-sharing.png",
+      "sha256": "6b3eabcbbf49ba0010fb5ef4a8c11e449b2e23213aea0fdde3f22026975a5887"
+    },
+    {
+      "file": "handover-stages.png",
+      "sha256": "48836ef81c6c3238d2d6254c0972af56f69efa59da35be7cf5e40519efcc3821"
+    },
+    {
+      "file": "saved-checks.png",
+      "sha256": "d50125d2061f234da355887452b67f6bd570835547ee6be2ed9b9f89d29ac824"
+    },
+    {
+      "file": "workspace-pipeline.png",
+      "sha256": "9e23351a41f721593d4513ab813925aac1f46826981e9bdacd84837a1564c006"
+    },
+    {
+      "file": "workspace-recovery.png",
+      "sha256": "185e420bbb7eb8e2497cacc6be95227d63a7b82b56172151cd7f1f5d661e1291"
+    }
+  ]
+}

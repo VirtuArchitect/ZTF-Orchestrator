@@ -99,6 +99,15 @@ jobs:
         # Current media is separate from retained November editions.
         run: python3 scripts/package-stable-tutorials.py dist-demo/tutorials/stable
 
+      - name: Add Fleet Operations and handover walkthrough
+        run: |
+          source=docs/assets/fleet-handover-video
+          output=dist-demo/tutorials/fleet-handover/media
+          (cd "$source" && sha256sum -c SHA256SUMS)
+          mkdir -p "$output"
+          cp "$source"/* "$output/"
+          (cd "$output" && sha256sum -c SHA256SUMS)
+
       - name: Record published source identity
         env:
           SOURCE_SHA: ${{ github.sha }}

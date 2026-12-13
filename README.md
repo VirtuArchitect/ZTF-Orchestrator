@@ -1,5 +1,12 @@
 # ZTF-Orchestrator · v1.8.5
 
+For step-by-step fleet review and branded report exports, use the
+[Fleet Operations and Deployment Handover Operational Guide](docs/fleet-operations-handover.md).
+It covers exact cluster selection, saved-record checks, retained recovery evidence,
+internal names, anonymised sharing and clear PDF output.
+The guide is also available as [PDF](docs/manuals/current/ZTF-Orchestrator-Fleet-Operations-and-Handover-Guide-v1.8.5-2026-12-13.pdf)
+and [editable Word](docs/manuals/current/ZTF-Orchestrator-Fleet-Operations-and-Handover-Guide-v1.8.5-2026-12-13.docx).
+
 ## Deployment handover reporting
 
 Administrators can open a cluster workspace and select **Generate deployment
