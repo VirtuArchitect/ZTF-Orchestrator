@@ -18,7 +18,7 @@ for (const width of [390, 1669]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
       await expect(header.locator('img')).toBeVisible()
       await header.getByRole('link', { name: 'Home', exact: true }).click()
-      await expect(page.getByRole('heading', { name: 'ZTF-Orchestrator', exact: true })).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1, name: 'Zero touch deployment. Operational control.' })).toBeVisible()
       expect(new URL(page.url()).pathname).toBe('/ZTF-Orchestrator/')
     }
     await page.goto('documentation/')
