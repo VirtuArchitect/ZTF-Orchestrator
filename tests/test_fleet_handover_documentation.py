@@ -54,3 +54,18 @@ def test_fleet_handover_guide_has_verified_word_and_pdf_companions():
     companions = json.loads((ROOT / 'docs/manuals/current/stable-guide-downloads.json').read_text())
     word = next(item for item in companions['files'] if item['source'] == guide['sourceDocument'])
     assert hashlib.sha256((ROOT / word['source']).read_bytes()).hexdigest() == word['sha256']
+
+
+def test_fleet_screenshot_provenance_matches_every_published_image():
+    folder = ROOT / 'docs/assets/fleet-handover'
+    manifest = json.loads((folder / 'capture-manifest.json').read_text())
+    assert manifest['actualConsole'] and manifest['simulated'] and manifest['lightMode']
+    assert manifest['websiteNavigation'] is False
+    assert manifest['infrastructureContacted'] is False
+    assert {row['file'] for row in manifest['screens']} == {p.name for p in folder.glob('*.png')}
+    for row in manifest['screens']:
+        assert hashlib.sha256((folder / row['file']).read_bytes()).hexdigest() == row['sha256']
+    for line in (folder / 'SHA256SUMS').read_text().splitlines():
+        digest, name = line.split('  ', 1)
+        assert Path(name).name == name
+        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest

@@ -23,3 +23,12 @@ docs/assets/cluster-workspace-video/*.json text eol=lf
 docs/assets/cluster-workspace-video/*.srt text eol=lf whitespace=-blank-at-eof
 docs/assets/cluster-workspace-video/*.vtt text eol=lf
 docs/assets/cluster-workspace-video/SHA256SUMS text eol=lf
+
+# Keep fleet tutorial and screenshot provenance hashes consistent across platforms.
+docs/assets/fleet-handover-video/*.txt text eol=lf
+docs/assets/fleet-handover-video/*.json text eol=lf
+docs/assets/fleet-handover-video/*.srt text eol=lf
+docs/assets/fleet-handover-video/*.vtt text eol=lf
+docs/assets/fleet-handover-video/SHA256SUMS text eol=lf
+docs/assets/fleet-handover/*.json text eol=lf
+docs/assets/fleet-handover/SHA256SUMS text eol=lf
