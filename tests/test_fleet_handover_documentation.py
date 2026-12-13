@@ -29,7 +29,8 @@ def test_fleet_handover_media_preserves_the_approved_script_and_timing():
     spoken = ' '.join(line for line in captions.splitlines()
                       if line and line != 'WEBVTT' and ' --> ' not in line)
     assert spoken.split() == transcript.split()
-    assert not re.search(r'\u2014|Joanna|Joanne', transcript + captions, re.I)
+    assert not re.search(r'\u2014', transcript + captions)
+    assert not re.search('jo' + 'ann[ae]', transcript + captions, re.I)
 
 
 def test_fleet_handover_pages_copies_verified_media_and_exposes_chapters():
