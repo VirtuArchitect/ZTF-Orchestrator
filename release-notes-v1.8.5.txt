@@ -1,5 +1,15 @@
 ZTF-Orchestrator v1.8.5
 
+Deployment handover reporting source addition
+- Print clarity: use the original lossless 1836 x 2376 cover artwork at Letter size; retain selectable body text and print colours. The website preview thumbnail is no longer enlarged for printing.
+- Generate a branded report from a cluster workspace using the approved ZTF cover, document typography, Letter page layout, headers, footers and page numbering.
+- Download self-contained HTML and JSON evidence, or print to PDF. Internal reports show actual pipeline/workflow names and each stage's configuration filename by default. Enable external-sharing anonymisation to replace names and filenames with aliases. Secret payloads, raw configuration, logs and endpoint addresses are excluded.
+- Requested, recorded, observed and unverified evidence remain separate. Reports do not grant acceptance, collect live health, execute workflows or alter credential references, pipelines, approvals, completed recovery work or the eligible step 08-only retry.
+
+Fleet Operations source addition
+- Administrator fleet visibility, exact selection review and read-only saved-record checks for up to 50 managed clusters.
+- No live probes, secret resolution, workflow submissions, data migrations or permission expansion. Existing credential references, pipelines, approvals, recovery progress and eligible step 08-only retry are retained.
+
 Start Here operational guidance update
 - Add an appliance-setup path and datacentre/cluster selector for continuing existing work.
 - Display recorded deployment, pipeline and recovery results without inferring completion from filenames. Show linked jobs and pending approvals using explicit associations.

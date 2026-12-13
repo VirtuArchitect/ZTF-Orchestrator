@@ -282,6 +282,12 @@
       "documentId": null
     },
     {
+      "path": "docs/audits/fleet-handover-security-review.md",
+      "disposition": "historical-evidence",
+      "reason": "Dated implementation and security review retained as evidence, not current operating guidance.",
+      "documentId": null
+    },
+    {
       "path": "docs/audits/uplink-discovery-feedback-security-review.md",
       "disposition": "historical-evidence",
       "reason": "Dated frontend security review retained as implementation evidence, not current operating guidance.",

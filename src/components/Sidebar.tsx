@@ -27,6 +27,7 @@ const NAV_GROUPS: NavGroup[] = [
   { label: 'Workspace', items: [
     { path: '/start', icon: Compass, label: 'Start Here', roles: ALL_ROLES },
     { path: '/overview', icon: LayoutDashboard, label: 'Overview', roles: ALL_ROLES },
+    { path: '/fleet', icon: Layers, label: 'Fleet Operations', roles: ADMINS },
     { path: '/clusters', icon: Building2, label: 'Clusters', roles: ALL_ROLES },
   ] },
   { label: 'Operations', items: [
