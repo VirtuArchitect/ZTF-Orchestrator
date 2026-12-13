@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Retain handover stage receipts independently of current pipeline links and preserve supported recovery checkpoint states in reports. Current requested configuration and historical recorded pipelines remain distinct.
+
+- Improve handover print clarity by embedding the original lossless 1836 x 2376 ZTF cover instead of the website thumbnail. Retain selectable PDF body text, existing page format and print colours, and clarify print settings.
+
+- Add administrator deployment handover reporting with the approved ZTF document cover and format, printable HTML/PDF layout and JSON evidence checksum. Internal reports show actual pipeline/workflow names and per-stage configuration filenames; explicit external-sharing anonymisation replaces them with aliases. Separate requested, recorded, observed and unverified information; retain existing execution, credential references, approvals and recovery state without infrastructure calls or new runtime dependencies.
+
+- Add administrator Fleet Operations with datacentre and cluster filtering, explicit saved job/approval associations, retained completion evidence, selection review and bounded saved-record checks for up to 50 targets. Checks make no infrastructure/vault calls and persist no results. Preserve credential references, roles, pipelines, approvals, recovery progress and the eligible step 08-only retry.
+
 - Add administrator Start Here setup guidance and datacentre/cluster selection with read-only recorded progress, linked job/approval review and preserved URL context. Keep guidance position and unassessed readiness separate from execution evidence, remove blanket Good-health wording, and retain credential references, roles, pipelines, approvals, recovery progress and the eligible step 08-only retry.
 
 - Simplify Global Config credential-source selection: keep Local as the default for new configurations and place alternative sources in an expandable Advanced credential sources section. Retain saved provider selections, credential references and provider settings. Expanding or collapsing performs no save. Pipelines, approvals, recovery progress and the eligible step 08-only retry are unchanged.

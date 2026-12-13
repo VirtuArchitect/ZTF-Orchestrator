@@ -45492,6 +45492,26 @@ from cluster_workspace import register_routes as register_cluster_workspace_rout
 register_cluster_workspace_routes(app, _operations_service, require_role, limiter,
                                  lambda: read_json(APPROVALS_FILE, []), _recovery_service.load)
 
+from deployment_handover import register_routes as register_handover_routes
+register_handover_routes(app, _operations_service, require_role, limiter,
+                         lambda: read_json(APPROVALS_FILE, []), _recovery_service.load,
+                         lambda: _installed_build_metadata())
+
+from fleet_operations import register_routes as register_fleet_routes
+
+def _fleet_config_exists(name):
+    # Unlike get_configs_dir(), this observation must never mkdir or chmod.
+    if (not isinstance(name, str) or not 1 <= len(name) <= 255 or '/' in name or '\\' in name
+            or not name.endswith(('.yml', '.yaml', '.json'))):
+        return False
+    root = Path(get_settings().get('configDir', CONFIG_DIR / 'configs'))
+    path = safe_config_path(name, root)
+    return bool(path and path.is_file())
+
+register_fleet_routes(app, _operations_service, require_role, limiter,
+                      lambda: read_json(APPROVALS_FILE, []), _recovery_service.load,
+                      lambda name: _fleet_config_exists(name))
+
 studio_routes.register_routes(app, require_role, sys.modules[__name__])
 reviewed_object_routes.register_routes(app, require_role, limiter, sys.modules[__name__])
 

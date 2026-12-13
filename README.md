@@ -1,5 +1,79 @@
 # ZTF-Orchestrator · v1.8.5
 
+## Deployment handover reporting
+
+Administrators can open a cluster workspace and select **Generate deployment
+handover**. The report uses the approved ZTF document cover, Letter page geometry,
+Arial typography, navy table headers, document headers/footers and page numbers.
+Printing embeds the original lossless 1836 x 2376 cover artwork (216 dpi at
+Letter size), rather than the website thumbnail. Body text stays selectable and
+scalable in the generated PDF.
+Download the self-contained HTML and companion JSON from the same snapshot, or
+use **Print / Save as PDF** with Letter paper, background graphics enabled and
+browser headers/footers disabled, at 100% scale. No additional runtime dependency is required.
+
+Internal reports show actual pipeline and workflow names plus each stage's saved
+configuration filename by default, so repeated workflows can be distinguished.
+Enable **Anonymise names, configuration filenames and record references for external
+sharing** to replace these fields with aliases. Internal identified reports retain selected
+names, filenames and owner details, so review them before sharing. Neither mode exports raw
+YAML, passwords, credential references, endpoint addresses, logs or free-text
+acceptance notes. The JSON checksum identifies exported evidence; it is not a
+digital signature. Operational metadata and dates can still be sensitive.
+
+The report separates requested linked configuration, recorded execution, retained
+PE observations and unverified information. It uses one selected linked recovery
+run, defaulting to the latest recorded timestamp; supply another linked run
+reference to inspect earlier work. A profile association does not independently
+prove the target. Missing receipts stay unrecorded, and filename matches never
+establish completion. A dated operator attestation is labelled recorded acceptance,
+not fresh verification. Raw settings comparison and live validation are outside
+this report's scope.
+
+Recorded stages are taken from the selected run's retained snapshot even when the
+current pipeline has been deleted or relinked. The report distinguishes that
+historical pipeline from the current requested definition and preserves the
+supported recovery checkpoint states.
+
+`POST /api/operations/clusters/:id/handover` requires administrator access and
+`{"anonymise":true}` with an optional `runId`. It is rate limited and noncacheable.
+Generation reads saved records only. It does not collect health, resolve secrets,
+submit jobs, approve actions, record acceptance or modify recovery progress.
+Credential references, pipelines, approvals and the eligible step 08-only retry
+remain unchanged. The public demo does not generate connected evidence reports.
+
+## Fleet Operations
+
+Administrators can open **Workspace > Fleet Operations** (`/fleet`) to filter
+managed clusters by datacentre, owner/name, linked active jobs and pending approvals.
+The view uses explicit saved pipeline/recovery associations. Shared filenames never
+establish target ownership, active work or completion. Shared job and approval IDs
+are counted once in fleet totals. Missing receipts remain **Not recorded**.
+
+Select clusters, review their exact names and datacentres, then use **Run saved
+record checks** for up to 50 targets. Checks inspect existing links, referenced
+file availability, recorded PE reference/baseline presence and saved evidence age.
+They do not resolve credentials, read secret values, contact infrastructure,
+perform authentication/connectivity tests, validate configuration content or grant
+execution readiness. Advisory health/evidence conditions are not blanket
+configuration blockers. Use the existing workflow's action-specific preflight.
+
+Filters and selection survive browser refresh through the URL. Hidden selected
+targets are counted explicitly. Refresh clears check results; missing records,
+revision conflicts and failed reads never substitute another cluster or retain
+actionable stale results. Review links open existing workspaces and approval,
+pipeline or recovery screens without submitting anything.
+
+The additive administrator-only APIs are `GET /api/operations/fleet` and
+`POST /api/operations/fleet/checks`. The POST accepts only `clusterIds` and the
+saved fleet `revision`; it is a bounded read-only calculation, not a workflow
+submission. Results are not persisted. No migrations or runtime dependencies are
+added. Operator/Viewer scope remains in Operations. Credential references,
+pipelines, approvals, recovery progress and the eligible step 08-only retry are
+unchanged. Bulk execution and live fleet probes are outside this first phase.
+
+## Recent operational improvements
+
 Start Here adds administrator appliance-setup guidance and datacentre/cluster
 selection for continuing saved work. Recorded progress remains separate from
 browser guidance position and action-specific readiness checks. Existing roles,

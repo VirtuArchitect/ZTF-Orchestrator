@@ -1,4 +1,5 @@
 import AccessControl from './pages/AccessControl'
+import FleetOperations from './pages/FleetOperations'
 import ReviewedObjects from './pages/ReviewedObjects'
 import ScopedWorkspace from './pages/ScopedWorkspace'
 import DareWizard from './pages/DareWizard'
@@ -13,6 +14,7 @@ import { useStore } from './store'
 import Dashboard     from './pages/Dashboard'
 import Clusters from './pages/Clusters'
 import ClusterCentre from './pages/ClusterCentre'
+import DeploymentHandover from './pages/DeploymentHandover'
 import StartHere, { LandingPage, OperatorJourney } from './pages/StartHere'
 import Setup         from './pages/Setup'
 import GlobalConfig  from './pages/GlobalConfig'
@@ -109,7 +111,9 @@ export default function App() {
           <RequireAuth><Dashboard /></RequireAuth>
         } />
         <Route path="/clusters" element={<RequireAuth><Clusters /></RequireAuth>} />
+        <Route path="/fleet" element={<RequireRole roles={['admin']}><FleetOperations /></RequireRole>} />
         <Route path="/clusters/:id" element={<RequireRole roles={['admin']}><ClusterCentre /></RequireRole>} />
+        <Route path="/clusters/:id/handover" element={<RequireRole roles={['admin']}><DeploymentHandover /></RequireRole>} />
         <Route path="/recovery" element={<RequireAuth><DisasterRecovery /></RequireAuth>} />
         <Route path="/recovery/runs" element={<RequireAuth><DisasterRecovery /></RequireAuth>} />
         <Route path="/recovery/rehearsals" element={<RequireAuth><DisasterRecovery /></RequireAuth>} />

@@ -454,6 +454,24 @@ async function demoResponse(request: Request) {
   })
   if (path.startsWith('/api/access/')) return json({error:'Access changes and delegated execution require a connected authorised backend. Demo metadata is illustrative only.'},{status:403})
 
+  if (path === '/api/operations/fleet' && method === 'GET') return json({
+    revision: 0, collectedAt: iso(0), summary: { clusters: 1, needsReview: 0, activeJobs: 0, pendingApprovals: 0 },
+    clusters: [{ id: 'demo-cluster-01', name: 'HCI-CLUSTER-01', datacenter: 'DC-A', owner: 'Infrastructure team',
+      state: 'Saved definition', needsReview: false, activeJobIds: [], pendingApprovalIds: [], deploymentStatus: 'not_recorded',
+      pipeline: { id: studioDemoPipeline.id, name: studioDemoPipeline.name, source: 'saved_definition', completedStages: 0, totalStages: studioDemoPipeline.steps.length },
+      recoveryRun: null, evidence: { state: 'not_checked', ageSeconds: null, message: 'No PE readback is collected in the static demo.' },
+      nextReview: { title: 'Review the linked configuration pipeline', detail: 'Simulated saved definition.', target: 'pipeline', recordId: studioDemoPipeline.id } }],
+  })
+  if (path === '/api/operations/fleet/checks' && method === 'POST') {
+    const body = await requestJson(request)
+    if (Object.keys(body).some(k => !['clusterIds', 'revision'].includes(k)) || body.revision !== 0 || !Array.isArray(body.clusterIds)
+        || body.clusterIds.length !== 1 || body.clusterIds[0] !== 'demo-cluster-01') return json({error:'Refresh the simulated fleet and choose its managed cluster.'},{status:400})
+    return json({ revision: 0, checkedAt: iso(0), scope: 'saved_records_only', results: [{ id: 'demo-cluster-01', name: 'HCI-CLUSTER-01', datacenter: 'DC-A', checks: [
+      { id: 'pipeline', label: 'Saved pipeline link', status: 'pass', detail: 'The simulated linked definition exists. No execution is submitted.' },
+      { id: 'baseline', label: 'PE observation baseline', status: 'review', detail: 'The demo has no independently verified cluster baseline.' },
+      { id: 'live', label: 'Action-specific live checks', status: 'not_checked', detail: 'Simulated records only. No infrastructure or vault is contacted; no credential is resolved.' },
+    ] }] })
+  }
   if (path === '/api/operations' && method === 'GET') return json({
     version: 1, revision: 0, collectedAt: iso(0),
     clusters: [{ id: 'demo-cluster-01', name: 'HCI-CLUSTER-01', datacenter: 'DC-A', owner: 'Infrastructure team',
