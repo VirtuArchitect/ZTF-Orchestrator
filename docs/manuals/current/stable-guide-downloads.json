@@ -33,6 +33,16 @@
       "source": "docs/manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf",
       "sha256": "1bcf9fc6c9d15dda7af6594044befc90964b7be84ce7d8b956766bf8e2fd949b",
       "bytes": 2551785
+    },
+    {
+      "source": "docs/manuals/current/ZTF-Orchestrator-Fleet-Operations-and-Handover-Guide-v1.8.5-2026-12-13.docx",
+      "sha256": "e52a9d0750b16a718d6dbb43b57cc00e6f38a87e22dd1fd616cf400739c50361",
+      "bytes": 2071814
+    },
+    {
+      "source": "docs/manuals/current/ZTF-Orchestrator-Fleet-Operations-and-Handover-Guide-v1.8.5-2026-12-13.pdf",
+      "sha256": "c7282e098ffeb77d6a5753ee7ce401b71bfc3697f82c289dac362d04d8565090",
+      "bytes": 869238
     }
   ]
 }

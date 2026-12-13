@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the Fleet Operations and Deployment Handover operational guide with the approved ZTF cover, editable Word and PDF editions, actual light-mode console illustrations and a captioned tutorial with eight chapters. Explain saved-record check limits, actual internal names, explicit anonymised sharing, retained recovery evidence and clear PDF export settings. Existing runtime and infrastructure controls are unchanged.
+
 - Retain handover stage receipts independently of current pipeline links and preserve supported recovery checkpoint states in reports. Current requested configuration and historical recorded pipelines remain distinct.
 
 - Improve handover print clarity by embedding the original lossless 1836 x 2376 ZTF cover instead of the website thumbnail. Retain selectable PDF body text, existing page format and print colours, and clarify print settings.

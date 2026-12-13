@@ -1,6 +1,7 @@
 node_modules
 *.tsbuildinfo
 dist-demo/
+public/tutorials/fleet-handover/media/
 __pycache__
 *.pyc
 *.pyo

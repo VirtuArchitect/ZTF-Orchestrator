@@ -1,0 +1,8 @@
+00:00:00.000 Start with the operational question
+00:00:25.678 Open and filter the fleet
+00:00:53.440 Review selected targets
+00:01:14.212 Run saved record checks
+00:01:48.458 Preserve retained progress
+00:02:14.904 Generate an internal handover
+00:02:49.332 Prepare an externally shareable report
+00:03:23.107 Export the handover

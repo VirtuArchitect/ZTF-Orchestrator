@@ -1,5 +1,20 @@
 # ZTF-Orchestrator User Guide Videos
 
+## Fleet Operations and deployment handover, 13 December 2026
+
+The [Fleet Operations and Deployment Handover tutorial](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/fleet-handover/)
+covers administrator access, datacentre filters, exact cluster selection,
+saved-record checks, retained recovery progress, actual pipeline names,
+anonymised sharing and branded HTML/JSON/PDF exports. It uses an actual local
+console recording with fictional records, light mode, English narration at
+natural speed, English captions and eight chapters. No live infrastructure is
+contacted and no deployment, recovery, approval or retry is submitted.
+
+Use the [operational guide](fleet-operations-handover.md) for the full procedure,
+troubleshooting and evidence limits. Video and documentation publication follow
+the repository's normal review process. An automated decode and audio-presence
+check does not replace a full human listening review.
+
 ## Cluster-centred workspace, 10 December 2026
 
 Administrators can open **Clusters > Open workspace** beside a managed cluster.

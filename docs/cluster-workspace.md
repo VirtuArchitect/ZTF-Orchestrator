@@ -30,6 +30,12 @@ are retained in the URL, including after a browser refresh.
 
 ## Existing actions and handover
 
+For the branded ZTF report, choose **Generate deployment handover** in the cluster
+workspace. The [Fleet Operations and Deployment Handover Operational Guide](fleet-operations-handover.md)
+explains internal names, explicit anonymised sharing, selected recovery runs,
+HTML/JSON downloads and Letter PDF export. This is separate from the short text
+summary below. Both read saved records without submitting infrastructure actions.
+
 Open saved pipelines, job details, Approval Gates or the retained recovery run
 from their links. These destinations retain their existing permissions,
 confirmations and approval checks. The pipeline link focuses its existing
