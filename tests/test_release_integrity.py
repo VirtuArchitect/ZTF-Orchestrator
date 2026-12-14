@@ -167,8 +167,10 @@ def test_pages_release_index_preserves_pinned_historical_links():
     assert {path for _, path in html_pins} == archived
     assert not {'script', 'form', 'iframe'} & set(parser.tags)
     for link in parser.links:
-        assert link in {'../', '../#status', '../#capabilities', '../demo/', '../#resources', '../documentation/', '../tutorials/', '../releases/'} or link.startswith('https://github.com/VirtuArchitect/ZTF-Orchestrator')
+        assert link in {'../', '../#status', '../#capabilities', '../demo/', '../#resources', '../documentation/', '../documentation/?doc=stable-appliance', '../tutorials/', '../releases/'} or link.startswith('https://github.com/VirtuArchitect/ZTF-Orchestrator')
     assert "default-src 'none'" in page
+    assert "style-src 'self' 'unsafe-inline'" in page
+    assert 'href="resources.css"' in page
     assert 'Latest stable' in page and '>v1.8.5<' in page
     assert 'v1.8.5-rc1' in page and 'Historical candidate' in page
     assert 'documented site-UAT and soak exceptions' in page

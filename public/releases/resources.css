@@ -1,0 +1,98 @@
+/* Shared presentation for the public documentation, learning and release pages. */
+.resource-page {
+  --resource-navy: #102640;
+  --resource-teal: #087c72;
+  --resource-ink: #152840;
+  --resource-muted: #506174;
+  --resource-line: #d7e0e4;
+  margin: 0;
+  background: #f3f6f9;
+  color: var(--resource-ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  accent-color: var(--resource-teal);
+}
+.resource-page *, .resource-page *::before, .resource-page *::after { box-sizing: border-box; }
+.resource-page a { color: #17605f; text-underline-offset: .2em; }
+.resource-page a:hover { color: #114846; }
+.resource-page :is(a, button, input, select, summary):focus-visible { outline: 3px solid #087c72; outline-offset: 3px; }
+.resource-page :is(h1, h2, h3) { line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+.resource-page .resource-hero { padding: clamp(2.5rem, 5vw, 4rem) max(1.5rem, calc((100% - 88rem) / 2)); background: var(--resource-navy); color: white; border: 0; }
+.resource-hero > * { max-width: 62rem; }
+.resource-page .resource-hero h1 { margin: 0; font-size: clamp(2rem, 3.8vw, 3.5rem); }
+.resource-page .resource-hero .eyebrow { color: #8eddd1; margin: 0 0 1rem; font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.resource-page .resource-hero p { color: #dce7ef; margin: 1rem 0 0; }
+.resource-page .resource-hero .hero-description { max-width: 49rem; font-size: 1.1rem; }
+.resource-page .resource-hero .collection-status { color: #8eddd1; }
+.resource-page .resource-hero .boundary { font-size: .875rem; color: #c4dbe5; }
+.resource-page .resource-hero a { color: #a6e7dc; }
+.resource-page .resource-hero :is(a, summary):focus-visible { outline-color: #99e4d8; }
+.resource-page .resource-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.resource-page .resource-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1rem; border: 1px solid #92abba; border-radius: .5rem; color: white; font-weight: 650; text-decoration: none; }
+.resource-page .resource-actions a:first-child { color: #102e37; background: #99e4d8; border-color: #99e4d8; }
+.resource-page .resource-actions a:hover { text-decoration: underline; }
+.resource-page .resource-disclosure { margin-top: 1.25rem; font-size: .875rem; }
+.resource-page .resource-disclosure summary { cursor: pointer; font-weight: 650; padding-block: .4rem; }
+.resource-page .resource-shell { width: min(88rem, calc(100% - 3rem)); margin: 2rem auto; }
+.resource-page .resource-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.resource-page .resource-card { padding: 1.5rem; background: white; border: 1px solid var(--resource-line); border-radius: .75rem; }
+.resource-page .resource-card h2 { font-size: 1.25rem; margin: .75rem 0; }
+.resource-page .resource-card p { color: var(--resource-muted); margin: .75rem 0; }
+.resource-page .resource-card > a { display: inline-block; font-weight: 650; }
+.resource-page .resource-kicker { color: var(--resource-teal); font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.resource-page .edition-details { padding: 1rem 1.5rem; border: 1px solid var(--resource-line); border-radius: .75rem; background: white; }
+.resource-page .edition-details summary { cursor: pointer; font-weight: 650; }
+.resource-page .edition-details p { max-width: 75rem; color: var(--resource-muted); }
+.resource-page .workspace { width: min(88rem, calc(100% - 3rem)); padding: 0; margin: 2rem auto 3rem; grid-template-columns: 21rem minmax(0, 1fr); gap: 1.75rem; }
+.resource-page .workspace > *, .resource-page .summary > div { min-width: 0; }
+.resource-page .filters, .resource-page .summary { border-color: var(--resource-line); border-radius: .75rem; box-shadow: 0 6px 24px #10264006; }
+.resource-page .document { border-color: var(--resource-line); border-radius: .6rem; }
+.resource-page .document[aria-current=true] { background: #e9f6f2; border-color: var(--resource-teal); box-shadow: inset 4px 0 var(--resource-teal); }
+.resource-page .document strong { overflow-wrap: anywhere; }
+.resource-page .primary { background: #17605f; color: white; }
+.resource-page .primary:hover { color: white; background: #114846; }
+.resource-page .secondary { border-color: #a6b8c2; background: white; }
+.resource-page .video-workspace { display: grid; grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr); gap: 1.75rem; padding: 0; margin: 2rem auto 3rem; width: min(88rem, calc(100% - 3rem)); }
+.resource-page .video-workspace > * { min-width: 0; }
+.resource-page .video-catalogue, .resource-page .video-lesson { border: 1px solid var(--resource-line); border-radius: .75rem; padding: 1.5rem; background: white; }
+.resource-page .video-catalogue h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
+.resource-page .video-catalogue > p { font-size: .85rem; color: var(--resource-muted); }
+.resource-page #parts { max-height: 48rem; padding: 4px; }
+.resource-page #parts button { flex-shrink: 0; }
+.resource-page :is(#parts, #chapters, .chapters) button { min-height: 44px; border: 1px solid var(--resource-line); border-radius: .5rem; color: var(--resource-ink); background: white; font: inherit; text-align: left; padding: .75rem; cursor: pointer; }
+.resource-page :is(#parts, #chapters, .chapters) button:hover { border-color: var(--resource-teal); background: #f5faf9; }
+.resource-page #parts button[aria-current=true] { background: #e9f6f2; border-color: var(--resource-teal); box-shadow: inset 3px 0 var(--resource-teal); }
+.resource-page video { max-width: 100%; height: auto; border: 1px solid var(--resource-line); border-radius: .6rem; background: var(--resource-navy); }
+.resource-page #title { margin: 0 0 1.25rem; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.resource-page :is(#downloads, .downloads) { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; padding-block: .75rem; overflow-wrap: anywhere; }
+.resource-page .tutorial-detail { width: min(74rem, calc(100% - 3rem)); margin: 2rem auto 3rem; padding: 1.5rem; background: white; border: 1px solid var(--resource-line); border-radius: .75rem; }
+.resource-page .note { color: var(--resource-muted); }
+.resource-page .release-content { max-width: 88rem; padding: 0; width: calc(100% - 3rem); margin: 2.5rem auto; }
+.resource-page .channels { border: 0; gap: 1.5rem; padding: 0; grid-template-columns: 1.4fr 1fr; }
+.resource-page .channel { padding: 1.75rem; background: white; border: 1px solid var(--resource-line); border-top: 4px solid var(--resource-teal); border-radius: .75rem; }
+.resource-page .channel.candidate { border-top-color: #a6b8c2; }
+.resource-page .state { color: var(--resource-teal); font-size: .75rem; letter-spacing: .12em; }
+.resource-page .candidate .state { color: var(--resource-muted); }
+.resource-page .channel h2 { font-size: 2.5rem; }
+.resource-page .channel p:not(.state) { color: var(--resource-muted); max-width: 44rem; }
+.resource-page .history { margin-top: 2rem; padding: 1.75rem; background: white; border: 1px solid var(--resource-line); border-radius: .75rem; }
+.resource-page table { table-layout: fixed; }
+.resource-page th, .resource-page td { overflow-wrap: anywhere; }
+.resource-page thead { background: var(--resource-navy); color: white; }
+.resource-page tbody tr:nth-child(even) { background: #f3f6f9; }
+.resource-page footer { background: white; border-top: 1px solid var(--resource-line); padding: 1.5rem max(1.5rem, calc((100% - 88rem) / 2)); color: var(--resource-muted); font-size: .875rem; }
+@media (max-width: 1000px) {
+  .resource-page .resource-cards { grid-template-columns: 1fr; }
+  .resource-page .channels { grid-template-columns: 1fr; }
+}
+@media (max-width: 850px) {
+  .resource-page .workspace, .resource-page .video-workspace { grid-template-columns: 1fr; }
+  .resource-page .documents, .resource-page #parts { max-height: 20rem; }
+}
+@media (max-width: 480px) {
+  .resource-page .resource-hero { padding: 2.5rem 1rem; }
+  .resource-page :is(.resource-shell, .workspace, .video-workspace, .tutorial-detail, .release-content) { width: calc(100% - 2rem); }
+  .resource-page :is(.resource-card, .video-catalogue, .video-lesson, .channel, .history) { padding: 1rem; }
+  .resource-page .resource-actions { flex-direction: column; }
+  .resource-page .resource-actions a { justify-content: center; }
+  .resource-page .history th, .resource-page .history td { padding: .6rem .35rem; }
+}
