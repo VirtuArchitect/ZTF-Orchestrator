@@ -209,7 +209,7 @@ def build(output, library, only=None):
         if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip', row['filename']) or not re.fullmatch(r'[a-z0-9-]+', row['id']): raise ValueError('Unsafe package name')
     inventory = video_inventory()
     catalogue = json.loads((library / 'library.json').read_text(encoding='utf-8'))
-    source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    source = subprocess.check_output(['git', '-c', f'safe.directory={ROOT}', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     output.mkdir(parents=True)
     for definition in selected:
         target = output / definition['filename']
