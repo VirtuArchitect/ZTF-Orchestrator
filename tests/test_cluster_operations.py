@@ -291,3 +291,61 @@ def test_unknown_collection_outcome_cannot_masquerade_as_completed_evidence(harn
     service,state,*_ = harness;create(harness)
     state['clusters'][0]['observation']={'status':'good','collectedAt':ops.now(),'collectionStatus':'unexpected'}
     with pytest.raises(ValueError,match='outcome is unreadable'): service.summary()
+
+
+def test_removal_preserves_linked_automation_and_attention(harness):
+    service, state, jobs, audits = harness
+    identity = create(harness)
+    jobs.append({'id': 'failed-job', 'workflow': 'config-cluster', 'status': 'failed'})
+    service.summary()
+    before = deepcopy(state['attention'])
+    jobs_before = deepcopy(jobs)
+    service.s['collect'] = lambda row: pytest.fail('Removal must not contact PE')
+    result, code = service.remove(identity, {'revision': state['revision'], 'confirmation': 'HCI-01'}, 'admin')
+    assert code == 200 and result['id'] == identity
+    assert state['clusters'] == [] and state['attention'] == before and jobs == jobs_before
+    assert service.summary()['pipelines'] == [{'id': 'pipe1', 'name': 'Post configuration'}]
+    assert audits[-1] == ('cluster_record_removed', 'admin', identity)
+
+
+def test_removal_requires_exact_confirmation_fresh_revision_and_idle_collection(harness):
+    service, state, _, _ = harness
+    identity = create(harness)
+    before = deepcopy(state)
+    for payload in ({}, {'revision': True, 'confirmation': 'HCI-01'},
+                    {'revision': state['revision'], 'confirmation': 'wrong'},
+                    {'revision': state['revision'], 'confirmation': 'HCI-01', 'cascade': True}):
+        with pytest.raises(ValueError): service.remove(identity, payload, 'admin')
+    assert service.remove(identity, {'revision': 0, 'confirmation': 'HCI-01'}, 'admin')[1] == 409
+    assert service.remove('missing', {'revision': state['revision'], 'confirmation': 'HCI-01'}, 'admin')[1] == 404
+    service.collecting.add(identity)
+    assert service.remove(identity, {'revision': state['revision'], 'confirmation': 'HCI-01'}, 'admin')[1] == 409
+    service.collecting.clear()
+    service.s['can_write'] = lambda: False
+    assert service.remove(identity, {'revision': state['revision'], 'confirmation': 'HCI-01'}, 'admin')[1] == 409
+    assert state == before
+
+
+def test_removal_route_requires_admin(harness):
+    from flask import Flask, request
+    from functools import wraps
+    app = Flask(__name__)
+    class Limiter:
+        def limit(self, _): return lambda fn: fn
+    def require_role(*roles):
+        def decorate(fn):
+            @wraps(fn)
+            def call(**kwargs):
+                role = request.headers.get('X-Test-Role', 'viewer')
+                if role not in roles: return {'error': 'Forbidden'}, 403
+                request.current_user = {'username': 'fixture-admin'}
+                return fn(**kwargs)
+            return call
+        return decorate
+    ops.register_routes(app, harness[0], require_role, Limiter())
+    identity = create(harness)
+    payload = {'revision': harness[1]['revision'], 'confirmation': 'HCI-01'}
+    for role in ('operator', 'viewer'):
+        assert app.test_client().delete('/api/operations/clusters/'+identity, json=payload, headers={'X-Test-Role': role}).status_code == 403
+    assert len(harness[1]['clusters']) == 1
+    assert app.test_client().delete('/api/operations/clusters/'+identity, json=payload, headers={'X-Test-Role': 'admin'}).status_code == 200

@@ -243,6 +243,29 @@ class OperationsService:
             self.s['audit']('cluster_record_saved', actor, row['id'])
             return {'id': row['id'], 'revision': state['revision']}, 200
 
+    def remove(self, identity, data, actor):
+        """Remove workspace metadata only; linked automation and evidence are retained."""
+        if (not isinstance(data, dict) or set(data) != {'revision', 'confirmation'}
+                or type(data.get('revision')) is not int or not isinstance(data.get('confirmation'), str)):
+            raise ValueError('Use the current revision and exact cluster name confirmation')
+        with self.lock:
+            if not self.s.get('can_write', lambda: True)():
+                return {'error': 'Appliance maintenance is active. Retry after maintenance.'}, 409
+            state = self.load()
+            if data['revision'] != state['revision']:
+                return {'error': 'Operational records changed. Reload before removing a record.'}, 409
+            row = next((r for r in state['clusters'] if r['id'] == identity), None)
+            if not row:
+                return {'error': 'Cluster record not found'}, 404
+            if data['confirmation'] != row['name']:
+                raise ValueError('Type the exact saved cluster name to confirm removal')
+            if identity in self.collecting:
+                return {'error': 'PE readback is in progress. Wait before removing the record.'}, 409
+            state['clusters'] = [r for r in state['clusters'] if r['id'] != identity]
+            self.save(state)
+            self.s['audit']('cluster_record_removed', actor, identity)
+            return {'id': identity, 'revision': state['revision']}, 200
+
     def observe(self, identity, actor, transport=None):
         tls = pe_tls.policy(transport or {})
         with self.lock:
@@ -376,5 +399,6 @@ def register_routes(app, service, require_role, limiter):
     bind('', ['GET'], readers, lambda d, u: service.summary(), '30 per minute')
     bind('/clusters', ['POST'], ('admin',), lambda d, u: service.record(d, u), '10 per minute')
     bind('/clusters/<identity>', ['PUT'], ('admin',), lambda d, u, identity: service.record(d, u, identity), '10 per minute')
+    bind('/clusters/<identity>', ['DELETE'], ('admin',), lambda d, u, identity: service.remove(identity, d, u), '10 per minute')
     bind('/clusters/<identity>/health', ['POST'], ('admin', 'operator'), observe, '6 per minute')
     bind('/attention/<identity>', ['PUT'], ('admin', 'operator'), lambda d, u, identity: service.attention(identity, d, u), '20 per minute')

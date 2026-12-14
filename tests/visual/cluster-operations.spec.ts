@@ -306,3 +306,33 @@ test('terminal jobs show stages or historical fallback while active jobs retain 
   await page.getByRole('button', { name: /new-failure/ }).click()
   await expect(page.getByRole('progressbar')).toHaveCount(1)
 })
+
+
+test('removing a workspace record requires exact name and cancellation makes no request', async ({ page }) => {
+  const { writes } = await seed(page)
+  await page.goto('/clusters')
+  await page.getByLabel('Edit cluster record').selectOption('cluster1')
+  await page.getByRole('button', { name: 'Remove cluster record', exact: true }).click()
+  const form = page.getByRole('form', { name: 'Remove cluster record' })
+  await expect(form).toContainText('completed steps and history are retained')
+  await expect(form.getByRole('button', { name: 'Confirm removal' })).toBeDisabled()
+  await form.getByLabel('Cluster name confirmation').fill('wrong')
+  await expect(form.getByRole('button', { name: 'Confirm removal' })).toBeDisabled()
+  await form.getByRole('button', { name: 'Keep cluster record' }).click()
+  expect(writes).toEqual([])
+  await page.getByRole('button', { name: 'Remove cluster record', exact: true }).click()
+  await form.getByLabel('Cluster name confirmation').fill('HCI-01')
+  await page.route('**/api/operations/clusters/cluster1', route => route.fulfill({ json: { id: 'cluster1', revision: 1 } }))
+  const request = page.waitForRequest(r => r.method() === 'DELETE')
+  await form.getByRole('button', { name: 'Confirm removal' }).click()
+  expect((await request).postDataJSON()).toEqual({ revision: 0, confirmation: 'HCI-01' })
+  await expect(form).toHaveCount(0)
+})
+
+for (const role of ['operator', 'viewer']) test(`${role} cannot remove workspace records`, async ({ page }) => {
+  const { writes } = await seed(page, role)
+  await page.goto('/clusters')
+  await expect(page.getByRole('button', { name: 'Remove cluster record' })).toHaveCount(0)
+  await expect(page.getByLabel('Edit cluster record')).toHaveCount(0)
+  expect(writes).toEqual([])
+})
