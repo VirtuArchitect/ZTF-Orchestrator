@@ -1,0 +1,12 @@
+{
+  "version": "1.8.5",
+  "edition": "2026-12-14",
+  "packages": [
+    {"id":"core","title":"23-part User Guide Videos","filename":"ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-14.zip","videos":"core","guides":[]},
+    {"id":"complete","title":"Complete 28-video collection","filename":"ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-14.zip","videos":"all","guides":["connection-profiles-operational-guide","cluster-workspace","fleet-operations-handover-guide"]},
+    {"id":"documentation-media","title":"Complete documentation and 28-video collection","filename":"ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-14.zip","videos":"all","guides":"all"},
+    {"id":"connection-profiles","title":"Connection Profiles guide and tutorial","filename":"ZTF-Orchestrator-Connection-Profiles-Guides-and-Tutorial-v1.8.5-2026-12-14.zip","videos":"connection-profiles","guides":["connection-profiles-operational-guide"]},
+    {"id":"cluster-workspace","title":"Cluster Workspace guides and tutorial","filename":"ZTF-Orchestrator-Cluster-Workspace-Guides-and-Tutorial-v1.8.5-2026-12-14.zip","videos":"cluster-workspace","guides":["cluster-workspace","administrator-user-guide-stable"]},
+    {"id":"fleet-handover","title":"Fleet Operations and Handover guides and tutorial","filename":"ZTF-Orchestrator-Fleet-Operations-Handover-Guides-and-Video-v1.8.5-2026-12-14.zip","videos":"fleet-handover","guides":["fleet-operations-handover-guide"]}
+  ]
+}

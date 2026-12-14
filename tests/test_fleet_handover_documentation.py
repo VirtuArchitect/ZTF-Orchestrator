@@ -40,8 +40,10 @@ def test_fleet_handover_pages_copies_verified_media_and_exposes_chapters():
     page = (ROOT / 'public/tutorials/fleet-handover/index.html').read_text()
     assert len(re.findall(r'data-at="', page)) == 8
     assert 'srclang="en"' in page and 'label="English" default' in page
-    assert 'Guides-and-Video-v1.8.5.zip' in page
-    assert 'Guides-and-Video-v1.8.5.zip.sha256' in page
+    packages = json.loads((ROOT / 'public/tutorials/offline-packages.json').read_text())
+    bundle = next(item['filename'] for item in packages['packages'] if item['id'] == 'fleet-handover')
+    assert bundle in page
+    assert bundle + '.sha256' in page
     assert 'fleet-handover/' in (ROOT / 'public/tutorials/index.html').read_text()
 
 

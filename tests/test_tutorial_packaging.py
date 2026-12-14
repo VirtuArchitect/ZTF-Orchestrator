@@ -66,7 +66,7 @@ def test_existing_archives_are_never_overwritten(tmp_path):
 
 
 def test_public_download_links_follow_the_current_package_edition():
-    manifest = json.loads((ROOT / 'docs/assets/stable-user-guide-videos/series-manifest.json').read_text(encoding='utf-8'))
+    manifest = json.loads((ROOT / 'public/tutorials/offline-packages.json').read_text(encoding='utf-8'))
     page = (ROOT / 'public/tutorials/index.html').read_text(encoding='utf-8')
     for label in ['User-Guide-Videos', 'Complete-Tutorials']:
-        assert f'ZTF-Orchestrator-{label}-v1.8.5-{manifest["packageEdition"]}.zip' in page
+        assert f'ZTF-Orchestrator-{label}-v1.8.5-{manifest["edition"]}.zip' in page
