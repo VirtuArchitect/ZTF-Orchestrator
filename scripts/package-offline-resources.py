@@ -118,6 +118,8 @@ def package_tree(stage, definition, catalogue, library, inventory, source, editi
         raise ValueError('Unknown guide selection')
     for name, origin in [('navigation.css', ROOT / 'src/public-site-navigation.css'),
                          ('releases/resources.css', ROOT / 'public/releases/resources.css'),
+                         ('favicon.png', ROOT / 'public/favicon.png'),
+                         ('favicon.svg', ROOT / 'public/favicon.svg'),
                          ('zto-logo-mark.svg', ROOT / 'public/zto-logo-mark.svg')]:
         target = stage / name; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(origin, target)
     player_items = []
