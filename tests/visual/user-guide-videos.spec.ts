@@ -11,6 +11,7 @@ for (const width of [1440, 390]) {
     }
     for (const route of ['./', 'tutorials/']) {
       await page.goto(route)
+      if (route === 'tutorials/') await page.locator('.edition-details > summary').click()
       for (const kind of ['pdf', 'word'] as const) {
         const link = page.locator(`#admin-guide-${kind}`)
         await link.scrollIntoViewIfNeeded()
@@ -30,6 +31,7 @@ test('landing and video pages expose the same complete-series release download',
   const url = `https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/${asset}`
   for (const route of ['', 'tutorials/']) {
     await page.goto(route || './')
+    if (route === 'tutorials/') await page.locator('.edition-details > summary').click()
     await expect(page.locator('#series-zip-download')).toBeVisible()
     await expect(page.locator('#series-zip-download')).toHaveAttribute('href', url)
     await expect(page.locator('#series-zip-checksum')).toHaveAttribute('href', url + '.sha256')

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ZTF-Orchestrator release documents: current candidate, latest stable release and commit-pinned historical notes and installation checklists.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="ZTF-Orchestrator release documents: stable release, versioned downloads and commit-pinned historical notes and installation checklists.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>Release Documents | ZTF-Orchestrator</title>
   <link rel="icon" href="../favicon.png">
   <style>
@@ -91,8 +91,9 @@ header.ztf-site-header {
 }
 </style>
 <!-- /public-site-navigation:styles -->
+<link rel="stylesheet" href="resources.css">
 </head>
-<body>
+<body class="resource-page">
   <!-- public-site-navigation:start -->
 <header class="ztf-site-header" aria-label="Public website" data-public-navigation>
   <div class="ztf-site-header-inner">
@@ -111,9 +112,14 @@ header.ztf-site-header {
   </div>
 </header>
 <!-- public-site-navigation:end -->
-  <main class="inner">
-    <h1>Release Documents</h1>
-    <p class="intro">Current release guidance and permanent references to historical release notes and installation checklists.</p>
+  <section class="resource-hero" aria-labelledby="release-title">
+    <p class="eyebrow">Releases and appliance downloads</p>
+    <h1 id="release-title">Release Documents</h1>
+    <p class="hero-description">Choose the stable release, review the installation guidance and retain a verified update package for your environment.</p>
+    <div class="resource-actions"><a href="https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5">Get stable v1.8.5</a><a href="../documentation/?doc=stable-appliance">Appliance deployment guide</a></div>
+    <p class="boundary">Versioned downloads and installation guidance, with historical release documents retained separately.</p>
+  </section>
+  <main class="inner release-content" id="release-content">
     <div class="channels">
       <section class="channel" aria-labelledby="stable-title">
         <p class="state">Latest stable</p>

@@ -10,7 +10,7 @@ for (const viewport of [{ width: 1600, height: 1050 }, { width: 390, height: 844
     await expect(page).toHaveTitle('Release Documents | ZTF-Orchestrator')
     await expect(page.getByRole('heading', { name: 'Release Documents', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'v1.8.5-rc1', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'v1.8.4', exact: true })).toBeVisible()
+    await expect(page.getByRole('rowheader', { name: 'v1.8.4', exact: true })).toBeVisible()
     const pinned = page.locator('a[href*="/blob/ba57890fae90a0bc5938140afc32753dfe871656/"]')
     await expect(pinned).toHaveCount(18)
     expect(await page.locator('script, form, iframe').count()).toBe(0)
