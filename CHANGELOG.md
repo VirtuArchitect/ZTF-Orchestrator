@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Identify John Goulden as the sole ZTF-Orchestrator contributor and maintainer in project attribution, the Settings About panel, package/container metadata, support guidance and future documentation metadata. Preserve MIT permissions, third-party notices and historical release records.
+- Identify John Goulden as the sole ZTF-Orchestrator contributor and maintainer in project attribution, the Settings About panel, package/container metadata, support guidance and future documentation metadata. Refresh four source-aligned PDF editions and provenance while preserving their historical copies, MIT permissions, third-party notices and historical release records.
 
 - Add administrator removal of managed cluster workspace records with exact-name confirmation, current-revision checks and preserved linked automation, approvals and recovery history. Keep recovery dialog headers and a labelled Close footer visible while long profile contents scroll.
 
