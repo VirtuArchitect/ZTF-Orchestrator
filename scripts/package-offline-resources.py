@@ -117,6 +117,7 @@ def package_tree(stage, definition, catalogue, library, inventory, source, editi
     if guide_ids != 'all' and len(docs) != len(guide_ids):
         raise ValueError('Unknown guide selection')
     for name, origin in [('navigation.css', ROOT / 'src/public-site-navigation.css'),
+                         ('LICENSE', ROOT / 'LICENSE'),
                          ('releases/resources.css', ROOT / 'public/releases/resources.css'),
                          ('favicon.png', ROOT / 'public/favicon.png'),
                          ('favicon.svg', ROOT / 'public/favicon.svg'),
