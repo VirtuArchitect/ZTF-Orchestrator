@@ -6,7 +6,7 @@ const activeTrack = player.addTextTrack('captions', 'English', 'en');
 function show(item, requestedTime = 0) {
   player.pause();
   if (activeTrack) {
-    activeTrack.mode = 'disabled';
+    activeTrack.mode = 'hidden';
     while (activeTrack.cues?.length) activeTrack.removeCue(activeTrack.cues[0]);
   }
   document.getElementById('title').textContent = item.title;

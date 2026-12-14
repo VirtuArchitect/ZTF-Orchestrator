@@ -199,12 +199,13 @@ establish hardware acceptance.
 | [23-part video ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-User-Guide-Videos-v1.8.5-2026-12-14.zip)
 | [All 28 tutorials](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-14.zip)
 
-The 14 December offline edition uses the current library styling and works after
-extraction without a web server. [Extraction and checksum instructions](docs/offline-downloads.md).
-Previous editions remain available as historical Release assets.
 | [Release PDF](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.pdf)
 | [Release Word](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-10.docx).
 Matching SHA-256 files accompany the ZIP downloads on the stable release.
+
+The 14 December offline edition uses the current library styling and works after
+extraction without a web server. [Extraction and checksum instructions](docs/offline-downloads.md).
+Previous editions remain available as historical Release assets.
 
 ## Current Repository Status
 

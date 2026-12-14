@@ -4,10 +4,20 @@ import importlib.util
 import json
 from pathlib import Path
 import zipfile
+import shutil
+import subprocess
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_offline_caption_state_under_repeated_selection():
+    node = shutil.which('node')
+    if node is None:
+        pytest.skip('Node is required for the browser-state regression check')
+    subprocess.run([node, '--test', 'tests/offline-player.test.mjs'], cwd=ROOT, check=True,
+                   capture_output=True, text=True, timeout=30)
 
 
 def module():
