@@ -671,9 +671,11 @@ recovery and administration procedures alongside matching tutorials.
 | [Console retirement](docs/console-retirement.md) | Supported execution and retained historical records |
 | [Manual downloads](docs/manuals/README.md) | PDF and editable guide sources with provenance |
 
-## Maintainer and Changelog
+## Ownership, Contribution and Maintenance
 
-Developed and maintained by **ZTF-Orchestrator maintainers**.
+ZTF-Orchestrator is independently owned and developed by **John Goulden**,
+its sole contributor and maintainer. Third-party components retain their
+respective copyright notices and licences.
 See [CHANGELOG.md](CHANGELOG.md) for version history and
 [release notes](release-notes-v1.8.5-rc1.txt) for the candidate's release record.
 

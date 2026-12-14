@@ -95,7 +95,7 @@ for number, page in enumerate(writer.pages):
     layer.drawString(49, 26, f'{version} | Source {source_short} | {display_date} | Page {number + 1} of {len(writer.pages)}')
     layer.save()
     page.merge_page(PdfReader(BytesIO(overlay.getvalue())).pages[0])
-writer.add_metadata({'/Title': 'Workflow and Script Quick Guides Current Collection', '/Author': 'ZTF-Orchestrator maintainers', '/Subject': f'{len(tasks)} source-reviewed current tasks at application {source_short}; simulated authoring screenshots'})
+writer.add_metadata({'/Title': 'Workflow and Script Quick Guides Current Collection', '/Author': 'John Goulden', '/Subject': f'{len(tasks)} source-reviewed current tasks at application {source_short}; simulated authoring screenshots'})
 writer.compress_identical_objects()
 destination = ROOT / f'docs/manuals/current/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Current-{reviewed}.pdf'
 with destination.open('wb') as output:

@@ -1,5 +1,5 @@
 name: AHV appliance build request
-description: Request a maintainer-run ZTF-Orchestrator AHV QCOW2 appliance build
+description: Request a ZTF-Orchestrator AHV QCOW2 appliance build from John Goulden
 title: "[AHV Appliance Build]: "
 labels:
   - ahv-appliance
@@ -10,7 +10,7 @@ body:
       value: |
         Use this request when you cannot see **Run workflow** for the **Build AHV Appliance Image** action.
 
-        GitHub only exposes manual workflow dispatch to repository users with sufficient write-level permissions. Public and read-only users can request a build here, then a maintainer can review the request and run the workflow.
+        GitHub only exposes manual workflow dispatch to repository users with sufficient write-level permissions. Public and read-only users can request a build here, then John Goulden can review the request and run the workflow.
   - type: dropdown
     id: artifact_profile
     attributes:
@@ -71,7 +71,7 @@ body:
     attributes:
       label: Confirmation
       options:
-        - label: I understand that a maintainer must approve and run the workflow.
+        - label: I understand that John Goulden must approve and run the workflow.
           required: true
         - label: I have not included passwords, tokens, private keys, or other secrets in this request.
           required: true

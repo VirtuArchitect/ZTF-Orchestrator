@@ -534,12 +534,12 @@ untrusted networks.
 
    The GitHub **Run workflow** button is only visible to repository users with
    permission to manually dispatch workflows, typically write-level access or
-   higher. Public and read-only users should download published artifacts, ask a
-   maintainer to run the workflow, or open the **AHV appliance build request**
+   higher. Public and read-only users should download published artifacts, ask
+   John Goulden to run the workflow, or open the **AHV appliance build request**
    issue template. This is a GitHub permission rule rather than a
    ZTF-Orchestrator workflow setting.
 
-   Maintainers can run the workflow from the GitHub CLI:
+   John Goulden can run the workflow from the GitHub CLI:
 
    ```bash
    gh workflow run ahv-appliance-image.yml \

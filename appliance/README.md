@@ -245,10 +245,10 @@ logs.
    manually dispatch Actions workflows, typically write-level repository access
    or higher. Public and read-only users cannot make this button available by
    changing workflow inputs. They should download published release artifacts,
-   ask a maintainer to run the workflow, or open the **AHV appliance build
-   request** issue template for maintainer review.
+   ask John Goulden to run the workflow, or open the **AHV appliance build
+   request** issue template for review by John Goulden.
 
-   Maintainers can also trigger the workflow from the GitHub CLI:
+   John Goulden can also trigger the workflow from the GitHub CLI:
 
    ```bash
    gh workflow run ahv-appliance-image.yml \
@@ -292,7 +292,7 @@ logs.
 
 6. Verify `SHA256SUMS-<profile>-<ref>.txt` before importing the image.
 
-Maintainers can publish all appliance profiles by pushing a version tag that
+John Goulden can publish all appliance profiles by pushing a version tag that
 matches `v*`. Tag builds run automatically and attach checksum and manifest
 metadata to the matching GitHub Release.
 

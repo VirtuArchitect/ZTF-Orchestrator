@@ -15,7 +15,7 @@ RUN npm run build
 
 FROM python:3.11-slim
 
-LABEL maintainer="ZTF-Orchestrator maintainers"
+LABEL maintainer="John Goulden"
 LABEL application="ZTF-Orchestrator"
 LABEL io.ztf.appliance-update-protocol="1"
 
