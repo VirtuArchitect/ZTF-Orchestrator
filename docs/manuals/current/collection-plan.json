@@ -244,8 +244,8 @@
       "sourceDocument": "docs/installation-guide.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08",
+      "applicationSource": "b42992dc8fcc1cf8489ec4c45c8cb340a8186cbb",
+      "reviewed": "2026-12-14",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
@@ -737,8 +737,8 @@
       "sourceDocument": "docs/governance/SUPPORTABILITY.md",
       "archived": false,
       "kind": "guide",
-      "reviewed": "2026-12-08",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c"
+      "reviewed": "2026-12-14",
+      "applicationSource": "b42992dc8fcc1cf8489ec4c45c8cb340a8186cbb"
     },
     {
       "id": "testing-pe-direct-configuration",
@@ -2868,7 +2868,9 @@
       "category": "Development and support",
       "sourceDocument": "SECURITY.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "applicationSource": "b42992dc8fcc1cf8489ec4c45c8cb340a8186cbb",
+      "reviewed": "2026-12-14"
     },
     {
       "id": "contributing",
@@ -2876,7 +2878,9 @@
       "category": "Development and support",
       "sourceDocument": "CONTRIBUTING.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "applicationSource": "b42992dc8fcc1cf8489ec4c45c8cb340a8186cbb",
+      "reviewed": "2026-12-14"
     },
     {
       "id": "release",

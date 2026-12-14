@@ -76,7 +76,7 @@ def main():
             layer.drawString(49, 26, f'{version} | Source {application[:7]} | {display_date} | Page {number + 1} of {len(writer.pages)}')
             layer.save()
             page.merge_page(PdfReader(BytesIO(stream.getvalue())).pages[0])
-        writer.add_metadata({'/Title': item['title'], '/Author': 'ZTF-Orchestrator maintainers', '/Subject': f'Source documentation reviewed {display_date} at application {application[:7]}'})
+        writer.add_metadata({'/Title': item['title'], '/Author': 'John Goulden', '/Subject': f'Source documentation reviewed {display_date} at application {application[:7]}'})
         writer.compress_identical_objects()
         old = next((row for row in catalogue['documents'] if row['id'] == item['id']), None)
         if old and old['source'] != destination.relative_to(ROOT).as_posix():

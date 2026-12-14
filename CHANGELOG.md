@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Identify John Goulden as the sole ZTF-Orchestrator contributor and maintainer in project attribution, the Settings About panel, package/container metadata, support guidance and future documentation metadata. Refresh four source-aligned PDF editions and provenance while preserving their historical copies, MIT permissions, third-party notices and historical release records.
+
 - Add administrator removal of managed cluster workspace records with exact-name confirmation, current-revision checks and preserved linked automation, approvals and recovery history. Keep recovery dialog headers and a labelled Close footer visible while long profile contents scroll.
 
 - Add the Fleet Operations and Deployment Handover operational guide with the approved ZTF cover, editable Word and PDF editions, actual light-mode console illustrations and a captioned tutorial with eight chapters. Explain saved-record check limits, actual internal names, explicit anonymised sharing, retained recovery evidence and clear PDF export settings. Existing runtime and infrastructure controls are unchanged.

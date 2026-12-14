@@ -1,8 +1,8 @@
 # Contributing to ZTF-Orchestrator
 
-Thank you for helping improve ZTF-Orchestrator. This project is an unofficial
-community orchestration tool for operational automation, so contributions should
-favor reliability, clarity, and safe change management.
+ZTF-Orchestrator is independently owned and developed by John Goulden, its
+sole contributor and maintainer. Feedback and proposed contributions are welcome
+and should favor reliability, clarity, and safe change management.
 
 Please also read:
 
@@ -173,8 +173,8 @@ or smoke tests used to validate the risk area.
 Do not open a public issue for vulnerabilities, credentials, exploit details, or
 anything that could put users or systems at risk. Use the repository's private
 security reporting process when available. If private reporting is not
-available, contact the maintainer using the contact information on the
-maintainer's GitHub profile.
+available, contact John Goulden privately at
+[support@ztf-orchestrator.johngoulden.de](mailto:support@ztf-orchestrator.johngoulden.de).
 
 ## Appliance and Air-Gapped Changes
 

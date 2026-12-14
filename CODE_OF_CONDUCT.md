@@ -7,7 +7,7 @@ professional, and inclusive experience for everyone.
 
 This project supports infrastructure automation, operational tooling, and
 security-adjacent engineering work. Discussions should stay constructive,
-evidence-based, and focused on helping users and contributors build safer,
+evidence-based, and focused on helping participants build safer,
 more reliable systems.
 
 ## Expected Behaviour
@@ -44,38 +44,39 @@ information that could put users or systems at risk, do not post it publicly in
 an issue or discussion.
 
 Use the repository's security reporting process when available. If private
-GitHub security reporting is not available, contact the project maintainer using
-the contact information published on the maintainer's GitHub profile.
+GitHub security reporting is not available, contact John Goulden privately at
+[support@ztf-orchestrator.johngoulden.de](mailto:support@ztf-orchestrator.johngoulden.de).
 
 ## Enforcement
 
-Project maintainers are responsible for clarifying and enforcing this Code of
-Conduct. Maintainers may remove, edit, or reject comments, commits, issues,
+John Goulden, the sole project contributor and maintainer, is responsible for
+clarifying and enforcing this Code of Conduct. John Goulden may remove, edit,
+or reject comments, commits, issues,
 pull requests, discussions, or other contributions that are not aligned with
 this Code of Conduct.
 
-Maintainers may also temporarily or permanently ban any contributor or
-participant for behaviour they determine to be inappropriate, threatening,
+John Goulden may also temporarily or permanently ban any participant
+for behaviour he determines to be inappropriate, threatening,
 offensive, harmful, or disruptive.
 
 ## Reporting
 
-To report a Code of Conduct concern, contact the project maintainer privately
-using the contact information published on the maintainer's GitHub profile.
+To report a Code of Conduct concern, contact John Goulden privately at
+[support@ztf-orchestrator.johngoulden.de](mailto:support@ztf-orchestrator.johngoulden.de).
 
 Reports should include:
 
 * A description of what happened.
 * Links to relevant issues, pull requests, discussions, commits, or messages.
-* Any additional context that may help maintainers understand the situation.
+* Any additional context that may help John Goulden understand the situation.
 
-Maintainers will review reports as promptly and fairly as possible. Reports will
+John Goulden will review reports as promptly and fairly as possible. Reports will
 be handled with discretion, and information will be shared only as needed to
 investigate and respond.
 
 ## Enforcement Guidelines
 
-Maintainers may use the following responses depending on the impact and pattern
+John Goulden may use the following responses depending on the impact and pattern
 of behaviour:
 
 1. Correction: A private or public clarification about why behaviour was

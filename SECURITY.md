@@ -13,7 +13,9 @@ production-like environments.
 
 Please avoid posting exploitable details in public issues.
 
-Report suspected vulnerabilities to the repository owner with:
+Report suspected vulnerabilities privately to John Goulden, the sole project
+maintainer, using GitHub private vulnerability reporting when available or
+[support@ztf-orchestrator.johngoulden.de](mailto:support@ztf-orchestrator.johngoulden.de), with:
 
 - A concise description of the issue.
 - Steps to reproduce, if safe to share.
@@ -21,7 +23,7 @@ Report suspected vulnerabilities to the repository owner with:
 - Any relevant logs, screenshots, or proof-of-concept details.
 - Suggested remediation, if known.
 
-The maintainer should triage the report, confirm scope, and publish a fix or
+John Goulden should triage the report, confirm scope, and publish a fix or
 mitigation note before broad disclosure.
 
 ## Security Baseline

@@ -1,8 +1,8 @@
 {
-  "applicationSource": "3d02a3755d94a1ac2213f1ee96940bd40d8fc2e9",
+  "applicationSource": "b42992dc8fcc1cf8489ec4c45c8cb340a8186cbb",
   "reviewed": "2026-12-14",
   "currentDocuments": 325,
-  "historicalDocuments": 225,
+  "historicalDocuments": 229,
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
@@ -3030,12 +3030,12 @@
     },
     {
       "id": "contributing",
-      "source": "docs/manuals/current/ZTF-Orchestrator-contributing-2026-11-21.pdf",
-      "sha256": "f24d72aed2b183e610273a1a2e952a84e5f7972380e30bbfc4c2640e698c75de",
+      "source": "docs/manuals/current/ZTF-Orchestrator-contributing-2026-12-14-attribution.pdf",
+      "sha256": "7546dca184a3f8725f14c91db488ebdc36119734c68cdf51d16a66ad73d950bd",
       "inputSources": [
         {
           "path": "CONTRIBUTING.md",
-          "sha256": "dddf882d682289050d3418fddce910e2546ad44c534469c1304f0e334e934efa",
+          "sha256": "614f9a94f513e0f199d84cae76e3f5c8835df478e42651606f0d321be4baef1f",
           "normalization": "utf8-lf"
         },
         {
@@ -3081,12 +3081,12 @@
     },
     {
       "id": "security",
-      "source": "docs/manuals/current/ZTF-Orchestrator-security-2026-11-21.pdf",
-      "sha256": "f9d45881424bf55d6d8a4893b8a7df662354bb69fe7b0f506e10963906b4f122",
+      "source": "docs/manuals/current/ZTF-Orchestrator-security-2026-12-14-attribution.pdf",
+      "sha256": "18a0b0ce7c81f8f344cdfa1520caae91dc95bfd5d9d35e395ef9a016203bbe9c",
       "inputSources": [
         {
           "path": "SECURITY.md",
-          "sha256": "56ff2af5270772504f4b574bb33e17bb76075fe65c5c23a0779b56652e6ac8b0",
+          "sha256": "b6f099fe6ee6f77cb36de38d2aec18f338d878a8bb9528f77586b21a70f6a9af",
           "normalization": "utf8-lf"
         },
         {
@@ -4130,12 +4130,12 @@
     },
     {
       "id": "installation-guide",
-      "source": "docs/manuals/current/ZTF-Orchestrator-installation-guide-2026-12-08-stable-r2.pdf",
-      "sha256": "4efb62d9501abc4e12655c365fda46e0e68260ca3e655bf87542ae1d2e721ae2",
+      "source": "docs/manuals/current/ZTF-Orchestrator-installation-guide-2026-12-14-attribution.pdf",
+      "sha256": "2cff28869fe464c570d7a78327a88d62145fb2ac2e521d71e6f2e19993600320",
       "inputSources": [
         {
           "path": "docs/installation-guide.md",
-          "sha256": "55d1d585fe01c6f68bad1e35ea5917b5e31e48ec00dd919ff215d51fa04209b8",
+          "sha256": "fec5bbd4d1c238f8550ca4b7e70da2dc00736f52ee013d1ae02e51fb9d84d071",
           "normalization": "utf8-lf"
         },
         {
@@ -8582,12 +8582,12 @@
     },
     {
       "id": "governance-supportability",
-      "source": "docs/manuals/current/ZTF-Orchestrator-governance-supportability-2026-12-08-stable-r2.pdf",
-      "sha256": "d504a8d4e4fd370275c37aa2bf4678ad3e9ffc1f1dbf63f0861b352604cab3b2",
+      "source": "docs/manuals/current/ZTF-Orchestrator-governance-supportability-2026-12-14-attribution.pdf",
+      "sha256": "5b20ee2dd6818943c7d87f2ff0f9d60296a8b290f092b7f302857125db69b75a",
       "inputSources": [
         {
           "path": "docs/governance/SUPPORTABILITY.md",
-          "sha256": "af7693ad545b18f16ea86df015aafa4f49cbd4be2264294ba54e3f37c0dce465",
+          "sha256": "23f5c999bfeb712bdf1ea6d3f6e59d656d2731686b065c296cea00474c3bb92f",
           "normalization": "utf8-lf"
         },
         {
@@ -9669,6 +9669,40 @@
       "source": "docs/manuals/ZTF-Orchestrator-AHV-Appliance-Deployment-Quick-Guide.pdf",
       "sha256": "269dfc9e1c1d2398f2ca6480a22a93fec0857caa1559167a62327c877fa41269",
       "inputSources": []
+    },
+    {
+      "id": "contributing-previous-2026-11-21",
+      "source": "docs/manuals/current/ZTF-Orchestrator-contributing-2026-11-21.pdf",
+      "sha256": "f24d72aed2b183e610273a1a2e952a84e5f7972380e30bbfc4c2640e698c75de",
+      "inputSources": [
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256": "dddf882d682289050d3418fddce910e2546ad44c534469c1304f0e334e934efa",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "security-previous-2026-11-21",
+      "source": "docs/manuals/current/ZTF-Orchestrator-security-2026-11-21.pdf",
+      "sha256": "f9d45881424bf55d6d8a4893b8a7df662354bb69fe7b0f506e10963906b4f122",
+      "inputSources": [
+        {
+          "path": "SECURITY.md",
+          "sha256": "56ff2af5270772504f4b574bb33e17bb76075fe65c5c23a0779b56652e6ac8b0",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
     },
     {
       "id": "administrator-user-guide-stable-previous-2026-12-08",
@@ -11553,6 +11587,23 @@
         {
           "path": "docs/installation-guide.md",
           "sha256": "68ef7a670ac16e6bf8a5e401bd77002104ca1b76893616f09403927d7d1460c0",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "installation-guide-previous-2026-12-08-stable-r2",
+      "source": "docs/manuals/current/ZTF-Orchestrator-installation-guide-2026-12-08-stable-r2.pdf",
+      "sha256": "4efb62d9501abc4e12655c365fda46e0e68260ca3e655bf87542ae1d2e721ae2",
+      "inputSources": [
+        {
+          "path": "docs/installation-guide.md",
+          "sha256": "55d1d585fe01c6f68bad1e35ea5917b5e31e48ec00dd919ff215d51fa04209b8",
           "normalization": "utf8-lf"
         },
         {
@@ -13991,6 +14042,23 @@
         {
           "path": "docs/governance/SUPPORTABILITY.md",
           "sha256": "b5c460124b3588da31ae7d5dc19802b48f9e6cd580922c6c26d2ac2fdbadd342",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "governance-supportability-previous-2026-12-08-stable-r2",
+      "source": "docs/manuals/current/ZTF-Orchestrator-governance-supportability-2026-12-08-stable-r2.pdf",
+      "sha256": "d504a8d4e4fd370275c37aa2bf4678ad3e9ffc1f1dbf63f0861b352604cab3b2",
+      "inputSources": [
+        {
+          "path": "docs/governance/SUPPORTABILITY.md",
+          "sha256": "af7693ad545b18f16ea86df015aafa4f49cbd4be2264294ba54e3f37c0dce465",
           "normalization": "utf8-lf"
         },
         {

@@ -3,7 +3,7 @@
   "version": "1.8.5",
   "private": true,
   "type": "module",
-  "author": "ZTF-Orchestrator maintainers",
+  "author": "John Goulden",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
