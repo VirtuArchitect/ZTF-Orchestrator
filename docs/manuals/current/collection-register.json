@@ -6,6 +6,12 @@
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
+      "path": "docs/offline-downloads.md",
+      "disposition": "published-web-reference",
+      "reason": "Current offline package extraction, local player and checksum guidance; original PDF editions remain unchanged.",
+      "documentId": null
+    },
+    {
       "path": "CONTRIBUTING.md",
       "disposition": "published-current",
       "reason": "Available as a PDF in the collection.",

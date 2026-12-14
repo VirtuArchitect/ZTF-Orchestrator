@@ -108,6 +108,7 @@ jobs:
       - name: Verify PDF documentation packaging
         run: |
           node --test tests/documentation-packaging.test.mjs
+          node --test tests/offline-player.test.mjs
           node scripts/build-documentation-library.mjs "$RUNNER_TEMP/documentation-library"
 
       - name: Build
