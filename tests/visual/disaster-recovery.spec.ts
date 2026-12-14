@@ -694,3 +694,20 @@ test('active recovery shows saved execution stage and distinguishes reported Fou
   await expect(execution.getByRole('link', { name: 'Open current execution and logs' })).toHaveAttribute('href', '/jobs?job=registration-failed')
   expect(writes).toEqual([])
 })
+
+
+for (const width of [1440, 390]) test(`profile Close remains reachable after scrolling at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 })
+  const writes = await seed(page)
+  await page.goto('/recovery')
+  await page.getByRole('button', { name: 'Review Profile', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  const content = dialog.getByTestId('recovery-dialog-content')
+  await content.evaluate(el => { el.scrollTop = el.scrollHeight })
+  const close = dialog.getByRole('button', { name: 'Close', exact: true })
+  await expect(close).toBeInViewport()
+  await expect(dialog.getByRole('button', { name: 'Close recovery dialog' })).toBeInViewport()
+  await close.click()
+  await expect(dialog).toHaveCount(0)
+  expect(writes).toEqual([])
+})

@@ -52,7 +52,7 @@ function Dialog({ title, children, close, wide = false }: { title: string; child
     const first = items[0], last = items[items.length - 1]
     if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { e.preventDefault(); last?.focus() }
     else if (!e.shiftKey && (document.activeElement === last || document.activeElement === panel.current)) { e.preventDefault(); first?.focus() }
-  }} className={`max-h-[92vh] w-full ${wide ? 'max-w-7xl' : 'max-w-5xl'} overflow-y-auto rounded-xl border border-border bg-gray-950 p-6 shadow-xl`}><div className="mb-5 flex items-center justify-between"><h2 id={titleId} className="text-xl font-semibold text-gray-100">{title}</h2><button type="button" className="btn-secondary" onClick={close} aria-label="Close recovery dialog"><X size={16} /></button></div>{children}</section></div>
+  }} className={`flex max-h-[92vh] w-full flex-col ${wide ? 'max-w-7xl' : 'max-w-5xl'} overflow-hidden rounded-xl border border-border bg-gray-950 shadow-xl`}><div className="flex shrink-0 items-center justify-between gap-3 border-b border-border p-6"><h2 id={titleId} className="text-xl font-semibold text-gray-100">{title}</h2><button type="button" className="btn-secondary" onClick={close} aria-label="Close recovery dialog"><X size={16} /></button></div><div className="min-h-0 overflow-y-auto p-6" data-testid="recovery-dialog-content">{children}</div><div className="flex shrink-0 justify-end border-t border-border p-4"><button type="button" className="btn-secondary" onClick={close}>Close</button></div></section></div>
 }
 
 export default function DisasterRecovery() {

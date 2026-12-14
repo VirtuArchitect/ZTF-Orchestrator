@@ -168,3 +168,18 @@ Related: [Disaster Recovery](disaster-recovery.md),
 [credential groups](credential-groups.md),
 [configuration groups](config-file-groups.md),
 [guided updates](guided-appliance-updates.md).
+
+## Removing a saved workspace record
+
+As an administrator, open **Clusters**, select the cluster under **Edit cluster
+record**, then choose **Remove cluster record**. Type the exact saved cluster
+name and select **Confirm removal**. Select **Keep cluster record** to cancel.
+Only the workspace record is removed. The physical cluster, configuration files,
+credential references, pipelines, approvals, recovery profiles, completed steps
+and history remain intact. Recovery profiles appear separately and are managed
+in Disaster Recovery. A stale revision or active PE readback prevents removal;
+reload and review the current record before trying again.
+
+Recovery profile dialogs keep their heading and **Close** footer visible while
+long contents scroll. The header X and Escape key also close the dialog without
+submitting an action or discarding persisted recovery progress.

@@ -1,5 +1,12 @@
 ZTF-Orchestrator v1.8.5
 
+Cluster record management and recovery dialog update, 14 December 2026
+- Administrators can remove a saved managed-cluster workspace record after typing its exact saved name. Current-revision, maintenance and active-readback checks prevent unsafe removal.
+- Physical clusters, credential references, YAML files, pipelines, approvals, recovery profiles, completed steps and retained history are not deleted by record removal.
+- Recovery dialogs keep the heading, header X and labelled Close footer visible while long profile contents scroll. Closing does not submit a workflow or replay completed work.
+- The consolidated application update includes the c91dd95 baseline and the merged Advanced credential sources changes. Existing saved provider selections and credential references remain unchanged.
+- No database schema migration or new runtime dependency is introduced. Existing approvals, recovery progress and the eligible step 08-only retry are retained.
+
 Deployment handover reporting source addition
 - Print clarity: use the original lossless 1836 x 2376 cover artwork at Letter size; retain selectable body text and print colours. The website preview thumbnail is no longer enlarged for printing.
 - Generate a branded report from a cluster workspace using the approved ZTF cover, document typography, Letter page layout, headers, footers and page numbering.
