@@ -77,8 +77,8 @@
       "sourceDocument": "docs/cluster-operations.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
-      "reviewed": "2026-12-10"
+      "applicationSource": "3d02a3755d94a1ac2213f1ee96940bd40d8fc2e9",
+      "reviewed": "2026-12-14"
     },
     {
       "id": "cluster-storage-standard",
