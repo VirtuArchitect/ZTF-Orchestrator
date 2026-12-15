@@ -1,8 +1,8 @@
 {
-  "applicationSource": "b42992dc8fcc1cf8489ec4c45c8cb340a8186cbb",
-  "reviewed": "2026-12-14",
+  "applicationSource": "a85288017b69bd6284f3ad72425a8e51cd0c1b23",
+  "reviewed": "2026-12-15",
   "currentDocuments": 325,
-  "historicalDocuments": 229,
+  "historicalDocuments": 231,
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
@@ -3144,12 +3144,12 @@
     },
     {
       "id": "current-status",
-      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-10.pdf",
-      "sha256": "d398acbef0174974cf5cdef0a42441359723c6eb099ef0d279a050d2ec430641",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-15.pdf",
+      "sha256": "c7ea0e80c382c3ce8c183918c6ea84a6470c6d21d53ac06b156c4f409067f31b",
       "inputSources": [
         {
           "path": "docs/current-status.md",
-          "sha256": "be8671970d30286d72f805ca0ecf969f4a61713853a2639f049ca3642b095899",
+          "sha256": "e3df298c448f773f12b27e507169f5b7444f0a114cffec11c1936a25f9b7e50b",
           "normalization": "utf8-lf"
         },
         {
@@ -3161,12 +3161,12 @@
     },
     {
       "id": "stable-documentation-media",
-      "source": "docs/manuals/current/ZTF-Orchestrator-stable-documentation-media-2026-12-09-narrator-neutral.pdf",
-      "sha256": "0598db003905b4535ef67a711a016c5553c382d88dd141b84023938624341e7f",
+      "source": "docs/manuals/current/ZTF-Orchestrator-stable-documentation-media-2026-12-15.pdf",
+      "sha256": "b120514509ecb9618918a78144cc0df3bb2fc135f1a48dfdc883d3e421197b3d",
       "inputSources": [
         {
           "path": "docs/stable-documentation-media.md",
-          "sha256": "cc0e5d1ecc1c29f313477a7dacd6acfac8bb897e2b9d1b691b50106545897798",
+          "sha256": "1b2a3a94dbe969e1ea9dabe08a2b12434f65724af0557d47a9def36c23ce258f",
           "normalization": "utf8-lf"
         },
         {
@@ -14144,6 +14144,40 @@
         {
           "path": "docs/uat/UAT-PLAN.md",
           "sha256": "5f37f7ab85acc083014578d6304100020ed1580b267aa9fe037a222ee685db09",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "current-status-previous-2026-12-10",
+      "source": "docs/manuals/current/ZTF-Orchestrator-current-status-2026-12-10.pdf",
+      "sha256": "d398acbef0174974cf5cdef0a42441359723c6eb099ef0d279a050d2ec430641",
+      "inputSources": [
+        {
+          "path": "docs/current-status.md",
+          "sha256": "be8671970d30286d72f805ca0ecf969f4a61713853a2639f049ca3642b095899",
+          "normalization": "utf8-lf"
+        },
+        {
+          "path": "docs/manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides-Branded.pdf",
+          "sha256": "e11b241c49bcf147193cc3ae8f1090d0c3e27c524fa6123b9198b9f0dcf7c30a",
+          "normalization": "binary"
+        }
+      ]
+    },
+    {
+      "id": "stable-documentation-media-previous-2026-12-09-narrator-neutral",
+      "source": "docs/manuals/current/ZTF-Orchestrator-stable-documentation-media-2026-12-09-narrator-neutral.pdf",
+      "sha256": "0598db003905b4535ef67a711a016c5553c382d88dd141b84023938624341e7f",
+      "inputSources": [
+        {
+          "path": "docs/stable-documentation-media.md",
+          "sha256": "cc0e5d1ecc1c29f313477a7dacd6acfac8bb897e2b9d1b691b50106545897798",
           "normalization": "utf8-lf"
         },
         {

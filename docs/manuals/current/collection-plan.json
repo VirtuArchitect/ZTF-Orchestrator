@@ -141,8 +141,8 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed",
-      "reviewed": "2026-12-10",
+      "applicationSource": "a85288017b69bd6284f3ad72425a8e51cd0c1b23",
+      "reviewed": "2026-12-15",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
@@ -3011,8 +3011,8 @@
       "sourceDocument": "docs/stable-documentation-media.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f327fb1eb554184bfd9e1a8ece3e31d1f2b6a0bf",
-      "reviewed": "2026-12-09"
+      "applicationSource": "a85288017b69bd6284f3ad72425a8e51cd0c1b23",
+      "reviewed": "2026-12-15"
     },
     {
       "id": "stable-appliance",
