@@ -44,7 +44,7 @@ jobs:
           cp public/favicon.png public/favicon.svg public/zto-logo-mark.svg dist-demo/
           cp -R docs/pages/project/. dist-demo/
           cp docs/pages/project-redirect.html dist-demo/project/index.html
-          cp docs/assets/console-captures/2026-12-08/overview.png dist-demo/demo-overview-light.png
+          cp docs/assets/console-captures/2026-12-16/overview.png dist-demo/demo-overview-light.png
           cp dist-demo/social-preview.png dist-demo/demo-overview-light.png dist-demo/project/
 
       - name: Assemble verified PDF documentation library

@@ -1,0 +1,177 @@
+{
+  "captureDate": "2026-12-16",
+  "sourceCommit": "a107804c07c7d83c1e2472c294118836168562bd",
+  "frontend": "actual public GitHub Pages demo",
+  "dataset": "built-in fictional records with historical fixture timestamps; time and evidence-age advisories are not fresh live evidence",
+  "viewport": {
+    "width": 1600,
+    "height": 1050
+  },
+  "liveInfrastructureConnected": false,
+  "imagesRetouched": false,
+  "captures": [
+    {
+      "name": "overview",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/overview",
+      "file": "overview.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "517b39740fe9cd2e12a3e73def57bf2ece7629d4f984ae31d89e566a6b2746b5"
+    },
+    {
+      "name": "deploy",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/start/deploy",
+      "title": "Deploy a Cluster",
+      "file": "deploy.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "fea700c24fe35bee2b09b097711efae9395643e48fb81e201312d70181d33f8c"
+    },
+    {
+      "name": "yaml-studio",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/yaml-studio",
+      "title": "YAML Studio",
+      "file": "yaml-studio.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "024e6958b5d57ec3048817ccd2ed7b5337ddf74b268a3796e1df6177d3b12037"
+    },
+    {
+      "name": "pipelines",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/pipelines",
+      "title": "Pipelines",
+      "file": "pipelines.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "9bab53220554373c3675d80e9f15294c2a53cc38aab2eb976bb6d91aaf9c5788"
+    },
+    {
+      "name": "access-control",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/access-control",
+      "title": "Access Control",
+      "file": "access-control.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "a950fd16154bb6527613f845e7c1c659db5f2069b8e6dabef87d61cf23dbc092"
+    },
+    {
+      "name": "recovery",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/recovery",
+      "title": "Disaster Recovery",
+      "file": "recovery.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "6e5bd89f8f0bed5e6bbf1f7ced4af16539f1b4285efa5671b9434b20e3508f48"
+    },
+    {
+      "name": "connectivity",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/firewall-planner",
+      "title": "Connectivity",
+      "file": "connectivity.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "593e1a67299f766229cb44336bf8fe0345f481c33000a75f80f3ac9e9b54e9d4"
+    },
+    {
+      "name": "monitor",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/start/monitor",
+      "title": "Monitor & Verify",
+      "file": "monitor.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "20695200c49a80f96359f13b461c2101fce7f430ed0cfde1000bed4f361efad6"
+    },
+    {
+      "name": "start",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/start",
+      "title": "Start Here",
+      "file": "start.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "d889476353e062246ab9e8f85136e8aa5775692377ad55efb0e6c0379c13fc74"
+    },
+    {
+      "name": "fleet",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/fleet",
+      "title": "Fleet Operations",
+      "file": "fleet.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "e0656f427e22357e663431ff322e90a3bfe66ce834e4832a3aa20927c00d3c54"
+    },
+    {
+      "name": "jobs",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/jobs",
+      "title": "Jobs / Queue",
+      "file": "jobs.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "413b4d332e8cb017378aa0572dbe80c68f79be7693aaf899d267c8e2be307d71"
+    },
+    {
+      "name": "validation-evidence",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/validation-evidence",
+      "title": "Validation Evidence",
+      "file": "validation-evidence.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "9773d85aaca0d656341a3d1b55766fd4ee00bd4ed1c5bf6e9ba03696ff3675e0"
+    },
+    {
+      "name": "approvals",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/approvals",
+      "file": "approvals.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "5a6a1775facfcfed002c9bc98ee33e4a8f3656be90327bb27568a8f1c39d3cad"
+    },
+    {
+      "name": "appliance-updates",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/appliance",
+      "tab": "Updates",
+      "file": "appliance-updates.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "0d3de0a79206b0f6dffedaebfa57b91a4a3495bdccf3ef1edb467b8adbe4a59c"
+    },
+    {
+      "name": "cluster-workspace",
+      "url": "https://virtuarchitect.github.io/ZTF-Orchestrator/demo/clusters/demo-cluster-01",
+      "file": "cluster-workspace.png",
+      "pixels": [
+        1599,
+        1050
+      ],
+      "sha256": "46da31c59c7f6b97152f2e7696a4020a1082b602b3515b826b1e747adfbdd1df"
+    }
+  ],
+  "encoding": "PNG encoding of the browser screenshot; decoded pixel values verified identical; original browser JPEG bytes retained locally"
+}
