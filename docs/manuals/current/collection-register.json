@@ -2418,6 +2418,11 @@
       "documentId": "ztf-2x-plan-apply-roadmap"
     },
     {
+      "path": "docs/assets/console-captures/2026-12-16/README.md",
+      "disposition": "supporting-material",
+      "reason": "Public-demo screenshot provenance, not a standalone operating manual."
+    },
+    {
       "path": "docs/assets/console-captures/2026-12-08/README.md",
       "disposition": "supporting-material",
       "reason": "Anonymised capture provenance, not a standalone operating manual."
