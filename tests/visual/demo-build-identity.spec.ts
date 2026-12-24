@@ -29,7 +29,7 @@ test('static demo About and appliance screens agree on the candidate identity', 
   await expect(page.locator('textarea')).toHaveValue(/pe-demo\.example\.invalid/)
   await page.goto('pipelines')
   await page.getByTitle('Edit pipeline', { exact: true }).click()
-  await expect(page.locator('select').nth(1)).toHaveValue('cluster-baseline-demo.yml')
+  await expect(page.getByRole('combobox', { name: 'Configuration file', exact: true })).toHaveValue('cluster-baseline-demo.yml')
   await page.goto('audit-log')
   await expect(page.getByText('Demo Started', { exact: true })).toBeVisible()
   await expect(page.locator('body')).not.toContainText('Invalid Date')

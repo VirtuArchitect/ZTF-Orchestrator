@@ -122,6 +122,12 @@ matrix, full source coverage and remaining gaps. Request and approval processes
 remain external; unknown vendor or network facts remain visible.
 
 
+Demo builds include **Start Here > Open deployment demo**, a four-minute Foundation VM
+installation rehearsal followed by a 42-second ATLAS post-configuration pipeline.
+It shows six installation phases, three simulated nodes, DC1/DC2 storage names,
+review/confirmation and reset controls. All progress is generated inside the browser;
+no infrastructure or credential store is contacted. See the [demo guide](docs/demo/README.md).
+
 The interactive demo uses the console navigation and retains its simulated-data banner;
 website navigation stays on the public landing and documentation pages.
 
