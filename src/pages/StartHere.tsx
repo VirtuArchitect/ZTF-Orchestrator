@@ -5,6 +5,7 @@ import Layout from '../components/Layout'
 import { useStore } from '../store'
 import { CONFIGURATION_SEQUENCE, DEPLOYMENT_METHODS, DEPLOYMENT_STEPS, guideDraft, landingPage, saveGuideDraft, saveLandingPage } from '../startGuide'
 import StartOperations from '../components/StartOperations'
+import { isDemoMode } from '../demoMode'
 
 export function LandingPage() {
   const username = useStore(s => s.user?.username || '')
@@ -46,6 +47,11 @@ export default function StartHere() {
         <h2 className="text-2xl font-semibold text-gray-100">Where would you like to start?</h2>
         <p className="text-gray-400 mt-2">Follow a guided path or open your saved automation. Each path uses the existing workflows, approvals and verification gates.</p>
       </section>
+      {isDemoMode() && <section className="card border-nutanix-blue/30" aria-label="Deployment demo entry">
+        <h2 className="text-xl font-semibold">Watch a cluster deployment and post-configuration</h2>
+        <p className="text-sm text-gray-400 mt-2">Run a four-minute Foundation VM simulation, then the 42-second ATLAS pipeline with DC1/DC2 storage containers. Review installation phases, node progress and pipeline output, and reset for another presentation. All activity is simulated in this browser.</p>
+        <Link to="/deployment-demo" className="btn-primary inline-flex mt-4">Open deployment demo<ArrowRight size={14} /></Link>
+      </section>}
       {user?.role === 'admin' && <>
         <section className="card" aria-label="Appliance setup entry">
           <h2 className="text-xl font-semibold">Set up this appliance</h2>

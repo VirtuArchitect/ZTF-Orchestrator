@@ -22,6 +22,43 @@ but it must not be represented as production validation.
 
 ## Demo Boundary
 
+### Timed deployment and post-configuration rehearsal
+
+In demo builds, open **Start Here > Open deployment demo** (`/deployment-demo`
+within the demo base path). Review the fixed fictional Cluster Create form and
+YAML, run the simulated Dry Run, then select **Start cluster deployment** at the
+top of the page. In the review dialog, acknowledge the simulated approval and type
+`DEPLOY FOUNDATION VM` and select **Run Cluster Create**.
+
+The deployment lasts 240 seconds: workflow validation (20s), image preparation
+(30s), hardware configuration (30s), AHV installation (60s), AOS installation
+(60s), and cluster formation (40s). The existing execution modal displays phase
+and staggered per-node progress. These are accelerated presentation timings,
+not estimates or telemetry from a real deployment.
+
+After completion, close the execution modal and select **Run ATLAS
+post-configuration**. Review the simulated administrative-access change and type
+`RUN ChangeDefaultAdminPasswordPe`. The existing pipeline modal runs 14 stages
+at three seconds each: PE admin password, EULA/Pulse, DSIP, HA, rebuild reserve,
+seven DC1/DC2 containers, Prism login title and PE-to-PC registration. Example
+filenames retain numbering 01–13 and 16. The pipeline is also visible in
+**Pipelines** and rejects execution until this tab's deployment completes.
+
+**Reset demo** clears the rehearsal. Re-running a completed deployment starts
+a fresh four-minute run; repeated requests during an active run reattach to it.
+State stays in memory in the current tab while navigating the demo. Refreshing
+the tab resets it; different tabs are independent. There is no Docker or Python
+server requirement on GitHub Pages.
+
+The form and saved examples are read-only for this rehearsal. All addresses are
+fictional documentation-network examples, credentials are references only,
+and the downloadable Foundation YAML has live submission disabled. Requests
+are handled by the static demo fetch adapter; nothing is sent to Foundation,
+Prism, BMCs, vaults or a workflow executor. Simulated review and completion do
+not establish real approvals, hardware support or successful infrastructure
+configuration. Appliance execution paths and their confirmation gates are
+unchanged.
+
 
 The CVM & iDRAC Password Rotation screen is a configuration demonstration here.
 Static demo output does not verify passwords or mutate CVMs, iDRACs, or Nutanix

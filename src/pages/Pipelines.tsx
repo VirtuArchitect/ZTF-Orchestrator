@@ -368,6 +368,7 @@ export default function Pipelines() {
                 </div>
 
                 <div className="flex gap-2 flex-shrink-0">
+                  {!(import.meta.env.VITE_ZTF_DEMO === 'true' && pipeline.id === 'demo-atlas-post-configuration') && <>
                   <button
                     onClick={() => openEdit(pipeline)}
                     className="btn-ghost p-2 text-gray-500 hover:text-gray-300"
@@ -382,6 +383,7 @@ export default function Pipelines() {
                   >
                     <Trash2 size={14} />
                   </button>
+                  </>}
                   <button
                     onClick={() => setRunning(pipeline)}
                     disabled={pipeline.steps.length === 0 || pipeline.executor === 'native'}

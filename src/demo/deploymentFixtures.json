@@ -1,0 +1,216 @@
+{
+  "deployment": {
+    "ztf_orchestrator": {
+      "foundation_target": "foundation_vm",
+      "executor": "orchestrator_foundation_vm_v1",
+      "execution_status": "controlled_mutation"
+    },
+    "foundation_vm_ip": "192.0.2.5",
+    "foundation_vm_port": 8000,
+    "foundation_vm_scheme": "http",
+    "hypervisor_credential": "webinar-hypervisor",
+    "cluster_credential": "test-cvm-credential",
+    "foundation_vm_options": {
+      "hardware_platform": "dell_xc",
+      "rdma_passthrough": false,
+      "lag_type": "none",
+      "lacp_rate": "fast",
+      "skip_network_check": false
+    },
+    "aos_hypervisor_images": {
+      "hypervisor_type": "AHV",
+      "aos_package": "nutanix_installer_package-webinar.tar.gz",
+      "hypervisor_iso": "AHV-webinar.iso"
+    },
+    "foundation_vm_execution": {
+      "version_path": "version",
+      "factory_config_path": "get_factory_config",
+      "submit_path": "image_nodes",
+      "ipmi_config_path": "ipmi_config",
+      "live_submit_enabled": false,
+      "progress_path": "progress",
+      "abort_path": "abort_session"
+    },
+    "common_network_settings": {
+      "dns_servers": [
+        "192.0.2.53"
+      ],
+      "ntp_servers": [
+        "time.webinar.example.invalid"
+      ]
+    },
+    "create_clusters": [
+      {
+        "cluster_name": "ZTFLAB01-ATLAS",
+        "cluster_vip": "192.0.2.20",
+        "redundancy_factor": 2,
+        "timezone": "Europe/London",
+        "host_gateway": "192.0.2.1",
+        "host_netmask": "255.255.255.0",
+        "cvm_gateway": "192.0.2.1",
+        "cvm_netmask": "255.255.255.0",
+        "ipmi_gateway": "198.51.100.1",
+        "ipmi_netmask": "255.255.255.0",
+        "ssh_using_password": true,
+        "nodes_list": [
+          {
+            "block_serial": "WEBINAR-BLOCK-01",
+            "node_serial": "WEBINAR-NODE-01",
+            "node_position": "A",
+            "node_role": "hyperconverged",
+            "ipmi_credential_ref": "webinar-idrac",
+            "cvm_ip": "192.0.2.21",
+            "host_ip": "192.0.2.31",
+            "ipmi_ip": "198.51.100.41",
+            "ipmi_configure_now": false,
+            "hypervisor_hostname": "webinar-ahv-01",
+            "cvm_ram_gb": 32
+          },
+          {
+            "block_serial": "WEBINAR-BLOCK-02",
+            "node_serial": "WEBINAR-NODE-02",
+            "node_position": "A",
+            "node_role": "hyperconverged",
+            "ipmi_credential_ref": "webinar-idrac",
+            "cvm_ip": "192.0.2.22",
+            "host_ip": "192.0.2.32",
+            "ipmi_ip": "198.51.100.42",
+            "ipmi_configure_now": false,
+            "hypervisor_hostname": "webinar-ahv-02",
+            "cvm_ram_gb": 32
+          },
+          {
+            "block_serial": "WEBINAR-BLOCK-03",
+            "node_serial": "WEBINAR-NODE-03",
+            "node_position": "A",
+            "node_role": "hyperconverged",
+            "ipmi_credential_ref": "webinar-idrac",
+            "cvm_ip": "192.0.2.23",
+            "host_ip": "192.0.2.33",
+            "ipmi_ip": "198.51.100.43",
+            "ipmi_configure_now": false,
+            "hypervisor_hostname": "webinar-ahv-03",
+            "cvm_ram_gb": 32
+          }
+        ]
+      }
+    ]
+  },
+  "configs": {
+    "01_ZTFLAB01-ATLAS_initial_config_admin_pwd.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-cvm-credential\n    new_pe_admin_credential: test-ztflab01-pe-admin-new\n",
+    "02_ZTFLAB01-ATLAS_initial_config_eula_pulse.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    eula:\n      username: Test Administrator\n      company_name: Fictitious Cluster Test Lab\n      job_title: Test Infrastructure Administrator\n    enable_pulse: false\n",
+    "03_ZTFLAB01-ATLAS_DSIP.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    dsip: 192.0.2.40\n",
+    "04_ZTFLAB01-ATLAS_HA.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    ha_reservation:\n      enable_failover: true\n      num_host_failure_to_tolerate: 1\n",
+    "05_ZTFLAB01-ATLAS_Rebuild_Reservation.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    enable_rebuild_reservation: true\n",
+    "06_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-A1.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC1-DC2-A1\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "07_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-A12.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC1-DC2-A12\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "08_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-NOSYNC.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC1-DC2-NOSYNC\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "09_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-S0.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC1-DC2-S0\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "10_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC2-DC1-A1.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC2-DC1-A1\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "11_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC2-DC1-A12.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC2-DC1-A12\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "12_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC2-DC1-S0.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    containers:\n    - name: ZTFLAB01-ATLAS-DC2-DC1-S0\n      replication_factor: 2\n      advertisedCapacity_in_gb: 55481\n      reserved_in_gb: 0\n      compression_enabled: true\n      compression_delay_in_secs: 0\n      erasure_code: 'OFF'\n      on_disk_dedup: 'OFF'\n      nfsWhitelistAddress: []\n",
+    "13_ZTFLAB01-ATLAS_Set_Prism_Login_Title.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\nprism_login_title_verify_tls: true\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n    prism_login_title: ZTFLAB01-ATLAS\n",
+    "16_ZTFLAB01-ATLAS_register PE to PC.yml": "# SIMULATED PUBLIC DEMO. Documentation addresses and credential references only.\npc_ip: 198.51.100.10\npc_credential: test-pc-user\nclusters:\n  192.0.2.20:\n    name: ZTFLAB01-ATLAS\n    pe_credential: test-ztflab01-pe-admin-new\n",
+    "create_foundation_vm_cluster.yml": "ztf_orchestrator:\n  foundation_target: foundation_vm\n  executor: orchestrator_foundation_vm_v1\n  execution_status: controlled_mutation\nfoundation_vm_ip: 192.0.2.5\nfoundation_vm_port: 8000\nfoundation_vm_scheme: http\nhypervisor_credential: webinar-hypervisor\ncluster_credential: test-cvm-credential\nfoundation_vm_options:\n  hardware_platform: dell_xc\n  rdma_passthrough: false\n  lag_type: none\n  lacp_rate: fast\n  skip_network_check: false\naos_hypervisor_images:\n  hypervisor_type: AHV\n  aos_package: nutanix_installer_package-webinar.tar.gz\n  hypervisor_iso: AHV-webinar.iso\nfoundation_vm_execution:\n  version_path: version\n  factory_config_path: get_factory_config\n  submit_path: image_nodes\n  ipmi_config_path: ipmi_config\n  live_submit_enabled: false\n  progress_path: progress\n  abort_path: abort_session\ncommon_network_settings:\n  dns_servers:\n    - 192.0.2.53\n  ntp_servers:\n    - time.webinar.example.invalid\ncreate_clusters:\n  - cluster_name: ZTFLAB01-ATLAS\n    cluster_vip: 192.0.2.20\n    redundancy_factor: 2\n    timezone: Europe/London\n    host_gateway: 192.0.2.1\n    host_netmask: 255.255.255.0\n    cvm_gateway: 192.0.2.1\n    cvm_netmask: 255.255.255.0\n    ipmi_gateway: 198.51.100.1\n    ipmi_netmask: 255.255.255.0\n    ssh_using_password: true\n    nodes_list:\n      - block_serial: WEBINAR-BLOCK-01\n        node_serial: WEBINAR-NODE-01\n        node_position: A\n        node_role: hyperconverged\n        ipmi_credential_ref: webinar-idrac\n        cvm_ip: 192.0.2.21\n        host_ip: 192.0.2.31\n        ipmi_ip: 198.51.100.41\n        ipmi_configure_now: false\n        hypervisor_hostname: webinar-ahv-01\n        cvm_ram_gb: 32\n      - block_serial: WEBINAR-BLOCK-02\n        node_serial: WEBINAR-NODE-02\n        node_position: A\n        node_role: hyperconverged\n        ipmi_credential_ref: webinar-idrac\n        cvm_ip: 192.0.2.22\n        host_ip: 192.0.2.32\n        ipmi_ip: 198.51.100.42\n        ipmi_configure_now: false\n        hypervisor_hostname: webinar-ahv-02\n        cvm_ram_gb: 32\n      - block_serial: WEBINAR-BLOCK-03\n        node_serial: WEBINAR-NODE-03\n        node_position: A\n        node_role: hyperconverged\n        ipmi_credential_ref: webinar-idrac\n        cvm_ip: 192.0.2.23\n        host_ip: 192.0.2.33\n        ipmi_ip: 198.51.100.43\n        ipmi_configure_now: false\n        hypervisor_hostname: webinar-ahv-03\n        cvm_ram_gb: 32\n"
+  },
+  "atlasSteps": [
+    [
+      "01",
+      "Initial PE admin password",
+      "01_ZTFLAB01-ATLAS_initial_config_admin_pwd.yml",
+      240,
+      243
+    ],
+    [
+      "02",
+      "EULA and Pulse",
+      "02_ZTFLAB01-ATLAS_initial_config_eula_pulse.yml",
+      243,
+      246
+    ],
+    [
+      "03",
+      "Data Services IP",
+      "03_ZTFLAB01-ATLAS_DSIP.yml",
+      246,
+      249
+    ],
+    [
+      "04",
+      "HA reservation",
+      "04_ZTFLAB01-ATLAS_HA.yml",
+      249,
+      252
+    ],
+    [
+      "05",
+      "Rebuild reservation",
+      "05_ZTFLAB01-ATLAS_Rebuild_Reservation.yml",
+      252,
+      255
+    ],
+    [
+      "06",
+      "Create ZTFLAB01-ATLAS-DC1-DC2-A1",
+      "06_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-A1.yml",
+      255,
+      258
+    ],
+    [
+      "07",
+      "Create ZTFLAB01-ATLAS-DC1-DC2-A12",
+      "07_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-A12.yml",
+      258,
+      261
+    ],
+    [
+      "08",
+      "Create ZTFLAB01-ATLAS-DC1-DC2-NOSYNC",
+      "08_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-NOSYNC.yml",
+      261,
+      264
+    ],
+    [
+      "09",
+      "Create ZTFLAB01-ATLAS-DC1-DC2-S0",
+      "09_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC1-DC2-S0.yml",
+      264,
+      267
+    ],
+    [
+      "10",
+      "Create ZTFLAB01-ATLAS-DC2-DC1-A1",
+      "10_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC2-DC1-A1.yml",
+      267,
+      270
+    ],
+    [
+      "11",
+      "Create ZTFLAB01-ATLAS-DC2-DC1-A12",
+      "11_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC2-DC1-A12.yml",
+      270,
+      273
+    ],
+    [
+      "12",
+      "Create ZTFLAB01-ATLAS-DC2-DC1-S0",
+      "12_ZTFLAB01-ATLAS_Create ZTFLAB01-ATLAS-DC2-DC1-S0.yml",
+      273,
+      276
+    ],
+    [
+      "13",
+      "Prism login title",
+      "13_ZTFLAB01-ATLAS_Set_Prism_Login_Title.yml",
+      276,
+      279
+    ],
+    [
+      "16",
+      "Register PE to PC",
+      "16_ZTFLAB01-ATLAS_register PE to PC.yml",
+      279,
+      282
+    ]
+  ]
+}

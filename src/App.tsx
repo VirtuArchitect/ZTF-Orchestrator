@@ -16,6 +16,7 @@ import Clusters from './pages/Clusters'
 import ClusterCentre from './pages/ClusterCentre'
 import DeploymentHandover from './pages/DeploymentHandover'
 import StartHere, { LandingPage, OperatorJourney } from './pages/StartHere'
+import DeploymentDemo from './pages/DeploymentDemo'
 import Setup         from './pages/Setup'
 import GlobalConfig  from './pages/GlobalConfig'
 import Workflows     from './pages/Workflows'
@@ -98,6 +99,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
 
         {/* Protected */}
+        {import.meta.env.VITE_ZTF_DEMO === 'true' && <Route path="/deployment-demo" element={<RequireAuth><DeploymentDemo /></RequireAuth>} />}
         <Route path="/" element={
           <RequireAuth><LandingPage /></RequireAuth>
         } />
