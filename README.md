@@ -122,6 +122,12 @@ matrix, full source coverage and remaining gaps. Request and approval processes
 remain external; unknown vendor or network facts remain visible.
 
 
+Demo builds include **Start Here > Open deployment demo**, a four-minute Foundation VM
+installation rehearsal followed by a 42-second ATLAS post-configuration pipeline.
+It shows six installation phases, three simulated nodes, DC1/DC2 storage names,
+review/confirmation and reset controls. All progress is generated inside the browser;
+no infrastructure or credential store is contacted. See the [demo guide](docs/demo/README.md).
+
 The interactive demo uses the console navigation and retains its simulated-data banner;
 website navigation stays on the public landing and documentation pages.
 
@@ -168,14 +174,15 @@ execution, verification and recovery guidance.
 [Historical release candidate v1.8.5-rc1](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/tag/v1.8.5-rc1) |
 [Current source and appliance status](docs/current-status.md)
 
-[![ZTF-Orchestrator console Overview in light mode with simulated data, captured 8 December 2026](docs/assets/console-captures/2026-12-08/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
+[![ZTF-Orchestrator console Overview in light mode with simulated data, captured 16 December 2026](docs/assets/console-captures/2026-12-16/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/demo/)
 
-*Console captured 8 December 2026 at source `7b5d9df`, in light mode with
-simulated data. These captures use the normal console layout, without the public
-website navigation. They do not establish hardware validation, completed UAT or
-production readiness. [Capture details](docs/assets/console-captures/2026-12-08/README.md).*
+*Console captured 16 December 2026 from the public demo at source `a107804`,
+in light mode with fictional records and the simulation banner retained.
+Historical fixture timestamps are separate from capture time. These images do
+not establish hardware validation, completed UAT or production readiness.
+[Capture details](docs/assets/console-captures/2026-12-16/README.md).*
 
-[![Watch the simulated walkthrough with English narration](docs/assets/console-captures/2026-12-08/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=23)
+[![Watch the simulated walkthrough with English narration](docs/assets/console-captures/2026-12-16/overview.png)](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/?part=23)
 
 The walkthrough uses light-mode console screens, simulated deployment progress,
 English narration and English captions. No live infrastructure actions are shown.
@@ -567,33 +574,42 @@ The **27 November 2026** edition replaces Parts 05 and 18–21 with approved Eng
 See [video transcripts and captions](docs/user-guide-videos.md).
 
 <details>
-<summary>Current console screenshots with simulated data (8 December 2026)</summary>
+<summary>Current console screenshots with simulated data (16 December 2026)</summary>
 
-Captured from the normal console frontend at source `7b5d9df` with synthetic
-responses from the repository documentation fixtures. The public website menu
-is absent; the actual console sidebar and page header are retained. The dataset
-and fixed browser clock retain the example date of 2 November 2026. No live
-credentials or infrastructure are used. These screenshots do not establish
-completed UAT or production readiness; v1.8.4 remains stable.
+Captured from the public demo at source `a107804` with fictional records.
+The actual console sidebar, page header and simulation banner are retained.
+The fixture keeps November example timestamps; displayed evidence age and
+clock advisories are not live operational findings. No live credentials or
+infrastructure are used. These screenshots do not establish completed UAT or
+production acceptance. v1.8.5 is the stable release channel with its documented
+site-UAT and soak exceptions.
 
 | Overview | Deployment prerequisites |
 |---|---|
-| ![Overview - simulated console data](docs/assets/console-captures/2026-12-08/overview.png) | ![Deployment prerequisites - simulated console data](docs/assets/console-captures/2026-12-08/deploy.png) |
+| ![Overview - simulated console data](docs/assets/console-captures/2026-12-16/overview.png) | ![Deployment prerequisites - simulated console data](docs/assets/console-captures/2026-12-16/deploy.png) |
 
 | YAML Studio | Cluster-organised pipelines |
 |---|---|
-| ![YAML Studio - simulated console data](docs/assets/console-captures/2026-12-08/yaml-studio.png) | ![Pipelines - simulated console data](docs/assets/console-captures/2026-12-08/pipelines.png) |
+| ![YAML Studio - simulated console data](docs/assets/console-captures/2026-12-16/yaml-studio.png) | ![Pipelines - simulated console data](docs/assets/console-captures/2026-12-16/pipelines.png) |
 
 | Scoped access and permission profiles | Recovery workspace |
 |---|---|
-| ![Access Control - simulated console data](docs/assets/console-captures/2026-12-08/access-control.png) | ![Recovery - simulated console data](docs/assets/console-captures/2026-12-08/recovery.png) |
+| ![Access Control - simulated console data](docs/assets/console-captures/2026-12-16/access-control.png) | ![Recovery - simulated console data](docs/assets/console-captures/2026-12-16/recovery.png) |
 
 | Monitor and verify | Guided appliance updates |
 |---|---|
-| ![Monitor and verify - simulated console data](docs/assets/console-captures/2026-12-08/monitor.png) | ![Guided updates - simulated console data](docs/assets/console-captures/2026-12-08/appliance-updates.png) |
+| ![Monitor and verify - simulated console data](docs/assets/console-captures/2026-12-16/monitor.png) | ![Guided updates - simulated console data](docs/assets/console-captures/2026-12-16/appliance-updates.png) |
 
-[Console capture details](docs/assets/console-captures/2026-12-08/README.md)
-| [Capture provenance](docs/assets/console-captures/2026-12-08/capture-provenance.json)
+| Start Here | Fleet Operations |
+|---|---|
+| ![Start Here - simulated console data](docs/assets/console-captures/2026-12-16/start.png) | ![Fleet Operations - simulated saved records](docs/assets/console-captures/2026-12-16/fleet.png) |
+
+| Cluster Workspace | Approval Gates |
+|---|---|
+| ![Cluster Workspace - simulated recorded work](docs/assets/console-captures/2026-12-16/cluster-workspace.png) | ![Approval Gates - simulated requests](docs/assets/console-captures/2026-12-16/approvals.png) |
+
+[Console capture details](docs/assets/console-captures/2026-12-16/README.md)
+| [Capture provenance](docs/assets/console-captures/2026-12-16/capture-provenance.json)
 | [Historical public-demo media](https://www.johngoulden.de/projects/ztf-orchestrator.html#candidate-walkthrough)
 
 </details>

@@ -23,6 +23,7 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
   const passwordSetupStarted = useRef(false)
   const evtSourceRef = useRef<EventSource | null>(null)
   const showNativeFoundationProgress = workflow === 'native-foundation-deploy' && !dryRun
+  const simulatedDeployment = import.meta.env.VITE_ZTF_DEMO === 'true' && extraParams?.demoScenario === 'atlas'
   const [foundationStatus, setFoundationStatus] = useState<FoundationDeploymentStatus>()
   const [progress, setProgress] = useState<ExecutionProgress>({
     phase: dryRun ? 'Running pre-flight checks' : 'Queued',
@@ -31,7 +32,7 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
     estimated: true,
   })
 
-  const execute = async () => {
+  const execute = async (ignoreResponse: () => boolean) => {
     const id = Date.now().toString()
     startExecution(id, workflow)
 
@@ -48,6 +49,7 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     })
+    if (ignoreResponse()) { await resp.body?.cancel(); return }
 
     if (!resp.ok) {
       const data = await resp.json().catch(() => ({}))
@@ -71,6 +73,7 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
 
     while (true) {
       const { done, value } = await reader.read()
+      if (ignoreResponse()) { await reader.cancel(); return }
       if (done) break
 
       buffer += decoder.decode(value, { stream: true })
@@ -130,8 +133,10 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
     // StrictMode replays effects in development; never submit this credential mutation twice.
     if (workflow === PASSWORD_SETUP_WORKFLOW && passwordSetupStarted.current) return
     passwordSetupStarted.current = true
-    execute()
+    let disposed = false
+    execute(() => simulatedDeployment && disposed)
     return () => {
+      disposed = true
       evtSourceRef.current?.close()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -152,8 +157,8 @@ export default function ExecutionModal({ onClose, workflow, configContent, confi
               <p className="text-xs text-gray-500">{dryRun ? 'Pre-flight checks - no changes will be made' : configFile}</p>
             </div>
           </div>
-          {runningExecution?.status !== 'running' && (
-            <button onClick={onClose} className="btn-ghost p-1.5">
+          {(runningExecution?.status !== 'running' || simulatedDeployment) && (
+            <button onClick={onClose} aria-label="Close execution progress" className="btn-ghost p-1.5">
               <X size={16} />
             </button>
           )}

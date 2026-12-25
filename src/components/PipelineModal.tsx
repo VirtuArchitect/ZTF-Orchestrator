@@ -16,6 +16,9 @@ interface Props {
 }
 
 export default function PipelineModal({ pipeline, onClose }: Props) {
+  const atlasSimulation = import.meta.env.VITE_ZTF_DEMO === 'true' && pipeline.id === 'demo-atlas-post-configuration'
+  const [atlasConfirmation, setAtlasConfirmation] = useState('')
+  const [atlasConfirmed, setAtlasConfirmed] = useState(false)
   const setupSteps = pipeline.steps.filter(s => s.workflow === PASSWORD_SETUP_WORKFLOW)
   const needsSetup = setupSteps.length > 0
   const passwordCapability = useInitialPasswordSetupCapability(needsSetup)
@@ -31,6 +34,7 @@ export default function PipelineModal({ pipeline, onClose }: Props) {
   const [status,      setStatus]      = useState<'running' | 'success' | 'failed'>('running')
 
   useEffect(() => {
+    if (atlasSimulation && !atlasConfirmed) return
     if (needsSetup && !setupRequest) return
     let cancelled = false
 
@@ -44,7 +48,7 @@ export default function PipelineModal({ pipeline, onClose }: Props) {
         .filter(id => ['ChangeDefaultAdminPasswordPe', 'CreateLocalUsersPe'].includes(id)))]
       const needsConfirmation = privilegedScripts.length > 0
       const phrase = `RUN ${privilegedScripts.join(',')}`
-      if (needsConfirmation && window.prompt(`This pipeline changes Prism Element administrative access. Type exactly: ${phrase}`) !== phrase) {
+      if (needsConfirmation && !atlasSimulation && window.prompt(`This pipeline changes Prism Element administrative access. Type exactly: ${phrase}`) !== phrase) {
         setStatus('failed')
         appendLog('stderr', 'PE administration cancelled before execution.')
         return
@@ -107,9 +111,18 @@ export default function PipelineModal({ pipeline, onClose }: Props) {
     void run().catch(() => { if (!cancelled) { appendLog('stderr', 'Pipeline request failed. Review server state before retrying.'); setStatus('failed') } })
     return () => { cancelled = true }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setupRequest])
+  }, [setupRequest, atlasConfirmed])
 
   const done = status !== 'running'
+
+  if (atlasSimulation && !atlasConfirmed) return <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-6">
+    <section role="dialog" aria-label="Review simulated ATLAS pipeline" className="card w-full max-w-2xl space-y-4">
+      <h3 className="font-semibold">Review simulated ATLAS pipeline</h3>
+      <p className="text-sm">This browser-only example illustrates PE administrative access and 14 post-configuration stages. No passwords are resolved and no cluster is contacted.</p>
+      <label className="block text-sm">Pipeline confirmation: RUN ChangeDefaultAdminPasswordPe<input aria-label="Pipeline confirmation" className="input w-full mt-2" value={atlasConfirmation} onChange={event => setAtlasConfirmation(event.target.value)} /></label>
+      <div className="flex gap-3"><button className="btn-primary" disabled={atlasConfirmation !== 'RUN ChangeDefaultAdminPasswordPe'} onClick={() => setAtlasConfirmed(true)}>Run simulated pipeline</button><button className="btn-secondary" onClick={onClose}>Cancel</button></div>
+    </section>
+  </div>
 
   if (needsSetup && !setupRequest) return <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-6">
     <section role="dialog" aria-label="Approve initial password setup pipeline" className="card w-full max-w-2xl space-y-4 max-h-[90vh] overflow-auto">

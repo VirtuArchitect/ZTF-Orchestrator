@@ -4478,6 +4478,10 @@ export default function WorkflowDetail() {
       }
     >
       {/* Back + Info */}
+      {import.meta.env.VITE_ZTF_DEMO === 'true' && isFoundationVmWorkflow && <section className="card mb-5">
+        <p className="text-sm text-gray-400">See the timed Foundation installation phases and ATLAS post-configuration pipeline with fictional targets.</p>
+        <Link to="/deployment-demo" className="btn-primary inline-flex mt-3">Open deployment demo</Link>
+      </section>}
       {['cluster-create', 'cluster-create-foundation-vm', 'cluster-create-standalone-fca'].includes(workflow.id) && (
         <div className="card mb-5 flex flex-wrap items-center gap-4 text-sm">
           <Link to="/start/deploy" className="text-nutanix-cyan">Deployment guidance</Link>

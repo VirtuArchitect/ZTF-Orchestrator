@@ -2,6 +2,7 @@ import { useStore } from './store'
 import { APP_VERSION } from './version'
 import { fromYaml } from './utils/yaml'
 import { emptyOrganization, type CredentialOrganization } from './utils/credentialOrganization'
+import { deploymentConfigs, deploymentScenario, demoPipeline } from './demo/deploymentScenario'
 
 let demoConfigOrganization = { version: 1, revision: 0, assignments: {} as Record<string, { groupId: string; purpose: string }> }
 let demoCredentialOrganization: CredentialOrganization = emptyOrganization()
@@ -435,6 +436,8 @@ async function demoResponse(request: Request) {
 
   if (path === '/health') return json({ status: 'healthy', version: APP_VERSION, installed: DEMO_INSTALLED_BUILD, storage: 'demo', ztf: { installed: true } })
   if (!path.startsWith('/api/')) return null
+  const deploymentResponse = await deploymentScenario.response(request)
+  if (deploymentResponse) return deploymentResponse
 
   if (path === '/api/access/admin/bulk' && method === 'GET') return json({
     document: { version: 1, revision: 0, profiles: [
@@ -614,7 +617,7 @@ async function demoResponse(request: Request) {
         demo: true,
       }, { status: 202 })
     }
-    return json(jobs)
+    return json([...deploymentScenario.jobs(), ...jobs])
   }
   if (path.startsWith('/api/jobs?') || path === '/api/jobs/') return json(jobs)
   if (path === '/api/drift') return method === 'DELETE' ? okAction('Drift history clear simulated.') : json(driftRuns)
@@ -646,12 +649,15 @@ async function demoResponse(request: Request) {
   }
   if (path.includes('/run-now')) return okAction('Schedule run simulated.')
   if (path.startsWith('/api/schedules/')) return okAction('Schedule update simulated.')
-  if (path === '/api/configs') return json(Object.entries(configs).map(([name, content]) => ({
+  if (path === '/api/configs') return json(Object.entries({ ...configs, ...deploymentConfigs }).map(([name, content]) => ({
     name, size: new TextEncoder().encode(content).length, modified: iso(90),
   })))
   if (path.startsWith('/api/configs/')) {
     const parts = path.split('/')
     const name = decodeURIComponent(parts[3] || '')
+    if (name in deploymentConfigs) return method === 'GET'
+      ? json({ name, content: deploymentConfigs[name], sha256: demoHash(deploymentConfigs[name]), simulated: true })
+      : json({ error: 'The ATLAS simulation examples are read-only.' }, { status: 405 })
     if (path.endsWith('/backups')) return json([{ version: 1, modified: new Date(iso(120)).getTime() / 1000, size: new TextEncoder().encode(configs[name] || '').length }])
     if (path.includes('/restore/')) return okAction('Config restore simulated.')
     if (method === 'DELETE') return okAction('Config delete simulated.')
@@ -840,7 +846,7 @@ async function demoResponse(request: Request) {
   }
   if (path.startsWith('/api/recovery/')) return json({ error: 'Recovery detail, changes and execution require a connected authorised backend. Demo records are illustrative only.' }, { status: 403 })
   if (path === '/api/pipelines/actions') return json({ actions: ['config-cluster', 'pod-config', 'initial-host-cvm-password-setup', 'ChangeDefaultAdminPasswordPe', 'CreateLocalUsersPe', 'SetPrismLoginTitlePe'].map(id => ({ id, available: true, reason: '' })) })
-  if (path === '/api/pipelines') return json([{...studioDemoPipeline, createdAt: iso(800), updatedAt: iso(90)}])
+  if (path === '/api/pipelines') return json([demoPipeline, {...studioDemoPipeline, createdAt: iso(800), updatedAt: iso(90)}])
   if (path.startsWith('/api/pipelines/')) return okAction('Pipeline action simulated.')
   if (path === '/api/parallel-runs') return json([])
   if (path.startsWith('/api/parallel-runs')) return okAction('Parallel run action simulated.')
