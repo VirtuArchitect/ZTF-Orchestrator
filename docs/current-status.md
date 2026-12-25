@@ -1,5 +1,26 @@
 # Current documentation and appliance build
 
+## Published package currency: 15 December 2026
+
+The latest published cumulative application update is **v1.8.5-a852880**, from
+source `a85288017b69bd6284f3ad72425a8e51cd0c1b23`.
+[ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.zip),
+[matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.zip.sha256),
+[installation instructions](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.instructions.md)
+and [verification receipt](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.verification.json)
+identify this exact package. The original stable ZIP and factory QCOW2 images
+retain their own source baselines. This ZIP is not a documentation pack or full disk.
+Import stages files without activating the update or executing the host installer.
+The receipt separates local Docker/package checks from unperformed Ubuntu/systemd
+appliance activation and live cluster deployment/recovery. Stable release
+exceptions remain distinct from completed site acceptance.
+
+Current source includes the [Fleet Operations and Handover guide](fleet-operations-handover.md),
+cluster workspace, Local credential defaults, Start Here saved-work guidance and
+guarded [cluster-record removal](cluster-operations.md). Saved-record checks are
+not live probes; handover reports are retained evidence, not fresh verification.
+Record removal does not delete physical infrastructure or retained execution history.
+
 Updated source adds a [cluster-centred administrator workspace](cluster-workspace.md)
 under **Clusters > Open workspace**. It brings existing recorded deployment,
 pipeline, recovery and approval context together without submitting work or
@@ -22,8 +43,10 @@ on a real AHV appliance remain distinct from build success.
 The [stable documentation and media edition](stable-documentation-media.md)
 refreshes the combined Word/PDF guide, source PDFs, current console figures and
 tutorials. Eleven approved narration revisions use the existing approved voice,
-light mode and English captions. The source edition is prepared locally and
-requires separate publication; existing Release downloads remain unchanged.
+light mode and English captions. The 8 December source edition was published on 9 December. Later dated
+resource editions have separate publication manifests and checksums; earlier
+Release downloads retain their original contents. See the publication state in
+[stable documentation and media](stable-documentation-media.md#publication-state).
 
 
 ## Connectivity addition : 30 November 2026
@@ -47,7 +70,7 @@ an update ZIP and a factory QCOW2 image are separate artifacts.
 
 ## Earlier controlled-UAT update and media : 28 November 2026
 
-The current consolidated offline update is **v1.8.5-rc1-85bcac6**, built from
+At that review date, the consolidated offline update was **v1.8.5-rc1-85bcac6**, built from
 source `85bcac6459f88442e8e2493e349a167d50850ee4`.
 [Update ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ztf-update-v1.8.5-rc1-85bcac6.zip) ·
 [Matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ztf-update-v1.8.5-rc1-85bcac6.zip.sha256) ·
@@ -67,8 +90,8 @@ simulated controlled-UAT candidate screens from source `85bcac6`. Historical med
 retains its original dates and scope. Media, mocked tests and package checks do
 not establish live appliance activation, completed hardware UAT or production acceptance.
 
-**v1.8.4 remains latest stable; v1.8.5-rc1 and its source-specific builds remain
-controlled-UAT prereleases.** The [original 17 October candidate receipt](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/VALIDATION-v1.8.5-rc1.md)
+**At the 28 November review, v1.8.4 was latest stable and v1.8.5-rc1 builds
+were controlled-UAT prereleases. v1.8.5 became stable on 8 December.** The [original 17 October candidate receipt](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/VALIDATION-v1.8.5-rc1.md)
 retains its open UAT, recovery and soak gates. Later operator-reported successes
 are separate evidence and do not close every version-specific acceptance gate.
 Native Foundation provider-adapter review remains distinct from governed classic

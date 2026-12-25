@@ -8,7 +8,7 @@ as completed.
 
 ## Guides and figures
 
-The current Administrator and User Guide is available as
+The 8 December Administrator and User Guide edition is retained as
 [PDF](manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.pdf)
 and [editable Word](manuals/current/ZTF-Orchestrator-Administrator-and-User-Guide-v1.8.5-2026-12-08.docx).
 It retains the ZTF cover, Arial typography, portrait page geometry and document
@@ -27,8 +27,10 @@ No live appliance or Nutanix cluster supplied the records.
 ## Tutorial edition
 
 The [current player](https://virtuarchitect.github.io/ZTF-Orchestrator/tutorials/)
-provides 23 core videos, the extended deployment-and-pipeline walkthrough, and
-the Connectivity supplement. The stable ZIPs include an offline player,
+retains the 23 core videos and adds dated supplements. The original stable
+edition included deployment progress and Connectivity; Connection Profiles,
+Cluster Workspace and Fleet Operations/Handover bring the 14 December complete
+collection to 28 tutorials. The stable ZIPs include an offline player,
 transcripts, English SRT/VTT captions and chapters.
 
 The exact revised narration for Parts 00, 02, 06, 07, 08, 10, 11, 16, 18, 20 and
@@ -68,7 +70,25 @@ measure deployment time.
 
 ## Publication state
 
-This source edition and its downloadable archives are prepared locally. They
-are not GitHub Release assets until separately published. Existing Release
-assets and their checksums remain immutable. Live links must be verified after
-publication; a local build is not a Pages deployment.
+The 8 December documentation/media edition was published to the v1.8.5 Release
+on 9 December. Frozen authoring receipts describing locally prepared output
+retain their original pre-publication scope; they do not describe the current
+availability of those downloads.
+
+The current offline resource package edition is **14 December 2026**, published
+from source `0f411dc250176629b4828ccd820809e907fac6de` with PR #274. The core
+contains 23 tutorials; the complete pack contains 28, including Connection
+Profiles, Cluster Workspace and Fleet Operations/Handover supplements.
+[Complete tutorial ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-14.zip),
+[matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-14.zip.sha256),
+[documentation/media pack](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-v1.8.5-Documentation-and-Media-2026-12-14.zip)
+and [publication manifest](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Offline-Resources-v1.8.5-2026-12-14.json)
+identify the package edition and payload hashes. Per-document review dates and
+source identities remain separate from package assembly dates. Use the
+[current PDF library](https://virtuarchitect.github.io/ZTF-Orchestrator/documentation/)
+for later guide editions and their individual checksums.
+
+Earlier release assets, PDFs and recordings retain their original contents and
+provenance. Documentation/video ZIPs do not install application code or update
+factory images. Simulated illustrations and package checks do not establish
+live hardware acceptance or close site-UAT and soak exceptions.
