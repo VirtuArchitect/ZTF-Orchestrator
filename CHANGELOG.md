@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace branch-name slashes with hyphens in appliance-kit archive filenames and quote the output path. Manual packaging now supports branch refs such as `fix/example` while retaining existing tag filenames, the named ZIP artifact and package contents. No application or installed appliance changes are included.
+
 - Refresh CI, Pages, container and appliance publishing Actions to verified, commit-pinned Node.js 24 releases. Use Node.js 24 for frontend builds and retain named ZIP artifacts, existing publication gates and release channels. No application, production appliance or native replacement changes are included.
 
 - Add a browser-only deployment rehearsal to the static demo Start Here page: four-minute Foundation VM installation with six phases and node progress, followed by the 42-second, 14-step ATLAS post-configuration pipeline with DC1/DC2 storage names. Include simulated review/confirmation and reset controls. No infrastructure, credentials or appliance execution is connected.
