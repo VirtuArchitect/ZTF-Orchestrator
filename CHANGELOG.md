@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refresh CI, Pages, container and appliance publishing Actions to verified, commit-pinned Node.js 24 releases. Use Node.js 24 for frontend builds and retain named ZIP artifacts, existing publication gates and release channels. No application, production appliance or native replacement changes are included.
+
 - Add a browser-only deployment rehearsal to the static demo Start Here page: four-minute Foundation VM installation with six phases and node progress, followed by the 42-second, 14-step ATLAS post-configuration pipeline with DC1/DC2 storage names. Include simulated review/confirmation and reset controls. No infrastructure, credentials or appliance execution is connected.
 
 - Identify John Goulden as the sole ZTF-Orchestrator contributor and maintainer in project attribution, the Settings About panel, package/container metadata, support guidance and future documentation metadata. Refresh four source-aligned PDF editions and provenance while preserving their historical copies, MIT permissions, third-party notices and historical release records.

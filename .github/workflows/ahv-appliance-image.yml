@@ -290,8 +290,9 @@ jobs:
 
       - name: Upload Packer failure diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          archive: true
           name: ztf-orchestrator-ahv-qcow2-diagnostics-${{ steps.vars.outputs.artifact_suffix }}
           path: appliance/packer/diagnostics/
           if-no-files-found: warn
@@ -302,8 +303,9 @@ jobs:
           sha256sum output/*.qcow2 > "output/SHA256SUMS-${{ steps.vars.outputs.artifact_suffix }}.txt"
 
       - name: Upload QCOW2 artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          archive: true
           name: ztf-orchestrator-ahv-qcow2-${{ steps.vars.outputs.artifact_suffix }}
           path: |
             appliance/packer/output/*.qcow2
@@ -311,8 +313,9 @@ jobs:
           if-no-files-found: error
 
       - name: Upload release metadata artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          archive: true
           name: ztf-orchestrator-ahv-qcow2-metadata-${{ steps.vars.outputs.artifact_suffix }}
           path: appliance/packer/output/SHA256SUMS-*.txt
           if-no-files-found: error
@@ -326,7 +329,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Download release metadata artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: ztf-orchestrator-ahv-qcow2-metadata-*
           path: release-assets
@@ -353,7 +356,7 @@ jobs:
           } > "release-assets/AHV-APPLIANCE-ARTIFACTS-${GITHUB_REF_NAME}.md"
 
       - name: Attach appliance metadata to release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}

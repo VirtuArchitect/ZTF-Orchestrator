@@ -30,8 +30,9 @@ jobs:
           tar -czf artifacts/ztf-orchestrator-appliance-kit-${GITHUB_REF_NAME:-dev}.tar.gz appliance README.md .env.example
 
       - name: Upload appliance kit
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          archive: true
           name: ztf-orchestrator-appliance-kit
           path: artifacts/*.tar.gz
           if-no-files-found: error
