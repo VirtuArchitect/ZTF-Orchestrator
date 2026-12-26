@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "workflow": "config-cluster",
+  "configFile": "demo-cluster-ntp.yml",
+  "proposedSha256": "8923b5f0395ee44040ee1a92898e89201663518c7fcc59a086603557e867e06c",
+  "baseline": {
+    "status": "operator_supplied",
+    "source": "SIMULATED readback, fictional cluster NTP settings. No live collection.",
+    "capturedAt": "2026-01-01T10:00:00Z",
+    "content": "{\n  \"clusters\": {\n    \"192.0.2.10\": {\n      \"name\": \"SIMULATED-CLUSTER\",\n      \"ntp_servers_list\": [\n        \"192.0.2.20\"\n      ]\n    }\n  }\n}\n"
+  },
+  "proposed": "{\n  \"clusters\": {\n    \"192.0.2.10\": {\n      \"name\": \"SIMULATED-CLUSTER\",\n      \"ntp_servers_list\": [\n        \"192.0.2.21\"\n      ]\n    }\n  }\n}\n",
+  "diff": "--- before (operator-supplied)\n+++ after (proposed)\n@@ -3,7 +3,7 @@\n     \"192.0.2.10\": {\n       \"name\": \"SIMULATED-CLUSTER\",\n       \"ntp_servers_list\": [\n-        \"192.0.2.20\"\n+        \"192.0.2.21\"\n       ]\n     }\n   }\n",
+  "comparison": "changed",
+  "limitations": "Offline comparison of normalised supplied configuration, not a live target diff or execution plan. List order is significant. Secret fields are masked, so secret-only changes may not be visible. Matching scope, targets, freshness and actual execution effects require independent review.",
+  "rollback": {
+    "category": "Cluster post-configuration",
+    "automatic": false,
+    "steps": [
+      "Stop further changes and inspect retained job output and actual target state before retrying.",
+      "Use an independently reviewed, workflow-specific recovery procedure. These steps do not execute rollback.",
+      "Capture the current values for each affected setting and identify which operations cannot be reversed.",
+      "For DNS/NTP, restore only the settings changed by this request using supported target tooling; verify name resolution and time synchronisation afterwards.",
+      "Treat password changes, accepted agreements, storage creation and registration separately. Do not replay an initial-configuration workflow as rollback.",
+      "Verify cluster health and access after remediation and retain the observed results."
+    ],
+    "sitePlan": "SIMULATED example only. Owner: demo platform team. Stop on access or health failures. Restore the prior NTP list using supported tooling, verify time synchronisation, then retain health results. No rollback is executed."
+  },
+  "digest": "d4b5ca995efd18b46678711d14259ed46f3e3c0a5414badaac6bc9a87a784517"
+}

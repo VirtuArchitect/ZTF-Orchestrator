@@ -610,6 +610,11 @@ Key functions:
 Approval requests are used by supported workflow detail pages
 when mandatory approval policy is enabled.
 
+Unreleased source addition: the [configuration comparison and recovery
+review](approval-change-review.md) guide explains operator-supplied baselines,
+before/after diffs, site recovery steps and exact-packet acknowledgement.
+These are offline review evidence, not live target reads or automatic rollback.
+
 ### Appliance Ops
 
 Use Appliance Ops to track appliance artifacts, first-boot/runtime state,

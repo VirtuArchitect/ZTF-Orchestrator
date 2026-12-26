@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ShieldCheck, Plus, CheckCircle, XCircle, Clock, AlertCircle, ChevronDown, ChevronUp, Trash2 } from 'lucide-react'
 import { useStore } from '../store'
 import { apiFetch } from '../utils/api'
-import type { ApprovalRequest, ApprovalStatus } from '../types'
+import type { ApprovalRequest, ApprovalStatus, ApprovalChangeReview as ChangeReview } from '../types'
+import ApprovalChangeReview from '../components/ApprovalChangeReview'
 import Layout from '../components/Layout'
 import clsx from 'clsx'
 import { WORKFLOWS as CATALOG_WORKFLOWS } from '../data'
@@ -31,21 +32,28 @@ function StatusBadge({ status }: { status: ApprovalStatus }) {
 
 interface FormState {
   workflow: string
+  configFile: string
   configContent: string
   notes: string
   planId: string
   inputSha256: string
   globalSha256: string
   statePath: string
+  baselineContent: string
+  baselineSource: string
+  baselineCapturedAt: string
+  rollbackPlan: string
 }
 const EMPTY_FORM: FormState = {
   workflow: WORKFLOWS[0],
+  configFile: CATALOG_WORKFLOWS[0]?.configFile || '',
   configContent: '',
   notes: '',
   planId: '',
   inputSha256: '',
   globalSha256: '',
   statePath: '',
+  baselineContent: '', baselineSource: '', baselineCapturedAt: '', rollbackPlan: '',
 }
 
 function approvalConfig(workflow: string, content: string) {
@@ -69,12 +77,42 @@ export default function Approvals() {
   const [expanded, setExpanded]     = useState<Record<string, boolean>>({})
   const [decideNote, setDecideNote] = useState<Record<string, string>>({})
   const [deciding, setDeciding]     = useState<string | null>(null)
+  const [acknowledged, setAcknowledged] = useState<Record<string, boolean>>({})
+  const [decisionError, setDecisionError] = useState('')
+  const [preview, setPreview] = useState<ChangeReview | null>(null)
+  const [previewing, setPreviewing] = useState(false)
+  const currentForm = useRef(form)
+  currentForm.current = form
+  useEffect(() => { setPreview(null) }, [form])
+
+  const reviewInput = () => ({
+    baselineContent: form.baselineContent, baselineSource: form.baselineSource,
+    baselineCapturedAt: form.baselineCapturedAt ? new Date(form.baselineCapturedAt).toISOString() : '',
+    rollbackPlan: form.rollbackPlan,
+  })
+
+  const previewReview = async () => {
+    const requestedForm = form
+    setPreviewing(true); setFormError(''); setPreview(null)
+    try {
+      const response = await apiFetch('/api/approvals/review-preview', {
+        method: 'POST', body: JSON.stringify({ workflow: form.workflow,
+          configFile: form.workflow.startsWith('ztf2:') ? 'input.yml' : form.configFile,
+          configContent: form.configContent, review: reviewInput() }),
+      })
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.error || 'Review preview unavailable')
+      if (currentForm.current === requestedForm) setPreview(body)
+    } catch (error) { setFormError(error instanceof Error ? error.message : 'Review preview unavailable') }
+    finally { setPreviewing(false) }
+  }
 
   const load = async () => {
     setLoading(true)
     const r = await apiFetch('/api/approvals', { headers: { Authorization: `Bearer ${sessionToken}` } })
     if (r.ok) {
       setApprovals(await r.json())
+      setAcknowledged({})
       window.dispatchEvent(new Event('ztf-approvals-updated'))
     }
     setLoading(false)
@@ -84,16 +122,20 @@ export default function Approvals() {
 
   const create = async () => {
     if (!form.configContent.trim()) { setFormError('Config content is required'); return }
+    if (!form.rollbackPlan.trim()) { setFormError('Site-specific rollback steps are required'); return }
     const isZtf2Approval = form.workflow === 'ztf2:apply' || form.workflow === 'ztf2:destroy'
     if (isZtf2Approval && (!form.planId.trim() || !form.inputSha256.trim() || !form.globalSha256.trim() || !form.statePath.trim())) {
       setFormError('ZTF 2.x approvals require plan ID, input hash, global hash, and state path')
       return
     }
+    let review
+    try { review = reviewInput() } catch { setFormError('Choose a valid baseline capture time'); return }
     const payload = {
       workflow: form.workflow,
       configContent: form.configContent,
-      configFile: isZtf2Approval ? 'input.yml' : undefined,
+      configFile: isZtf2Approval ? 'input.yml' : form.configFile,
       notes: form.notes,
+      review,
       metadata: isZtf2Approval ? {
         planId: form.planId.trim(),
         inputSha256: form.inputSha256.trim(),
@@ -102,26 +144,35 @@ export default function Approvals() {
       } : undefined,
     }
     setSaving(true); setFormError('')
-    const r = await apiFetch('/api/approvals', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${sessionToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    setSaving(false)
-    if (!r.ok) { const e = await r.json(); setFormError(e.error || 'Failed'); return }
-    setShowForm(false); setForm(EMPTY_FORM); await load()
+    try {
+      const r = await apiFetch('/api/approvals', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${sessionToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (!r.ok) { const e = await r.json(); setFormError(e.error || 'Failed'); return }
+      setShowForm(false); setForm(EMPTY_FORM); await load()
+    } catch { setFormError('Approval request could not be saved. No approval is assumed.') }
+    finally { setSaving(false) }
   }
 
   const decide = async (aid: string, decision: 'approve' | 'reject') => {
-    setDeciding(aid)
+    setDeciding(aid); setDecisionError('')
     const note = decideNote[aid] || ''
-    await apiFetch(`/api/approvals/${aid}/${decision}`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${sessionToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ notes: note }),
-    })
-    setDeciding(null)
-    await load()
+    const approval = approvals.find(a => a.id === aid)
+    try {
+      const response = await apiFetch(`/api/approvals/${aid}/${decision}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${sessionToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes: note, reviewDigest: approval?.changeReview?.digest, reviewAcknowledged: acknowledged[aid] === true }),
+      })
+      if (!response.ok) {
+        const body = await response.json()
+        throw new Error(body.error || 'Decision could not be saved')
+      }
+      await load()
+    } catch (error) { setDecisionError(error instanceof Error ? error.message : 'Decision could not be saved') }
+    finally { setDeciding(null) }
   }
 
   const del = async (aid: string) => {
@@ -194,6 +245,7 @@ export default function Approvals() {
           ))}
         </div>
 
+        {decisionError && <p role="alert" className="text-red-400">{decisionError}</p>}
         {loading ? (
           <div className="text-gray-400 text-sm">Loading...</div>
         ) : visibleApprovals.length === 0 ? (
@@ -233,7 +285,7 @@ export default function Approvals() {
                   <div className="flex items-center gap-2 flex-shrink-0">
                     {isAdmin && a.status === 'pending' && (
                       <>
-                        <button onClick={() => decide(a.id, 'approve')} disabled={deciding === a.id}
+                        <button onClick={() => decide(a.id, 'approve')} disabled={deciding === a.id || (!!a.changeReview && (!expanded[a.id] || !acknowledged[a.id]))}
                           className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-xs font-medium transition-colors flex items-center gap-1">
                           <CheckCircle size={12} /> Approve
                         </button>
@@ -248,7 +300,7 @@ export default function Approvals() {
                         <Trash2 size={14} />
                       </button>
                     )}
-                    <button onClick={() => toggle(a.id)} className="p-1.5 text-gray-400 hover:text-gray-200 transition-colors">
+                    <button aria-label={`Review ${a.workflow} request ${a.id}`} aria-expanded={!!expanded[a.id]} onClick={() => toggle(a.id)} className="p-1.5 text-gray-400 hover:text-gray-200 transition-colors">
                       {expanded[a.id] ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
                   </div>
@@ -256,7 +308,13 @@ export default function Approvals() {
 
                 {expanded[a.id] && (
                   <div className="border-t border-border px-4 py-3 space-y-3">
-                    {a.configContent && (
+                    {a.changeReview ? <ApprovalChangeReview review={a.changeReview} /> : <p className="text-sm text-amber-300">No retained comparison or site recovery plan is attached to this request. A live target diff and rollback readiness are not established.</p>}
+                    {a.changeReview && isAdmin && a.status === 'pending' && <label className="flex gap-2 text-sm text-gray-200">
+                      <input type="checkbox" checked={!!acknowledged[a.id]} onChange={e => setAcknowledged(v => ({ ...v, [a.id]: e.target.checked }))} />
+                      I reviewed the comparison, baseline limitations and workflow-specific recovery plan for this exact request.
+                    </label>}
+                    {a.reviewAcknowledgedBy && <p className="text-xs text-gray-400">Review acknowledged by {a.reviewAcknowledgedBy} at {a.reviewAcknowledgedAt}</p>}
+                    {a.configContent && !a.changeReview && (
                       <div>
                         <p className="text-xs text-gray-500 mb-1">Config</p>
                         <pre className="text-xs font-mono text-gray-300 bg-gray-900/60 rounded-lg p-3 overflow-x-auto max-h-48 whitespace-pre-wrap">
@@ -296,24 +354,54 @@ export default function Approvals() {
         {/* Create request modal */}
         {showForm && (
           <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-            <div className="bg-gray-900 border border-border rounded-xl shadow-2xl w-full max-w-lg space-y-4 p-6">
+            <div role="dialog" aria-label="Request Approval" className="bg-gray-900 border border-border rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto space-y-4 p-6">
               <h2 className="text-lg font-bold text-gray-100">Request Approval</h2>
-              {formError && <p className="text-red-400 text-sm">{formError}</p>}
+              {formError && <p role="alert" className="text-red-400 text-sm">{formError}</p>}
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs text-gray-400 block mb-1">Workflow</label>
-                  <select value={form.workflow} onChange={e => setForm(f => ({...f, workflow: e.target.value}))}
+                  <label htmlFor="approval-workflow" className="text-xs text-gray-400 block mb-1">Workflow</label>
+                  <select id="approval-workflow" value={form.workflow} onChange={e => setForm(f => ({...f, workflow: e.target.value,
+                    configFile: CATALOG_WORKFLOWS.find(w => w.id === e.target.value)?.configFile || '' }))}
                     className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-gray-100 focus:outline-none focus:border-nutanix-blue">
                     {WORKFLOWS.map(w => <option key={w} value={w}>{w}</option>)}
                   </select>
                 </div>
+                <label className="block text-xs text-gray-400">Configuration filename
+                  <input value={formIsZtf2 ? 'input.yml' : form.configFile} disabled={formIsZtf2} maxLength={300}
+                    onChange={e => setForm(f => ({ ...f, configFile: e.target.value }))}
+                    className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
+                </label>
                 <div>
-                  <label className="text-xs text-gray-400 block mb-1">Config (YAML)</label>
-                  <textarea value={form.configContent} onChange={e => setForm(f => ({...f, configContent: e.target.value}))}
+                  <label htmlFor="approval-after" className="text-xs text-gray-400 block mb-1">After: proposed config (YAML / JSON)</label>
+                  <textarea id="approval-after" value={form.configContent} onChange={e => setForm(f => ({...f, configContent: e.target.value}))}
                     rows={6} placeholder="Paste workflow YAML here"
                     className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-xs font-mono text-gray-100 focus:outline-none focus:border-nutanix-blue resize-none" />
                 </div>
+                <fieldset className="space-y-3 border border-border rounded-lg p-3">
+                  <legend className="text-sm text-gray-200">Comparison evidence and recovery plan</legend>
+                  <p className="text-xs text-amber-300">Supply matching target and scope. No live collection is performed. Use credential references, never passwords, tokens or secrets. YAML / JSON only, up to 32 KiB per configuration.</p>
+                  <label className="block text-xs text-gray-400">Before: operator-supplied baseline (optional)
+                    <textarea value={form.baselineContent} onChange={e => setForm(f => ({ ...f, baselineContent: e.target.value }))} rows={5} maxLength={32768}
+                      className="mt-1 w-full bg-surface border border-border rounded p-2 text-xs font-mono text-gray-100" />
+                  </label>
+                  <label className="block text-xs text-gray-400">Baseline source and target reference
+                    <input value={form.baselineSource} onChange={e => setForm(f => ({ ...f, baselineSource: e.target.value }))} maxLength={300}
+                      placeholder="Readback or change-record reference identifying the target and scope"
+                      className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
+                  </label>
+                  <label className="block text-xs text-gray-400">Baseline captured at (local time)
+                    <input type="datetime-local" value={form.baselineCapturedAt} onChange={e => setForm(f => ({ ...f, baselineCapturedAt: e.target.value }))}
+                      className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
+                  </label>
+                  <label className="block text-xs text-gray-400">Site-specific rollback steps (required)
+                    <textarea value={form.rollbackPlan} onChange={e => setForm(f => ({ ...f, rollbackPlan: e.target.value }))} rows={4} maxLength={6000}
+                      placeholder="Owner, prerequisites, stop conditions, exact recovery steps or non-reversible actions, and verification criteria"
+                      className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
+                  </label>
+                  <button type="button" className="btn-secondary" disabled={previewing} onClick={() => void previewReview()}>{previewing ? 'Preparing review...' : 'Preview comparison and rollback guidance'}</button>
+                  {preview && <ApprovalChangeReview review={preview} />}
+                </fieldset>
                 {formIsZtf2 && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>

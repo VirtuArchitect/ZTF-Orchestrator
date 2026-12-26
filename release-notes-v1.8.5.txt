@@ -1,5 +1,10 @@
 ZTF-Orchestrator v1.8.5
 
+Unreleased approval review source addition
+- Retain normalised before/after configuration comparisons, operator-supplied baseline source/time and workflow-specific manual recovery guidance plus site steps with new reviewed requests.
+- Bind administrator acknowledgement to the exact packet, workflow, filename and proposed configuration. Missing baselines remain unknown; unchanged masked output is not proof of no execution effect.
+- No live target collection, automatic rollback, permission expansion, new dependency or database migration. Legacy requests and execution gates retain their previous behaviour. This source addition is not yet a published appliance update.
+
 Cluster record management and recovery dialog update, 14 December 2026
 - Administrators can remove a saved managed-cluster workspace record after typing its exact saved name. Current-revision, maintenance and active-readback checks prevent unsafe removal.
 - Physical clusters, credential references, YAML files, pipelines, approvals, recovery profiles, completed steps and retained history are not deleted by record removal.

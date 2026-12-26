@@ -6,6 +6,7 @@ Requests auto-expire after 24 hours. State persisted in approvals.json.
 from __future__ import annotations
 
 import json
+import hashlib
 import logging
 import os
 import threading
@@ -13,6 +14,8 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
+
+from approval_review import build_review, review_hash
 
 log = logging.getLogger('ztf')
 
@@ -104,6 +107,7 @@ class ApprovalManager:
         notes: str = '',
         pipeline_id: str | None = None,
         metadata: dict | None = None,
+        review: dict | None = None,
     ) -> dict:
         """Create a new pending approval request."""
         aid = str(uuid.uuid4())
@@ -123,6 +127,8 @@ class ApprovalManager:
             'metadata':      metadata or {},
             'jobId':         None,
         }
+        if review is not None:
+            approval['changeReview'] = build_review(workflow, config_file, config_content, review)
         event = threading.Event()
         with self._lock:
             approvals = self._load()
@@ -162,6 +168,8 @@ class ApprovalManager:
         decision: str,      # 'approved' or 'rejected'
         decided_by: str,
         notes: str = '',
+        review_digest: str | None = None,
+        review_acknowledged: bool = False,
     ) -> dict | None:
         """Approve or reject a pending request."""
         if decision not in ('approved', 'rejected'):
@@ -174,6 +182,18 @@ class ApprovalManager:
                 return None
             if approval['status'] != 'pending':
                 return approval   # already decided
+            packet = approval.get('changeReview')
+            if decision == 'approved' and packet:
+                if (review_acknowledged is not True or review_digest != packet.get('digest')
+                        or review_digest != review_hash(packet)
+                        or packet.get('workflow') != approval['workflow']
+                        or packet.get('configFile') != approval['configFile']
+                        or packet.get('proposedSha256') != hashlib.sha256(approval['configContent'].encode()).hexdigest()):
+                    raise ValueError('Review the configuration comparison and rollback plan before approving this exact packet')
+                if datetime.fromisoformat(approval['expiresAt'].replace('Z', '+00:00')) <= datetime.now(timezone.utc):
+                    raise ValueError('Approval request has expired')
+                approval['reviewAcknowledgedBy'] = decided_by
+                approval['reviewAcknowledgedAt'] = _now_iso()
             approval['status']    = decision
             approval['decidedBy'] = decided_by
             approval['decidedAt'] = _now_iso()

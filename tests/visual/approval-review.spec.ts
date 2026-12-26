@@ -1,0 +1,98 @@
+import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+const packet = JSON.parse(readFileSync(new URL('../../src/data/approval-review-demo.json', import.meta.url), 'utf8'))
+
+const request = {
+  id: 'review-example', workflow: 'config-cluster', configFile: 'demo-cluster-ntp.yml',
+  configContent: packet.proposed, requestedBy: 'example-requester',
+  requestedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 86400000).toISOString(),
+  status: 'pending', decidedBy: null, decidedAt: null, notes: '', pipelineId: null, changeReview: packet,
+}
+
+async function seed(page: Page) {
+  await page.route('**/api/**', route => route.fulfill({ json: [] }))
+  await page.route('**/health', route => route.fulfill({ json: { status: 'ok' } }))
+  await page.addInitScript(() => {
+    sessionStorage.setItem('ztf-ui-store', JSON.stringify({ state: {
+      sessionToken: 'fictional-test-token', user: { username: 'example-approver', role: 'admin' },
+      sidebarOpen: true, settings: { connectionProfiles: [], activeProfileId: 'default' },
+    }, version: 0 }))
+  })
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`approval comparison and recovery acknowledgement in ${theme} theme`, async ({ page }) => {
+    await seed(page)
+    await page.addInitScript(theme => localStorage.setItem('ztf-theme-mode', theme), theme)
+    await page.route('**/api/approvals', route => route.fulfill({ json: [request] }))
+    let acknowledgement: unknown
+    await page.route('**/api/approvals/review-example/approve', async route => {
+      acknowledgement = route.request().postDataJSON()
+      await route.fulfill({ status: 409, json: { error: 'Review packet no longer matches' } })
+    })
+    await page.goto('/approvals')
+    const approve = page.getByRole('button', { name: 'Approve', exact: true })
+    await expect(approve).toBeDisabled()
+    await page.getByRole('button', { name: 'Review config-cluster request review-example' }).click()
+    const comparison = page.getByRole('region', { name: 'Configuration comparison and rollback' })
+    await expect(comparison).toContainText('SIMULATED readback')
+    await expect(comparison.getByLabel('Configuration diff')).toContainText('-      "192.0.2.20"')
+    await expect(comparison.getByLabel('Configuration diff')).toContainText('+      "192.0.2.21"')
+    await expect(comparison).toContainText('Cluster post-configuration')
+    await expect(comparison).toContainText('No automatic rollback')
+    await comparison.getByRole('heading', { name: 'Configuration diff', exact: true }).scrollIntoViewIfNeeded()
+    await page.screenshot({ path: `test-results/approval-diff-${theme}.png`, fullPage: true })
+    await page.getByRole('checkbox', { name: /I reviewed the comparison/ }).check()
+    await expect(approve).toBeEnabled()
+    await page.screenshot({ path: `test-results/approval-review-${theme}.png`, fullPage: true })
+    await approve.click()
+    expect(acknowledgement).toMatchObject({ reviewDigest: packet.digest, reviewAcknowledged: true })
+    await expect(page.getByRole('alert')).toHaveText('Review packet no longer matches')
+    await expect(approve).toBeEnabled()
+  })
+}
+
+test('request form previews and saves the supplied baseline and recovery plan', async ({ page }) => {
+  await seed(page)
+  let created = false
+  let submitted: Record<string, unknown> = {}
+  await page.route('**/api/approvals', async route => {
+    if (route.request().method() === 'POST') {
+      submitted = route.request().postDataJSON(); created = true
+      return route.fulfill({ status: 201, json: request })
+    }
+    await route.fulfill({ json: created ? [request] : [] })
+  })
+  await page.route('**/api/approvals/review-preview', route => route.fulfill({ json: packet }))
+  await page.goto('/approvals')
+  await page.getByRole('button', { name: 'Request Approval', exact: true }).click()
+  const form = page.getByRole('dialog', { name: 'Request Approval' })
+  await form.getByLabel('Workflow', { exact: true }).selectOption('config-cluster')
+  await form.getByLabel('After: proposed config').fill(request.configContent)
+  await form.getByLabel('Before: operator-supplied baseline').fill(packet.baseline.content!)
+  await form.getByLabel('Baseline source and target reference').fill(packet.baseline.source)
+  await form.getByLabel('Baseline captured at').fill('2026-01-01T10:00')
+  await form.getByLabel('Site-specific rollback steps').fill(packet.rollback.sitePlan)
+  await form.getByRole('button', { name: 'Preview comparison and rollback guidance' }).click()
+  await expect(form.getByRole('region', { name: 'Configuration comparison and rollback' })).toBeVisible()
+  await form.getByRole('button', { name: 'Submit Request' }).click()
+  await expect(form).not.toBeVisible()
+  expect(submitted).toMatchObject({ workflow: 'config-cluster', configFile: 'cluster-config.yml', configContent: request.configContent,
+    review: { baselineContent: packet.baseline.content, baselineSource: packet.baseline.source, rollbackPlan: packet.rollback.sitePlan } })
+  expect((submitted.review as Record<string, unknown>).baselineCapturedAt).toMatch(/Z$/)
+  await expect(page.getByRole('button', { name: 'Review config-cluster request review-example' })).toBeVisible()
+})
+
+test('missing baseline and legacy requests never imply no change or available rollback', async ({ page }) => {
+  await seed(page)
+  await page.route('**/api/approvals', route => route.fulfill({ json: [
+    { ...request, changeReview: { ...packet, comparison: 'unavailable', baseline: { status: 'unavailable', source: '', capturedAt: '', content: null }, diff: null } },
+    { ...request, id: 'legacy-example', changeReview: undefined },
+  ] }))
+  await page.goto('/approvals')
+  await page.getByRole('button', { name: 'Review config-cluster request review-example' }).click()
+  await expect(page.getByText(/Baseline unavailable. No before-and-after diff/)).toBeVisible()
+  await expect(page.getByLabel('Configuration diff', { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Review config-cluster request legacy-example' }).click()
+  await expect(page.getByText(/No retained comparison or site recovery plan/)).toBeVisible()
+})

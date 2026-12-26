@@ -628,6 +628,23 @@ export interface ApprovalRequest {
   pipelineId:    string | null
   metadata?:      Record<string, unknown>
   jobId?:         string | null
+  changeReview?: ApprovalChangeReview
+  reviewAcknowledgedBy?: string
+  reviewAcknowledgedAt?: string
+}
+
+export interface ApprovalChangeReview {
+  version: number
+  workflow: string
+  configFile: string
+  proposedSha256: string
+  digest: string
+  baseline: { status: 'operator_supplied' | 'unavailable'; source: string; capturedAt: string; content: string | null }
+  proposed: string
+  diff: string | null
+  comparison: 'changed' | 'no_visible_difference' | 'unavailable'
+  limitations: string
+  rollback: { category: string; automatic: false; steps: string[]; sitePlan: string }
 }
 
 export interface ClusterConfigSpec {
