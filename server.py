@@ -35,6 +35,7 @@ from typing import Generator
 
 import bcrypt
 import yaml
+import approval_review
 import credential_rotation as rotation
 import initial_password_setup as initial_passwords
 import initial_password_routes
@@ -6760,7 +6761,7 @@ def retired_integration_actions():
     preserve_delete = request.method == 'DELETE'
     if retired and not preserve_delete:
         return jsonify({'error': 'This integration is retired. Saved records remain available for review.'}), 410
-    if path in {'/api/jobs', '/api/approvals', '/api/validation-evidence'} and request.is_json:
+    if path in {'/api/jobs', '/api/approvals', '/api/approvals/review-preview', '/api/validation-evidence'} and request.is_json:
         payload = request.get_json(silent=True)
         if isinstance(payload, dict) and (
             payload.get('framework') in ('nkp', 'ztf2')
@@ -45230,6 +45231,22 @@ def delete_parallel_run(run_id):
 
 # ─── Approval gates ────────────────────────────────────────────────────────────
 
+@app.route('/api/approvals/review-preview', methods=['POST'])
+@require_role('admin')
+def preview_approval_review():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Expected an approval review object'}), 400
+    workflow = data.get('workflow')
+    if not isinstance(workflow, str) or not _is_allowed_approval_workflow(workflow):
+        return jsonify({'error': 'Unknown workflow'}), 400
+    try:
+        packet = approval_review.build_review(workflow, data.get('configFile', ''),
+                                             data.get('configContent'), data.get('review'))
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+    return jsonify(packet)
+
 @app.route('/api/approvals')
 @require_role('admin', 'operator', 'viewer')
 def list_approvals():
@@ -45241,9 +45258,11 @@ def list_approvals():
 @require_role('admin', 'operator')
 def create_approval():
     data = request.json or {}
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Expected an approval request object'}), 400
     _require_engines()
     workflow = data.get('workflow', '')
-    if not workflow or not _is_allowed_approval_workflow(workflow):
+    if not isinstance(workflow, str) or not workflow or not _is_allowed_approval_workflow(workflow):
         return jsonify({'error': 'Unknown workflow'}), 400
     if workflow == initial_passwords.WORKFLOW:
         if getattr(request, 'current_user', {}).get('role') != 'admin':
@@ -45278,6 +45297,11 @@ def create_approval():
             return jsonify({'error': 'Review the reference-only removal YAML and use a YAML filename before approval'}), 400
     metadata = data.get('metadata') if isinstance(data.get('metadata'), dict) else {}
     current_user = getattr(request, 'current_user', {}).get('username', 'unknown')
+    if 'review' in data:
+        try:
+            approval_review.build_review(workflow, data.get('configFile', ''), data.get('configContent'), data['review'])
+        except ValueError as exc:
+            return jsonify({'error': str(exc)}), 400
     approval = _approval_manager.create_request(
         workflow       = workflow,
         config_file    = data.get('configFile', ''),
@@ -45286,6 +45310,7 @@ def create_approval():
         notes          = data.get('notes', ''),
         pipeline_id    = data.get('pipelineId'),
         metadata       = metadata,
+        review         = data.get('review'),
     )
     return jsonify(approval), 201
 
@@ -45303,7 +45328,10 @@ def get_approval(aid):
 def approve_request(aid):
     _require_engines()
     current_user = getattr(request, 'current_user', {}).get('username', 'unknown')
-    notes = (request.json or {}).get('notes', '')
+    body = request.get_json(silent=True) or {}
+    if not isinstance(body, dict):
+        return jsonify({'error': 'Expected a review acknowledgement object'}), 400
+    notes = body.get('notes', '')
     approval = _approval_manager.get_approval(aid)
     if not approval:
         return jsonify({'error': 'not found'}), 404
@@ -45316,7 +45344,11 @@ def approve_request(aid):
     removal = _approval_manager.get_approval(aid)
     if removal and removal.get('workflow') in {unregistration.WORKFLOW, storage_standard.WORKFLOW} and removal.get('requestedBy') == current_user:
         return jsonify({'error': 'A different administrator must approve this workflow'}), 403
-    result = _approval_manager.decide(aid, 'approved', current_user, notes)
+    try:
+        result = _approval_manager.decide(aid, 'approved', current_user, notes,
+            review_digest=body.get('reviewDigest'), review_acknowledged=body.get('reviewAcknowledged') is True)
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 409
     return jsonify(result)
 
 @app.route('/api/approvals/<aid>/reject', methods=['POST'])

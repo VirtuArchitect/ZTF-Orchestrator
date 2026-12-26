@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add retained approval configuration comparisons with operator-supplied baseline provenance, normalised secret-masked before/after views, workflow-specific manual recovery guidance and site recovery steps. Bind administrator acknowledgement to the exact review packet and proposed configuration. Missing baselines remain unknown; no live collection, automatic rollback, permission expansion or legacy execution-policy change is introduced.
+
 - Replace branch-name slashes with hyphens in appliance-kit archive filenames and quote the output path. Manual packaging now supports branch refs such as `fix/example` while retaining existing tag filenames, the named ZIP artifact and package contents. No application or installed appliance changes are included.
 
 - Refresh CI, Pages, container and appliance publishing Actions to verified, commit-pinned Node.js 24 releases. Use Node.js 24 for frontend builds and retain named ZIP artifacts, existing publication gates and release channels. No application, production appliance or native replacement changes are included.

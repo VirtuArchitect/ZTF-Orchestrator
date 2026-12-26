@@ -1,4 +1,5 @@
 import { useStore } from './store'
+import approvalReviewDemo from './data/approval-review-demo.json'
 import { APP_VERSION } from './version'
 import { fromYaml } from './utils/yaml'
 import { emptyOrganization, type CredentialOrganization } from './utils/credentialOrganization'
@@ -259,6 +260,15 @@ const schedules = [
 ]
 
 const approvals = [
+  {
+    id: 'demo-approval-change-review', workflow: 'config-cluster', configFile: 'demo-cluster-ntp.yml',
+    configContent: 'clusters:\n  192.0.2.10:\n    name: SIMULATED-CLUSTER\n    ntp_servers_list: [192.0.2.21]\n',
+    requestedBy: 'demo-operator', requestedAt: iso(5),
+    expiresAt: new Date(now.getTime() + 24 * 60 * 60_000).toISOString(),
+    status: 'pending', decidedBy: null, decidedAt: null,
+    notes: 'SIMULATED offline approval comparison. Fictional data. No target collection or execution.',
+    pipelineId: null, jobId: null, changeReview: approvalReviewDemo,
+  },
   {
     id: 'demo-approval-ztf2',
     workflow: 'ztf2:apply',
@@ -637,8 +647,13 @@ async function demoResponse(request: Request) {
   }
   if (/^\/api\/drift\/policies\/[^/]+\/run-now$/.test(path)) return json({ success: true, run: driftRuns[0] })
   if (path.startsWith('/api/drift/policies/')) return okAction('Drift policy update simulated.')
+  if (path === '/api/approvals/review-preview') return json({ error: 'Static demo only. Inspect the simulated comparison in Approvals. No review packet is created from your inputs.' }, { status: 409 })
   if (path === '/api/approvals') {
-    if (method === 'POST') return json({ ...approvals[0], id: `demo-approval-${Date.now()}` }, { status: 201 })
+    if (method === 'POST') {
+      const body = await requestJson(request)
+      if (body.review) return json({ error: 'Static demo only. No approval request is saved. Inspect the simulated comparison already listed.' }, { status: 409 })
+      return json({ ...approvals[1], id: `demo-approval-${Date.now()}` }, { status: 201 })
+    }
     return json(approvals)
   }
   if (/^\/api\/approvals\/[^/]+\/(approve|reject)$/.test(path)) return okAction('Approval decision simulated.')
