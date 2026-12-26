@@ -6,6 +6,12 @@
   "scope": "Public maintained source documents, source-aligned provided guides and clearly identified historical references. Private configuration packs, dated lab reports and superseded evidence are not current operating guidance.",
   "inventory": [
     {
+      "path": "docs/approval-change-review.md",
+      "disposition": "published-web-reference",
+      "reason": "Unreleased source reference for offline approval configuration comparison and workflow-specific recovery review; no PDF edition or live validation is claimed.",
+      "documentId": null
+    },
+    {
       "path": "docs/offline-downloads.md",
       "disposition": "published-web-reference",
       "reason": "Current offline package extraction, local player and checksum guidance; original PDF editions remain unchanged.",
