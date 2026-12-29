@@ -102,6 +102,9 @@ jobs:
       - name: TypeScript check
         run: npx tsc --noEmit
 
+      - name: Verify simulated approval baseline isolation
+        run: node --test tests/demo/approval-baseline.test.cjs
+
       - name: Verify connectivity catalogue and rule evaluation
         run: node --test tests/firewall/*.test.cjs
 

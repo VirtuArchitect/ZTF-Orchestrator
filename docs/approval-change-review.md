@@ -165,6 +165,19 @@ workflow configuration. At approval, send `reviewDigest` from the saved
 notes. The API returns 409 if the exact packet has not been acknowledged or its
 binding is invalid. No database migration or new runtime dependency is needed.
 
-The static demo contains a clearly simulated NTP comparison. It does not create
-packets from visitor inputs, save approvals or execute infrastructure changes.
-Collection is explicitly unavailable there and makes no target connections.
+## Simulated collection in the static demo
+
+In Approval Gates, select **Request Approval**, choose **Collect current settings
+(simulated)** as the baseline source, then select **Load simulated NTP example**.
+Select **Collect current settings (simulated)** and **Preview comparison and
+rollback guidance**. The fixed anonymous example compares fictional NTP server
+`192.0.2.20` with proposed server `192.0.2.21` for `SIMULATED-CLUSTER`.
+
+The form, collection result, baseline, before/after views and diff are labelled
+simulated. The example uses browser memory only, expires after ten minutes and
+is bound to the unchanged example. Editing the proposal, filename, workflow or
+expected UUID clears the form's capture. Other inputs cannot collect settings.
+No credentials are resolved, no cluster or backend is contacted, and no TLS,
+identity or readiness checks are claimed. Submission is disabled; the static
+demo does not save approval requests or execute infrastructure changes.
+The installed collection API and execution gates are unchanged.
