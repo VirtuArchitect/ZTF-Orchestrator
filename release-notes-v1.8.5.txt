@@ -1,5 +1,10 @@
 ZTF-Orchestrator v1.8.5
 
+Unreleased collected approval baseline source addition
+- Administrator-triggered current PE DNS/NTP/Pulse readback for one config-cluster proposal, with expected UUID checks, verified HTTPS, fixed GET paths and no partial baseline on failure.
+- Server-retained evidence is bound to the exact requester, workflow, filename and proposal, expires after ten minutes and requires fresh collection/request when expired. Supported-scope comparison is not full cluster state or a guarantee of state at execution.
+- New collect-baseline API and opaque baseline document storage; no new dependency or database migration. No installed appliance change, automatic rollback or execution-policy expansion.
+
 Unreleased approval review source addition
 - Retain normalised before/after configuration comparisons, operator-supplied baseline source/time and workflow-specific manual recovery guidance plus site steps with new reviewed requests.
 - Bind administrator acknowledgement to the exact packet, workflow, filename and proposed configuration. Missing baselines remain unknown; unchanged masked output is not proof of no execution effect.

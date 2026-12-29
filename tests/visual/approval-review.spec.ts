@@ -96,3 +96,79 @@ test('missing baseline and legacy requests never imply no change or available ro
   await page.getByRole('button', { name: 'Review config-cluster request legacy-example' }).click()
   await expect(page.getByText(/No retained comparison or site recovery plan/)).toBeVisible()
 })
+
+const clusterUuid = '12345678-1234-4234-8234-123456789abc'
+const currentCapture = () => ({ id: 'server-capture-1', target: 'https://192.0.2.10:9440', clusterName: 'EXAMPLE',
+  clusterUuid, settings: ['ntp_servers_list'], startedAt: new Date().toISOString(), capturedAt: new Date().toISOString(),
+  expiresAt: new Date(Date.now() + 600000).toISOString() })
+
+async function liveForm(page: Page) {
+  await page.getByRole('button', { name: 'Request Approval', exact: true }).click()
+  const form = page.getByRole('dialog', { name: 'Request Approval' })
+  await form.getByLabel('Workflow', { exact: true }).selectOption('config-cluster')
+  await form.getByLabel('After: proposed config').fill('clusters:\n  192.0.2.10:\n    pe_credential: saved_pe\n    ntp_servers_list: [192.0.2.21]\n')
+  await form.getByLabel('Baseline source', { exact: true }).selectOption('live_pe')
+  await form.getByLabel('Expected cluster UUID').fill(clusterUuid)
+  await form.getByLabel('Site-specific rollback steps').fill('Platform team restores changed NTP settings and verifies synchronisation.')
+  return form
+}
+
+test('collected evidence uses a server capture ID and exposes provenance', async ({ page }) => {
+  await seed(page)
+  let submitted: Record<string, unknown> = {}
+  await page.route('**/api/approvals', async route => {
+    if (route.request().method() === 'POST') { submitted = route.request().postDataJSON(); return route.fulfill({ status: 201, json: request }) }
+    await route.fulfill({ json: [] })
+  })
+  const capture = currentCapture()
+  await page.route('**/api/approvals/collect-baseline', route => route.fulfill({ status: 201, json: capture }))
+  await page.route('**/api/approvals/review-preview', route => route.fulfill({ json: { ...packet,
+    baseline: { ...packet.baseline, ...capture, status: 'server_collected', source: 'Verified HTTPS Prism Element readback' },
+  } }))
+  await page.goto('/approvals')
+  const form = await liveForm(page)
+  await form.getByRole('button', { name: 'Collect current settings', exact: true }).click()
+  await expect(form.getByRole('status')).toContainText('retained by the server')
+  await form.getByRole('button', { name: 'Preview comparison and rollback guidance' }).click()
+  await expect(form.getByRole('region', { name: 'Configuration comparison and rollback' })).toContainText('Server-collected baseline')
+  await expect(form).toContainText(clusterUuid)
+  await form.getByRole('button', { name: 'Submit Request' }).click()
+  await expect(form).not.toBeVisible()
+  expect(submitted.review).toEqual({ baselineId: capture.id, rollbackPlan: 'Platform team restores changed NTP settings and verifies synchronisation.' })
+})
+
+test('editing the proposal discards an in-flight collection result', async ({ page }) => {
+  await seed(page)
+  await page.route('**/api/approvals', route => route.fulfill({ json: [] }))
+  let finish!: () => void
+  const pending = new Promise<void>(resolve => { finish = resolve })
+  await page.route('**/api/approvals/collect-baseline', async route => { await pending; await route.fulfill({ status: 201, json: currentCapture() }) })
+  await page.goto('/approvals')
+  const form = await liveForm(page)
+  await form.getByRole('button', { name: 'Collect current settings', exact: true }).click()
+  await expect(form.getByRole('status')).toContainText('Collecting supported')
+  await form.getByLabel('After: proposed config').fill('clusters: {}')
+  finish()
+  await expect(form.getByRole('button', { name: 'Collect current settings', exact: true })).toBeEnabled()
+  await expect(form.getByText('Current settings collected and retained by the server.', { exact: false })).toHaveCount(0)
+  await form.getByRole('button', { name: 'Submit Request' }).click()
+  await expect(form.getByRole('alert')).toContainText('Collect a fresh baseline')
+})
+
+test('a failed recollection clears an earlier successful capture', async ({ page }) => {
+  await seed(page)
+  await page.route('**/api/approvals', route => route.fulfill({ json: [] }))
+  let calls = 0
+  await page.route('**/api/approvals/collect-baseline', route => ++calls === 1
+    ? route.fulfill({ status: 201, json: currentCapture() })
+    : route.fulfill({ status: 502, json: { error: 'PE baseline collection failed. No baseline was saved.' } }))
+  await page.goto('/approvals')
+  const form = await liveForm(page)
+  const collect = form.getByRole('button', { name: 'Collect current settings', exact: true })
+  await collect.click()
+  await expect(form.getByRole('status')).toContainText('retained by the server')
+  await collect.click()
+  await expect(form.getByRole('status')).toContainText('No baseline was saved')
+  await form.getByRole('button', { name: 'Submit Request' }).click()
+  await expect(form.getByRole('alert')).toContainText('Collect a fresh baseline')
+})

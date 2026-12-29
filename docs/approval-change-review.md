@@ -3,13 +3,62 @@
 Source addition, unreleased. No installed appliance or production validation is implied.
 
 Approval Gates can retain a before-and-after configuration comparison and a
-workflow-specific recovery plan with a new request. The comparison is an offline
-review of supplied evidence. It does not collect current settings from Prism,
-Foundation, a credential store or any target, and it is not an executable plan.
+workflow-specific recovery plan with a new request. Choose an operator-supplied
+baseline or explicitly collect supported current Prism Element settings. Both
+produce retained review evidence, not an executable plan or automatic rollback.
+
+## Collect current Prism Element settings
+
+This unreleased source addition supports a single `config-cluster` target with
+`name_servers_list` (DNS), `ntp_servers_list` (NTP) and/or `enable_pulse` (Pulse).
+The root must contain only `clusters`. Each cluster entry may also contain a
+saved `pe_credential` reference and an expected `name`. Any other setting or
+workflow is rejected before resolving credentials or contacting a target.
+Use a supplied baseline for unsupported operations. Do not remove operationally
+required settings merely to fit collection coverage.
+
+1. Prepare the exact proposal and filename, select **Collect current Prism
+   Element settings**, and enter the expected cluster UUID from trusted inventory.
+2. Select **Collect current settings**. This action is administrator-only and
+   resolves the saved PE credential reference in memory.
+3. Inspect the returned endpoint, observed name/UUID, requested setting scope,
+   collection start/completion time and expiry. Add site recovery steps and
+   preview the retained comparison before submitting.
+
+Collection uses verified HTTPS on port 9440 with the existing container trust
+configuration. No certificate bypass, redirect, shell or mutation operation is
+offered. It verifies the expected UUID and optional name using cluster readback
+before and after fixed-path GET requests for the selected settings. An incomplete
+read, identity mismatch, timeout or TLS failure saves no baseline. Raw target
+responses, resolved usernames and passwords are not retained or returned.
+
+The comparison projects only requested supported settings into the same shape
+on both sides. Credential references and cluster labels are identity/context,
+not observed settings copied from the proposal. DNS/NTP lists are normalised as
+sets using the existing PE reader; order-only differences are not reported in
+collected mode. These limited reads do not assess cluster health, all deployment
+prerequisites or every possible effect of the configuration workflow.
+
+Captures are retained server-side, bound to the requester, workflow, filename
+and exact proposed content. The client submits only the capture ID and recovery
+plan; it cannot edit the retained readback or claim supplied data was collected.
+Changing a target, reference, setting or filename requires a new capture.
+
+Captures expire after ten minutes, including for approval acknowledgement. An
+expired capture requires recollection and a fresh approval request. At most 50
+captures are retained, with expired captures pruned on new collection. The
+approval packet itself remains part of the approval history. Storage uses the
+configured file/PostgreSQL document backend without a database migration.
+
+Settings are collected over a recorded time window, not an atomic transaction.
+They may change afterwards. There is no automatic baseline refresh during
+execution, continuous drift guard, cluster-health acceptance or tested rollback
+claim. Existing workflow-specific execution, preflight and approval gates remain
+authoritative. Opening a page never starts target collection automatically.
 
 ## Prepare a request
 
-1. Select the workflow and supply the exact proposed YAML or JSON.
+1. Select operator-supplied baseline mode, the workflow and exact proposed YAML or JSON.
 2. Optionally paste a baseline collected through an approved readback process.
    Use the same target, keys and scope as the proposal. Record a source/change
    reference identifying the target and an accurate capture time with timezone.
@@ -17,7 +66,7 @@ Foundation, a credential store or any target, and it is not an executable plan.
    precise recovery actions, irreversible operations and verification criteria.
 4. Preview the comparison and workflow guidance, then submit the request.
 
-The before and after views use normalised JSON so mapping-key order and YAML
+The supplied-baseline before and after views use normalised JSON so mapping-key order and YAML
 formatting do not create misleading differences. Scalar types and list ordering
 remain significant. Known secret-key values and credentials embedded in HTTP(S)
 URLs are masked. Secret-only changes may be hidden. Do not paste passwords,
@@ -32,8 +81,9 @@ An absent baseline is labelled **Baseline unavailable**, never an empty target
 or no-change result. A matching normalised comparison is labelled **No visible
 difference**, not proof of no execution effect. Operators and approvers must
 independently assess target identity, collection scope, completeness, freshness,
-workflow semantics, prerequisites and readiness. No live drift/freshness gate is
-introduced by this review.
+workflow semantics, prerequisites and readiness. Supplied-baseline mode does not
+enforce freshness. Collected mode enforces capture expiry, but neither mode
+automatically rechecks live drift at approval or execution.
 
 ## Approve the retained packet
 
@@ -77,9 +127,18 @@ for those legacy requests or upgrade them into reviewed requests.
 All templates are guidance. Site steps are requester-supplied and require review.
 Neither preview, request, acknowledgement nor approval executes rollback or
 establishes that a rollback has been tested. Existing reviewed-object/target
-preflight and execution checks are separate from this supplied-evidence packet.
+preflight and execution checks are separate from the retained review packet.
 
 ## API addition
+
+`POST /api/approvals/collect-baseline` accepts `workflow`, `configFile`,
+`configContent` and `expectedClusterUuid`. It is administrator-only, rate-limited
+to six calls per minute and is the only new action that contacts a target. It
+returns a retained capture ID and supported-scope readback. TLS/identity/read
+failures return 502 and save nothing; invalid or unsupported intent returns 400.
+For collected preview/create, use `review: {"baselineId": "<returned ID>",
+"rollbackPlan": "<site recovery steps>"}`. Supplied fields cannot override a
+collected capture. Another requester or a changed proposal cannot reuse it.
 
 `POST /api/approvals/review-preview` accepts `workflow`, `configFile`,
 `configContent` and `review`. It returns a non-persisted packet and performs no
@@ -108,3 +167,4 @@ binding is invalid. No database migration or new runtime dependency is needed.
 
 The static demo contains a clearly simulated NTP comparison. It does not create
 packets from visitor inputs, save approvals or execute infrastructure changes.
+Collection is explicitly unavailable there and makes no target connections.

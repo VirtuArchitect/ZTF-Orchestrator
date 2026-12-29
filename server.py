@@ -36,6 +36,7 @@ from typing import Generator
 import bcrypt
 import yaml
 import approval_review
+import approval_baseline
 import credential_rotation as rotation
 import initial_password_setup as initial_passwords
 import initial_password_routes
@@ -131,6 +132,7 @@ DRIFT_POLICIES_FILE = CONFIG_DIR / 'drift-policies.json'
 SCHEDULES_FILE = CONFIG_DIR / 'schedules.json'
 PARALLEL_FILE  = CONFIG_DIR / 'parallel_runs.json'
 APPROVALS_FILE = CONFIG_DIR / 'approvals.json'
+APPROVAL_BASELINES_FILE = CONFIG_DIR / 'approval-baselines.json'
 JOBS_FILE      = CONFIG_DIR / 'jobs.json'
 RECOVERY_FILE = CONFIG_DIR / 'recovery.json'
 _RECOVERY_RUN_CONTEXT = contextvars.ContextVar('recovery_run_id', default='')
@@ -6457,6 +6459,8 @@ def _init_engines():
         _fire_configured_webhook,
         load_callback=lambda: read_json(APPROVALS_FILE, []),
         save_callback=lambda approvals: write_json(APPROVALS_FILE, approvals),
+        baseline_load_callback=lambda: read_json(APPROVAL_BASELINES_FILE, []),
+        baseline_save_callback=lambda records: write_json(APPROVAL_BASELINES_FILE, records),
     )
     _schedule_engine.start()
     _drift_policy_engine.start()
@@ -45231,6 +45235,35 @@ def delete_parallel_run(run_id):
 
 # ─── Approval gates ────────────────────────────────────────────────────────────
 
+def _approval_review_capture(data):
+    _require_engines()
+    return _approval_manager.baseline_for_review(data.get('review'),
+        getattr(request, 'current_user', {}).get('username', 'unknown'),
+        data.get('workflow'), data.get('configFile', ''), data.get('configContent'))
+
+
+@app.route('/api/approvals/collect-baseline', methods=['POST'])
+@require_role('admin')
+@limiter.limit('6 per minute')
+def collect_approval_baseline():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or set(data) - {'workflow', 'configFile', 'configContent', 'expectedClusterUuid'}:
+        return jsonify({'error': 'Use only workflow, configFile, configContent and expectedClusterUuid'}), 400
+    _require_engines()
+    actor = getattr(request, 'current_user', {}).get('username', 'unknown')
+    try:
+        capture = approval_baseline.collect(data.get('workflow'), data.get('configFile', ''),
+            data.get('configContent'), data.get('expectedClusterUuid'), actor, _lookup_credential_ref)
+    except approval_baseline.CollectionError as exc:
+        return jsonify({'error': str(exc)}), 502
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+    _approval_manager.store_baseline(capture)
+    log.info('approval_baseline_collected', extra={'action': 'approval_baseline_collect', 'user': actor,
+        'capture_id': capture['id'], 'workflow': capture['workflow']})
+    return jsonify({key: value for key, value in capture.items() if key not in {'owner', 'proposedSha256'}}), 201
+
+
 @app.route('/api/approvals/review-preview', methods=['POST'])
 @require_role('admin')
 def preview_approval_review():
@@ -45242,7 +45275,7 @@ def preview_approval_review():
         return jsonify({'error': 'Unknown workflow'}), 400
     try:
         packet = approval_review.build_review(workflow, data.get('configFile', ''),
-                                             data.get('configContent'), data.get('review'))
+                                             data.get('configContent'), data.get('review'), _approval_review_capture(data))
     except ValueError as exc:
         return jsonify({'error': str(exc)}), 400
     return jsonify(packet)
@@ -45299,7 +45332,7 @@ def create_approval():
     current_user = getattr(request, 'current_user', {}).get('username', 'unknown')
     if 'review' in data:
         try:
-            approval_review.build_review(workflow, data.get('configFile', ''), data.get('configContent'), data['review'])
+            approval_review.build_review(workflow, data.get('configFile', ''), data.get('configContent'), data['review'], _approval_review_capture(data))
         except ValueError as exc:
             return jsonify({'error': str(exc)}), 400
     approval = _approval_manager.create_request(
