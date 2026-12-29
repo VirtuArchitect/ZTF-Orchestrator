@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ShieldCheck, Plus, CheckCircle, XCircle, Clock, AlertCircle, ChevronDown, ChevronUp, Trash2 } from 'lucide-react'
 import { useStore } from '../store'
 import { apiFetch } from '../utils/api'
-import type { ApprovalRequest, ApprovalStatus, ApprovalChangeReview as ChangeReview } from '../types'
+import type { ApprovalRequest, ApprovalStatus, ApprovalChangeReview as ChangeReview, ApprovalBaselineCapture } from '../types'
 import ApprovalChangeReview from '../components/ApprovalChangeReview'
 import Layout from '../components/Layout'
 import clsx from 'clsx'
@@ -81,18 +81,51 @@ export default function Approvals() {
   const [decisionError, setDecisionError] = useState('')
   const [preview, setPreview] = useState<ChangeReview | null>(null)
   const [previewing, setPreviewing] = useState(false)
+  const [baselineMode, setBaselineMode] = useState<'manual' | 'live_pe'>('manual')
+  const [expectedClusterUuid, setExpectedClusterUuid] = useState('')
+  const [capture, setCapture] = useState<ApprovalBaselineCapture | null>(null)
+  const [collecting, setCollecting] = useState(false)
+  const [collectionMessage, setCollectionMessage] = useState('')
+  const baselineBinding = JSON.stringify([baselineMode, form.workflow, form.configFile, form.configContent, expectedClusterUuid])
+  const currentBinding = useRef(baselineBinding)
+  currentBinding.current = baselineBinding
+  useEffect(() => { setCapture(null); setCollectionMessage(''); setPreview(null) }, [baselineBinding])
   const currentForm = useRef(form)
   currentForm.current = form
   useEffect(() => { setPreview(null) }, [form])
 
-  const reviewInput = () => ({
+  const reviewInput = () => {
+    if (baselineMode === 'live_pe') {
+      if (!capture || Date.parse(capture.expiresAt) <= Date.now()) throw new Error('Collect a fresh baseline for this exact proposal before preview or submission')
+      return { baselineId: capture.id, rollbackPlan: form.rollbackPlan }
+    }
+    return {
     baselineContent: form.baselineContent, baselineSource: form.baselineSource,
     baselineCapturedAt: form.baselineCapturedAt ? new Date(form.baselineCapturedAt).toISOString() : '',
     rollbackPlan: form.rollbackPlan,
-  })
+    }
+  }
+
+  const collectBaseline = async () => {
+    const binding = baselineBinding
+    setCollecting(true); setCapture(null); setPreview(null); setCollectionMessage('Collecting supported PE settings over verified HTTPS...')
+    try {
+      const response = await apiFetch('/api/approvals/collect-baseline', { method: 'POST', body: JSON.stringify({
+        workflow: form.workflow, configFile: form.configFile, configContent: form.configContent, expectedClusterUuid,
+      }) })
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.error || 'Baseline collection failed. No baseline is assumed.')
+      if (currentBinding.current === binding) {
+        setCapture(body); setCollectionMessage('Current settings collected and retained by the server. Review the captured scope and expiry before submission.')
+      }
+    } catch (error) {
+      if (currentBinding.current === binding) setCollectionMessage(error instanceof Error ? error.message : 'Baseline collection failed. No baseline is assumed.')
+    } finally { setCollecting(false) }
+  }
 
   const previewReview = async () => {
     const requestedForm = form
+    const requestedBinding = baselineBinding
     setPreviewing(true); setFormError(''); setPreview(null)
     try {
       const response = await apiFetch('/api/approvals/review-preview', {
@@ -102,7 +135,7 @@ export default function Approvals() {
       })
       const body = await response.json()
       if (!response.ok) throw new Error(body.error || 'Review preview unavailable')
-      if (currentForm.current === requestedForm) setPreview(body)
+      if (currentForm.current === requestedForm && currentBinding.current === requestedBinding) setPreview(body)
     } catch (error) { setFormError(error instanceof Error ? error.message : 'Review preview unavailable') }
     finally { setPreviewing(false) }
   }
@@ -129,7 +162,7 @@ export default function Approvals() {
       return
     }
     let review
-    try { review = reviewInput() } catch { setFormError('Choose a valid baseline capture time'); return }
+    try { review = reviewInput() } catch (error) { setFormError(error instanceof Error ? error.message : 'Review the baseline capture time'); return }
     const payload = {
       workflow: form.workflow,
       configContent: form.configContent,
@@ -151,7 +184,7 @@ export default function Approvals() {
         body: JSON.stringify(payload),
       })
       if (!r.ok) { const e = await r.json(); setFormError(e.error || 'Failed'); return }
-      setShowForm(false); setForm(EMPTY_FORM); await load()
+      setShowForm(false); setForm(EMPTY_FORM); setCapture(null); setExpectedClusterUuid(''); setBaselineMode('manual'); await load()
     } catch { setFormError('Approval request could not be saved. No approval is assumed.') }
     finally { setSaving(false) }
   }
@@ -380,7 +413,28 @@ export default function Approvals() {
                 </div>
                 <fieldset className="space-y-3 border border-border rounded-lg p-3">
                   <legend className="text-sm text-gray-200">Comparison evidence and recovery plan</legend>
-                  <p className="text-xs text-amber-300">Supply matching target and scope. No live collection is performed. Use credential references, never passwords, tokens or secrets. YAML / JSON only, up to 32 KiB per configuration.</p>
+                  <p className="text-xs text-amber-300">Use matching target and scope, and saved credential references, never passwords, tokens or secrets. YAML / JSON only, up to 32 KiB per configuration.</p>
+                  <div>
+                    <label htmlFor="approval-baseline-mode" className="block text-xs text-gray-400">Baseline source</label>
+                    <select id="approval-baseline-mode" value={baselineMode} onChange={e => setBaselineMode(e.target.value as 'manual' | 'live_pe')}
+                      className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100">
+                      <option value="manual">Operator-supplied baseline</option>
+                      <option value="live_pe">Collect current Prism Element settings</option>
+                    </select>
+                  </div>
+                  {baselineMode === 'live_pe' ? <div className="space-y-3">
+                    <p className="text-xs text-amber-300">Administrator-triggered read-only collection. Supports one config-cluster target with DNS, NTP and Pulse settings only. Other settings block collection. Verified HTTPS and the expected cluster UUID are required. No deployment or configuration writes are performed.</p>
+                    <label className="block text-xs text-gray-400">Expected cluster UUID
+                      <input value={expectedClusterUuid} maxLength={36} onChange={e => setExpectedClusterUuid(e.target.value)}
+                        className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
+                    </label>
+                    <button className="btn-secondary" type="button" disabled={collecting || form.workflow !== 'config-cluster' || !expectedClusterUuid || !form.configContent}
+                      onClick={() => void collectBaseline()}>{collecting ? 'Collecting current settings...' : 'Collect current settings'}</button>
+                    {collectionMessage && <p role="status" className="text-sm text-amber-300">{collectionMessage}</p>}
+                    {capture && <p className="text-xs text-gray-300">Collected from {capture.target}, {capture.clusterName} ({capture.clusterUuid}).<br />
+                      Scope: {capture.settings.join(', ')}. Captured: {capture.capturedAt}. Expires: {capture.expiresAt}.</p>}
+                  </div> : <>
+                  <p className="text-xs text-gray-400">No live collection is performed in supplied-baseline mode.</p>
                   <label className="block text-xs text-gray-400">Before: operator-supplied baseline (optional)
                     <textarea value={form.baselineContent} onChange={e => setForm(f => ({ ...f, baselineContent: e.target.value }))} rows={5} maxLength={32768}
                       className="mt-1 w-full bg-surface border border-border rounded p-2 text-xs font-mono text-gray-100" />
@@ -394,6 +448,7 @@ export default function Approvals() {
                     <input type="datetime-local" value={form.baselineCapturedAt} onChange={e => setForm(f => ({ ...f, baselineCapturedAt: e.target.value }))}
                       className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
                   </label>
+                  </>}
                   <label className="block text-xs text-gray-400">Site-specific rollback steps (required)
                     <textarea value={form.rollbackPlan} onChange={e => setForm(f => ({ ...f, rollbackPlan: e.target.value }))} rows={4} maxLength={6000}
                       placeholder="Owner, prerequisites, stop conditions, exact recovery steps or non-reversible actions, and verification criteria"
