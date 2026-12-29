@@ -639,7 +639,7 @@ export interface ApprovalChangeReview {
   configFile: string
   proposedSha256: string
   digest: string
-  baseline: { status: 'operator_supplied' | 'unavailable' | 'server_collected'; source: string; capturedAt: string; content: string | null;
+  baseline: { status: 'operator_supplied' | 'unavailable' | 'server_collected' | 'simulated'; source: string; capturedAt: string; content: string | null;
     startedAt?: string; expiresAt?: string; target?: string; clusterUuid?: string; clusterName?: string; settings?: string[]; captureId?: string }
   proposed: string
   diff: string | null
@@ -650,6 +650,7 @@ export interface ApprovalChangeReview {
 
 export interface ApprovalBaselineCapture {
   id: string
+  simulated?: boolean
   target: string
   clusterUuid: string
   clusterName: string

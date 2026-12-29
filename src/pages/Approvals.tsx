@@ -7,6 +7,7 @@ import ApprovalChangeReview from '../components/ApprovalChangeReview'
 import Layout from '../components/Layout'
 import clsx from 'clsx'
 import { WORKFLOWS as CATALOG_WORKFLOWS } from '../data'
+import { approvalBaselineExample } from '../demo/approvalBaseline'
 
 const WORKFLOWS = [
   ...CATALOG_WORKFLOWS.map(workflow => workflow.id),
@@ -62,6 +63,7 @@ function approvalConfig(workflow: string, content: string) {
 }
 
 export default function Approvals() {
+  const demo = import.meta.env.VITE_ZTF_DEMO === 'true'
   const sessionToken = useStore(s => s.sessionToken)
   const user         = useStore(s => s.user)
   const isAdmin      = user?.role === 'admin'
@@ -108,7 +110,7 @@ export default function Approvals() {
 
   const collectBaseline = async () => {
     const binding = baselineBinding
-    setCollecting(true); setCapture(null); setPreview(null); setCollectionMessage('Collecting supported PE settings over verified HTTPS...')
+    setCollecting(true); setCapture(null); setPreview(null); setCollectionMessage(demo ? 'Simulating collection of fictional NTP settings in this browser...' : 'Collecting supported PE settings over verified HTTPS...')
     try {
       const response = await apiFetch('/api/approvals/collect-baseline', { method: 'POST', body: JSON.stringify({
         workflow: form.workflow, configFile: form.configFile, configContent: form.configContent, expectedClusterUuid,
@@ -116,7 +118,9 @@ export default function Approvals() {
       const body = await response.json()
       if (!response.ok) throw new Error(body.error || 'Baseline collection failed. No baseline is assumed.')
       if (currentBinding.current === binding) {
-        setCapture(body); setCollectionMessage('Current settings collected and retained by the server. Review the captured scope and expiry before submission.')
+        setCapture(body); setCollectionMessage(body.simulated
+          ? 'SIMULATED collection complete. Fictional settings are held in browser memory only. Preview the comparison below; no cluster was contacted.'
+          : 'Current settings collected and retained by the server. Review the captured scope and expiry before submission.')
       }
     } catch (error) {
       if (currentBinding.current === binding) setCollectionMessage(error instanceof Error ? error.message : 'Baseline collection failed. No baseline is assumed.')
@@ -419,19 +423,27 @@ export default function Approvals() {
                     <select id="approval-baseline-mode" value={baselineMode} onChange={e => setBaselineMode(e.target.value as 'manual' | 'live_pe')}
                       className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100">
                       <option value="manual">Operator-supplied baseline</option>
-                      <option value="live_pe">Collect current Prism Element settings</option>
+                      <option value="live_pe">{demo ? 'Collect current settings (simulated)' : 'Collect current Prism Element settings'}</option>
                     </select>
                   </div>
                   {baselineMode === 'live_pe' ? <div className="space-y-3">
-                    <p className="text-xs text-amber-300">Administrator-triggered read-only collection. Supports one config-cluster target with DNS, NTP and Pulse settings only. Other settings block collection. Verified HTTPS and the expected cluster UUID are required. No deployment or configuration writes are performed.</p>
+                    {demo ? <>
+                      <p className="text-xs text-amber-300">SIMULATED collection only. Load the fictional NTP example, collect its example settings, then preview the before-and-after diff. No cluster, credentials or certificate checks are used. No approval is saved or change executed.</p>
+                      <button type="button" className="btn-secondary" onClick={() => {
+                        setForm(f => ({ ...f, workflow: approvalBaselineExample.workflow, configFile: approvalBaselineExample.configFile,
+                          configContent: approvalBaselineExample.configContent, rollbackPlan: approvalBaselineExample.rollbackPlan }))
+                        setExpectedClusterUuid(approvalBaselineExample.expectedClusterUuid)
+                        setCapture(null); setPreview(null); setCollectionMessage('')
+                      }}>Load simulated NTP example</button>
+                    </> : <p className="text-xs text-amber-300">Administrator-triggered read-only collection. Supports one config-cluster target with DNS, NTP and Pulse settings only. Other settings block collection. Verified HTTPS and the expected cluster UUID are required. No deployment or configuration writes are performed.</p>}
                     <label className="block text-xs text-gray-400">Expected cluster UUID
                       <input value={expectedClusterUuid} maxLength={36} onChange={e => setExpectedClusterUuid(e.target.value)}
                         className="mt-1 w-full bg-surface border border-border rounded p-2 text-gray-100" />
                     </label>
                     <button className="btn-secondary" type="button" disabled={collecting || form.workflow !== 'config-cluster' || !expectedClusterUuid || !form.configContent}
-                      onClick={() => void collectBaseline()}>{collecting ? 'Collecting current settings...' : 'Collect current settings'}</button>
+                      onClick={() => void collectBaseline()}>{collecting ? 'Collecting current settings...' : demo ? 'Collect current settings (simulated)' : 'Collect current settings'}</button>
                     {collectionMessage && <p role="status" className="text-sm text-amber-300">{collectionMessage}</p>}
-                    {capture && <p className="text-xs text-gray-300">Collected from {capture.target}, {capture.clusterName} ({capture.clusterUuid}).<br />
+                    {capture && <p className="text-xs text-gray-300">{capture.simulated ? 'SIMULATED target' : 'Collected from'} {capture.target}, {capture.clusterName} ({capture.clusterUuid}).<br />
                       Scope: {capture.settings.join(', ')}. Captured: {capture.capturedAt}. Expires: {capture.expiresAt}.</p>}
                   </div> : <>
                   <p className="text-xs text-gray-400">No live collection is performed in supplied-baseline mode.</p>
@@ -490,9 +502,9 @@ export default function Approvals() {
               </div>
 
               <div className="flex gap-3 pt-2">
-                <button onClick={create} disabled={saving}
+                <button onClick={create} disabled={saving || demo}
                   className="flex-1 py-2 bg-nutanix-blue hover:bg-blue-600 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors">
-                  {saving ? 'Submitting...' : 'Submit Request'}
+                  {demo ? 'Submission disabled in demo' : saving ? 'Submitting...' : 'Submit Request'}
                 </button>
                 <button onClick={() => setShowForm(false)}
                   className="flex-1 py-2 bg-surface hover:bg-gray-700 text-gray-300 rounded-lg text-sm font-medium border border-border transition-colors">
