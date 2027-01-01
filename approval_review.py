@@ -109,11 +109,13 @@ def review_hash(packet):
     return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 
-def build_review(workflow, config_file, proposed, review):
+def build_review(workflow, config_file, proposed, review, collected_baseline=None):
     _text(workflow, 'Workflow', 120, required=True)
     _text(config_file, 'Configuration filename', 300)
-    if not isinstance(review, dict) or set(review) - {'baselineContent', 'baselineSource', 'baselineCapturedAt', 'rollbackPlan'}:
+    if not isinstance(review, dict) or set(review) - {'baselineContent', 'baselineSource', 'baselineCapturedAt', 'rollbackPlan', 'baselineId'}:
         raise ValueError('Invalid approval review fields')
+    if 'baselineId' in review and (set(review) != {'baselineId', 'rollbackPlan'} or collected_baseline is None):
+        raise ValueError('A server-retained baseline matching this request is required')
     baseline = _text(review.get('baselineContent', ''), 'Baseline', MAX_CONTENT)
     source = _text(review.get('baselineSource', ''), 'Baseline source', 300, required=bool(baseline))
     captured = _text(review.get('baselineCapturedAt', ''), 'Baseline capture time', 40, required=bool(baseline))
@@ -140,4 +142,17 @@ def build_review(workflow, config_file, proposed, review):
               'limitations': 'Offline comparison of normalised supplied configuration, not a live target diff or execution plan. List order is significant. Secret fields are masked, so secret-only changes may not be visible. Matching scope, targets, freshness and actual execution effects require independent review.',
               'rollback': {**rollback_guidance(workflow), 'sitePlan': plan}}
     packet['digest'] = review_hash(packet)
+    if collected_baseline is not None:
+        capture = collected_baseline
+        packet.update(
+            baseline=dict(status='server_collected', source='Verified HTTPS Prism Element readback',
+                capturedAt=capture['capturedAt'], startedAt=capture['startedAt'], expiresAt=capture['expiresAt'],
+                target=capture['target'], clusterUuid=capture['clusterUuid'], clusterName=capture['clusterName'],
+                settings=capture['settings'], captureId=capture['id'], content=_normalise(json.dumps(capture['observed']))),
+            proposed=_normalise(json.dumps(capture['proposed'])),
+            limitations='Server-collected DNS, NTP and Pulse scope only, with verified HTTPS and expected cluster UUID checks. Values were read during the recorded collection window, not in an atomic transaction. This is not a full cluster configuration, deployment readiness or a guarantee of state at execution. Approval requires an unexpired capture; execution gates remain separate.')
+        packet['diff'] = ''.join(difflib.unified_diff(packet['baseline']['content'].splitlines(True), packet['proposed'].splitlines(True),
+            fromfile='before (PE readback)', tofile='after (proposed settings)', n=3))
+        packet['comparison'] = 'changed' if packet['diff'] else 'no_visible_difference'
+        packet['digest'] = review_hash(packet)
     return packet

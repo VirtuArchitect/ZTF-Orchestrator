@@ -8,7 +8,7 @@
     {
       "path": "docs/approval-change-review.md",
       "disposition": "published-web-reference",
-      "reason": "Unreleased source reference for offline approval configuration comparison and workflow-specific recovery review; no PDF edition or live validation is claimed.",
+      "reason": "Unreleased source reference for approval comparison, identity-checked PE readback, browser-only simulated NTP collection and manual recovery review; no PDF edition or live validation is claimed.",
       "documentId": null
     },
     {

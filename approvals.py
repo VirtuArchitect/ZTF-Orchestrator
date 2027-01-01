@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Callable
 
 from approval_review import build_review, review_hash
+import approval_baseline
 
 log = logging.getLogger('ztf')
 
@@ -41,11 +42,15 @@ class ApprovalManager:
         on_webhook: Callable | None = None,
         load_callback: Callable[[], list[dict]] | None = None,
         save_callback: Callable[[list[dict]], None] | None = None,
+        baseline_load_callback: Callable | None = None,
+        baseline_save_callback: Callable | None = None,
     ):
         self._file       = approvals_file
         self._on_webhook = on_webhook
         self._load_cb    = load_callback
         self._save_cb    = save_callback
+        self._baseline_load_cb = baseline_load_callback
+        self._baseline_save_cb = baseline_save_callback
         self._lock       = threading.Lock()
         self._gates: dict[str, threading.Event] = {}   # id → Event (set when decided)
 
@@ -73,6 +78,36 @@ class ApprovalManager:
             pass
 
     # ── Public API ────────────────────────────────────────────────────────────
+
+    def _baselines(self):
+        if self._baseline_load_cb:
+            return self._baseline_load_cb()
+        path = self._file.with_name('approval-baselines.json')
+        return json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+
+    def store_baseline(self, record):
+        with self._lock:
+            records = [r for r in self._baselines()
+                       if datetime.fromisoformat(r['expiresAt']) > approval_baseline.now()]
+            records = [record, *records][:approval_baseline.MAX_CAPTURES]
+            if self._baseline_save_cb:
+                self._baseline_save_cb(records)
+            else:
+                path = self._file.with_name('approval-baselines.json')
+                path.write_text(json.dumps(records), encoding='utf-8')
+                try:
+                    os.chmod(path, 0o600)
+                except OSError:
+                    pass
+
+    def baseline_for_review(self, review, owner, workflow, filename, content):
+        if not isinstance(review, dict) or 'baselineId' not in review:
+            return None
+        if set(review) != {'baselineId', 'rollbackPlan'} or not isinstance(review['baselineId'], str):
+            raise ValueError('Collected evidence must use only baselineId and rollbackPlan; supplied baseline fields cannot override it')
+        with self._lock:
+            record = next((r for r in self._baselines() if r['id'] == review['baselineId']), None)
+            return approval_baseline.validate_capture(record, owner, workflow, filename, content)
 
     def list_approvals(self, status: str | None = None) -> list[dict]:
         with self._lock:
@@ -128,7 +163,8 @@ class ApprovalManager:
             'jobId':         None,
         }
         if review is not None:
-            approval['changeReview'] = build_review(workflow, config_file, config_content, review)
+            captured = self.baseline_for_review(review, requested_by, workflow, config_file, config_content)
+            approval['changeReview'] = build_review(workflow, config_file, config_content, review, captured)
         event = threading.Event()
         with self._lock:
             approvals = self._load()
@@ -192,6 +228,9 @@ class ApprovalManager:
                     raise ValueError('Review the configuration comparison and rollback plan before approving this exact packet')
                 if datetime.fromisoformat(approval['expiresAt'].replace('Z', '+00:00')) <= datetime.now(timezone.utc):
                     raise ValueError('Approval request has expired')
+                if (packet.get('baseline', {}).get('status') == 'server_collected'
+                        and datetime.fromisoformat(packet['baseline']['expiresAt']) <= approval_baseline.now()):
+                    raise ValueError('Collected baseline has expired. Collect again and request a fresh approval')
                 approval['reviewAcknowledgedBy'] = decided_by
                 approval['reviewAcknowledgedAt'] = _now_iso()
             approval['status']    = decision

@@ -1,9 +1,12 @@
 # ZTF-Orchestrator · v1.8.5
 
 Unreleased source addition: [approval configuration comparison and recovery
-review](docs/approval-change-review.md) retains supplied before/after evidence and
-workflow-specific manual recovery plans. It does not collect live target state
-or execute rollback, and does not change legacy execution approval policy.
+review](docs/approval-change-review.md) supports supplied baselines and explicit,
+identity-checked current PE DNS/NTP/Pulse collection for one scoped proposal,
+alongside workflow-specific manual recovery plans. It does not execute rollback
+or change legacy execution approval policy. The static demo also offers a clearly
+labelled, browser-only NTP collection simulation and diff using a fixed anonymous
+example, with approval submission disabled and no target connections.
 
 For step-by-step fleet review and branded report exports, use the
 [Fleet Operations and Deployment Handover Operational Guide](docs/fleet-operations-handover.md).

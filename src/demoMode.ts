@@ -1,11 +1,13 @@
 import { useStore } from './store'
 import approvalReviewDemo from './data/approval-review-demo.json'
+import { createApprovalBaselineDemo } from './demo/approvalBaseline'
 import { APP_VERSION } from './version'
 import { fromYaml } from './utils/yaml'
 import { emptyOrganization, type CredentialOrganization } from './utils/credentialOrganization'
 import { deploymentConfigs, deploymentScenario, demoPipeline } from './demo/deploymentScenario'
 
 let demoConfigOrganization = { version: 1, revision: 0, assignments: {} as Record<string, { groupId: string; purpose: string }> }
+const approvalBaselineDemo = createApprovalBaselineDemo()
 let demoCredentialOrganization: CredentialOrganization = emptyOrganization()
 
 const DEMO_TOKEN = 'ztf-orchestrator-demo-token'
@@ -647,7 +649,8 @@ async function demoResponse(request: Request) {
   }
   if (/^\/api\/drift\/policies\/[^/]+\/run-now$/.test(path)) return json({ success: true, run: driftRuns[0] })
   if (path.startsWith('/api/drift/policies/')) return okAction('Drift policy update simulated.')
-  if (path === '/api/approvals/review-preview') return json({ error: 'Static demo only. Inspect the simulated comparison in Approvals. No review packet is created from your inputs.' }, { status: 409 })
+  const baselineResponse = await approvalBaselineDemo(path, request)
+  if (baselineResponse) return baselineResponse
   if (path === '/api/approvals') {
     if (method === 'POST') {
       const body = await requestJson(request)
