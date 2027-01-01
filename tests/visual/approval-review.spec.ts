@@ -97,6 +97,42 @@ test('missing baseline and legacy requests never imply no change or available ro
   await expect(page.getByText(/No retained comparison or site recovery plan/)).toBeVisible()
 })
 
+for (const theme of ['light', 'dark']) {
+  test(`unknown workflow displays manual recovery fallback in ${theme} theme`, async ({ page }) => {
+    await seed(page)
+    await page.addInitScript(theme => localStorage.setItem('ztf-theme-mode', theme), theme)
+    const workflow = 'unrecognised'
+    const sitePlan = 'SIMULATED recovery plan: obtain a target-specific procedure and verify it independently.'
+    await page.route('**/api/approvals', route => route.fulfill({ json: [{
+      ...request, workflow,
+      changeReview: {
+        ...packet, workflow,
+        rollback: {
+          category: `Workflow-specific manual plan required: ${workflow}`, automatic: false,
+          steps: [
+            'No tailored rollback template is available for this workflow. Supply the exact target-specific recovery procedure, owner, prerequisites and verification criteria.',
+            'Do not assume that deleting created objects, reversing YAML or rerunning the workflow is safe.',
+          ],
+          sitePlan,
+        },
+      },
+    }] }))
+    await page.goto('/approvals')
+    const approve = page.getByRole('button', { name: 'Approve', exact: true })
+    await expect(approve).toBeDisabled()
+    await page.getByRole('button', { name: `Review ${workflow} request review-example` }).click()
+    const comparison = page.getByRole('region', { name: 'Configuration comparison and rollback' })
+    await expect(comparison.getByRole('heading', {
+      name: `Workflow-specific rollback: Workflow-specific manual plan required: ${workflow}`, exact: true,
+    })).toBeVisible()
+    await expect(comparison).toContainText('No tailored rollback template is available for this workflow.')
+    await expect(comparison).toContainText('No automatic rollback or recovery execution is provided by this review.')
+    await expect(comparison).toContainText('Do not assume that deleting created objects, reversing YAML or rerunning the workflow is safe.')
+    await expect(comparison).toContainText(sitePlan)
+    await expect(comparison).not.toContainText('Cluster post-configuration')
+    await expect(approve).toBeDisabled()
+  })
+}
 const clusterUuid = '12345678-1234-4234-8234-123456789abc'
 const currentCapture = () => ({ id: 'server-capture-1', target: 'https://192.0.2.10:9440', clusterName: 'EXAMPLE',
   clusterUuid, settings: ['ntp_servers_list'], startedAt: new Date().toISOString(), capturedAt: new Date().toISOString(),

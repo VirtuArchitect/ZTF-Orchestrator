@@ -63,6 +63,49 @@ def test_review_requires_provenance_and_recovery_steps(overrides):
         build_review('config-cluster', '', 'x: 1', evidence(**overrides))
 
 
+@pytest.mark.parametrize('length,accepted', [(5999, True), (6000, True), (6001, False)],
+                         ids=['below-limit', 'at-limit', 'above-limit'])
+def test_site_recovery_plan_length_boundary(length, accepted):
+    plan = 'x' * length
+    if not accepted:
+        with pytest.raises(ValueError, match='Site-specific rollback steps.*6000'):
+            build_review('config-cluster', '', 'x: 1', evidence(rollbackPlan=plan))
+        return
+    packet = build_review('config-cluster', '', 'x: 1', evidence(rollbackPlan=plan))
+    assert packet['rollback']['sitePlan'] == plan
+
+
+@pytest.mark.parametrize('shape', ['mapping', 'sequence'])
+@pytest.mark.parametrize('depth,accepted', [(19, True), (20, True), (21, False)],
+                         ids=['below-limit', 'at-limit', 'above-limit'])
+def test_configuration_depth_boundary(shape, depth, accepted):
+    value = 'leaf'
+    # The outer collection is depth zero; the leaf is at the requested depth.
+    for _ in range(depth):
+        value = {'child': value} if shape == 'mapping' else [value]
+    proposed = json.dumps(value)
+    if not accepted:
+        with pytest.raises(ValueError, match='Review configuration must be bounded'):
+            build_review('config-cluster', '', proposed, evidence())
+        return
+    packet = build_review('config-cluster', '', proposed, evidence())
+    assert json.loads(packet['proposed']) == value
+
+
+@pytest.mark.parametrize('nodes,accepted', [(1999, True), (2000, True), (2001, False)],
+                         ids=['below-limit', 'at-limit', 'above-limit'])
+def test_configuration_node_count_boundary(nodes, accepted):
+    # One mapping, one sequence and the scalar values count as nodes; keys do not.
+    value = {'items': [0] * (nodes - 2)}
+    proposed = json.dumps(value)
+    if not accepted:
+        with pytest.raises(ValueError, match='Review configuration must be bounded'):
+            build_review('config-cluster', '', proposed, evidence())
+        return
+    packet = build_review('config-cluster', '', proposed, evidence())
+    assert json.loads(packet['proposed']) == value
+
+
 def test_destructive_and_unknown_workflows_do_not_promise_undo():
     assert 'overwrite disks' in ' '.join(rollback_guidance('cluster-create-foundation-vm')['steps'])
     assert 'No tailored rollback template' in ' '.join(rollback_guidance('unrecognised')['steps'])

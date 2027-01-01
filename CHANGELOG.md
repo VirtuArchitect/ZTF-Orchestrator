@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update the locked js-yaml dependency to 4.3.3 to address the resource-consumption advisory. Retain the existing dependency range and application version; no new dependency is added.
+
 - Add a clearly labelled, browser-only approval baseline simulation to the static demo. Load a fixed anonymous NTP example, simulate collection and preview the before-and-after diff. Bind previews to fresh fictional captures, reject other inputs and disable approval submission. No cluster/backend connection or installed collection API change is included.
 
 - Add administrator-triggered, verified-HTTPS baseline collection for one config-cluster PE DNS/NTP/Pulse proposal. Check the expected UUID before/after GET-only readback, retain exact-proposal-bound evidence, reject partial/unsupported scope and expire captures after ten minutes. Preserve manual baselines, existing execution gates and static-demo isolation; no appliance deployment or rollback execution is included.
