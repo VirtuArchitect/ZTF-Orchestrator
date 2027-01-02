@@ -1,7 +1,7 @@
 # Appliance Update Manager
 
-Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-build-72.md),
-reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
+Current appliance downloads: [Stable Standard, Airgap and Minimal](appliance-stable.md),
+built 8 December 2026 at source `3f28071`. Earlier [Build #72 disks](appliance-build-72.md) retain source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).
 
 For updated source builds, see [Guided appliance updates](guided-appliance-updates.md).
@@ -30,7 +30,7 @@ manifest, package checksum, host helper output, and post-update health result.
 
 | Item | Current guidance |
 | --- | --- |
-| Current release baseline | `v1.8.5-rc1` |
+| Current release baseline | `v1.8.5` stable; use the exact cumulative package in [current status](current-status.md) |
 | Existing appliance update method | Offline or connected appliance update package plus host-side helper |
 | Full QCOW2 appliance image | Rebuild through the appliance image workflow; do not treat an update package as a QCOW2 replacement |
 | GitHub Release assets | Update packages, checksums, manifests, and metadata |

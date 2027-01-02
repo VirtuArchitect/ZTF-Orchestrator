@@ -2,8 +2,9 @@
 
 Open **Start Here > Configure > Post-deployment checks** as an administrator
 after the baseline pipeline has registered the cluster with Prism Central.
-This source change is unreleased; it does not update an existing appliance
-ZIP or enable live submissions on an appliance.
+This source is included in the cumulative [v1.8.5-07e8f11 package](current-status.md).
+Publication does not update an installed appliance or establish live validation;
+review the installed build and operation-specific gates before use.
 
 | Operation | What it does |
 | --- | --- |

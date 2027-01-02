@@ -4,7 +4,7 @@ Foundation Central cluster-create and imaging workflows must be validated
 separately from Prism Central configuration. A successful `config-pc` UAT test
 does not prove imaging, bare-metal preparation, or cluster creation readiness.
 
-Current ZTF-Orchestrator release for this validation path: `v1.8.5-rc1`.
+Current ZTF-Orchestrator release for this validation path: `v1.8.5` stable. Record the exact installed build and retain the [release acceptance limits](current-status.md).
 
 ## Workflows
 
@@ -63,7 +63,7 @@ validation:
 notes: Sanitized; no workplace, customer, host, IP, credential, or ticket data.
 ```
 
-## Current v1.8.5-rc1 Status
+## Current v1.8.5 validation status
 
 Prism Central configuration and drift detection can be tracked separately in
 `docs/validation-status.md`. Foundation Central cluster-create and imaging

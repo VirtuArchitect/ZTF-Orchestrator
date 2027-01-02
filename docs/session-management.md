@@ -1,14 +1,14 @@
 # Session management
 
-Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-build-72.md),
-reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
+Current appliance downloads: [Stable Standard, Airgap and Minimal](appliance-stable.md),
+built 8 December 2026 at source `3f28071`. Earlier [Build #72 disks](appliance-build-72.md) retain source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).
 
 Administrators use **Administration > Users > Sessions** to review sign-ins and
 remove one session's future access. This guide describes updated v1.8.5-rc1 source
 behavior reviewed on 2 November 2026. It does not establish that an installed
 appliance or the immutable original RC package includes the feature. Check the
-installed build before relying on these controls. v1.8.4 remains Latest stable.
+installed build before relying on these controls. v1.8.5 is now stable with documented acceptance exceptions; see [current status](current-status.md).
 
 ## What the counts mean
 

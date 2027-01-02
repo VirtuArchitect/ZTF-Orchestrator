@@ -1,14 +1,14 @@
 # Illustrated Disaster Recovery setup
 
-Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-build-72.md),
-reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
+Current appliance downloads: [Stable Standard, Airgap and Minimal](appliance-stable.md),
+built 8 December 2026 at source `3f28071`. Earlier [Build #72 disks](appliance-build-72.md) retain source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).
 
 Create a datacenter, link a saved **Cluster Create (Foundation VM)** configuration
 and post-deployment pipeline, and review the recovery baseline **without deploying**.
 This procedure covers **v1.8.5-rc1**, reviewed against source revision
 `a3c9c79832efe4552cab5b208d5fbe49936dcbf8` on 2 November 2026.
-The release remains a prerelease; v1.8.4 remains Latest stable.
+This illustrated edition retains its RC source and media. v1.8.5 is now stable with documented site-UAT and soak exceptions; follow [current status](current-status.md) for the exact update package.
 
 - [Read the illustrated PDF guide](manuals/ZTF-Orchestrator-Disaster-Recovery-Setup-v1.8.5-rc1.pdf)
 - [Download the editable Word guide](manuals/ZTF-Orchestrator-Disaster-Recovery-Setup-v1.8.5-rc1.docx)

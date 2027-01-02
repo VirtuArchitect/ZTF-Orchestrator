@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Refresh current release and package guidance for the published `v1.8.5-07e8f11`
+  cumulative update, correct stale RC/stable markers and factory-download links,
+  and retain dated documentation and media provenance.
+
+Cumulative packages can include entries below while retaining application version
+1.8.5. The published package baseline is `v1.8.5-07e8f11`; see
+[current package status](docs/current-status.md) for its source and receipt.
+Later source changes require their own package publication.
+
 - Update the locked js-yaml dependency to 4.3.3 to address the resource-consumption advisory. Retain the existing dependency range and application version; no new dependency is added.
 
 - Add a clearly labelled, browser-only approval baseline simulation to the static demo. Load a fixed anonymous NTP example, simulate collection and preview the before-and-after diff. Bind previews to fresh fictional captures, reject other inputs and disable approval submission. No cluster/backend connection or installed collection API change is included.

@@ -5,6 +5,8 @@ Use that address for future public references; it is separate from the demo UI.
 
 ## Verified appliance builds
 
+[Stable Standard, Airgap and Minimal downloads](../appliance-stable.md)
+use stable source `3f28071`. The earlier
 [Build #72 Standard, Airgap and Minimal downloads](../appliance-build-72.md)
 use source `f9eee7e` and include matching checksums. GitHub sign-in and Actions
 artifact retention apply. These are full new-VM disks, separate from offline
@@ -21,6 +23,8 @@ Configured approvals, confirmations, verification and site acceptance still appl
 - [Release notes](../../release-notes-v1.8.5.txt)
 - [Installation checklist](../../install-checklist-v1.8.5.md)
 - [Release decision and exceptions](v1.8.5-readiness.md)
+- [Latest cumulative update and exact source receipt](../current-status.md):
+  `v1.8.5-07e8f11`, published 1 January 2027. Earlier stable packages remain unchanged.
 
 The release contains separately identified container, consolidated update ZIP and
 Standard/Airgap/Minimal QCOW2 deliverables. Check each checksum and source receipt;

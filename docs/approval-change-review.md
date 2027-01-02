@@ -1,6 +1,8 @@
 # Approval configuration comparison and recovery review
 
-Source addition, unreleased. No installed appliance or production validation is implied.
+Published in cumulative update **v1.8.5-07e8f11**, source `07e8f11`.
+See [package downloads and validation limits](current-status.md). Publication
+does not establish installation on an appliance or production validation.
 
 Approval Gates can retain a before-and-after configuration comparison and a
 workflow-specific recovery plan with a new request. Choose an operator-supplied
@@ -9,7 +11,7 @@ produce retained review evidence, not an executable plan or automatic rollback.
 
 ## Collect current Prism Element settings
 
-This unreleased source addition supports a single `config-cluster` target with
+Current-setting collection supports a single `config-cluster` target with
 `name_servers_list` (DNS), `ntp_servers_list` (NTP) and/or `enable_pulse` (Pulse).
 The root must contain only `clusters`. Each cluster entry may also contain a
 saved `pe_credential` reference and an expected `name`. Any other setting or

@@ -4,7 +4,7 @@ ZTF 2.x support is tracked separately from the legacy ZTF 1.x orchestrator
 lane. The goal is to avoid blending new framework semantics with the current
 production UAT validation path.
 
-Current ZTF-Orchestrator release for this roadmap baseline: `v1.8.5-rc1`.
+Current ZTF-Orchestrator release: `v1.8.5` stable. This is a historical roadmap, not an available execution path. ZTF 2.x console execution is retired; see [console retirement](console-retirement.md) and [current status](current-status.md).
 
 ## Principles
 

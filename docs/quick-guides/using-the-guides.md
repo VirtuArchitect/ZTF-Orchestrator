@@ -1,6 +1,6 @@
 # Using the quick guides
 
-Reviewed 21 November 2026 against application source `db16219`. These procedures describe source behaviour; compare your installed build before use. v1.8.5-rc1 remains a prerelease; documentation does not update an appliance or certify target compatibility.
+Reviewed 21 November 2026 against application source `db16219`. These procedures describe source behaviour; compare your installed build before use. v1.8.5 is now stable with [documented acceptance exceptions](../current-status.md); documentation does not update an appliance or certify target compatibility.
 
 The library follows the ZTF operator documentation structure: purpose, prerequisites, required inputs, numbered procedure, validation, failure/recovery and evidence. The Word/PDF edition uses the maintained manual's portrait geometry, Arial typography and navy table headers. Each catalogue entry also has an individually linked Markdown guide.
 

@@ -3,7 +3,7 @@
 This drill validates that a ZTF-Orchestrator PostgreSQL-backed deployment can be
 backed up, restored, and returned to service without using production data.
 
-Current ZTF-Orchestrator release for this drill: `v1.8.5-rc1`.
+Current ZTF-Orchestrator release for this drill: `v1.8.5` stable. Record the exact installed build and retain the [release acceptance limits](current-status.md).
 
 ## Scope
 
@@ -68,7 +68,7 @@ verification:
 notes: Sanitized; no workplace, customer, host, IP, credential, or ticket data.
 ```
 
-## Current v1.8.5-rc1 Status
+## Current v1.8.5 validation status
 
 The repository includes backup and restore API coverage plus this safe UAT drill
 pattern. The real UAT restore should be executed against the target UAT

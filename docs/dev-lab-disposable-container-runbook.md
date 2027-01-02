@@ -4,7 +4,7 @@ Date: 2026-07-22
 
 Address examples anonymised on 22 November 2026. Historical results refer to the original environment; no tests were run against the documentation-only addresses.
 
-Current ZTF-Orchestrator source-tree release: `v1.8.5-rc1`.
+Current ZTF-Orchestrator source-tree release: `v1.8.5` stable. Match the exact build to [current status](current-status.md); lab checks do not close site acceptance exceptions.
 
 > Historical evidence only.
 > This document preserves a previous DEV_LAB validation path. Do not use it as

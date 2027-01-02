@@ -1,7 +1,8 @@
 # ZTF-Orchestrator · v1.8.5
 
-Unreleased source addition: [approval configuration comparison and recovery
-review](docs/approval-change-review.md) supports supplied baselines and explicit,
+The cumulative [v1.8.5-07e8f11 update](docs/current-status.md) includes
+[approval configuration comparison and recovery review](docs/approval-change-review.md),
+supporting supplied baselines and explicit,
 identity-checked current PE DNS/NTP/Pulse collection for one scoped proposal,
 alongside workflow-specific manual recovery plans. It does not execute rollback
 or change legacy execution approval policy. The static demo also offers a clearly
@@ -552,6 +553,10 @@ simulated addresses show the guided questions, reply-handling confirmation and
 exports. See the [operator guide](docs/firewall-planner.md). This is a separate
 30 November supplement; existing core video editions remain available.
 
+Use the [complete stable 28-tutorial ZIP (14 December 2026)](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-14.zip)
+and its [SHA-256 checksum](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ZTF-Orchestrator-Complete-Tutorials-v1.8.5-2026-12-14.zip.sha256).
+See [edition and publication details](docs/stable-documentation-media.md#publication-state).
+
 Browse [video tutorials by task](https://www.johngoulden.de/ztf/tutorials.html)
 for the 23-part operator series, with direct player links, transcripts, captions
 and offline downloads.
@@ -573,7 +578,7 @@ and English captions, including YAML Studio, PE-direct uplink/DARE and specialis
 configuration. Corrected visuals retain the existing narration audio, English captions
 and chapter timing.
 
-[Download the updated 23-part video ZIP (27 November 2026)](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-User-Guide-Videos-Revised-2026-11-27-r2.zip)
+[Historical 23-part video ZIP (27 November 2026)](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-User-Guide-Videos-Revised-2026-11-27-r2.zip)
 | [SHA-256 checksum](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5-rc1/ZTF-Orchestrator-User-Guide-Videos-Revised-2026-11-27-r2.zip.sha256). Includes the offline player, transcripts,
 English SRT/VTT captions and chapter files. Extract the ZIP, then open `index.html`.
 

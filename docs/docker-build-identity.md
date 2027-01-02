@@ -1,14 +1,14 @@
 # Docker build identity
 
-Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-build-72.md),
-reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
+Current appliance downloads: [Stable Standard, Airgap and Minimal](appliance-stable.md),
+built 8 December 2026 at source `3f28071`. Earlier [Build #72 disks](appliance-build-72.md) retain source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).
 
-Current source uses `v1.8.5-rc1` as its default Docker version. Local Compose
-builds now use `ztf-orchestrator:v1.8.5-rc1` rather than the ambiguous local
+Current source uses `v1.8.5` as its default Docker version. Local Compose
+builds now use `ztf-orchestrator:v1.8.5` rather than the ambiguous local
 `latest` tag. Compose forwards the version, optional commit/date and exact image
 name into Docker, so Settings > About and `/health` can identify the running build.
-This remains controlled UAT; the GitHub Latest stable release remains v1.8.4.
+v1.8.5 is the latest stable release. Site-UAT and soak exceptions remain documented; a version marker does not establish live acceptance.
 
 ## Rebuild from reviewed source
 
@@ -29,7 +29,7 @@ before replacing a live service. Retain backups and the old image for rollback.
 Do not print the entire rendered Compose configuration publicly: it can contain
 resolved database credentials. `config --images` displays only image names.
 
-The default app image is `ztf-orchestrator:v1.8.5-rc1`. Optional variables:
+The default app image is `ztf-orchestrator:v1.8.5`. Optional variables:
 
 | Variable | Purpose |
 | --- | --- |
@@ -40,9 +40,9 @@ The default app image is `ztf-orchestrator:v1.8.5-rc1`. Optional variables:
 
 The default version is tested against `package.json`, the Dockerfile,
 `.env.example`, backend and frontend release metadata. Commit-specific release
-builds may use a suffix such as `v1.8.5-rc1-<commit>`. Registry CI `sha-...`
+builds may use a suffix such as `v1.8.5-<commit>`. Registry CI `sha-...`
 versions require a matching supplied full commit. The guard runs before runtime
-installation and rejects stale version values such as `v1.8.4` on current RC
+installation and rejects stale version values such as `v1.8.4` on current stable
 source. It does not attest that a checkout is clean or that an operator-supplied
 commit is genuine; release builds must independently verify source provenance.
 

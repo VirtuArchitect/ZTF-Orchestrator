@@ -1,6 +1,6 @@
 # ZTF Orchestrator Documentation Collection
 
-## Build #72 operator update - 26 November 2026
+## Historical Build #72 operator update - 26 November 2026
 
 [Verified Standard, Airgap and Minimal downloads, checksums and first-boot instructions](appliance-build-72.md)
 use application source `f9eee7e`. Fresh QCOW2 appliances enable reviewed Foundation VM
@@ -17,7 +17,7 @@ completed recovery work and the eligible step 08-only recovery retry are preserv
 must be read with current written procedures.
 
 
-This collection brings the maintained operator guides, task procedures, runbooks, architecture, governance and API references into one PDF library. The collection retains per-document source and review dates. Affected appliance and operator guides were refreshed on 26 November 2026 against source `f9eee7e`; unchanged documents retain their earlier review evidence. The release remains v1.8.5-rc1 prerelease. Match each document to the exact installed build.
+This collection brings the maintained operator guides, task procedures, runbooks, architecture, governance and API references into one PDF library. The collection retains per-document source and review dates. Affected appliance and operator guides were refreshed on 26 November 2026 against source `f9eee7e`; unchanged documents retain their earlier review evidence. v1.8.5 is now stable with [documented acceptance exceptions](current-status.md). The November editions retain their RC provenance. Match each document to the exact installed build.
 
 Use Getting started to choose an outcome, then choose the relevant task or operational runbook. Technical and Native Foundation references describe their stated interfaces and review boundaries. A planning review is not hardware execution or production acceptance. Native Foundation Deploy is distinct from the retired Native pipeline executor option. NKP and ZTF 2.x console setup and execution are retired.
 
