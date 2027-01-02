@@ -233,6 +233,42 @@ def test_current_operator_docs_reference_release_version():
     assert f'ZTF_ORCHESTRATOR_VERSION={expected_tag}' in ahv_build_guide
 
 
+def test_current_guidance_uses_exact_stable_release_markers():
+    package = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
+    tag = f"v{package['version']}"
+    for relative in (
+        'governance/README.md', 'testing/README.md', 'runbooks/README.md',
+        'runbooks/RUNBOOK-TEMPLATE.md', 'runbooks/RB-008-nkp-safe-phase-execution.md',
+        'foundation-central-validation.md', 'postgresql-backup-restore-drill.md',
+        'sanitized-uat-evidence-record.md', 'ztf-2x-plan-apply-roadmap.md',
+    ):
+        text = (ROOT / 'docs' / relative).read_text(encoding='utf-8')
+        marker = re.search(r'Current (?:release marker|ZTF-Orchestrator release)[^\n]*', text)
+        assert marker, relative
+        # A substring check would incorrectly accept v1.8.5-rc1 as v1.8.5.
+        assert f'`{tag}` stable' in marker.group(), relative
+
+    docker_guide = (ROOT / 'docs/docker-build-identity.md').read_text(encoding='utf-8')
+    assert f'Current source uses `{tag}` as its default Docker version.' in docker_guide
+    assert f'The default app image is `ztf-orchestrator:{tag}`.' in docker_guide
+
+
+def test_latest_cumulative_package_navigation_is_consistent():
+    package = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
+    tag = f"v{package['version']}"
+    status = (ROOT / 'docs/current-status.md').read_text(encoding='utf-8')
+    package_match = re.search(r'latest published cumulative application update is \*\*([^*]+)\*\*', status)
+    assert package_match
+    version = package_match.group(1)
+    assert re.fullmatch(re.escape(tag) + r'-[0-9a-f]{7,40}', version)
+    source = re.search(r'from\s+source `([0-9a-f]{40})`', status)
+    assert source and source.group(1).startswith(version.removeprefix(tag + '-'))
+    for suffix in ('.zip', '.zip.sha256', '.instructions.md', '.verification.json'):
+        assert f'/releases/download/{tag}/ztf-update-{version}{suffix}' in status
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    assert f'[{version} update](docs/current-status.md)' in readme
+
+
 def test_operator_runbook_baseline_is_present_and_linked():
     package = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
     expected_tag = f"v{package['version']}"

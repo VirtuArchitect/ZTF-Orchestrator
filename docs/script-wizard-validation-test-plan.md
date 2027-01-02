@@ -4,9 +4,9 @@
 
 Validate that every ZTF-Orchestrator script wizard schema generates YAML that
 matches real ZeroTouch Framework v1.5.2 behavior when executed through
-ZTF-Orchestrator v1.8.5-rc1.
+ZTF-Orchestrator v1.8.5. Record the exact installed package identity; stable release does not establish completed script or site validation.
 
-This plan covers all 75 scripts in the ZTF-Orchestrator script catalogue. The
+This plan covers all scripts listed in the [current coverage manifest](quick-guides/coverage.json) in the ZTF-Orchestrator script catalogue. The
 goal is not only to confirm that the UI generates YAML, but also to prove that
 the generated YAML is accepted by the bundled ZTF runtime and produces the
 expected Prism, NDB, NKE, Objects, or CVM-side behavior.
@@ -54,9 +54,9 @@ objects with a clear prefix, for example `ztf-wizard-test-*`.
 
 Before starting validation:
 
-1. Deploy ZTF-Orchestrator v1.8.5-rc1 with the latest offline package.
+1. Deploy the reviewed v1.8.5 cumulative offline package from [current status](current-status.md).
 2. Confirm `/health` returns `healthy`.
-3. Confirm the UI footer reports `ZeroTouch Orchestrator v1.8.5-rc1`.
+3. Confirm Settings > About > Installed Build and `/health` match the exact reviewed package version and source commit.
 4. Confirm the bundled ZTF runtime is installed and compatible.
 5. Configure global credentials:
    - `pc_user`
@@ -67,7 +67,7 @@ Before starting validation:
 6. Create a validation evidence folder:
 
 ```text
-validation/YYYY-MM-DD-script-wizard-v1.8.5-rc1/
+validation/YYYY-MM-DD-script-wizard-v1.8.5-build-id/
 ```
 
 7. For every test, capture:

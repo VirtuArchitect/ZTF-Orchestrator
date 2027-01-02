@@ -71,8 +71,8 @@ planning/controlled-adapter boundaries remain specific to that separate feature.
 
 This process is aligned to the supplied 27 October 2026 guide and application
 revision `4a010727d5db3496d17a52e4ce681818dcc56200`. It is process documentation,
-not evidence of another live deployment. The prerelease designation remains
-separate from successful production deployment use; v1.8.4 remains Latest stable.
+not evidence of another live deployment. The source review retains its original date. v1.8.5 is now stable with
+documented site-UAT and soak exceptions; see [current status](current-status.md).
 
 ## Related procedures
 

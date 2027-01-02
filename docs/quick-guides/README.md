@@ -10,7 +10,7 @@ The Review Existing Objects source addendum below was reviewed on 04 December 20
 
 The original [PDF](../manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.pdf) and [editable Word](../manuals/ZTF-Orchestrator-Workflow-and-Script-Quick-Guides.docx) are preserved historical editions reviewed against source `79c3ecc`. They do not include later transport changes or Create Virtual Switch.
 
-v1.8.5-rc1 remains prerelease; compare the installed build and exact package with [current status](../current-status.md). Retired Native, NKP and ZTF 2.x console execution must not be followed from historical examples.
+v1.8.5 is stable with documented site-UAT and soak exceptions; compare the installed build and exact package with [current status](../current-status.md). Retired Native, NKP and ZTF 2.x console execution must not be followed from historical examples.
 
 ## Dedicated operations
 

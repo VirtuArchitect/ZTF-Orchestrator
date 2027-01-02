@@ -1,6 +1,6 @@
 # Quick Guide Validation and Source Checks
 
-The current guide set is aligned to application source `48eb875931ebfc73abe3c564e9996c0c030a179e`, reviewed 21 November 2026 for v1.8.5-rc1 prerelease. It covers 30 workflows, 79 scripts and nine dedicated operations. Sixteen retired entries remain reference-only.
+The November guide validation baseline is aligned to application source `48eb875931ebfc73abe3c564e9996c0c030a179e`, reviewed 21 November 2026 for v1.8.5-rc1 prerelease. That baseline covers 30 workflows, 79 scripts and nine dedicated operations. Sixteen retired entries remain reference-only.
 
 ## Current procedure and screenshot coverage
 

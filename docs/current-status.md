@@ -1,19 +1,34 @@
 # Current documentation and appliance build
 
-## Published package currency: 15 December 2026
+## Published package currency: 1 January 2027
 
-The latest published cumulative application update is **v1.8.5-a852880**, from
-source `a85288017b69bd6284f3ad72425a8e51cd0c1b23`.
-[ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.zip),
-[matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.zip.sha256),
-[installation instructions](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.instructions.md)
-and [verification receipt](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-a852880.verification.json)
+The latest published cumulative application update is **v1.8.5-07e8f11**, from
+source `07e8f11b25468b31ddc3d39333810a54610baee2`. The application version remains
+**v1.8.5**; the suffix identifies the package source, not a new numbered release.
+[ZIP](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-07e8f11.zip),
+[matching SHA-256](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-07e8f11.zip.sha256),
+[installation instructions](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-07e8f11.instructions.md)
+and [verification receipt](https://github.com/VirtuArchitect/ZTF-Orchestrator/releases/download/v1.8.5/ztf-update-v1.8.5-07e8f11.verification.json)
 identify this exact package. The original stable ZIP and factory QCOW2 images
 retain their own source baselines. This ZIP is not a documentation pack or full disk.
 Import stages files without activating the update or executing the host installer.
 The receipt separates local Docker/package checks from unperformed Ubuntu/systemd
 appliance activation and live cluster deployment/recovery. Stable release
 exceptions remain distinct from completed site acceptance.
+
+This package supersedes `v1.8.5-a852880` and includes
+[approval configuration comparison and recovery review](approval-change-review.md),
+explicit identity-checked PE DNS/NTP/Pulse baseline collection, and the locked
+`js-yaml` 4.3.3 security patch. Static-demo collection remains browser-only
+simulation. The published receipt records 2,810 passing Python tests, five skipped,
+81.48% server coverage and successful required CI checks; these are recorded
+release results, not a new live acceptance run. Full systemd cutover, fresh
+AHV/QCOW2 import and live deployment/recovery validation remain unperformed.
+
+Written Markdown guidance follows current source. Dated Word/PDF editions,
+screenshots and tutorials retain their own source baselines; they do not
+automatically include later changes. Use this page and the linked source guides
+for additions after an edition's review date.
 
 Current source includes the [Fleet Operations and Handover guide](fleet-operations-handover.md),
 cluster workspace, Local credential defaults, Start Here saved-work guidance and
@@ -140,7 +155,7 @@ Local mocked verification covered PE TLS isolation, canonical approvals, partial
 
 ## Historical source review : 19 November 2026
 
-Application source reviewed at [`f33c9ed`](https://github.com/VirtuArchitect/ZTF-Orchestrator/commit/f33c9ed02fc40cd40e3399fd96d5ca5a8fa386a2) (PR #202). v1.8.5-rc1 remains the current prerelease; v1.8.4 remains Latest stable. The corresponding consolidated appliance build is `v1.8.5-rc1-f33c9ed`. This source review does not assert that the matching ZIP is a public GitHub Release asset; obtain the exact versioned package and checksum from your release maintainer. Earlier ZIPs are immutable.
+Application source reviewed at [`f33c9ed`](https://github.com/VirtuArchitect/ZTF-Orchestrator/commit/f33c9ed02fc40cd40e3399fd96d5ca5a8fa386a2) (PR #202). At that review date, v1.8.5-rc1 was the current prerelease and v1.8.4 was Latest stable. The corresponding consolidated appliance build is `v1.8.5-rc1-f33c9ed`. This source review does not assert that the matching ZIP is a public GitHub Release asset; obtain the exact versioned package and checksum from your release maintainer. Earlier ZIPs are immutable.
 
 - [YAML Studio](admin-guide.md#yaml-studio): datacenter/cluster context, guided forms, explicit authoring validation and reviewed pipeline handoff. Saving and handoff start no execution.
 - [Supported execution](console-retirement.md): ZTF 1.x pipelines remain available; Native opt-in, NKP and ZTF 2.x console execution are retired, with historical records retained.
@@ -154,7 +169,7 @@ The [Administrator and User Guide](manuals/README.md) is now a 156-page Word/PDF
 
 ## Historical published package baseline : 2 November 2026
 
-Reviewed 2 November 2026 against merged application source `a3c9c79832efe4552cab5b208d5fbe49936dcbf8` (PR #149). The historical consolidated offline appliance bundle was **v1.8.5-rc1-636f191**, built from commit `636f19177a913e6b1c21d1c13703000dd1e08a38`; its source tree matches that merge. v1.8.5-rc1 remains a prerelease and v1.8.4 remains Latest stable.
+Reviewed 2 November 2026 against merged application source `a3c9c79832efe4552cab5b208d5fbe49936dcbf8` (PR #149). The historical consolidated offline appliance bundle was **v1.8.5-rc1-636f191**, built from commit `636f19177a913e6b1c21d1c13703000dd1e08a38`; its source tree matches that merge. At that review date, v1.8.5-rc1 was a prerelease and v1.8.4 was Latest stable.
 
 Operators have reported more than 20 successful AHV cluster deployments, including more than 10 production clusters, with pipeline post-configuration. This reported operational use is distinct from repository test evidence and does not certify every workflow, hardware combination or preview integration.
 

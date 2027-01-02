@@ -1,6 +1,6 @@
 # Recovery profile management
 
-Source update: 5 November 2026, v1.8.5-rc1 prerelease. v1.8.4 remains Latest stable. This capability changes profile management; Foundation imaging, bootstrap, health verification, approvals and configuration execution retain their existing gates.
+Source update: 5 November 2026, v1.8.5-rc1 prerelease. That is the historical source baseline; v1.8.5 is now stable with [documented acceptance exceptions](current-status.md). This capability changes profile management; Foundation imaging, bootstrap, health verification, approvals and configuration execution retain their existing gates.
 
 ![Recovery profile management controls](assets/recovery-profile-management/recovery-profile-management.png)
 

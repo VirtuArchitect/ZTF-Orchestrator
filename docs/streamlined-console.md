@@ -5,8 +5,8 @@ Overview links these records to automation and optional PE readbacks. The existi
 recovery-profile list remains available; it is separate from the explicit managed
 cluster catalogue. Older screenshots below retain their documented provenance.
 
-Current appliance downloads: [Build #72 Standard, Airgap and Minimal](appliance-build-72.md),
-reviewed 26 November 2026 at source `f9eee7e`. Historical package reference:
+Current appliance downloads: [Stable Standard, Airgap and Minimal](appliance-stable.md),
+built 8 December 2026 at source `3f28071`. Earlier [Build #72 disks](appliance-build-72.md) retain source `f9eee7e`. Historical package reference:
 `a3c9c79` / `v1.8.5-rc1-636f191` (not the current QCOW2 build). See [current build and documentation status](current-status.md).
 
 Overview centres on four tasks: **Deploy a Cluster**, **Configure a Cluster**,

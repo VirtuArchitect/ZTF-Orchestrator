@@ -1,6 +1,6 @@
 # RB-XXX - Title
 
-Current release marker: `v1.8.5-rc1` (prerelease; production deployment use reported separately).
+Current release marker: `v1.8.5` stable. Site UAT and soak remain documented release exceptions. See [current release status](../current-status.md).
 
 ## Metadata
 

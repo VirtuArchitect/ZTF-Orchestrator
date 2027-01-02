@@ -9,8 +9,8 @@
       "sourceDocument": "docs/documentation-collection.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "1c64fdd6608ec886a6990e1c1373b5b9a67bdc4f",
-      "reviewed": "2026-11-30"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "admin-guide",
@@ -39,8 +39,8 @@
       "sourceDocument": "docs/appliance-update-manager.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "change-virtual-switch-mtu",
@@ -58,7 +58,9 @@
       "category": "Installation and updates",
       "sourceDocument": "docs/cluster-deployment-process.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "cluster-initial-configuration",
@@ -67,8 +69,8 @@
       "sourceDocument": "docs/cluster-initial-configuration.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "cluster-operations",
@@ -95,8 +97,8 @@
       "sourceDocument": "docs/config-file-groups.md",
       "archived": false,
       "kind": "reference",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "console-retirement",
@@ -123,8 +125,8 @@
       "sourceDocument": "docs/credential-groups.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "credential-rotation",
@@ -141,8 +143,8 @@
       "sourceDocument": "docs/current-status.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "a85288017b69bd6284f3ad72425a8e51cd0c1b23",
-      "reviewed": "2026-12-15",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02",
       "scope": "Stable v1.8.5 guidance with documented site-UAT and soak exceptions. Historical build receipts, screenshots and media retain their recorded identities. Site acceptance remains required."
     },
     {
@@ -159,7 +161,9 @@
       "category": "Technical reference",
       "sourceDocument": "docs/dev-lab-disposable-container-runbook.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "disaster-recovery-setup",
@@ -168,8 +172,8 @@
       "sourceDocument": "docs/disaster-recovery-setup.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "disaster-recovery",
@@ -178,8 +182,8 @@
       "sourceDocument": "docs/disaster-recovery.md",
       "archived": false,
       "kind": "guide",
-      "reviewed": "2026-12-10",
-      "applicationSource": "04f2746685d020aa229b9538c5cc7096a8ae00ed"
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "docker-build-identity",
@@ -188,8 +192,8 @@
       "sourceDocument": "docs/docker-build-identity.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "foundation-central-validation",
@@ -197,7 +201,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/foundation-central-validation.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "foundation-engine-roadmap",
@@ -216,8 +222,8 @@
       "sourceDocument": "docs/guided-appliance-updates.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "infrastructure-recovery",
@@ -255,8 +261,8 @@
       "sourceDocument": "docs/live-pe-drift-monitoring.md",
       "archived": false,
       "kind": "reference",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "nginx-tls",
@@ -281,8 +287,8 @@
       "sourceDocument": "docs/nutanix-upgrade-risk-advisor.md",
       "archived": false,
       "kind": "reference",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "operator-controlled-uat-readiness",
@@ -325,8 +331,8 @@
       "sourceDocument": "docs/pe-local-users.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "pe-login-title",
@@ -335,8 +341,8 @@
       "sourceDocument": "docs/pe-login-title.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "pe-post-configuration-verification",
@@ -345,8 +351,8 @@
       "sourceDocument": "docs/pe-post-configuration-verification.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "pe-tls-options",
@@ -362,7 +368,9 @@
       "category": "Cluster operations",
       "sourceDocument": "docs/post-deployment-checks.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "postgresql-backend",
@@ -378,7 +386,9 @@
       "category": "Recovery and data",
       "sourceDocument": "docs/postgresql-backup-restore-drill.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "prism-central-simulator",
@@ -395,8 +405,8 @@
       "sourceDocument": "docs/production-readiness-boundary.md",
       "archived": false,
       "kind": "reference",
-      "applicationSource": "3f280710941a11c015dc724138caeba756259a7c",
-      "reviewed": "2026-12-08"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "recovery-profile-management",
@@ -404,7 +414,9 @@
       "category": "Recovery and data",
       "sourceDocument": "docs/recovery-profile-management.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "recovery-rehearsal-checklist",
@@ -422,7 +434,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/sanitized-uat-evidence-record.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "script-wizard-validation-test-plan",
@@ -430,7 +444,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/script-wizard-validation-test-plan.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "session-management",
@@ -439,8 +455,8 @@
       "sourceDocument": "docs/session-management.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "start-here",
@@ -460,8 +476,8 @@
       "sourceDocument": "docs/streamlined-console.md",
       "archived": false,
       "kind": "guide",
-      "applicationSource": "f9eee7e5b7c15610b4f463818bda364c907e4fd3",
-      "reviewed": "2026-11-26"
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2",
+      "reviewed": "2027-01-02"
     },
     {
       "id": "systemd",
@@ -2860,7 +2876,9 @@
       "category": "Getting started",
       "sourceDocument": "docs/quick-guides/using-the-guides.md",
       "archived": false,
-      "kind": "guide"
+      "kind": "guide",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "security",
@@ -2946,7 +2964,9 @@
       "category": "Testing and governance",
       "sourceDocument": "docs/quick-guides/VALIDATION.md",
       "archived": false,
-      "kind": "reference"
+      "kind": "reference",
+      "reviewed": "2027-01-02",
+      "applicationSource": "07e8f11b25468b31ddc3d39333810a54610baee2"
     },
     {
       "id": "workflow-execution-settings",
